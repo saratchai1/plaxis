@@ -64,3 +64,32 @@ jobs:
           path: dist/S6006-Rapid-Drawdown.html
           if-no-files-found: error
           retention-days: 90
+
+  coupled-biot-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: preview
+            args: ""
+          - name: half-dt
+            args: "--half-dt --one-day"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run saturated linear diagnostic (not a design FS)
+        run: node scripts/run-biot-bank.mjs ${{ matrix.args }}
+      - name: Package coupled Biot diagnostic results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Biot-Bank-${{ matrix.name }}
+          path: |
+            dist/S6006-Biot-Bank-*.json
+            dist/S6006-Biot-Bank-*.csv
+          if-no-files-found: error
+          retention-days: 90
