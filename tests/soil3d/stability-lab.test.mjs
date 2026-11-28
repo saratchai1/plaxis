@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {mcStep,bishop,makeSlices,searchSlope,trialProject} from '../../web/soil3d/stability-kernel.mjs';
+const near=(a,b,t=1e-7)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),String(a)+' != '+b);
+test('hydrostatic elastic compression',()=>{const r=mcStep([100,100,100],[.001,.001,.001],{E:12000,nu:.25,c:10,phi:30,psi:0});assert.equal(r.state,'elastic');near(r.stress[0],124)});
+test('Tresca plastic return and zero volumetric flow',()=>{const r=mcStep([100,100,100],[.01,-.005,-.005],{E:12000,nu:.25,c:20,phi:0,psi:0});assert.equal(r.state,'plastic');near(Math.max(...r.stress)-Math.min(...r.stress),40);near(r.plastic.reduce((a,b)=>a+b,0),0)});
+test('nonassociated MC and associated dilation',()=>{const p={E:12000,nu:.25,c:10,phi:30,psi:0};const r=mcStep([100,100,100],[.03,-.015,-.015],p);near(.5*Math.max(...r.stress)-1.5*Math.min(...r.stress),20*Math.cos(Math.PI/6));near(r.plastic.reduce((a,b)=>a+b,0),0);const a=mcStep([100,100,100],[.03,-.015,-.015],{...p,psi:30});assert.ok(a.plastic.reduce((a,b)=>a+b,0)<0)});
+test('tension cutoff',()=>{const r=mcStep([10,10,10],[-.01,-.01,-.01],{E:12000,nu:.25,c:10,phi:30,psi:0});r.stress.forEach(v=>near(v,0))});
+test('invalid material fails closed',()=>assert.throws(()=>mcStep([0,0,0],[0,0,0],{E:100,nu:.5,c:0,phi:30,psi:0})));
+test('phi zero Bishop exact and invalid drive rejected',()=>{let a=Math.PI/6;let r=bishop([{b:2,alpha:a,W:100,Pv:0,u:0,c:10,phi:0,drive:100*Math.sin(a)}]);assert.ok(r.ok);near(r.fs,20/Math.cos(a)/(100*Math.sin(a)));assert.equal(bishop([{b:2,alpha:0,W:100,Pv:0,u:0,c:0,phi:30,drive:0}]).ok,false)});
+test('four default water cases return valid finite trial circles',()=>{const p=trialProject();for(const [river,head] of [[99.1,99.1],[97.3,97.3],[87.4,87.4],[87.4,99.1]]){let r=searchSlope({...p,river,head},64);assert.ok(r.valid>0&&r.best.fs>0);assert.ok(r.tested>=r.valid);assert.ok(r.best.slices.every(s=>s.W>=0&&s.y<s.z));assert.ok(r.refined?.ok)}});
+test('invalid basis, geometry and nonfinite inputs rejected',()=>{const p=trialProject();p.layers[1].phi=20;assert.throws(()=>makeSlices(p,0,35,3));assert.throws(()=>searchSlope({...trialProject(),river:102}));});
+test('portable HTML embeds exactly the tested kernel',()=>{const core=readFileSync(new URL('../../web/soil3d/stability-kernel.mjs',import.meta.url),'utf8').split('\nexport {')[0];const html=readFileSync(new URL('../../web/soil3d/stability-lab.html',import.meta.url),'utf8');assert.ok(html.includes(core));assert.doesNotMatch(html,/<script[^>]+src=/i)});
+
+test('friction-only dry planar slice reproduces tan(phi)/tan(alpha)',()=>{let a=20*Math.PI/180;let r=bishop([{b:2,alpha:a,W:100,Pv:0,u:0,c:0,phi:32,drive:100*Math.sin(a)}]);assert.ok(r.ok);near(r.fs,Math.tan(32*Math.PI/180)/Math.tan(a),1e-6)});
+test('external hydrostatic force integrated exactly over straight wetted slope segment',()=>{const p={...trialProject(),river:96,head:96};const r=makeSlices(p,0,35,4,64);assert.ok(r);const pv=r.slices.reduce((v,s)=>v+s.Pv,0),ph=r.slices.reduce((v,s)=>v+s.Ph,0);const H=p.river-p.toe;near(pv,p.gw*H*H*p.ratio/2);near(ph,p.gw*H*H/2)});
+test('elastic unloading preserves yield admissibility',()=>{const p={E:12000,nu:.25,c:20,phi:0,psi:0};const a=mcStep([100,100,100],[.01,-.005,-.005],p);const r=mcStep(a.stress,[-.0005,.00025,.00025],p);assert.equal(r.state,'elastic');assert.ok(r.yield<0)});
+test('standalone inline JavaScript parses',()=>{let html=readFileSync(new URL('../../web/soil3d/stability-lab.html',import.meta.url),'utf8');new vm.Script(html.match(/<script>\s*([\s\S]*)<\/script>/)[1]);});
