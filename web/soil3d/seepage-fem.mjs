@@ -7,7 +7,7 @@
 import { tetraGeometry, solveSparseSystem } from './fem.mjs';
 import { buildAdvancedMesh } from './advanced-fem.mjs';
 import { trialNonlinearProject } from './nonlinear-fem.mjs';
-import { normalizeAdvancedProject } from './advanced-project.mjs';
+import { normalizeAdvancedProject, advancedProjectKey, sha256Text } from './advanced-project.mjs';
 
 export const FLOW_VERSION='0.6-experimental';
 const DAY=86400;
@@ -145,8 +145,23 @@ function validateConfig(cfg,p){
   const min=p.geometry.toeElevation-p.geometry.foundationDepth,crest=p.geometry.crestElevation;
   if(cfg.finalRiver>cfg.initialRiver||cfg.initialRiver>crest||cfg.finalRiver<min-5||cfg.inlandHead<min-5||cfg.inlandHead>crest+10||cfg.drawdownDays<=0||cfg.durationDays<cfg.drawdownDays||cfg.durationDays>365||cfg.initialDt<=0||cfg.maxDt<cfg.initialDt||cfg.maxDt>30||cfg.headTol<1e-7||cfg.headTol>.01||cfg.massTol<1e-9||cfg.massTol>.001||!Number.isInteger(cfg.maxIter)||cfg.maxIter<1||cfg.maxIter>500)throw Error('Invalid water schedule/solver controls');
 }
+const FLOW_FIELDS=['initialRiver','finalRiver','inlandHead','drawdownDays','durationDays','initialDt','maxDt','headTol','massTol','maxIter'];
+const HYDRAULIC_FIELDS=['id','kx','ky','kz','thetaR','thetaS','alpha','n','Ss','krFloor'];
+
+export function hydraulicInputHash(cfg,p){
+  validateConfig(cfg,p);
+  const hydraulic=cfg.hydraulics.map(m=>{const material=validateHydraulic(m);return HYDRAULIC_FIELDS.map(k=>material[k]);});
+  hydraulic.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+  return sha256Text(JSON.stringify([FLOW_VERSION,advancedProjectKey(p),cfg.mechanical.resolution,
+    FLOW_FIELDS.map(k=>cfg[k]),hydraulic]));
+}
+export function hydraulicTransferHash(inputHash,mesh,snapshots){
+  return sha256Text(JSON.stringify([inputHash,mesh.nodes,mesh.elements,mesh.materialIds,
+    snapshots.map(s=>[s.time,s.river,s.head])]));
+}
 export function runSeepage(cfg,{onStep=()=>{}}={}){
   const {p,mesh}=flowMesh(cfg);validateConfig(cfg,p);const model=createFlowModel(mesh,cfg.hydraulics);
+  const inputHash=hydraulicInputHash(cfg,p);
   const river=t=>cfg.initialRiver+(cfg.finalRiver-cfg.initialRiver)*Math.min(1,t/cfg.drawdownDays);
   const options={maxIter:cfg.maxIter,headTol:cfg.headTol,massTol:cfg.massTol};
   const start=new Float64Array(model.n).fill(cfg.initialRiver);
@@ -171,5 +186,7 @@ export function runSeepage(cfg,{onStep=()=>{}}={}){
       if((!r.ok&&dt<Math.min(cfg.initialDt/128,1e-4))||steps.length>=700)return {version:FLOW_VERSION,status:'time-step-unresolved',reason:r.reason??'Step cap',lastTime:t,steps,snapshots,probe:{node:probe,xyz:model.nodes[probe]},mesh:{nodes:model.nodes,elements:model.tets.map(t=>t.ids),surface:mesh.surface,materialIds:mesh.elementMaterialIds},cumulativeBalance,failed};
     }
   }
-  return {version:FLOW_VERSION,status:'complete',lastTime:t,steps,snapshots,probe:{node:probe,xyz:model.nodes[probe]},mesh:{nodes:model.nodes,elements:model.tets.map(t=>t.ids),surface:mesh.surface,materialIds:mesh.elementMaterialIds},cumulativeBalance,failed};
+  const outputMesh={nodes:model.nodes,elements:model.tets.map(t=>t.ids),surface:mesh.surface,materialIds:mesh.elementMaterialIds};
+  return {version:FLOW_VERSION,status:'complete',lastTime:t,steps,snapshots,probe:{node:probe,xyz:model.nodes[probe]},
+    mesh:outputMesh,cumulativeBalance,failed,inputHash,transferHash:hydraulicTransferHash(inputHash,outputMesh,snapshots)};
 }
