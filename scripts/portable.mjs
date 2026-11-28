@@ -101,6 +101,8 @@ export async function buildPortableAdvanced(target, reviewTarget) {
   portable = portable.replace('href="./stability-lab.html"', 'download="S6006-Stability-Lab.html" href="data:text/html;base64,' + Buffer.from(lab).toString('base64') + '"');
   const nonlinear = await readFile(path.join(path.dirname(target), 'S6006-Nonlinear-Tet10.html'), 'utf8');
   portable = portable.replace('href="./nonlinear.html"', 'download="S6006-Nonlinear-Tet10.html" href="data:text/html;base64,' + Buffer.from(nonlinear).toString('base64') + '"');
+  const drawdown = await readFile(path.join(path.dirname(target), 'S6006-Rapid-Drawdown.html'), 'utf8');
+  portable = portable.replace('href="./drawdown.html"', 'download="S6006-Rapid-Drawdown.html" href="data:text/html;base64,' + Buffer.from(drawdown).toString('base64') + '"');
   portable = portable.replace('<title>', '<title>Offline · ');
   await writeFile(target, portable);
   return { bytes: Buffer.byteLength(portable), file: target };
@@ -116,5 +118,17 @@ export async function buildPortableNonlinear(target) {
   const script=('globalThis.__NONLINEAR_WORKER__ = '+JSON.stringify(worker)+';\n'+body).replace(/<\/script/gi,'<\\/script');
   const out=html.replace(/<link rel="stylesheet" href="\.\/nonlinear\.css">/,()=>'<style>\n'+css+'\n</style>').replace(/<script type="module" src="\.\/nonlinear-app\.mjs"><\/script>/,()=>'<script type="module">\n'+script+'\n</script>');
   if(/<(?:script|link)\b[^>]*(?:src|href)="\.\//.test(out))throw Error('Unresolved local asset in nonlinear portable');
+  await writeFile(target,out);return {bytes:Buffer.byteLength(out),file:target};
+}
+
+export async function buildPortableDrawdown(target) {
+  const [html,css,app,worker]=await Promise.all([
+    readFile(path.join(source,'drawdown.html'),'utf8'),readFile(path.join(source,'drawdown.css'),'utf8'),
+    bundle('drawdown-app.mjs'),bundle('drawdown-worker.mjs')
+  ]);
+  const body=app.replace("new URL('./drawdown-worker.mjs',import.meta.url)","new URL('about:blank')");
+  const script=('globalThis.__DRAWDOWN_WORKER__ = '+JSON.stringify(worker)+';\n'+body).replace(/<\/script/gi,'<\\/script');
+  const out=html.replace(/<link rel="stylesheet" href="\.\/drawdown\.css">/,()=>'<style>\n'+css+'\n</style>').replace(/<script type="module" src="\.\/drawdown-app\.mjs"><\/script>/,()=>'<script type="module">\n'+script+'\n</script>');
+  if(/<(?:script|link)\b[^>]*(?:src|href)="\.\//.test(out))throw Error('Unresolved local asset in drawdown portable');
   await writeFile(target,out);return {bytes:Buffer.byteLength(out),file:target};
 }

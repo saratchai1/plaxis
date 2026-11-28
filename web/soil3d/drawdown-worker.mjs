@@ -1,0 +1,2 @@
+import { runDrawdown } from './drawdown-coupling.mjs';
+self.onmessage=e=>{try{let last=0;const r=runDrawdown(e.data,{onStep:v=>self.postMessage({type:'step',value:v}),onProgress:v=>{const t=Date.now();if(t-last>200){last=t;self.postMessage({type:'progress',value:v});}}});self.postMessage({type:'result',value:r});}catch(e){self.postMessage({type:'error',message:e.message||String(e)});}};
