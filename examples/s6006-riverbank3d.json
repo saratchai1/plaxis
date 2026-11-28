@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "riverbank3d/1",
+  "name": "S6006 · บ้านแดนเมือง",
+  "geometry": {
+    "toeElevation": 88,
+    "crestElevation": 101,
+    "slopeHV": 2.5,
+    "riverBench": 12,
+    "crestWidth": 14,
+    "foundationDepth": 10,
+    "segmentLength": 20,
+    "rockThickness": 0.5,
+    "sandThickness": 1,
+    "toeEmbedment": 2
+  },
+  "material": {
+    "E": 20000,
+    "nu": 0.3,
+    "gammaDry": 18,
+    "gammaSat": 20,
+    "c": 5,
+    "phi": 30
+  },
+  "loads": {
+    "surcharge": 10,
+    "surchargeWidth": 6,
+    "surchargeOffset": 2,
+    "surchargeLength": 8,
+    "rockUnitWeight": 22
+  },
+  "water": {
+    "gammaW": 9.81,
+    "referenceRiver": 97.3,
+    "referenceGround": 97.3
+  },
+  "analysis": {
+    "mesh": "standard",
+    "tolerance": 1e-8,
+    "maxIterations": 4000
+  },
+  "basis": {
+    "soil": "illustrative",
+    "soilReference": "",
+    "notes": "รูปตัดอ้างอิง S6006; E, ν, c′, φ′ และน้ำหนักจำเพาะดินเป็นค่าทดลองของดินเนื้อเดียว ไม่ใช่ผลสำรวจดินของโครงการ โหลดเพิ่ม 10 kPa เป็นกรณีทดลองเช่นกัน"
+  },
+  "scenarios": [
+    {
+      "id": "survey",
+      "label": "น้ำสำรวจ + โหลดเพิ่ม",
+      "riverLevel": 97.3,
+      "groundwaterLevel": 97.3
+    },
+    {
+      "id": "high",
+      "label": "น้ำสูง",
+      "riverLevel": 99.1,
+      "groundwaterLevel": 99.1
+    },
+    {
+      "id": "low",
+      "label": "น้ำต่ำ",
+      "riverLevel": 87.4,
+      "groundwaterLevel": 87.4
+    },
+    {
+      "id": "drawdown",
+      "label": "ลดน้ำภายนอกทันที",
+      "riverLevel": 87.4,
+      "groundwaterLevel": 99.1
+    }
+  ]
+}
