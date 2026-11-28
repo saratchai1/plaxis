@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#11213b">
+    <meta name="description" content="GeoFlow — เตรียมชุดกรณีวิเคราะห์ PLAXIS 2D รันผ่านเครื่องวิศวกร และรวบรวมผลอย่างเป็นระบบ">
+    <title>GeoFlow · PLAXIS Automation</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2311213b'/%3E%3Cpath d='M9 27 19 12h12L21 27Z' fill='%235bd3c5'/%3E%3Cpath d='m9 31 21-1' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">ข้ามไปเนื้อหา</a>
+    <div id="app"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="editor-dialog" aria-labelledby="dialog-title"></dialog>
+    <input id="project-file" type="file" accept=".json,application/json" hidden>
+    <input id="results-file" type="file" accept=".json,application/json" hidden>
+    <noscript><div class="noscript">กรุณาเปิด JavaScript เพื่อใช้ GeoFlow ข้อมูลโครงการจะอยู่ในเบราว์เซอร์ของคุณ</div></noscript>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

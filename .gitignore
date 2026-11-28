@@ -1,0 +1,12 @@
+/dist/
+/node_modules/
+/runs/
+/geoflow-runs/
+/.venv/
+__pycache__/
+*.py[cod]
+*.p2dx*
+*.p3d*
+.env
+.env.*
+.DS_Store

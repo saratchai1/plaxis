@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "geoflow-demo",
+    "name": "คันดิน · ศึกษาความไวของค่าดิน",
+    "engineer": "",
+    "revision": "A"
+  },
+  "template": {
+    "material": "Foundation",
+    "service_phase": "Service",
+    "safety_phase": "Safety"
+  },
+  "model": {
+    "dimension": "2D",
+    "soil_model": "Mohr-Coulomb",
+    "drainage": "Drained"
+  },
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "stress": "kPa",
+    "angle": "deg"
+  },
+  "criteria": {
+    "srf_target": 1.5,
+    "settlement_limit_mm": 50,
+    "lateral_limit_mm": 25
+  },
+  "cases": [
+    {
+      "id": "CASE-01",
+      "name": "ค่าตั้งต้น",
+      "E_ref": 15000,
+      "c_ref": 10,
+      "phi": 30,
+      "nu": 0.3,
+      "gamma_unsat": 18,
+      "gamma_sat": 20
+    },
+    {
+      "id": "CASE-02",
+      "name": "สมมติฐานค่าต่ำ",
+      "E_ref": 12000,
+      "c_ref": 8,
+      "phi": 27,
+      "nu": 0.3,
+      "gamma_unsat": 18,
+      "gamma_sat": 20
+    },
+    {
+      "id": "CASE-03",
+      "name": "สมมติฐานค่าสูง",
+      "E_ref": 18000,
+      "c_ref": 12,
+      "phi": 33,
+      "nu": 0.3,
+      "gamma_unsat": 18,
+      "gamma_sat": 20
+    }
+  ]
+}
