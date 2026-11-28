@@ -57,10 +57,11 @@ function layerAt(layers, elevation) {
  * Convex 2D cells clipped to the bank profile are triangulated within each
  * layer band, then extruded using globally consistent prism diagonals.
  */
-export function buildAdvancedMesh(project) {
+export function buildAdvancedMesh(project, experimentalResolution = null) {
   const g = project.geometry, layers = project.layers, materials = project.materials;
   if (!g || !Array.isArray(layers) || !layers.length || !Array.isArray(materials) || !materials.length) throw new Error('Geometry, soil layers and materials are required.');
-  const levels = LEVELS[project.analysis?.mesh];
+  const levels = experimentalResolution || LEVELS[project.analysis?.mesh];
+  if (experimentalResolution && (!Array.isArray(levels) || levels.length !== 3 || levels.some(n => !Number.isInteger(n) || n < 1 || n > 30))) throw new Error('Invalid experimental mesh resolution.');
   if (!levels) throw new Error('Unknown advanced mesh level.');
   for (const key of ['toeElevation', 'crestElevation', 'slopeHV', 'riverBench', 'crestWidth', 'foundationDepth', 'segmentLength']) finite(g[key], `geometry.${key}`);
   const rise = g.crestElevation - g.toeElevation, run = rise * g.slopeHV, base = g.toeElevation - g.foundationDepth;
