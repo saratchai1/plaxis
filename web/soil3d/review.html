@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c37">
+  <meta name="description" content="S6006 Design Review — ตรวจรายการคำนวณ หลักฐานต้นฉบับ และแบบจำลองตลิ่ง 3D">
+  <title>S6006 · Design Review Studio</title>
+  <link rel="stylesheet" href="./review.css">
+</head>
+<body>
+<a class="skip-link" href="#workspace">ข้ามไปเนื้อหา</a>
+<div class="review-shell" id="review-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview" aria-label="S6006 Design Review หน้าภาพรวม">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 26 20 9l13 17M9 31c5-4 7 4 12 0s8 0 11-3" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m14 25 6-8 6 8" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg></span>
+      <span><strong>RIVERBANK</strong><small>Design Review Studio</small></span>
+    </a>
+    <div class="project-badge"><span class="eyebrow">PROJECT WORKSPACE</span><strong>S6006 <span class="tiny-pill">บ้านแดนเมือง</span></strong><p>เขื่อนป้องกันตลิ่งริมแม่น้ำโขง<br>โพนพิสัย · หนองคาย</p></div>
+    <div class="nav-caption">พื้นที่ตรวจทาน</div>
+    <nav class="main-nav" aria-label="หน้าหลัก">
+      <button class="nav-item active" data-nav="overview" aria-current="page"><span data-icon="home"></span>ภาพรวมโครงการ<span class="nav-index">01</span></button>
+      <button class="nav-item" data-nav="calculations"><span data-icon="formula"></span>รายการคำนวณ<span class="nav-index">02</span></button>
+      <button class="nav-item" data-nav="evidence"><span data-icon="book"></span>หลักฐานต้นฉบับ<span class="nav-index">03</span></button>
+      <button class="nav-item" data-nav="questions"><span data-icon="chat"></span>ถามจากโครงการ<span class="nav-index">04</span></button>
+      <button class="nav-item" data-nav="model"><span data-icon="cube"></span>วิเคราะห์ 3D<span class="nav-index">05</span></button>
+      <button class="nav-item" data-nav="review"><span data-icon="checklist"></span>ประเด็นร่วมตรวจ<span class="nav-index">06</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="connected-dot"></div><span>ทำงานได้ในเบราว์เซอร์<small>ข้อมูลอ้างอิง · สมการ · ผลคำนวณ</small></span></div>
+  </aside>
+  <div class="desk">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" data-action="menu" aria-label="เปิดเมนู" aria-expanded="false"><span data-icon="menu"></span></button>
+      <div class="breadcrumb"><span>S6006</span><i>/</i><strong id="page-name">ภาพรวมโครงการ</strong></div>
+      <div class="top-actions">
+        <span class="edition">ENGINEERING REVIEW <b>v0.3</b></span>
+        <button class="button" data-action="present"><span data-icon="present"></span><span>นำเสนอ</span></button>
+        <button class="button primary" data-action="report" aria-label="รายงานตรวจทาน"><span data-icon="download"></span><span>รายงานตรวจทาน</span></button>
+      </div>
+    </header>
+    <main id="workspace" tabindex="-1">
+      <section class="page active" data-page="overview" aria-labelledby="overview-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="overline"><span></span>S6006 / EVIDENCE-LED ENGINEERING</div>
+            <h1 id="overview-title">จากรายการคำนวณ<br>สู่คำตอบที่<span>ตรวจสอบได้</span></h1>
+            <p class="hero-description">เปิดหลักฐาน แทนค่าในสมการ และเปรียบเทียบแบบจำลอง 3D ในพื้นที่เดียว พร้อมบอกได้ว่าทุกคำตอบอ้างอิงอะไร</p>
+            <div class="hero-actions"><button class="button primary large" data-nav="calculations">เริ่มตรวจรายการคำนวณ<span data-icon="arrow"></span></button><button class="text-button" data-nav="questions">ลองถามโครงการ<span data-icon="chat"></span></button></div>
+            <div class="hero-proof"><span><b id="evidence-count">—</b> ประเด็นอ้างอิง</span><span><b id="calculation-count">—</b> รายการคำนวณ</span><span><b>4</b> กรณีน้ำใน 3D</span></div>
+          </div>
+          <div class="hero-scene">
+            <div class="scene-label"><span class="scene-kicker">S6006 · REPRESENTATIVE SECTION</span><strong>ลาดเรียงหินป้องกันตลิ่ง</strong></div>
+            <canvas id="hero-canvas" tabindex="0" aria-label="รูปตัดตลิ่งสามมิติ ลากหมุน ใช้ปุ่มลูกศรหมุน และบวกลบซูม"></canvas>
+            <div class="hero-scene-footer"><div class="hero-scene-tools"><button class="glass-button" data-action="hero-orbit" aria-label="ดูภาพสามมิติ"><span data-icon="cube"></span>3D</button><button class="glass-button" data-action="hero-section"><span data-icon="section"></span>รูปตัด</button><button class="glass-button" data-nav="model"><span data-icon="expand"></span>เปิดพื้นที่วิเคราะห์</button></div>
+            <div class="scene-disclaimer">รูปทรงตัวแทนจากแบบ · ค่าดิน FEM เป็นสมมติฐาน</div></div>
+          </div>
+        </div>
+        <div class="context-strip"><div><span>รูปตัดอ้างอิง SD-02</span><strong>13.00 <small>m</small></strong><em>ผลต่างระดับ +101 / +88</em></div><div><span>ความลาดหน้าตัด</span><strong>2.5 <small>H : 1V</small></strong><em>หินเรียงหนา 0.50 m</em></div><div><span>แม่น้ำขณะสำรวจ</span><strong>+97.30 <small>m</small></strong><em>ระดับสมมติ · สำรวจน้ำ 1 พ.ย. 2560</em></div><button data-source="drawing-section" class="context-source">เปิดแบบอ้างอิง<span data-icon="external"></span></button></div>
+        <section class="finding-banner" aria-labelledby="finding-title"><div class="finding-symbol"><span data-icon="scan"></span></div><div><div class="eyebrow">ประเด็นที่พบจากการตรวจเอกสาร</div><h2 id="finding-title">ระดับน้ำในแบบกับรายการคำนวณ ยังเชื่อมเป็นฐานเดียวกันไม่ได้</h2><p>หน้า 16 ระบุ 128.16 / 124.01 / 122.01 m ขณะที่แบบระบุ 99.10 / 97.30 / 87.40 m ผลต่างไม่คงที่ จึงต้องให้ผู้ออกแบบยืนยันที่มารูปตัดและฐานระดับก่อนเทียบผล</p></div><button class="button" data-source="calc-survey-section">ดูหน้าต้นฉบับ<span data-icon="arrow"></span></button></section>
+        <section class="source-results">
+          <div class="section-heading"><div><span class="eyebrow">DOCUMENTED RESULTS</span><h2>ผลเสถียรภาพที่รายงานเดิมระบุ</h2></div><span class="source-label">ค่าจากเอกสาร Slope/W · ยังไม่ได้คำนวณซ้ำ</span></div>
+          <div class="fs-grid"><button class="fs-card" data-source="calc-fs-existing"><span>ตลิ่งเดิม</span><strong>3.378</strong><small>Factor of safety · PDF หน้า 16<span data-icon="external"></span></small></button><button class="fs-card" data-source="calc-fs-revetment"><span>หลังป้องกันตลิ่ง</span><strong>2.588</strong><small>Factor of safety · PDF หน้า 16–17<span data-icon="external"></span></small></button><button class="fs-card" data-source="calc-fs-drawdown"><span>ลดระดับน้ำอย่างรวดเร็ว</span><strong>2.164</strong><small>Factor of safety · PDF หน้า 17<span data-icon="external"></span></small></button></div>
+          <p class="fine-note">ตัวเลขชุดนี้ใช้เปิดอภิปรายกับผู้ออกแบบ ไม่ใช่ผลรับรองจากตัวคำนวณ FEM ในโปรแกรมนี้</p>
+        </section>
+        <div class="workflow-grid"><button class="workflow-card" data-nav="calculations"><span class="step-number">01</span><span data-icon="formula"></span><h3>คำนวณให้เห็นทุกขั้น</h3><p>สมการ → แทนค่า → หน่วย → ผลลัพธ์<br>ปรับตัวแปรแล้วตรวจความเปลี่ยนแปลงทันที</p><span class="card-link">เปิดรายการคำนวณ <span data-icon="arrow"></span></span></button><button class="workflow-card" data-nav="questions"><span class="step-number">02</span><span data-icon="chat"></span><h3>ถาม แล้วเปิดหลักฐาน</h3><p>คำตอบที่ตรวจทานไว้พร้อมหน้าต้นฉบับ<br>คำถามนอกข้อมูลจะระบุว่ายังตอบไม่ได้</p><span class="card-link">ลองถามจากโครงการ <span data-icon="arrow"></span></span></button><button class="workflow-card" data-nav="model"><span class="step-number">03</span><span data-icon="cube"></span><h3>ดูผลผ่านแบบจำลอง 3D</h3><p>หมุนรูปตัด เลือกกรณีน้ำ และตรวจ<br>การเคลื่อนตัวเพิ่มพร้อมการลู่เข้าของสมการ</p><span class="card-link">เปิดแบบจำลอง <span data-icon="arrow"></span></span></button></div>
+      </section>
+
+      <section class="page" data-page="calculations" aria-labelledby="calculations-title" hidden>
+        <div class="page-heading"><div><div class="overline">02 / LIVE CALCULATION LEDGER</div><h1 id="calculations-title">รายการคำนวณที่ย้อนตรวจได้</h1><p>ตัวแปรและหน่วยอยู่ข้างสมการ แยกรายการที่มาจากแบบออกจากกรณีศึกษาที่กำหนดเพิ่ม</p></div><button class="button" data-action="reset-inputs"><span data-icon="reset"></span>คืนค่าอ้างอิง</button></div>
+        <div class="calculation-layout"><aside class="input-panel"><div class="panel-top"><h2>ข้อมูลที่ใช้คำนวณ</h2><span class="small-tag">SI UNITS</span></div><div id="review-inputs"></div><div class="input-footer">การแก้ค่าจะล้างผล FEM เดิม เพื่อให้ข้อมูลและผลลัพธ์สอดคล้องกัน</div></aside><div class="ledger"><div id="input-errors" role="alert"></div><div class="ledger-summary" id="ledger-summary"></div><div class="filter-row"><label class="search-field"><span data-icon="search"></span><input type="search" id="calculation-search" placeholder="ค้นสมการหรือชื่อรายการ" aria-label="ค้นรายการคำนวณ"></label><select id="calculation-group" aria-label="กรองกลุ่มรายการคำนวณ"><option value="">ทุกกลุ่ม</option></select></div><div id="calculation-list" class="calculation-list"></div><div class="empty-state" id="calculation-empty" hidden>ไม่พบรายการที่ตรงกับคำค้น</div></div></div>
+      </section>
+
+      <section class="page" data-page="evidence" aria-labelledby="evidence-title" hidden>
+        <div class="page-heading"><div><div class="overline">03 / PROJECT EVIDENCE</div><h1 id="evidence-title">เปิดที่มาของทุกคำตอบ</h1><p>เชื่อมค่าที่ใช้กับเอกสาร หน้า และข้อจำกัดในการตีความ พร้อมภาพหน้าสำคัญสำหรับตรวจร่วมกัน</p></div></div>
+        <div class="document-grid" id="documents"></div>
+        <div class="filter-row evidence-filters"><label class="search-field"><span data-icon="search"></span><input type="search" id="evidence-search" placeholder="ค้นชั้นดิน ระดับน้ำ เกณฑ์ออกแบบ หรือเลขหน้า" aria-label="ค้นหลักฐาน"></label><select id="evidence-topic" aria-label="กรองหัวข้อหลักฐาน"><option value="">ทุกหัวข้อ</option></select><span id="evidence-filter-count"></span></div>
+        <div class="evidence-grid" id="evidence-list"></div>
+      </section>
+
+      <section class="page" data-page="questions" aria-labelledby="questions-title" hidden>
+        <div class="question-intro"><div class="overline">04 / ASK THE PROJECT</div><h1 id="questions-title">ถามจากหลักฐานโครงการ</h1><p>ค้นคำตอบที่ตรวจทานแล้ว พร้อมข้อมูลคำนวณปัจจุบันและลิงก์กลับไปยังหน้าต้นฉบับ</p><form id="question-form" class="question-form"><span data-icon="chat"></span><input id="question-input" type="search" autocomplete="off" maxlength="1000" placeholder="เช่น ทำไมใช้ค่า 2.164? หรือ น้ำลดเร็วตรวจอย่างไร?" aria-label="คำถามเกี่ยวกับโครงการ"><button class="button primary" type="submit">ค้นคำตอบ<span data-icon="arrow"></span></button></form><div class="search-disclosure"><span data-icon="info"></span>ค้นจากคำตอบและสมการที่เตรียมตรวจทานไว้ ไม่ได้สร้างคำตอบใหม่ด้วยโมเดลภาษา</div></div>
+        <div id="question-results" aria-live="polite"></div>
+        <div class="section-heading"><div><span class="eyebrow">START A DESIGN CONVERSATION</span><h2>คำถามสำหรับคุยกับผู้ออกแบบ</h2></div></div><div id="suggested-questions" class="question-grid"></div>
+      </section>
+
+      <section class="page" data-page="model" aria-labelledby="model-title" hidden>
+        <div class="page-heading"><div><div class="overline">05 / COMPUTATIONAL WORKSPACE</div><h1 id="model-title">ทดสอบกรณีน้ำในแบบจำลอง 3D</h1><p>3D linear elasticity · ช่วงตัวแทนของตลิ่ง · ค่าดินสมมติ · ผลเทียบกับสภาวะอ้างอิงเดียวกัน</p></div><div class="model-heading-actions"><button class="button" id="openWorkbench" data-action="workbench"><span data-icon="expand"></span>เครื่องมือ 3D เต็ม</button><button class="button primary large" id="run-model" data-action="run"><span data-icon="play"></span>คำนวณ 4 กรณี</button></div></div>
+        <div class="model-assumption"><span data-icon="info"></span><div><strong>กำลังทดสอบพฤติกรรมของแบบจำลอง</strong><span id="model-assumption-text"></span>ค่า Δu เป็นการเคลื่อนตัวเพิ่ม และ Local M–C เป็นตัวชี้เฉพาะองค์ประกอบ ไม่ใช่ global FoS ที่รายงานเดิมระบุ</div><button class="text-button" data-action="model-method">วิธีและขอบเขต<span data-icon="external"></span></button></div>
+        <div id="model-errors" role="alert"></div><div id="model-progress" class="progress-card" hidden><div><span id="progress-message">กำลังเตรียมระบบสมการ</span><span id="progress-number">0%</span></div><div class="progress-track"><div id="progress-fill"></div></div></div>
+        <div class="model-workspace"><section class="model-scene"><div class="scene-toolbar"><div class="case-tabs" id="case-tabs"></div><div class="compact-tools"><button class="icon-button" data-action="model-orbit" title="มุมมอง 3D" aria-label="มุมมองสามมิติ"><span data-icon="cube"></span></button><button class="icon-button" data-action="model-section" title="รูปตัด" aria-label="ดูรูปตัด"><span data-icon="section"></span></button><button class="icon-button" data-action="model-reset" title="คืนมุมมอง" aria-label="คืนมุมมอง"><span data-icon="reset"></span></button></div></div><div class="model-canvas-wrap"><canvas id="model-canvas" tabindex="0" aria-label="ผลวิเคราะห์ตลิ่งสามมิติ ใช้ลูกศรหมุน บวกลบซูม และคลิกโหนดเพื่ออ่านค่า"></canvas><div id="model-legend" class="model-legend"></div><div class="model-zoom"><button class="icon-button" data-action="zoom-in" aria-label="ซูมเข้า"><span data-icon="plus"></span></button><button class="icon-button" data-action="zoom-out" aria-label="ซูมออก"><span data-icon="minus"></span></button></div></div><div class="scene-foot"><span id="mesh-information">กำลังสร้าง Mesh</span><span>ลากหมุน · ล้อซูม · Shift + ลากเลื่อน</span></div></section><aside class="model-results"><div class="result-stat"><span>การเคลื่อนตัวเพิ่มสูงสุด</span><strong id="model-displacement">—<small>mm</small></strong><p>เทียบกับ reference state<br>ไม่ใช่การทรุดตัวสะสมของเขื่อน</p></div><div class="result-stat"><span>Local M–C utilization</span><strong id="model-utilization">—<small>ratio</small></strong><p>ไม่ใช่ global factor of safety<br><span id="model-exclusions">รอผลการคำนวณ</span></p></div><div class="display-controls"><h3>แสดงผลในภาพ</h3><div class="field-buttons"><button data-field="material" class="active">รูปทรง</button><button data-field="displacement" disabled>Δu</button><button data-field="utilization" disabled>Local M–C</button></div><label class="toggle"><span>ตาข่าย FEM</span><input type="checkbox" id="mesh-toggle"></label><label class="toggle"><span>ขยายการเคลื่อนตัว ×50</span><input type="checkbox" id="deformation-toggle" disabled></label><div class="node-info" id="node-information">คลิกโหนดในภาพเพื่ออ่านค่า</div></div></aside></div>
+        <section class="model-comparison"><div class="section-heading"><div><span class="eyebrow">COMPUTED ON THIS DEVICE</span><h2>เปรียบเทียบทุกกรณีในครั้งเดียว</h2></div><span class="runtime" id="runtime">ยังไม่ได้คำนวณ</span></div><div class="table-scroll"><table><thead><tr><th>กรณี</th><th>น้ำแม่น้ำ / ในดิน (m)</th><th>Δu สูงสุด (mm)</th><th>Local M–C</th><th>Residual</th><th>ผลตัวแก้สมการ</th></tr></thead><tbody id="case-results"></tbody></table></div><div id="model-reference" class="table-note"></div><div class="model-hash" id="model-hash"></div></section>
+      </section>
+
+      <section class="page" data-page="review" aria-labelledby="review-title" hidden>
+        <div class="page-heading"><div><div class="overline">06 / DESIGN REVIEW CONVERSATION</div><h1 id="review-title">ให้วิศวกรตัดสินใจบนหลักฐาน</h1><p>สิ่งที่สาธิตได้วันนี้ และข้อมูลที่ต้องตกลงร่วมกันก่อนอ้างผลวิเคราะห์ของโครงการจริง</p></div></div>
+        <div class="review-conclusion"><div class="conclusion-primary"><span class="eyebrow">สิ่งที่ทำให้เห็นได้ในห้องประชุม</span><h2>เปิดที่มาได้<br>คำนวณตามได้<br>เห็นข้อจำกัดก่อนใช้ผล</h2><p>คุณค่าของระบบอยู่ที่การลดขั้นตอนค้นเอกสาร แทนค่า และจัดผลให้ตรวจร่วมกันได้ โดยเก็บข้อสงสัยไว้ให้ผู้ออกแบบเป็นผู้ยืนยัน</p><button class="button light" data-action="report"><span data-icon="download"></span>บันทึกรายงานตรวจทานครั้งนี้</button><button class="text-button review-json-button" data-action="review-json">ดาวน์โหลดข้อมูล JSON <span data-icon="download"></span></button></div><div class="discussion-list"><button data-source="calc-survey-section"><span>01</span><div><h3>เชื่อมฐานระดับและรูปตัดให้ตรงกัน</h3><p>ยืนยันที่มารูปตัดและระดับน้ำหน้า 16 เทียบกับแบบ ST-01 / SD-02</p></div><span data-icon="arrow"></span></button><button data-source="calc-soils"><span>02</span><div><h3>ยืนยันความหมายของค่ากำลังดิน</h3><p>c, φ, drainage และชั้นดินต้องตรงกับวิธีวิเคราะห์ ไม่แทนช่องว่างด้วยศูนย์</p></div><span data-icon="arrow"></span></button><button data-source="calc-fs-drawdown"><span>03</span><div><h3>ทำซ้ำ global stability จากโมเดลต้นฉบับ</h3><p>ตรวจ slip surface, วิธีหาค่า FoS, pore pressure และ rapid drawdown ให้สอดคล้องกัน</p></div><span data-icon="arrow"></span></button><button data-nav="model"><span>04</span><div><h3>ปรับเทียบและตรวจแบบจำลอง 3D</h3><p>เติม stiffness, ชั้นดิน, boundaries และวิธีวิเคราะห์ที่เหมาะกับพฤติกรรมจริง</p></div><span data-icon="arrow"></span></button></div></div>
+        <div class="review-principles"><section><span data-icon="formula"></span><h3>พิสูจน์ความเร็วด้วยงานที่ทำได้</h3><p>แสดงจำนวนรายการคำนวณ จำนวนกรณี และเวลาที่วัดจากเครื่องนี้ หลีกเลี่ยงการอ้างอัตราประหยัดเวลาที่ไม่ได้ทดลองเทียบ</p></section><section><span data-icon="book"></span><h3>รักษาร่องรอยการตัดสินใจ</h3><p>รายงานเก็บ input ผลลัพธ์ คำถาม แหล่งอ้างอิง และสถานะข้อมูล เพื่อให้การประชุมครั้งถัดไปเริ่มจากหลักฐานชุดเดียวกัน</p></section><section><span data-icon="checklist"></span><h3>ให้คำตอบตรงกับขอบเขต</h3><p>รายการที่ยังไม่มีข้อมูลจะคงสถานะรอยืนยัน แทนการเติมค่าด้วยการคาดเดาหรือสรุปความปลอดภัยทั้งโครงการ</p></section></div>
+      </section>
+      <footer class="workspace-footer"><span>S6006 · บ้านแดนเมือง <b>DESIGN REVIEW STUDIO</b></span><span>แบบอ้างอิง + การคำนวณที่ตรวจตามได้ + แบบจำลอง 3D</span></footer>
+    </main>
+  </div>
+</div>
+<div class="presentation-bar" id="presentation-bar" hidden><div><span class="eyebrow" id="presentation-counter">01 / 06</span><strong id="presentation-title"></strong><p id="presentation-note"></p></div><div class="presentation-buttons"><button class="button" data-action="present-prev" aria-label="ขั้นก่อนหน้า"><span data-icon="left"></span></button><button class="button primary" data-action="present-next">ถัดไป<span data-icon="arrow"></span></button><button class="icon-button" data-action="fullscreen" title="เต็มจอ" aria-label="สลับเต็มจอ"><span data-icon="expand"></span></button><button class="icon-button" data-action="present-close" title="จบการนำเสนอ" aria-label="จบการนำเสนอ"><span data-icon="close"></span></button></div></div>
+<dialog id="evidence-dialog" aria-labelledby="dialog-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./review-app.mjs"></script>
+</body>
+</html>

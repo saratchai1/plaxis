@@ -53,3 +53,32 @@ export async function buildPortable(target) {
   await writeFile(target, portable);
   return { bytes: Buffer.byteLength(portable), file: target };
 }
+
+/** The review edition embeds all selected evidence pages and the full 3D tool. */
+export async function buildPortableReview(target, workbenchTarget) {
+  const [{ EVIDENCE }, html, css, app, worker, workbench] = await Promise.all([
+    import('../web/soil3d/review-evidence.mjs'),
+    readFile(path.join(source, 'review.html'), 'utf8'),
+    readFile(path.join(source, 'review.css'), 'utf8'),
+    bundle('review-app.mjs'), bundle('worker.mjs'), readFile(workbenchTarget, 'utf8'),
+  ]);
+  const images = {};
+  for (const relative of [...new Set(EVIDENCE.map(e => e.imageUrl).filter(Boolean))]) {
+    if (!/^\.\/evidence\/[a-z0-9-]+\.(jpg|png)$/.test(relative)) throw new Error(`Unsupported evidence image path: ${relative}`);
+    const bytes = await readFile(path.join(source, relative));
+    images[relative] = `data:image/${relative.endsWith('.png') ? 'png' : 'jpeg'};base64,${bytes.toString('base64')}`;
+  }
+  const script = [
+    `globalThis.__RIVERBANK_WORKER__ = ${JSON.stringify(worker)};`,
+    `globalThis.__REVIEW_EVIDENCE_IMAGES__ = ${JSON.stringify(images)};`,
+    `globalThis.__RIVERBANK_WORKBENCH_HTML__ = ${JSON.stringify(workbench)};`,
+    app,
+  ].join('\n').replace(/<\/script/gi, '<\\/script');
+  let portable = html
+    .replace(/<link\s+rel="stylesheet"\s+href="\.\/review\.css"\s*\/?\s*>/, () => `<style>\n${css}\n</style>`)
+    .replace(/<script\s+type="module"\s+src="\.\/review-app\.mjs"\s*>\s*<\/script>/, () => `<script type="module">\n${script}\n</script>`);
+  if (portable === html || /<(?:script|link|img)\b[^>]*(?:src|href)="\.\//.test(portable)) throw new Error('Review HTML still references a local script, style or image.');
+  portable = portable.replace('<title>', '<title>Offline · ');
+  await writeFile(target, portable);
+  return { bytes: Buffer.byteLength(portable), images: Object.keys(images).length, file: target };
+}
