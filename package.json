@@ -1,15 +1,16 @@
 {
   "name": "geoflow-riverbank-3d",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Independent 3D riverbank elastic FEM for S6006, with an optional PLAXIS automation workbench.",
+  "description": "Evidence-linked S6006 engineering review, presentation and independent 3D riverbank elasticity workspace.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test tests/domain.test.mjs tests/soil3d/*.test.mjs && python -m unittest discover -s tests -p 'test_*.py'",
     "test:3d": "node --test tests/soil3d/*.test.mjs",
-    "verify:portable": "node scripts/verify-portable.mjs"
+    "verify:portable": "node scripts/verify-portable.mjs",
+    "package:review": "node scripts/package-review.mjs"
   },
   "engines": { "node": ">=20" }
 }
