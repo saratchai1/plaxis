@@ -61,7 +61,8 @@ export function coupleSeepage(cfg,flow,{onStep=()=>{},onProgress=()=>{}}={}){
   verifyHandoffMesh(system.mesh,flow.mesh);
   const count=cfg.mechanicalSnapshots;if(!Number.isInteger(count)||count<2||count>8)throw Error('Select 2–8 mechanical snapshots');
   let state=zeroPlasticState(system),baseline=null,steps=[],fields=[];
-  const opts={loadSteps:cfg.mechanical.loadSteps,maxIter:cfg.mechanical.maxIter,tol:cfg.mechanical.tol,onProgress,onStep};
+  const tangentMethod=cfg.mechanical.useTangent===true?'smooth-active-set-tangent-gmres':'elastic-modified-newton';
+  const opts={loadSteps:cfg.mechanical.loadSteps,maxIter:cfg.mechanical.maxIter,tol:cfg.mechanical.tol,useTangent:cfg.mechanical.useTangent??false,onProgress,onStep};
   const first=flow.snapshots[0],sequence=[{snapshot:first,label:'gravity',rockFactor:0,surchargeFactor:0},{snapshot:first,label:'protection',rockFactor:1,surchargeFactor:0},{snapshot:first,label:'high-water service',rockFactor:1,surchargeFactor:1}];
   const selected=new Set([flow.snapshots.length-1]);if(count>=3)selected.add(flow.snapshots.findIndex(s=>Math.abs(s.time-cfg.drawdownDays)<1e-8));if(count>=4)selected.add(1);for(let i=1;i<count-1&&selected.size<count-1;i++)selected.add(Math.round(i*(flow.snapshots.length-1)/(count-1)));
   for(const i of [...selected].sort((a,b)=>a-b))if(i>0)sequence.push({snapshot:flow.snapshots[i],label:'drawdown snapshot',rockFactor:1,surchargeFactor:1});
@@ -69,13 +70,13 @@ export function coupleSeepage(cfg,flow,{onStep=()=>{},onProgress=()=>{}}={}){
     const data=seepageForces(p,system,s.snapshot.head,s.snapshot.river,cfg.hydraulics,s);
     const r=advanceLoad(system,state,data.forces,laws,{...opts,onStep:v=>onStep({stage:s.label,time:s.snapshot.time,...v})});
     steps.push({stage:s.label,time:s.snapshot.time,river:s.snapshot.river,accepted:r.ok,fraction:r.fraction,reason:r.reason??null,maxPore:data.maxPore,bodyWeight:data.bodyWeight,loadLog:r.log});
-    if(!r.ok)return {status:'mechanical-unresolved',steps,fields,hydraulicTransferHash:flow.transferHash,certifiedFS:null};
+    if(!r.ok)return {status:'mechanical-unresolved',steps,fields,tangentMethod,hydraulicTransferHash:flow.transferHash,certifiedFS:null};
     state=r.state;if(s.label==='high-water service')baseline=state;
     if(baseline){const delta=maxDelta(state.u,baseline.u),gauss=system.tetrahedra.flatMap((t,e)=>t.quadrature.map((q,j)=>({element:e,gauss:j,xyz:q.point,stress:Array.from(state.stress.subarray((4*e+j)*6,(4*e+j)*6+6)),plasticSinceHigh:state.history[4*e+j]-baseline.history[4*e+j]})));
       fields.push({time:s.snapshot.time,maxDisplacement:delta,activePoints:state.active.reduce((a,b)=>a+b,0),maxPlasticSinceHigh:Math.max(...gauss.map(g=>g.plasticSinceHigh)),displacements:Array.from(state.u,(v,i)=>v-baseline.u[i]),gauss});
     }
   }
-  return {status:'complete',steps,fields,mesh:{nodes:mesh.nodes,elements:mesh.elements,surface:mesh.surface},hydraulicTransferHash:flow.transferHash,certifiedFS:null};
+  return {status:'complete',steps,fields,tangentMethod,mesh:{nodes:mesh.nodes,elements:mesh.elements,surface:mesh.surface},hydraulicTransferHash:flow.transferHash,certifiedFS:null};
 }
 /** Independent elastic comparison of each hydraulic snapshot, all at full
  * service surface loads. Displacements are relative to the high-water state. */
