@@ -8,6 +8,8 @@ import { createDefaultProject } from '../web/soil3d/project.mjs';
 import { solveProject } from '../web/soil3d/fem.mjs';
 import { createReviewProject } from '../web/soil3d/review-bridge.mjs';
 import { EVIDENCE } from '../web/soil3d/review-evidence.mjs';
+import { createAdvancedProject } from '../web/soil3d/advanced-project.mjs';
+import { solveAdvancedProject } from '../web/soil3d/advanced-fem.mjs';
 
 // Build verification, not a substitute for browser/file-origin testing.
 const html = await readFile(new URL('../dist/Riverbank3D-S6006.html', import.meta.url), 'utf8');
@@ -74,3 +76,32 @@ assert.equal(reviewLast.type, 'result', reviewLast.message);
 assert.equal(JSON.stringify(reviewLast.result), JSON.stringify(solveProject(reviewProject)), 'Review bundled worker differs from source solver.');
 assert.deepEqual(Array.from(reviewLast.result.cases, c => c.id), ['current', 'high', 'low', 'drawdown']);
 console.log(`Review portable verification passed: app syntax, ${expectedImages.length} evidence images byte-identical, full 3D tool retained, and all four review-case results exactly match source.`);
+
+const advancedHtml = await readFile(new URL('../dist/S6006-Geotechnical-Studio.html', import.meta.url), 'utf8');
+const advancedScript = advancedHtml.match(/<script type="module">\n([\s\S]*?)\n<\/script>/)?.[1];
+assert.ok(advancedScript, 'Missing quadratic geotechnical application.');
+assert.ok(!/<(?:script|link|img)\b[^>]*(?:src|href)="\.\//.test(advancedHtml), 'Geotechnical portable contains a local asset dependency.');
+const advancedDir = await mkdtemp(path.join(tmpdir(), 's6006-geotech-build-'));
+try {
+  const file = path.join(advancedDir, 'advanced.mjs');
+  await writeFile(file, advancedScript);
+  const check = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+  assert.equal(check.status, 0, check.stderr);
+} finally { await rm(advancedDir, { recursive: true, force: true }); }
+const advancedPrefixEnd = advancedScript.search(/^const __modules = Object\.create\(null\);/m), advancedGlobals = {};
+assert.ok(advancedPrefixEnd > 0);
+vm.runInNewContext(advancedScript.slice(0, advancedPrefixEnd), advancedGlobals, { timeout: 5000 });
+assert.equal(advancedGlobals.__GEOTECH_REVIEW_HTML__, reviewHtml, 'Embedded evidence review differs from the portable review file.');
+assert.ok(!/^\s*import\s/m.test(advancedGlobals.__GEOTECH_WORKER__), 'Quadratic worker imports a remote/local module.');
+const advancedMessages = [], advancedSelf = { postMessage: message => advancedMessages.push(message) };
+vm.runInNewContext(advancedGlobals.__GEOTECH_WORKER__, { self: advancedSelf, structuredClone, TextEncoder }, { timeout: 5000 });
+const advancedProject = createAdvancedProject();
+await advancedSelf.onmessage({ data: { project: advancedProject } });
+const advancedLast = advancedMessages.at(-1);
+assert.equal(advancedLast.type, 'result', advancedLast.message);
+assert.equal(JSON.stringify(advancedLast.result), JSON.stringify(solveAdvancedProject(advancedProject)), 'Portable quadratic result differs from the source solver.');
+assert.equal(advancedLast.result.mesh.elementType, 'tet10');
+assert.ok(advancedLast.result.mesh.elements.every(t => t.length === 10));
+assert.equal(advancedLast.result.cases.length, 6);
+assert.ok(advancedLast.result.cases.every(c => c.solver.converged && c.integrationPointStress.every(points => points.length === 4)));
+console.log('Geotechnical portable verification passed: syntax, review preservation, real Tet10 connectivity/Gauss output, all six bundled cases exactly match source.');

@@ -138,7 +138,11 @@ export function bankFixedDofs(mesh) {
 
 /** Assemble reduced symmetric stiffness into CSR; no external numeric library. */
 export function createElasticSystem(mesh, material, { fixedDofs = bankFixedDofs(mesh), onProgress } = {}) {
-  const { lambda, mu } = materialConstants(material), ndof = mesh.nodes.length * 3;
+  // An optional array supplies one constitutive material per element. Keeping
+  // the homogeneous path unchanged preserves the original solver's results.
+  const elementMaterials = Array.isArray(material) ? material : null;
+  if (elementMaterials && elementMaterials.length !== mesh.elements.length) throw new Error('One material is required per tetrahedron.');
+  const { lambda, mu } = materialConstants(elementMaterials ? elementMaterials[0] : material), ndof = mesh.nodes.length * 3;
   const fixed = new Uint8Array(ndof);
   for (const dof of fixedDofs) {
     if (!Number.isInteger(dof) || dof < 0 || dof >= ndof) throw new Error('Invalid constrained degree of freedom.');
@@ -151,6 +155,7 @@ export function createElasticSystem(mesh, material, { fixedDofs = bankFixedDofs(
   const tetrahedra = mesh.elements.map((ids, e) => {
     const geometry = tetraGeometry(ids.map(i => mesh.nodes[i]));
     const { volume, gradients } = geometry;
+    const { lambda: elementLambda, mu: elementMu } = elementMaterials ? materialConstants(elementMaterials[e]) : { lambda, mu };
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
       const gi = gradients[i], gj = gradients[j], d = dot3(gi, gj);
       for (let a = 0; a < 3; a++) {
@@ -160,13 +165,13 @@ export function createElasticSystem(mesh, material, { fixedDofs = bankFixedDofs(
         for (let b = 0; b < 3; b++) {
           const col = freeMap[3 * ids[j] + b];
           if (col < 0) continue;
-          const value = volume * (lambda * gi[a] * gj[b] + mu * ((a === b ? d : 0) + gi[b] * gj[a]));
+          const value = volume * (elementLambda * gi[a] * gj[b] + elementMu * ((a === b ? d : 0) + gi[b] * gj[a]));
           row.set(col, (row.get(col) || 0) + value);
         }
       }
     }
     if (onProgress && e % 1000 === 0) onProgress(e / mesh.elements.length);
-    return { ids, ...geometry };
+    return { ids, ...geometry, ...(elementMaterials ? { material: elementMaterials[e], lambda: elementLambda, mu: elementMu } : {}) };
   });
   const rowPtr = new Int32Array(rows.length + 1);
   rows.forEach((row, i) => { rowPtr[i + 1] = rowPtr[i] + row.size; });
@@ -177,7 +182,7 @@ export function createElasticSystem(mesh, material, { fixedDofs = bankFixedDofs(
     diagonal[i] = row.get(i);
     if (!(diagonal[i] > 0 && Number.isFinite(diagonal[i]))) throw new Error('Nonpositive stiffness diagonal: check material, mesh and supports.');
   });
-  return { mesh, material: { ...material }, lambda, mu, fixed, freeMap, freeDofs, tetrahedra, rowPtr, colIndex, values, diagonal };
+  return { mesh, material: elementMaterials ? null : { ...material }, lambda, mu, fixed, freeMap, freeDofs, tetrahedra, rowPtr, colIndex, values, diagonal };
 }
 
 function multiply(system, x, out = new Float64Array(x.length)) {
@@ -224,6 +229,14 @@ function pcg(system, b, { initial, tolerance, maxIterations, onProgress }) {
   throw new Error(`Elastic solver did not converge in ${maxIterations} iterations (relative residual ${relativeResidual.toExponential(3)}). No completed result is available.`);
 }
 
+/** Shared reduced CSR solver for the independently assembled Tet4/Tet10 systems. */
+export function solveSparseSystem(system, b, { initial, tolerance = 1e-8, maxIterations = 4000, onProgress } = {}) {
+  finite(tolerance, 'solver tolerance');
+  if (!(tolerance > 0 && tolerance < 0.1) || !Number.isInteger(maxIterations) || maxIterations < 1) throw new Error('Invalid iterative solver settings.');
+  if (b.length !== system.diagonal.length || [...b].some(v => !Number.isFinite(v))) throw new Error('Invalid reduced load vector.');
+  return pcg(system, b, { initial, tolerance, maxIterations, onProgress });
+}
+
 function stressForTet(tet, u, lambda, mu) {
   const gradient = Array.from({ length: 3 }, () => [0, 0, 0]);
   for (let i = 0; i < 4; i++) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) gradient[a][b] += u[3 * tet.ids[i] + a] * tet.gradients[i][b];
@@ -245,7 +258,7 @@ export function solveElasticSystem(system, forces, { initial, tolerance = 1e-8, 
   system.freeDofs.forEach((dof, i) => { displacements[dof] = solution.x[i]; });
   const internal = new Float64Array(ndof), effectiveStress = [];
   for (const tet of system.tetrahedra) {
-    const s = stressForTet(tet, displacements, system.lambda, system.mu);
+    const s = stressForTet(tet, displacements, tet.lambda ?? system.lambda, tet.mu ?? system.mu);
     effectiveStress.push(s);
     for (let i = 0; i < 4; i++) {
       const g = tet.gradients[i], offset = 3 * tet.ids[i];
@@ -356,12 +369,15 @@ export function assembleForces(project, mesh, { riverLevel, groundwaterLevel, in
   const forces = new Float64Array(mesh.nodes.length * 3);
   const tets = tetrahedra || mesh.elements.map(ids => ({ ids, ...tetraGeometry(ids.map(n => mesh.nodes[n])) }));
   for (const tet of tets) {
+    const weights = tet.material ?? material;
+    finite(weights.gammaDry, 'element.gammaDry'); finite(weights.gammaSat, 'element.gammaSat');
+    if (weights.gammaDry < 0 || weights.gammaSat < weights.gammaDry) throw new Error('Invalid element unit weights.');
     const wet = clippedTetraIntegrals(tet.ids.map(n => mesh.nodes[n]), groundwaterLevel);
     const poreIntegral = gammaW * wet.headIntegral;
     for (let i = 0; i < 4; i++) {
       const offset = 3 * tet.ids[i], grad = tet.gradients[i];
       for (let a = 0; a < 3; a++) forces[offset + a] += grad[a] * poreIntegral;
-      forces[offset + 1] -= material.gammaDry * tet.volume / 4 + (material.gammaSat - material.gammaDry) * wet.shapeIntegrals[i];
+      forces[offset + 1] -= weights.gammaDry * tet.volume / 4 + (weights.gammaSat - weights.gammaDry) * wet.shapeIntegrals[i];
     }
   }
   const g = project.geometry, load = project.loads, run = (g.crestElevation - g.toeElevation) * g.slopeHV;

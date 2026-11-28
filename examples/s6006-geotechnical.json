@@ -1,0 +1,836 @@
+{
+  "format": "riverbank-geotechnical-project",
+  "project": {
+    "schemaVersion": "riverbank-geotechnical/1",
+    "name": "S6006 · บ้านแดนเมือง · Layered study",
+    "geometry": {
+      "toeElevation": 88,
+      "crestElevation": 101,
+      "slopeHV": 2.5,
+      "riverBench": 12,
+      "crestWidth": 14,
+      "foundationDepth": 10,
+      "segmentLength": 20,
+      "rockThickness": 0.5,
+      "sandThickness": 1,
+      "toeEmbedment": 2
+    },
+    "loads": {
+      "surcharge": 9.80665,
+      "surchargeWidth": 6,
+      "surchargeOffset": 2,
+      "surchargeLength": 8,
+      "rockUnitWeight": 22
+    },
+    "water": {
+      "gammaW": 9.81,
+      "referenceRiver": 97.3,
+      "referenceGround": 97.3
+    },
+    "initial": {
+      "rockFactor": 0,
+      "surchargeFactor": 0
+    },
+    "materials": [
+      {
+        "id": "cl-medium",
+        "name": "CL · Medium",
+        "color": "#c7a56a",
+        "constitutiveModel": "linear-elastic",
+        "E": 12000,
+        "nu": 0.33,
+        "gammaDry": 18,
+        "gammaSat": 20,
+        "c": 0,
+        "phi": 0,
+        "strengthBasis": "undrained",
+        "su": 30,
+        "kx": 2e-9,
+        "ky": 1e-9,
+        "kz": 2e-9,
+        "K0": 0.65,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 20,
+          "c": 30,
+          "phi": null,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=12000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.33 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=18 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=20 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 20
+          },
+          "c": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ช่อง c′ ไม่ใช้งานในชุด strengthBasis=undrained; ค่า 0 เป็น placeholder ภายในโปรแกรม ไม่ใช่ผลทดสอบหรือการแปลง c ต้นฉบับเป็น c′"
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ช่อง φ′ ไม่ใช้งานในชุด strengthBasis=undrained; placeholder 0 ไม่ได้เปลี่ยนขีดในต้นฉบับเป็นผลทดสอบ φ=0",
+            "sourceValue": null
+          },
+          "su": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองจับคู่ c=30 kPa ของหน้า 16 ไว้ในช่อง su เพื่อคัดกรอง τmax/su หลังวิเคราะห์ elastic; ไม่ใช่หลักฐานว่าตารางเดิมระบุ su และไม่ได้ใช้สร้าง undrained constitutive response",
+            "sourceValue": 30
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "K₀ ทดลอง ไม่ได้อนุมานจาก c หรือ OCR; เก็บไว้ในทะเบียน ยังไม่ใช้สร้าง initial stress"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "จัดเก็บเป็นกลุ่มกำลังแบบ undrained เพื่อหลีกเลี่ยงการตีความ c เป็น c′; ยังต้องให้ผู้ออกแบบยืนยัน และตัวคำนวณยังเป็น effective elastic พร้อม prescribed pore pressure",
+            "sourceValue": 30
+          }
+        }
+      },
+      {
+        "id": "cl-very-stiff",
+        "name": "CL · Very stiff",
+        "color": "#af8055",
+        "constitutiveModel": "linear-elastic",
+        "E": 40000,
+        "nu": 0.3,
+        "gammaDry": 19,
+        "gammaSat": 21,
+        "c": 0,
+        "phi": 0,
+        "strengthBasis": "undrained",
+        "su": 90,
+        "kx": 6e-10,
+        "ky": 3e-10,
+        "kz": 6e-10,
+        "K0": 0.7,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 21,
+          "c": 90,
+          "phi": null,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=40000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.3 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=19 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=21 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 21
+          },
+          "c": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ช่อง c′ ไม่ใช้งานในชุด strengthBasis=undrained; ค่า 0 เป็น placeholder ภายในโปรแกรม ไม่ใช่ผลทดสอบหรือการแปลง c ต้นฉบับเป็น c′"
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ช่อง φ′ ไม่ใช้งานในชุด strengthBasis=undrained; placeholder 0 ไม่ได้เปลี่ยนขีดในต้นฉบับเป็นผลทดสอบ φ=0",
+            "sourceValue": null
+          },
+          "su": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองจับคู่ c=90 kPa ของหน้า 16 ไว้ในช่อง su เพื่อคัดกรอง τmax/su หลังวิเคราะห์ elastic; ไม่ใช่หลักฐานว่าตารางเดิมระบุ su และไม่ได้ใช้สร้าง undrained constitutive response",
+            "sourceValue": 90
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "K₀ ทดลอง ไม่ได้อนุมานจาก c หรือ OCR; เก็บไว้ในทะเบียน ยังไม่ใช้สร้าง initial stress"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "จัดเก็บเป็นกลุ่มกำลังแบบ undrained เพื่อหลีกเลี่ยงการตีความ c เป็น c′; ยังต้องให้ผู้ออกแบบยืนยัน และตัวคำนวณยังเป็น effective elastic พร้อม prescribed pore pressure",
+            "sourceValue": 90
+          }
+        }
+      },
+      {
+        "id": "cl-hard",
+        "name": "CL · Hard",
+        "color": "#765848",
+        "constitutiveModel": "linear-elastic",
+        "E": 150000,
+        "nu": 0.28,
+        "gammaDry": 20,
+        "gammaSat": 22,
+        "c": 0,
+        "phi": 0,
+        "strengthBasis": "undrained",
+        "su": 500,
+        "kx": 2e-10,
+        "ky": 1e-10,
+        "kz": 2e-10,
+        "K0": 0.8,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 22,
+          "c": 500,
+          "phi": null,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=150000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.28 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=20 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=22 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 22
+          },
+          "c": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ช่อง c′ ไม่ใช้งานในชุด strengthBasis=undrained; ค่า 0 เป็น placeholder ภายในโปรแกรม ไม่ใช่ผลทดสอบหรือการแปลง c ต้นฉบับเป็น c′"
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ช่อง φ′ ไม่ใช้งานในชุด strengthBasis=undrained; placeholder 0 ไม่ได้เปลี่ยนขีดในต้นฉบับเป็นผลทดสอบ φ=0",
+            "sourceValue": null
+          },
+          "su": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองจับคู่ c=500 kPa ของหน้า 16 ไว้ในช่อง su เพื่อคัดกรอง τmax/su หลังวิเคราะห์ elastic; ไม่ใช่หลักฐานว่าตารางเดิมระบุ su และไม่ได้ใช้สร้าง undrained constitutive response",
+            "sourceValue": 500
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "K₀ ทดลอง ไม่ได้อนุมานจาก c หรือ OCR; เก็บไว้ในทะเบียน ยังไม่ใช้สร้าง initial stress"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "จัดเก็บเป็นกลุ่มกำลังแบบ undrained เพื่อหลีกเลี่ยงการตีความ c เป็น c′; ยังต้องให้ผู้ออกแบบยืนยัน และตัวคำนวณยังเป็น effective elastic พร้อม prescribed pore pressure",
+            "sourceValue": 500
+          }
+        }
+      },
+      {
+        "id": "sand-fill",
+        "name": "Sand · Filled",
+        "color": "#decf97",
+        "constitutiveModel": "linear-elastic",
+        "E": 30000,
+        "nu": 0.28,
+        "gammaDry": 18,
+        "gammaSat": 20,
+        "c": 0,
+        "phi": 32,
+        "strengthBasis": "effective",
+        "su": 0,
+        "kx": 0.0001,
+        "ky": 0.00005,
+        "kz": 0.0001,
+        "K0": 0.4700807357667951,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 20,
+          "c": null,
+          "phi": 32,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=30000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.28 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=18 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=20 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 20
+          },
+          "c": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "สมมติ c′=0 สำหรับทดลองวัสดุเม็ด; ขีดในตารางต้นฉบับยังคงเป็น null ไม่ได้ตีความว่าต้นฉบับระบุศูนย์",
+            "sourceValue": null
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ตัวเลข φ=32° จากหน้า 16; การใช้เป็น effective φ′ เป็นสมมติฐานจนกว่าจะยืนยันฐานการวิเคราะห์",
+            "sourceValue": 32
+          },
+          "su": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "su ไม่ใช้งานในชุด effective; ค่า 0 เป็น placeholder สำหรับทะเบียน ไม่ใช่ผลทดสอบ"
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "derived",
+            "source": "https://bentleysystems.service-now.com/community?id=kb_article&sysparm_article=KB0107800",
+            "page": null,
+            "formula": "K0 = 1 - sin(phi * pi / 180)",
+            "note": "คำนวณตาม Jaky จาก φ′ ที่ยังเป็นสมมติฐานการตีความ ใช้แสดงในทะเบียนเท่านั้น ไม่ใช่ initial stress ของลาดที่แก้สมการจริง"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองใช้มุมเสียดทานในฐาน effective; ตารางหน้า 16 ไม่ได้ระบุ drainage/stress basis ครบถ้วน",
+            "sourceValue": 32
+          }
+        }
+      },
+      {
+        "id": "riprap",
+        "name": "Rip-rap",
+        "color": "#758b8e",
+        "constitutiveModel": "linear-elastic",
+        "E": 80000,
+        "nu": 0.25,
+        "gammaDry": 20,
+        "gammaSat": 22,
+        "c": 0,
+        "phi": 36,
+        "strengthBasis": "effective",
+        "su": 0,
+        "kx": 0.01,
+        "ky": 0.01,
+        "kz": 0.01,
+        "K0": 0.41221474770752686,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 22,
+          "c": null,
+          "phi": 36,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=80000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.25 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=20 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=22 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 22
+          },
+          "c": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "สมมติ c′=0 สำหรับทดลองวัสดุเม็ด; ขีดในตารางต้นฉบับยังคงเป็น null ไม่ได้ตีความว่าต้นฉบับระบุศูนย์",
+            "sourceValue": null
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ตัวเลข φ=36° จากหน้า 16; การใช้เป็น effective φ′ เป็นสมมติฐานจนกว่าจะยืนยันฐานการวิเคราะห์",
+            "sourceValue": 36
+          },
+          "su": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "su ไม่ใช้งานในชุด effective; ค่า 0 เป็น placeholder สำหรับทะเบียน ไม่ใช่ผลทดสอบ"
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "derived",
+            "source": "https://bentleysystems.service-now.com/community?id=kb_article&sysparm_article=KB0107800",
+            "page": null,
+            "formula": "K0 = 1 - sin(phi * pi / 180)",
+            "note": "คำนวณตาม Jaky จาก φ′ ที่ยังเป็นสมมติฐานการตีความ ใช้แสดงในทะเบียนเท่านั้น ไม่ใช่ initial stress ของลาดที่แก้สมการจริง"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองใช้มุมเสียดทานในฐาน effective; ตารางหน้า 16 ไม่ได้ระบุ drainage/stress basis ครบถ้วน",
+            "sourceValue": 36
+          }
+        }
+      },
+      {
+        "id": "clay-effective-trial",
+        "name": "Clay · effective trial",
+        "color": "#9b8aaf",
+        "constitutiveModel": "linear-elastic",
+        "E": 20000,
+        "nu": 0.3,
+        "gammaDry": 18,
+        "gammaSat": 20,
+        "c": 5,
+        "phi": 25,
+        "strengthBasis": "effective",
+        "su": 0,
+        "kx": 2e-9,
+        "ky": 1e-9,
+        "kz": 2e-9,
+        "K0": 0.6,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": null,
+          "c": null,
+          "phi": null,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "no-project-source",
+          "gammaState": "no-project-source",
+          "documentId": null,
+          "page": null,
+          "url": null,
+          "sha256": null
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "c": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "su": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "su ไม่ใช้งานสำหรับชุด effective; ค่า 0 เป็น placeholder"
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "K0": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "เลือก effective สำหรับการตรวจ Mohr–Coulomb เฉพาะ element หลังวิเคราะห์ elastic; ไม่ใช่กำลังดินโครงการที่สอบเทียบแล้ว"
+          }
+        }
+      }
+    ],
+    "layers": [
+      {
+        "id": "fill",
+        "name": "ดินถม · ชั้นทดลอง",
+        "materialId": "sand-fill",
+        "bottomElevation": 99
+      },
+      {
+        "id": "upper-clay",
+        "name": "ดินเหนียวปานกลาง · ชั้นทดลอง",
+        "materialId": "cl-medium",
+        "bottomElevation": 94
+      },
+      {
+        "id": "lower-clay",
+        "name": "ดินเหนียวแข็งมาก · ชั้นทดลอง",
+        "materialId": "cl-very-stiff",
+        "bottomElevation": 86
+      },
+      {
+        "id": "foundation",
+        "name": "ดินเหนียวแข็ง · ชั้นทดลอง",
+        "materialId": "cl-hard",
+        "bottomElevation": 78
+      }
+    ],
+    "phases": [
+      {
+        "id": "initial",
+        "label": "Initial · ตลิ่งเดิม",
+        "parentId": null,
+        "riverLevel": 97.3,
+        "groundwaterLevel": 97.3,
+        "surchargeFactor": 0,
+        "rockFactor": 0,
+        "enabled": true
+      },
+      {
+        "id": "revetment",
+        "label": "Protection · เพิ่มหินเรียง",
+        "parentId": "initial",
+        "riverLevel": 97.3,
+        "groundwaterLevel": 97.3,
+        "surchargeFactor": 0,
+        "rockFactor": 1,
+        "enabled": true
+      },
+      {
+        "id": "service",
+        "label": "Service · เพิ่มโหลดใช้งาน",
+        "parentId": "revetment",
+        "riverLevel": 97.3,
+        "groundwaterLevel": 97.3,
+        "surchargeFactor": 1,
+        "rockFactor": 1,
+        "enabled": true
+      },
+      {
+        "id": "high",
+        "label": "High water · น้ำสูง",
+        "parentId": "service",
+        "riverLevel": 99.1,
+        "groundwaterLevel": 99.1,
+        "surchargeFactor": 1,
+        "rockFactor": 1,
+        "enabled": true
+      },
+      {
+        "id": "low",
+        "label": "Low water · น้ำต่ำ",
+        "parentId": "service",
+        "riverLevel": 87.4,
+        "groundwaterLevel": 87.4,
+        "surchargeFactor": 1,
+        "rockFactor": 1,
+        "enabled": true
+      },
+      {
+        "id": "drawdown",
+        "label": "Drawdown · ลดน้ำภายนอก",
+        "parentId": "high",
+        "riverLevel": 87.4,
+        "groundwaterLevel": 99.1,
+        "surchargeFactor": 1,
+        "rockFactor": 1,
+        "enabled": true
+      }
+    ],
+    "analysis": {
+      "elementType": "tet10",
+      "mesh": "standard",
+      "tolerance": 1e-8,
+      "maxIterations": 6000
+    },
+    "basis": {
+      "layering": "illustrative-horizontal",
+      "calibration": "unverified",
+      "notes": "รูปตัดจากแบบ S6006; ระดับรอยต่อชั้นดิน +99/+94/+86/+78 เป็นสมมติฐานสำหรับทดลอง ยังไม่ได้จับคู่หลุมเจาะกับสถานีจริง E/ν และพารามิเตอร์ที่ไม่มีในเอกสารเป็นค่าทดลอง แยกจากตารางต้นฉบับในทุกวัสดุ"
+    }
+  }
+}

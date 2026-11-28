@@ -1,7 +1,7 @@
 import { cp, mkdir, rm, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { buildPortable, buildPortableReview } from './portable.mjs';
+import { buildPortable, buildPortableReview, buildPortableAdvanced } from './portable.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const target = path.join(root, 'dist');
@@ -14,4 +14,5 @@ await cp(path.join(root, 'web'), target, { recursive: true });
 await cp(path.join(root, 'runner/geoflow_runner.py'), path.join(target, 'runner/geoflow_runner.py'));
 const portable = await buildPortable(path.join(target, 'Riverbank3D-S6006.html'));
 const review = await buildPortableReview(path.join(target, 'S6006-Design-Review.html'), portable.file);
-console.log(`Built review studio (${review.bytes} bytes, ${review.images} embedded evidence images), Riverbank 3D (${portable.bytes} bytes), and optional PLAXIS workbench in dist/.`);
+const advanced = await buildPortableAdvanced(path.join(target, 'S6006-Geotechnical-Studio.html'), review.file);
+console.log(`Built quadratic geotechnical studio (${advanced.bytes} bytes), review studio (${review.bytes} bytes, ${review.images} embedded evidence images), Riverbank 3D (${portable.bytes} bytes), and optional PLAXIS workbench in dist/.`);

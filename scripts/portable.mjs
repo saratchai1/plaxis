@@ -82,3 +82,22 @@ export async function buildPortableReview(target, workbenchTarget) {
   await writeFile(target, portable);
   return { bytes: Buffer.byteLength(portable), images: Object.keys(images).length, file: target };
 }
+
+/** Quadratic geotechnical edition with the prior evidence-review tool bundled. */
+export async function buildPortableAdvanced(target, reviewTarget) {
+  const [html, css, app, worker, review] = await Promise.all([
+    readFile(path.join(source, 'advanced.html'), 'utf8'), readFile(path.join(source, 'advanced.css'), 'utf8'),
+    bundle('advanced-app.mjs'), bundle('advanced-worker.mjs'), readFile(reviewTarget, 'utf8'),
+  ]);
+  const script = [
+    `globalThis.__GEOTECH_WORKER__ = ${JSON.stringify(worker)};`,
+    `globalThis.__GEOTECH_REVIEW_HTML__ = ${JSON.stringify(review)};`, app,
+  ].join('\n').replace(/<\/script/gi, '<\\/script');
+  let portable = html
+    .replace(/<link\s+rel="stylesheet"\s+href="\.\/advanced\.css"\s*\/?\s*>/, () => `<style>\n${css}\n</style>`)
+    .replace(/<script\s+type="module"\s+src="\.\/advanced-app\.mjs"\s*>\s*<\/script>/, () => `<script type="module">\n${script}\n</script>`);
+  if (portable === html || /<(?:script|link|img)\b[^>]*(?:src|href)="\.\//.test(portable)) throw new Error('Advanced HTML still references a local script, style or image.');
+  portable = portable.replace('<title>', '<title>Offline · ');
+  await writeFile(target, portable);
+  return { bytes: Buffer.byteLength(portable), file: target };
+}
