@@ -1,4 +1,4 @@
-name: Engineering automation checks
+name: Engineering application checks
 on:
   pull_request:
   push:
@@ -20,3 +20,11 @@ jobs:
           python-version: '3.11'
       - run: npm test
       - run: npm run build
+      - run: npm run verify:portable
+      - name: Package standalone program
+        uses: actions/upload-artifact@v7
+        with:
+          name: Riverbank3D-S6006
+          path: dist/Riverbank3D-S6006.html
+          if-no-files-found: error
+          retention-days: 90

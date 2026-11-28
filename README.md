@@ -1,182 +1,120 @@
-# GeoFlow — PLAXIS Automation
+# GeoFlow Riverbank 3D — S6006
 
-เครื่องมือช่วยวิศวกรเตรียมและรันชุดวิเคราะห์ **PLAXIS 2D จากโมเดลมาตรฐานที่ตรวจไว้แล้ว** กรอกค่าดินหลายกรณีในหน้าเดียว ส่งออกชุดคำสั่ง Python แล้วรวบรวมผลกลับมาเปรียบเทียบและจัดทำรายงาน
+โปรแกรมวิเคราะห์การตอบสนองของตลิ่ง **สามมิติที่คำนวณได้ด้วยตัวเอง** สำหรับการศึกษาโครงการ S6006 เขื่อนป้องกันตลิ่งริมแม่น้ำโขง บ้านแดนเมือง ต.วัดหลวง อ.โพนพิสัย จ.หนองคาย
 
-GeoFlow ทำหน้าที่จัดข้อมูลและควบคุมงานอัตโนมัติ ตัวคำนวณ finite element คือ PLAXIS ที่ติดตั้งบนเครื่องวิศวกร ผ่าน Remote Scripting API ของผู้ผลิต [1]
+**ไม่ต้องมี PLAXIS ไม่ต้องซื้อ API และไม่มีการส่งข้อมูลคำนวณไปเซิร์ฟเวอร์** ตัวคำนวณ Tet4 finite element ทำงานใน Web Worker ของเบราว์เซอร์ สามารถสร้างไฟล์ HTML เดียวที่เปิดใช้งานบนเครื่องได้
 
-## สิ่งที่ทำได้ในรุ่นแรก
+รุ่น 0.2.0 ใช้ **ดินเนื้อเดียวแบบยืดหยุ่นเชิงเส้น** และระดับน้ำภายในที่ผู้ใช้กำหนด รูปตัดอ้างอิงมาจากแบบ S6006 แต่ค่าดินเริ่มต้นเป็นค่าทดลอง ผลเป็นการศึกษาแบบจำลองที่ยังต้องเลือกพารามิเตอร์และทวนสอบสำหรับโครงการ ไม่ใช่การรับรองเสถียรภาพรวม
 
-- จัดการชื่อโครงการ ผู้จัดทำ revision และกรณีวิเคราะห์สูงสุด 30 กรณี
-- ปรับค่าของ material ที่ระบุหนึ่งรายการ: stiffness, cohesion, friction angle, Poisson's ratio และ unit weights
-- สร้าง parameter sweep จากกรณีฐานสำหรับ `E_ref`, `c_ref` หรือ `phi`
-- ตรวจหน่วย ช่วงค่า ชื่อกรณีซ้ำ และการตั้งค่าแม่แบบก่อนส่งออก
-- ดาวน์โหลด manifest JSON และ Python runner ที่บรรจุข้อมูลกรณีไว้ในไฟล์เดียว
-- ให้ runner เปิดแม่แบบ บันทึกสำเนาแยกต่อกรณี ปรับพารามิเตอร์ สั่ง PLAXIS คำนวณ และอ่านผล
-- นำเข้าผล JSON กลับสู่เว็บ เปรียบเทียบกรณี ส่งออก CSV และพิมพ์รายงาน
-- ตรวจ SHA-256 ของ manifest เพื่อป้องกันการนำผลของข้อมูลชุดเก่ามาปะปนกับค่าที่เพิ่งแก้
+![หน้าจอ Riverbank 3D พร้อมผลจากค่าทดลอง](docs/soil3d/preview.jpg)
 
-**สถานะการตรวจสอบ:** พัฒนาและตรวจ logic ของข้อมูลกับ API จำลองในสภาพแวดล้อมที่ไม่มี PLAXIS ติดตั้ง การเชื่อมต่อและผล solver จริงยังต้องตรวจบนเครื่องที่มี PLAXIS รุ่นที่ทีมใช้งาน หน้าเว็บเริ่มต้นด้วยสถานะรอผลจริง และไม่สร้างค่าการทรุดตัวหรือ SRF ขึ้นเอง
+## เปิดโปรแกรม
 
-## การทำงานของระบบ
+### ใช้ไฟล์เดียว
 
-| ขั้นตอน | ทำที่ไหน | สิ่งที่ได้ |
-| --- | --- | --- |
-| เตรียมโครงการและกรณีวิเคราะห์ | GeoFlow ในเบราว์เซอร์ | manifest และ standalone Python runner |
-| เปิดโมเดลแม่แบบและคำนวณ | เครื่อง Windows ที่มี PLAXIS | สำเนา `.p2dx` แยกกรณี พร้อมผลจาก solver |
-| เปรียบเทียบและรายงาน | GeoFlow หรือรายงาน HTML จาก runner | ตารางผล, CSV และรายงานสำหรับตรวจทาน |
+ดาวน์โหลด `Riverbank3D-S6006.html` จาก build artifact ของ PR ที่ใช้งาน แล้วเปิดใน Chrome หรือ Edge รุ่นที่รองรับ ES modules, Canvas, Web Workers และ Web Crypto ไม่ต้องติดตั้ง Node.js/Python สำหรับผู้ใช้ไฟล์นี้
 
-ปุ่มส่งออกในเว็บเตรียมชุดรันสำหรับเครื่องวิศวกร การคำนวณจริงเริ่มเมื่อเรียก runner ด้วย `--run` เท่านั้น
+ตัวไฟล์รวมหน้าจอ ตัวคำนวณ และ worker ทั้งหมดไว้แล้ว ใช้งานการจำลองโดยไม่โหลด library หรือ asset จากอินเทอร์เน็ต ลิงก์เอกสารอ้างอิงเป็นทางเลือกที่เปิดเมื่อผู้ใช้คลิก
 
-## เริ่มใช้หน้าเว็บ
+### สร้างไฟล์จาก source
 
-ต้องมี Node.js 22 ขึ้นไปและ Python 3.10 ขึ้นไปสำหรับคำสั่งพัฒนาและทดสอบ ใช้คำสั่งจากโฟลเดอร์ repository:
+ต้องมี Node.js 22 ขึ้นไปสำหรับ build; ไม่ต้อง `npm install`:
 
 ```sh
 npm run build
+npm run verify:portable
+```
+
+ผลอยู่ที่ `dist/Riverbank3D-S6006.html` และเว็บแบบหลายไฟล์อยู่ใน `dist/`
+
+สำหรับพัฒนา/ตรวจผ่าน HTTP:
+
+```sh
 npm run dev
 ```
 
-เปิด URL ที่คำสั่ง `dev` แสดงใน terminal ไม่ต้องติดตั้ง npm packages เพิ่มสำหรับหน้าเว็บรุ่นนี้ ใช้ HTTP server แทนการเปิด HTML แบบ `file://` เพื่อให้การโหลด runner และการคำนวณ hash ทำงานครบ
+เปิด URL ที่ terminal แสดง หน้าแรกเปิด Riverbank 3D ที่ `/soil3d/index.html` ส่วนเครื่องมือ PLAXIS เดิมอยู่ที่ `/automation.html`
 
-1. ตั้งชื่อโครงการ ผู้จัดทำ และ revision
-2. ระบุ `Identification` ของ material, Service phase และ Safety phase ให้ตรงกับแม่แบบ
-3. เพิ่มหรือแก้กรณีวิเคราะห์ ตรวจข้อความที่ระบุตำแหน่งข้อมูลผิด
-4. ดาวน์โหลด JSON และ Python runner
-5. นำ runner ไปรันกับ PLAXIS ตามหัวข้อถัดไป
-6. นำเข้า `results.json` ที่ได้กลับมาในหน้าเว็บ
+## ขั้นตอนใช้งาน
 
-ข้อมูลตัวอย่างใช้สาธิตการกรอกแบบฟอร์ม ต้องแทนที่ด้วยพารามิเตอร์ที่วิศวกรเลือกสำหรับโครงการก่อนวิเคราะห์
+1. เปิดข้อมูล S6006 และตรวจป้ายที่มาของข้อมูล รูปตัดตามแบบแยกจากค่าดินและขอบเขตสมมติ
+2. ปรับ E, ν, γdry, γsat, c′, φ′ พร้อมระบุเอกสารอ้างอิงเมื่อใช้พารามิเตอร์ที่ผู้ใช้เลือก
+3. กำหนดน้ำภายนอกและน้ำภายในแยกกัน ปรับแรงกดเพิ่มและพื้นที่โหลดที่มีความยาวจำกัดตามแนวตลิ่ง
+4. กด **คำนวณทุกกรณี** โปรแกรมสร้าง mesh แก้สมดุลอ้างอิง แล้วคำนวณกรณีน้ำสำรวจ น้ำสูง น้ำต่ำ และลดน้ำภายนอก
+5. หมุน/ซูม/เลื่อนโมเดล ดูรูปตัด เลือก node ดูสีการเคลื่อนตัวเพิ่มหรืออัตราการใช้กำลังเฉพาะ element
+6. ตรวจ residual, สมดุลแรง, element ที่มีแรงดึง/ประเมินกำลังไม่ได้ และความไวต่อ mesh กับขอบเขต
+7. บันทึกโครงการ JSON เพื่อเปิดแก้ต่อ หรือส่งออกผลละเอียด JSON/CSV และรายงาน HTML ที่พิมพ์เป็น PDF ได้
 
-## เตรียมแม่แบบ PLAXIS บน Windows
+แก้ข้อมูลหลังคำนวณแล้วผลเดิมจะถูกยกเลิก ต้องรันใหม่ก่อนส่งออกผล หากแก้ข้อมูลระหว่างคำนวณ งานเดิมถูกหยุดผ่านการ terminate worker ผลเก่าจะไม่ถูกแสดงว่าเป็นผลของข้อมูลใหม่
 
-### สิ่งที่ต้องมี
+## ข้อมูล S6006 ที่ใช้
 
-- PLAXIS **2D** ที่เปิดใช้งานได้ และรุ่น/สิทธิ์ใช้งานที่รองรับ Remote Scripting
-- Python environment ที่ import `plxscripting.easy` ได้ แนะนำใช้ Python environment ที่ PLAXIS ติดตั้งหรือจัดเตรียมให้ และตรวจตามเอกสารของรุ่นที่ใช้งาน
-- โมเดล `.p2dx` ที่วิศวกรตรวจ geometry, mesh, boundary conditions, groundwater, loads, interfaces และลำดับการก่อสร้างแล้ว
-- เปิด Remote Scripting server ใน PLAXIS Input ตามเมนู `Expert > Configure remote scripting server` ตั้ง port และ password ตามเอกสารของรุ่นนั้น [1]
+| รายการ | ค่าอ้างอิง | ความหมาย |
+| --- | ---: | --- |
+| สัน / ตีนลาด | +101.00 / +88.00 m | ระดับสมมติของแบบ ไม่ใช่ รทก. |
+| ความสูง / ลาด | 13.00 m / 2.5H:1V | รูปตัดทั่วไป ไม่ใช่ทุกสถานี |
+| หินเรียง | 0.50 m | ความหนาตั้งฉากลาด; คิดเป็นแรงผิวใน solver |
+| ชั้นทราย / ตีนหิน | ขั้นต่ำ 1.00 / 2.00 m | บริบทภาพ; ยังไม่มีวัสดุ/องค์ประกอบแยก |
+| น้ำสูง / สำรวจ / ต่ำ | 99.10 / 97.30 / 87.40 m | ระดับในเอกสารเดิม น้ำสำรวจวันที่ 1 พ.ย. 2560 |
+| ช่วงจำลองเริ่มต้น | 20 m | ช่วงตัวแทน ไม่ใช่ geometry สำรวจครบโครงการ |
+| ความยาวตามปริมาณ / หน้าปกแบบ | 1,000 / 1,195 m | คนละขอบเขตข้อมูล |
 
-runner เชื่อมต่อเฉพาะ `localhost` ของเครื่องที่รัน ไม่ต้องส่งรหัสผ่าน PLAXIS มาในหน้าเว็บหรือเก็บไว้ใน repository
+แบบต้นฉบับและรายการคำนวณตรวจได้จาก [source audit](docs/soil3d/source-audit.md) รวมการตรวจ PDF จริงและ hash ของเอกสาร
 
-**บันทึกงานที่เปิดอยู่ใน PLAXIS ก่อนใช้ `--inspect` หรือ `--run`** เพราะคำสั่งเหล่านี้เปิดโมเดลแม่แบบใน PLAXIS Input session ปัจจุบัน
+### ค่าทดลองเริ่มต้น
 
-### ตั้งค่าแม่แบบให้ตรงกับ manifest
+E = 20,000 kPa, ν = 0.30, γdry = 18 kN/m³, γsat = 20 kN/m³, c′ = 5 kPa และ φ′ = 30° เป็นวัสดุสมมติเนื้อเดียว ไม่มีการอ้างว่าเป็นค่าดิน S6006 ที่สอบเทียบแล้ว
 
-| รายการ | ข้อตกลงของรุ่นแรก |
-| --- | --- |
-| หน่วย | ความยาว m, แรง kN, stress kPa = kN/m², มุมเป็นองศา |
-| Material ที่ปรับ | ใช้ `Identification` ที่ไม่ซ้ำ เช่น `Foundation` |
-| Soil model ของ material ที่ปรับ | Mohr-Coulomb |
-| Drainage ของ material ที่ปรับ | Drained; `c_ref` และ `phi` เป็น effective-stress parameters |
-| Service phase | `Identification` ไม่ซ้ำ เช่น `Service`; เป็น Plastic, Consolidation หรือ Fully coupled flow-deformation; ไม่ใช่ InitialPhase, Safety หรือ Dynamics |
-| Safety phase | `Identification` ไม่ซ้ำ เช่น `Safety`; มี calculation type เป็น Safety |
-| ความสัมพันธ์ phase | Safety เริ่มจาก Service ที่เลือกโดยตรง |
+ระยะขอบเขตแม่น้ำ 12 m, หลังสัน 14 m, ฐานลึกใต้ตีน 10 m, ช่วงยาว 20 m และแรงกดเพิ่ม 10 kPa บนแปลง 6 × 8 m เป็นสมมติฐานเช่นกัน ขอบเขตหลังสัน 14 m **ไม่ใช่ทางเดิน 2.95 m ตามแบบ** ระดับน้ำภายในที่ตั้งให้เท่ากับน้ำแม่น้ำเป็นสมมติฐาน ไม่ใช่ผลตรวจวัด piezometer
 
-ใช้ชื่อ `Identification` ตามที่ตั้งในโมเดล ไม่ต้องอ้างลำดับ `SoilMat_1` หรือ `Phase_3` ซึ่งอาจเปลี่ยนเมื่อแก้โมเดล คำสั่ง `--inspect` ช่วยอ่านชื่อที่มีจริง
+## สิ่งที่ตัวคำนวณทำจริง
 
-ค่าที่ runner เปลี่ยนมีเพียงหกรายการต่อ material ที่เลือก:
+- 3 displacement DOFs ต่อ node; Tet4 constant-strain elements; วัสดุ isotropic elastic
+- ประกอบ stiffness เป็น sparse CSR และแก้ด้วย preconditioned conjugate gradients ตรวจ true residual ก่อนรับผล
+- รวมแรงโน้มถ่วงจาก γdry/γsat, pore-pressure equivalent forces และแรงดันน้ำภายนอกตั้งฉากผิวอย่างสอดคล้อง
+- ตัด tetrahedron/triangle ตามเส้นระดับน้ำและขอบพื้นที่โหลดเพื่ออินทิเกรตส่วนเปียกและแรงกด
+- หินบนลาดเป็นแรงแนวดิ่งบนพื้นที่ลาดจริง มีการลดน้ำหนักหินจากแรงลอยตัวในส่วนจมน้ำ
+- finite crest load มีขอบเขตทั้ง X และ Z จึงเกิดการตอบสนองสามมิติจริง
+- ฐานล่างตรึง XYZ, ขอบ X จำกัด Ux, ปลาย Z จำกัด Uz
+- โหลดอ้างอิงมีน้ำหนักดิน หิน น้ำ แต่ไม่มี surcharge; ทุกกรณีใช้โหลดเพิ่มตามที่ระบุ
 
-| Manifest | PLAXIS property | หน่วย |
-| --- | --- | --- |
-| `E_ref` | `ERef` | kPa |
-| `c_ref` | `cRef` | kPa |
-| `phi` | `phi` | ° |
-| `nu` | `nu` | ไม่มีหน่วย |
-| `gamma_unsat` | `gammaUnsat` | kN/m³ |
-| `gamma_sat` | `gammaSat` | kN/m³ |
+`Δu` คือผลต่างจาก **สภาวะอ้างอิงร่วม** ไม่ใช่ผลต่างระหว่างแถวกรณีที่อยู่ติดกัน และไม่ใช่การทรุดตัวสะสมตั้งแต่สร้างเขื่อน Effective stress เป็นความเค้นของสมดุลแต่ละกรณี โดยใช้เครื่องหมายบวกเป็นแรงดึง
 
-ค่าอื่น เช่น dilatancy `psi`, interfaces, stiffness variation with depth และ groundwater ยังคงมาจากแม่แบบ จึงต้องตรวจความเหมาะสมเมื่อเปลี่ยนค่าดินด้วย ตัว runner ตรวจความเข้ากันได้ของ material และเรียก native validation; ข้อกำหนดเชิงวิศวกรรมยังอยู่ที่โมเดลแม่แบบ [2]
+Local Mohr–Coulomb utilization ใช้ตรวจความเค้นเฉพาะ element เทียบ c′/φ′ ที่กำหนด **ไม่ใช่ global factor of safety** Element ที่มีแรงดึงหรือกำลังต้านทานไม่เป็นบวกจะเป็น `null` และแยกนับ ไม่แทนด้วยศูนย์ ไม่ได้จำลองการกระจายความเค้นใหม่หลังเกิด plasticity
 
-### คำสั่งบน Windows PowerShell
+รายละเอียดสมการและข้อมูลผลอ่านได้ใน [MODEL.md](docs/soil3d/MODEL.md)
 
-ให้ใช้ Python executable ที่เข้าถึง `plxscripting.easy` ได้ หากเครื่องมี Python หลายตัว ให้แทน `python` ด้วย path ของ interpreter ที่ทีมใช้กับ PLAXIS
-
-**ตรวจ manifest โดยยังไม่เชื่อม PLAXIS:**
-
-```powershell
-python .\runner\geoflow_runner.py --manifest .\examples\embankment-study.json --dry-run
-```
-
-**อ่านแม่แบบและชื่อที่ใช้จับคู่:**
-
-```powershell
-python .\runner\geoflow_runner.py --inspect --template "C:\Geotech\Templates\embankment.p2dx" --input-port 10000
-```
-
-**รันกรณีจาก manifest:**
-
-ตัวอย่างนี้ใช้ชื่อ `project.json`; ให้แทนด้วยชื่อ manifest ที่ดาวน์โหลดจริง ซึ่งหน้าเว็บตั้งตามรหัสโครงการ
-
-```powershell
-python .\runner\geoflow_runner.py --manifest .\project.json --run --template "C:\Geotech\Templates\embankment.p2dx" --output-dir "C:\Geotech\GeoFlow-runs"
-```
-
-runner จะถาม password ใน terminal โดยไม่แสดงตัวอักษร หรืออ่านจากตัวแปร `PLAXIS_PASSWORD` ที่ตั้งไว้ใน session ของเครื่องนั้น ไม่บันทึกรหัสผ่านใน manifest หรือรายงาน
-
-ถ้าใช้ standalone runner ที่ดาวน์โหลดจากเว็บ ข้อมูลโครงการจะอยู่ภายในไฟล์แล้ว จึงไม่ต้องใส่ `--manifest`:
-
-```powershell
-python .\geoflow_job.py --dry-run
-python .\geoflow_job.py --run --template "C:\Geotech\Templates\embankment.p2dx" --output-dir "C:\Geotech\GeoFlow-runs"
-```
-
-ใช้ชื่อไฟล์ `.py` ที่ดาวน์โหลดจริงหากแตกต่างจากตัวอย่าง คำสั่งที่ไม่ระบุ `--run` จะไม่เริ่ม batch calculation
-
-## ผลที่ได้และการอ่านค่า
-
-แต่ละ invocation สร้างโฟลเดอร์ run ใหม่ สำเนาโมเดลของแต่ละ case แยกกัน และบันทึกผลทีละกรณี:
-
-- `results.json` — ผลรวมสำหรับนำกลับเข้า GeoFlow
-- `results.csv` — ตารางผลสำหรับ Excel
-- `report.html` — รายงานที่เปิดและสั่งพิมพ์จากเบราว์เซอร์ได้
-- ผลรายกรณีและ progress snapshots — รักษาผลงานที่เสร็จแล้วหากกรณีถัดไปคำนวณไม่ผ่าน
-- สำเนาโมเดล `.p2dx` และไฟล์ที่ PLAXIS สร้าง — ใช้เปิดตรวจผลและกลไกการวิบัติใน PLAXIS
-
-### ค่าเคลื่อนตัว
-
-`settlement_mm` คือค่าทรุดลงสูงสุดจาก **soil nodes ทั้งหมดใน Service phase ที่เลือก** คำนวณจาก `max(0, -min(Uy)) × 1000` และ `lateral_mm` คือ `max(abs(Ux)) × 1000` [3]
-
-ตัวเลขนี้เป็นค่ามากสุดระหว่าง nodes **ณ สิ้นสุด Service phase** ไม่ใช่ค่ามากสุดตลอดประวัติเวลา และยังไม่ได้ระบุตำแหน่งฐานรากหรือจุดตรวจวัดเฉพาะ การอ้างอิงการเคลื่อนตัวและการ reset displacement เป็นไปตาม phase settings ในแม่แบบ หากต้องใช้ค่าที่อาคารหรือจุดวัด ให้ตรวจตำแหน่งนั้นใน PLAXIS Output เพิ่มเติม รุ่นแรกไม่รองรับ Dynamic/Dynamics phases
-
-### ค่า Safety
-
-`srf_candidate` คือ strength reduction factor ที่ Safety phase ไปถึง เป็น **ค่ารอทบทวน** แม้จะสูงกว่า target ที่กรอกไว้ การยอมรับเป็น factor of safety ต้องตรวจความนิ่งของ ΣMsf และกลไกการวิบัติใน PLAXIS Output ตามวิธีของผู้ผลิต การเคลื่อนตัวที่เกิดจาก Safety calculation ใช้ตีความการวิบัติ จึงไม่ได้ใช้เป็นค่า settlement ของ Service [4]
-
-การเทียบ SRF/settlement/lateral กับเกณฑ์ในเว็บช่วยคัดกรองกรณีเพื่อให้ตรวจได้เร็วขึ้น ค่าเกณฑ์ทั้งหมดเป็นข้อมูลที่ผู้ใช้กำหนด ไม่ใช่ค่าบังคับจากมาตรฐานออกแบบ
-
-### สถานะและการติดตามย้อนกลับ
-
-- `completed` หมายถึง runner ได้ผลจาก phase ที่คำนวณสำเร็จและอ่านข้อมูลได้ครบ ยังต้องให้วิศวกรทบทวน
-- `failed` มีข้อความอธิบายและผลตัวเลขเป็น `null` ไม่ใช้ 0 แทนข้อมูลที่อ่านไม่ได้
-- ผลต้องมี case IDs ครบ ไม่ซ้ำ และ SHA-256 ของ manifest ตรงกันก่อนนำเข้า
-- การแก้ข้อมูลหลังรันทำให้ผลเดิมไม่ตรงกับ manifest และต้องรันใหม่หรือเปิด manifest เดิม
-- `template_sha256` เป็น hash ของ **ไฟล์ `.p2dx` ต้นทาง** ไม่ได้ครอบคลุม sidecar folders, การติดตั้ง PLAXIS หรือสภาพแวดล้อมทั้งหมด
-- ไฟล์ผลตัวอย่างที่ระบุ `source: illustrative` ต้องแสดงว่าเป็นตัวอย่างเสมอ
-
-อ่านเหตุผลและขอบเขตการตรวจสอบเพิ่มเติมใน [engineering-review.md](docs/engineering-review.md) และสัญญาข้อมูลใน [CONTRACT.md](docs/CONTRACT.md)
-
-## ขอบเขตปัจจุบัน
-
-รุ่นนี้เน้น parameter study ของ material หนึ่งรายการบนแม่แบบเดิม ยังไม่สร้าง geometry หรือ stages จากแบบ CAD, ไม่ปรับ Hardening Soil/HSsmall/Undrained parameters, ไม่รัน PLAXIS 3D และไม่ทำ inverse analysis เพื่อหาค่าดินจากการตรวจวัด การขยายแต่ละส่วนควรเพิ่มแม่แบบ การจับคู่ properties และชุดตรวจสอบที่สอดคล้องกัน
-
-## สำหรับผู้พัฒนา
+## การตรวจสอบและขอบเขตการใช้
 
 ```sh
+npm run test:3d
 npm test
 npm run build
 ```
 
-ชุดตรวจสอบครอบคลุม validation/hash/result matching ฝั่งเว็บ และ dry-run/native-adapter behavior ด้วย mocked API ฝั่ง Python การทดสอบเหล่านี้ตรวจการทำงานของ GeoFlow ไม่ได้ยืนยันคำตอบ finite element ของ PLAXIS
+`test:3d` ใช้ Node.js ส่วน `npm test` รวมชุดทดสอบ PLAXIS adapter เดิม จึงต้องมี Python 3.10 ขึ้นไปด้วย
 
-ก่อนเริ่มใช้กับงานจริง ให้ใช้โมเดลขนาดเล็กที่ทีมมีผลอ้างอิงอยู่แล้ว รันค่าฐานด้วยมือและด้วย GeoFlow จาก template เดียวกัน แล้วเทียบ material/stage settings, calculation status, Service displacement และ Safety output ให้ตรงกัน บันทึกรุ่น PLAXIS และการตั้งค่าที่ใช้ในการตรวจนี้
+ชุดใหม่ตรวจ rigid-body modes, affine strain, confined compression ที่มีคำตอบวิเคราะห์, น้ำตัดผ่าน element, hydrostatic cancellation, แรงและโมเมนต์ของน้ำ/โหลด/หิน, datum invariance, stiffness scaling, การไม่ลู่เข้า, large-strain diagnostics และความถูกต้องของข้อมูลนำเข้า/ส่งออก มีชุดตัวเลขตรวจอิสระจากผู้เขียน solver เพิ่มอีกชุด
 
-หากรุ่นที่ติดตั้งส่งชื่อ property หรือรูปแบบคำตอบ validation ที่ adapter ยังไม่รองรับ runner จะหยุดพร้อมข้อความอธิบาย ต้องตรวจเทียบกับ Scripting reference และปรับ adapter ให้ตรงก่อนรันต่อ การมี Python API อย่างเดียวจึงยังไม่ยืนยันว่าได้ตรวจความเข้ากันได้กับ PLAXIS ทุกเวอร์ชันแล้ว
+[บันทึกการทดสอบ](docs/soil3d/verification.md) แยกการตรวจโค้ดออกจากการยืนยันความเหมาะสมกับโครงการ **ยังไม่กล่าวอ้างว่า mesh converged**: ตัวอย่างค่าเคลื่อนตัวมากสุดจากโหลดเพิ่มเปลี่ยนประมาณ 12.6% จาก Standard เป็น Fine
 
-## เอกสารผู้ผลิต
+ยังไม่มี nonlinear plasticity, strength reduction, global slip search, stratigraphy/soil interfaces, transient seepage, consolidation, construction stages, calibrated K₀, scour/erosion หรือการออกแบบคาน/คอนกรีต แม้แก้สมการลู่เข้า ก็ยังต้องตรวจฐานข้อมูลและการใช้แบบจำลองสำหรับโครงการ
 
-1. [Using PLAXIS Remote scripting with the Python wrapper](https://bentleysystems.service-now.com/community?id=kb_article&sysparm_article=KB0108870)
-2. [How to validate a material via the GUI and command line](https://bentleysystems.service-now.com/community?id=kb_article&sysparm_article=KB0108883)
-3. [Output scripting example: get heave of excavation bottom](https://bentleysystems.service-now.com/community?id=kb_article_view&sysparm_article=KB0108979)
-4. [Safety analysis and displacements](https://bentleysystems.service-now.com/community?id=kb_article_view&sysparm_article=KB0110027)
+## โครงสร้าง source
 
-GeoFlow เป็นเครื่องมืออัตโนมัติแยกต่างหากสำหรับทำงานร่วมกับ PLAXIS และไม่มีความเกี่ยวข้องในฐานะผลิตภัณฑ์ของ Bentley Systems หรือ Seequent
+| ตำแหน่ง | หน้าที่ |
+| --- | --- |
+| `web/soil3d/project.mjs` | schema, strict validation, แหล่งข้อมูล, SHA-256 ของ inputs |
+| `web/soil3d/fem.mjs` | mesh, finite elements, loads, solver, stresses และ diagnostics |
+| `web/soil3d/worker.mjs`, `controller.mjs` | คำนวณแยกจาก UI, progress, cancel และ snapshot |
+| `web/soil3d/viewer.mjs` | projection/depth-sorted Canvas 3D ของ mesh และผลจริง |
+| `web/soil3d/app.mjs` | หน้าจอภาษาไทยและ workflow |
+| `web/soil3d/report.mjs` | รายงาน HTML และ CSV ตัวเลขละเอียด |
+| `scripts/portable.mjs` | รวม module/worker เป็น HTML เดียวโดยไม่พึ่ง package |
+| `tests/soil3d/` | analytical benchmarks และ input/report checks |
+
+## เครื่องมือ PLAXIS เดิม
+
+เครื่องมือ automation ใน PR #2 ยังเปิดได้ที่ `/automation.html` และยังต้องมี PLAXIS ติดตั้ง เฉพาะส่วนนั้นมี [คู่มือ PLAXIS automation](docs/plaxis-automation.md) แยกไว้ ไม่ใช่สิ่งจำเป็นสำหรับ Riverbank 3D
+
+โปรแกรมนี้พัฒนาขึ้นจากสมการและการทดสอบอิสระ ไม่ใช้โค้ดหรือ solver ของ PLAXIS และไม่มีความเกี่ยวข้องในฐานะผลิตภัณฑ์ของ Bentley Systems หรือ Seequent
