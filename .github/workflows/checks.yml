@@ -48,3 +48,11 @@ jobs:
             dist/S6006-Presentation-Kit.zip
           if-no-files-found: error
           retention-days: 90
+
+      - name: Package experimental nonlinear Tet10
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Nonlinear-Tet10
+          path: dist/S6006-Nonlinear-Tet10.html
+          if-no-files-found: error
+          retention-days: 90
