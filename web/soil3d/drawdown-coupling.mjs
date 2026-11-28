@@ -2,7 +2,7 @@
 import { assembleTet10Forces } from './tet10-loads.mjs';
 import { tet10Shape, solveTet10System } from './tet10.mjs';
 import { buildPlasticModel, zeroPlasticState, advanceLoad } from './nonlinear-fem.mjs';
-import { hydraulicLaw, runSeepage, flowMesh } from './seepage-fem.mjs';
+import { hydraulicLaw, runSeepage, flowMesh, FLOW_VERSION, hydraulicInputHash, hydraulicTransferHash } from './seepage-fem.mjs';
 
 export function seepageForces(p,system,head,river,hydraulics,{rockFactor=1,surchargeFactor=1}={}){
   const mesh=system.mesh,n=mesh.cornerNodeCount;
@@ -25,11 +25,40 @@ export function seepageForces(p,system,head,river,hydraulics,{rockFactor=1,surch
   return {forces:F,bodyWeight,maxPore};
 }
 function maxDelta(a,b){let m=0;for(let i=0;i<a.length;i+=3)m=Math.max(m,Math.hypot(a[i]-b[i],a[i+1]-b[i+1],a[i+2]-b[i+2]));return m;}
+function verifyHandoffMesh(mesh,flowMesh){
+  const n=mesh.cornerNodeCount, elements=mesh.cornerElements;
+  const arraysEqual=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>v===b[i]);
+  if(!flowMesh||!Array.isArray(flowMesh.nodes)||flowMesh.nodes.length!==n
+    ||!flowMesh.nodes.every((v,i)=>arraysEqual(v,mesh.nodes[i]))
+    ||!Array.isArray(flowMesh.elements)||flowMesh.elements.length!==elements.length
+    ||!flowMesh.elements.every((v,i)=>arraysEqual(v,elements[i]))
+    ||!arraysEqual(flowMesh.materialIds,mesh.elementMaterialIds))
+    throw Error('Hydraulic mesh coordinates, connectivity or material mapping do not match');
+}
+// Reject bad evidence before assembling the mechanical stiffness matrix.
+function verifyHydraulicHandoff(cfg,p,mesh,flow){
+  const expectedHash=hydraulicInputHash(cfg,p),flowMesh=flow.mesh;
+  if(flow.version!==FLOW_VERSION||flow.inputHash!==expectedHash)
+    throw Error('Hydraulic inputs differ from this run; recalculate seepage');
+  verifyHandoffMesh(mesh,flowMesh);
+  const n=mesh.cornerNodeCount;
+  const snapshots=flow.snapshots;
+  if(!Array.isArray(snapshots)||snapshots.length<2||snapshots[0]?.time!==0
+    ||Math.abs(snapshots.at(-1)?.time-cfg.durationDays)>1e-9
+    ||!snapshots.every((s,i)=>s&&Number.isFinite(s.time)&&s.time>=0
+      &&(!i||s.time>snapshots[i-1].time)&&Number.isFinite(s.river)
+      &&Math.abs(s.river-(cfg.initialRiver+(cfg.finalRiver-cfg.initialRiver)*Math.min(1,s.time/cfg.drawdownDays)))<=1e-9
+      &&Array.isArray(s.head)&&s.head.length===n&&s.head.every(Number.isFinite)))
+    throw Error('Hydraulic snapshots are incomplete or do not match the river schedule');
+  if(flow.transferHash!==hydraulicTransferHash(expectedHash,flowMesh,snapshots))
+    throw Error('Hydraulic snapshot data changed; recalculate seepage');
+}
 export function coupleSeepage(cfg,flow,{onStep=()=>{},onProgress=()=>{}}={}){
   if(flow.status!=='complete')return {status:'blocked-hydraulic-not-converged',steps:[]};
   const {p,mesh}=flowMesh(cfg);
+  verifyHydraulicHandoff(cfg,p,mesh,flow);
   const {system,laws}=buildPlasticModel({...cfg.mechanical,scenario:'service'});
-  if(system.mesh.cornerNodeCount!==flow.mesh.nodes.length||system.mesh.elements.length!==flow.mesh.elements.length||flow.mesh.nodes.some((v,i)=>v.some((x,j)=>Math.abs(x-system.mesh.nodes[i][j])>1e-9)))throw Error('Hydraulic/mechanical mesh mismatch');
+  verifyHandoffMesh(system.mesh,flow.mesh);
   const count=cfg.mechanicalSnapshots;if(!Number.isInteger(count)||count<2||count>8)throw Error('Select 2–8 mechanical snapshots');
   let state=zeroPlasticState(system),baseline=null,steps=[],fields=[];
   const opts={loadSteps:cfg.mechanical.loadSteps,maxIter:cfg.mechanical.maxIter,tol:cfg.mechanical.tol,onProgress,onStep};
@@ -40,20 +69,22 @@ export function coupleSeepage(cfg,flow,{onStep=()=>{},onProgress=()=>{}}={}){
     const data=seepageForces(p,system,s.snapshot.head,s.snapshot.river,cfg.hydraulics,s);
     const r=advanceLoad(system,state,data.forces,laws,{...opts,onStep:v=>onStep({stage:s.label,time:s.snapshot.time,...v})});
     steps.push({stage:s.label,time:s.snapshot.time,river:s.snapshot.river,accepted:r.ok,fraction:r.fraction,reason:r.reason??null,maxPore:data.maxPore,bodyWeight:data.bodyWeight,loadLog:r.log});
-    if(!r.ok)return {status:'mechanical-unresolved',steps,fields};
+    if(!r.ok)return {status:'mechanical-unresolved',steps,fields,hydraulicTransferHash:flow.transferHash,certifiedFS:null};
     state=r.state;if(s.label==='high-water service')baseline=state;
     if(baseline){const delta=maxDelta(state.u,baseline.u),gauss=system.tetrahedra.flatMap((t,e)=>t.quadrature.map((q,j)=>({element:e,gauss:j,xyz:q.point,stress:Array.from(state.stress.subarray((4*e+j)*6,(4*e+j)*6+6)),plasticSinceHigh:state.history[4*e+j]-baseline.history[4*e+j]})));
       fields.push({time:s.snapshot.time,maxDisplacement:delta,activePoints:state.active.reduce((a,b)=>a+b,0),maxPlasticSinceHigh:Math.max(...gauss.map(g=>g.plasticSinceHigh)),displacements:Array.from(state.u,(v,i)=>v-baseline.u[i]),gauss});
     }
   }
-  return {status:'complete',steps,fields,mesh:{nodes:mesh.nodes,elements:mesh.elements,surface:mesh.surface},certifiedFS:null};
+  return {status:'complete',steps,fields,mesh:{nodes:mesh.nodes,elements:mesh.elements,surface:mesh.surface},hydraulicTransferHash:flow.transferHash,certifiedFS:null};
 }
 /** Independent elastic comparison of each hydraulic snapshot, all at full
  * service surface loads. Displacements are relative to the high-water state. */
 export function elasticDrawdown(cfg,flow,{onStep=()=>{}}={}){
   if(flow.status!=='complete')return {status:'blocked-hydraulic-not-converged',steps:[],fields:[]};
-  const {p}=flowMesh(cfg),{system}=buildPlasticModel({...cfg.mechanical,scenario:'service'});
-  if(system.mesh.cornerNodeCount!==flow.mesh.nodes.length||flow.mesh.nodes.some((v,i)=>v.some((x,j)=>Math.abs(x-system.mesh.nodes[i][j])>1e-9)))throw Error('Hydraulic/mechanical mesh mismatch');
+  const {p,mesh}=flowMesh(cfg);
+  verifyHydraulicHandoff(cfg,p,mesh,flow);
+  const {system}=buildPlasticModel({...cfg.mechanical,scenario:'service'});
+  verifyHandoffMesh(system.mesh,flow.mesh);
   const fields=[],steps=[];let baseline=null,previous=null;
   for(const s of flow.snapshots){
     try{
@@ -63,9 +94,9 @@ export function elasticDrawdown(cfg,flow,{onStep=()=>{}}={}){
       const row={time:s.time,river:s.river,maxDisplacement:maxDelta(sol.displacements,baseline.displacements),residual:sol.solver.relativeResidual,reactionBalance:sol.solver.reactionBalance,bodyWeight:load.bodyWeight,maxPore:load.maxPore,accepted:true};
       steps.push(row);onStep({stage:'elastic hydraulic snapshot',...row});previous=sol;
       fields.push({...row,displacements:Array.from(sol.displacements,(v,i)=>v-baseline.displacements[i]),effectiveStress:sol.effectiveStress});
-    }catch(e){steps.push({time:s.time,accepted:false,reason:e.message});return {status:'mechanical-unresolved',analysis:'linear-elastic independent snapshots',steps,fields};}
+    }catch(e){steps.push({time:s.time,accepted:false,reason:e.message});return {status:'mechanical-unresolved',analysis:'linear-elastic independent snapshots',steps,fields,hydraulicTransferHash:flow.transferHash,certifiedFS:null};}
   }
-  return {status:'complete',analysis:'linear-elastic independent snapshots',steps,fields,mesh:{nodes:system.mesh.nodes,elements:system.mesh.elements,surface:system.mesh.surface},certifiedFS:null};
+  return {status:'complete',analysis:'linear-elastic independent snapshots',steps,fields,mesh:{nodes:system.mesh.nodes,elements:system.mesh.elements,surface:system.mesh.surface},hydraulicTransferHash:flow.transferHash,certifiedFS:null};
 }
 export function runDrawdown(cfg,{onStep=()=>{},onProgress=()=>{}}={}){
   const flow=runSeepage(cfg,{onStep:v=>onStep({type:'hydraulic',...v})});
