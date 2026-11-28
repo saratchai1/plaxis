@@ -97,6 +97,8 @@ export async function buildPortableAdvanced(target, reviewTarget) {
     .replace(/<link\s+rel="stylesheet"\s+href="\.\/advanced\.css"\s*\/?\s*>/, () => `<style>\n${css}\n</style>`)
     .replace(/<script\s+type="module"\s+src="\.\/advanced-app\.mjs"\s*>\s*<\/script>/, () => `<script type="module">\n${script}\n</script>`);
   if (portable === html || /<(?:script|link|img)\b[^>]*(?:src|href)="\.\//.test(portable)) throw new Error('Advanced HTML still references a local script, style or image.');
+  const lab = await readFile(path.join(source, 'stability-lab.html'), 'utf8');
+  portable = portable.replace('href="./stability-lab.html"', 'download="S6006-Stability-Lab.html" href="data:text/html;base64,' + Buffer.from(lab).toString('base64') + '"');
   portable = portable.replace('<title>', '<title>Offline · ');
   await writeFile(target, portable);
   return { bytes: Buffer.byteLength(portable), file: target };

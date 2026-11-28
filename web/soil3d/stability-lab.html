@@ -1,0 +1,162 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S6006 · Material & Stability Lab</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f3;color:#18353f;font:15px/1.5 system-ui,sans-serif}header{background:#12333e;color:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}header small{display:block;color:#b4d4d8;letter-spacing:.12em}header h1{font-size:24px;margin:3px 0}main{max-width:1300px;margin:auto;padding:24px}section{background:white;border:1px solid #cdd8dc;border-radius:12px;padding:22px;margin-bottom:20px}h2{margin:0 0 8px;font-size:21px}h3{margin:18px 0 8px;font-size:16px}.notice{background:#fff4db;color:#6c4815;padding:12px;border-left:4px solid #c58d35;border-radius:5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#435f6b}input,select{max-width:100%;width:100%;border:1px solid #b8cbd0;background:#f7f9fa;border-radius:5px;padding:8px;color:#17333c;font:inherit}button{border:0;background:#087f83;color:white;padding:10px 16px;font:bold 14px system-ui;border-radius:7px;cursor:pointer}button:disabled{opacity:.4;cursor:default}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #dce5e8;text-align:left;padding:8px;white-space:nowrap}th{color:#254956}td input{min-width:80px}.scroll{overflow:auto;max-height:420px}svg{display:block;width:100%;height:auto;border:1px solid #dce5e8;border-radius:8px;background:#f9fcfd}.result{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;padding:16px;background:#e8f4f3;border-radius:8px;margin:12px 0}.result strong{display:block;font-size:36px;color:#126364}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}pre{white-space:pre-wrap;font-size:12px}a{color:#007e83}header a{color:white}footer{padding:16px;text-align:center;color:#49636e} @media(max-width:600px){main{padding:10px}section{padding:14px}header{padding:14px;align-items:flex-start;flex-direction:column}.result{grid-template-columns:1fr}}</style><header><div><small>GEOFLOW / EXPERIMENTAL ENGINEERING</small><h1>S6006 · Material & Stability Lab</h1>Independent geotechnical calculations</div><a href="#material">Mohr–Coulomb lab ↓</a></header><main><section id="slope"><h2>01 · Circular slope stability — Bishop 2D</h2><p class="notice">แบบจำลองทดลองเท่านั้น: รอยต่อชั้นดินและการตีความกำลังยังไม่ผ่านการยืนยันจากผู้ออกแบบ ไม่ใช่ PLAXIS Strength Reduction FEM หรือการรับรองความปลอดภัย โครงการยังมีข้อขัดแย้งเรื่องระดับน้ำหน้า 16 กับ SD-02</p><div class="grid"><label>Toe elevation (m)<input type="number" id="toe" step="any"></label><label>Crest elevation (m)<input type="number" id="crest" step="any"></label><label>H:1V<input type="number" id="ratio" step="any"></label><label>Model base (m)<input type="number" id="base" step="any"></label><label>River level (m)<input type="number" id="river" step="any"></label><label>Internal prescribed head (m)<input type="number" id="head" step="any"></label><label>Crest surcharge (kPa)<input type="number" id="q" step="any"></label><label>Water unit weight (kN/m³)<input type="number" id="gw" step="any"></label><label>Water scenario<select id="case"><option value="drawdown">Drawdown trial</option><option value="high">High</option><option value="survey">Survey</option><option value="low">Low</option></select></label><label>Nominal slices<select id="count"><option>32</option><option selected>64</option><option>128</option></select></label></div><h3>Layer inputs — trial values</h3><p>γ และกำลังอ้างอิงตัวเลขหน้า 16 โดย dry/sat และฐาน effective/total เป็นการตีความทดลอง ระดับชั้นและ head สมมติ; c ของดินเหนียวใช้เป็น su ทดลอง ไม่ใช่ c′.</p><div class="scroll"><table><thead><tr><th>Layer</th><th>Bottom m</th><th>γunsat</th><th>γsat</th><th>c′ / su kPa</th><th>φ °</th><th>Strength basis</th></tr></thead><tbody id="layers"></tbody></table></div><div class="actions"><button id="run">ค้นหาแนวเลื่อนวิบัติ</button><button id="export" disabled>Export JSON</button></div><div class="result"><div>Minimum of valid tested circles<strong id="fs">—</strong></div><div id="summary" aria-live="polite"></div></div><svg id="plot" viewBox="0 0 860 360" role="img" aria-label="รูปตัดชั้นดินและแนวเลื่อนที่ค้นพบ"></svg><p>แดง: วงที่ให้ค่าต่ำสุดในชุดค้นหา · น้ำเงิน: ระดับน้ำภายนอก · เส้นประ: ระดับ head ภายในที่กำหนด · แนวตั้ง: slices (แสดงบางส่วน)</p><details><summary>เหตุผลที่วงทดลองถูกตัดออก</summary><pre id="rejects"></pre></details><details><summary>ผลราย slice (ต่อความกว้าง 1 m)</summary><div class="scroll"><table><thead><tr><th>#</th><th>x m</th><th>base m</th><th>α °</th><th>W kN/m</th><th>u kPa used</th><th>c kPa</th><th>φ °</th><th>basis</th></tr></thead><tbody id="slice-table"></tbody></table></div></details><p><b>Limitations:</b> finite circular search; horizontal strata; hydrostatic prescribed heads, no transient seepage, no tension-crack model, surcharge uniformly on crest, no riprap/filter/toe solid, mixed trial strength basis, no project acceptance threshold. ผลละเอียดคือการแบ่ง slice ซ้ำของวงเดียวกัน ไม่ใช่การรับรอง search convergence.</p></section><section id="material"><h2>02 · Mohr–Coulomb elastoplastic material-point lab</h2><p class="notice">คำนวณ return mapping จริงที่ material point ในแกน principal คงที่ (coaxial strain increments; compression-positive). ไม่ใช่ nonlinear global FEM / staged construction. ไม่มี plastic stiffness หรือ history เชื่อมกลับเข้า Tet10.</p><div class="grid"><label>E (kPa)<input type="number" id="mc-E" step="any" value="30000"></label><label>Poisson ν<input type="number" id="mc-nu" step="any" value="0.28"></label><label>c′ (kPa)<input type="number" id="mc-c" step="any" value="5"></label><label>φ′ (°)<input type="number" id="mc-phi" step="any" value="32"></label><label>ψ (°)<input type="number" id="mc-psi" step="any" value="0"></label><label>Tensile cutoff (kPa)<input type="number" id="mc-ft" step="any" value="0"></label><label>Initial confinement (kPa)<input type="number" id="mc-conf" step="any" value="100"></label><label>Axial compression strain increment<input type="number" id="mc-de" step="any" value="0.0005"></label><label>Number of steps<input type="number" id="mc-steps" step="any" value="80"></label></div><div class="actions"><button id="mc-run">Run material stress path</button></div><p id="mc-status" aria-live="polite"></p><svg viewBox="0 0 800 245" role="img" aria-label="กราฟ deviator stress เทียบ axial strain"><path d="M35 25 V220 H765" stroke="#53747d" fill="none"/><text x="40" y="17" font-size="12">σmax − σmin (kPa), auto scale</text><text x="560" y="238" font-size="12">|axial strain| (%), auto scale</text><polyline id="mc-curve" stroke="#087f83" stroke-width="3" fill="none"/></svg><div class="scroll"><table><thead><tr><th>Step</th><th>ε₁ %</th><th>σ₁ / σ₂ / σ₃ kPa</th><th>State</th><th>max yield residual kPa</th><th>plastic volumetric strain %</th></tr></thead><tbody id="mc-table"></tbody></table></div></section><section><h2>03 · References and engineering boundary</h2><p><a href="https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view">S6006 calculation PDF p.16</a> · <a href="https://drive.google.com/file/d/1_4xSWK7Z0dGNkIuleaWB-cOOiFb7Hngc/view">SD-02 drawing</a> · <a href="https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-2-1902.pdf">USACE EM 1110-2-1902, Appendix C/F (Bishop)</a> · <a href="https://doi.org/10.1155/2020/8823988">Principal-space return mapping reference</a></p><p>Reported Slope/W FS 3.378 / 2.588 / 2.164 are documentary only. This independent trial uses different inputs and is not a reproduction. Verify site section, pore pressure, soil drainage/strength, slip search and reference software before engineering decisions.</p></section></main><footer>GeoFlow · research and engineering review, not construction approval</footer><script>
+function mcStep(stress, increment, p) {
+  const {E,nu,c,phi,psi=phi,ft=0}=p;
+  if(!Array.isArray(stress)||stress.length!==3||!Array.isArray(increment)||increment.length!==3||![...stress,...increment,E,nu,c,phi,psi,ft].every(Number.isFinite)||E<=0||nu<=-1||nu>=0.499||c<0||phi<0||phi>=60||psi<0||psi>phi||ft<0) throw Error("Invalid material-point inputs");
+  const rad=Math.PI/180,s=Math.sin(phi*rad),d=Math.sin(psi*rad),k=2*c*Math.cos(phi*rad);
+  const mu=E/(2*(1+nu)),lam=E*nu/((1+nu)*(1-2*nu));
+  const D=v=>v.map(t=>2*mu*t+lam*v.reduce((a,b)=>a+b,0));
+  const dot=(a,b)=>a.reduce((v,t,i)=>v+t*b[i],0);
+  const trial=stress.map((v,i)=>v+D(increment)[i]);
+  const planes=[];
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){let a=[0,0,0],b=[0,0,0];a[i]=1-s;a[j]=-1-s;b[i]=1-d;b[j]=-1-d;planes.push({a,b,k,id:`MC${i+1}${j+1}`});}
+  for(let i=0;i<3;i++){let a=[0,0,0];a[i]=-1;planes.push({a,b:a,k:ft,id:`T${i+1}`});}
+  const tol=1e-8*Math.max(1,k,ft,...trial.map(Math.abs));
+  const f=(v,q)=>dot(q.a,v)-q.k;
+  const yieldMax=v=>Math.max(...planes.map(q=>f(v,q)));
+  if(yieldMax(stress)>tol)throw Error("Initial stress is outside the yield surface");
+  if(yieldMax(trial)<=tol)return {stress:trial,plastic:[0,0,0],trial,yield:yieldMax(trial),active:[],state:"elastic"};
+  function solve(A,b) {
+    A=A.map((r,i)=>[...r,b[i]]);
+    for(let j=0;j<b.length;j++){let m=j;for(let i=j+1;i<b.length;i++)if(Math.abs(A[i][j])>Math.abs(A[m][j]))m=i;
+      if(Math.abs(A[m][j])<E*1e-12)return null;[A[j],A[m]]=[A[m],A[j]];let div=A[j][j];A[j]=A[j].map(v=>v/div);
+      for(let i=0;i<b.length;i++)if(i!==j){let f=A[i][j];A[i]=A[i].map((v,k)=>v-f*A[j][k]);}}
+    return A.map(r=>r[b.length]);
+  }
+  const candidates=[];
+  function candidate(ids) {
+    const Q=ids.map(i=>planes[i]), DB=Q.map(q=>D(q.b));
+    const m=solve(Q.map(q=>DB.map(v=>dot(q.a,v))),Q.map(q=>f(trial,q)));
+    if(!m||m.some(v=>v< -tol/E))return;
+    const plastic=[0,1,2].map(i=>Q.reduce((sum,q,j)=>sum+Math.max(0,m[j])*q.b[i],0));
+    const updated=trial.map((v,i)=>v-D(plastic)[i]);
+    if(yieldMax(updated)>tol||Q.some(q=>Math.abs(f(updated,q))>tol*4))return;
+    if(!candidates.some(x=>Math.hypot(...x.stress.map((v,i)=>v-updated[i]))<=tol*8))candidates.push({stress:updated,plastic,trial,yield:yieldMax(updated),active:Q.map(q=>q.id),state:"plastic"});
+  }
+  for(let i=0;i<planes.length;i++){candidate([i]);for(let j=i+1;j<planes.length;j++){candidate([i,j]);for(let k=j+1;k<planes.length;k++)candidate([i,j,k]);}}
+  if(candidates.length!==1)throw Error(`Return mapping ${candidates.length===0?"has no admissible active set":"is ambiguous"}; reduce strain step or revise parameters`);
+  return candidates[0];
+}
+
+function bishop(slices) {
+  if(!Array.isArray(slices)||slices.length===0)throw Error("Missing slices");
+  for(const v of slices)if(![v.b,v.alpha,v.W,v.Pv,v.u,v.c,v.phi,v.drive].every(Number.isFinite)||v.b<=0||Math.abs(v.alpha)>=Math.PI/2||v.W<0||v.Pv<0||v.u<0||v.c<0||v.phi<0||v.phi>=60)throw Error("Invalid slice");
+  const drive=slices.reduce((t,v)=>t+v.drive,0);
+  if(drive<=1e-8)return {ok:false,reason:"nonpositive driving moment"};
+  function calc(F){let sum=0,minNormal=Infinity;
+    for(const v of slices){const co=Math.cos(v.alpha),si=Math.sin(v.alpha),ta=Math.tan(v.phi*Math.PI/180),m=co+si*ta/F;
+      if(m<=1e-6)return null;
+      const numerator=v.c*v.b+(v.W+v.Pv-v.u*v.b)*ta;
+      sum+=numerator/m;
+      minNormal=Math.min(minNormal,(v.W+v.Pv-v.u*v.b-v.c*v.b*si/(co*F))/m);
+    }
+    return {next:sum/drive,minNormal};}
+  let F=1.5;
+  for(let i=0;i<200;i++){
+    const a=calc(F);if(!a||!Number.isFinite(a.next)||a.next<=0)return {ok:false,reason:"invalid Bishop iteration"};
+    if(Math.abs(a.next-F)<=1e-8*Math.max(1,F)){
+      if(a.minNormal< -1e-6)return {ok:false,reason:"tensile base normal; no tension-crack model"};
+      return {ok:true,fs:a.next,iterations:i+1,minNormal:a.minNormal,residual:Math.abs(a.next-F),drive};
+    }
+    F=(F+a.next)/2;
+  }
+  return {ok:false,reason:"Bishop iteration did not converge"};
+}
+
+function makeSlices(p,x1,x2,sag,count=64) {
+  const {toe,crest,ratio,base,river,head,q,gw,layers}=p;
+  if(![toe,crest,ratio,base,river,head,q,gw,x1,x2,sag].every(Number.isFinite)||crest<=toe||base>=toe||ratio<=0||q<0||gw<=0||river>crest||sag<=0||x2<=x1||!Number.isInteger(count)||count<8||count>1024||!Array.isArray(layers)||!layers.length)throw Error("Invalid section/analysis inputs");
+  for(let i=0;i<layers.length;i++){let l=layers[i];if(![l.bottom,l.dry,l.sat,l.c,l.phi].every(Number.isFinite)||l.dry<=0||l.sat<l.dry||l.c<0||l.phi<0||l.phi>=60||!["effective","total"].includes(l.basis)||(l.basis==="total"&&l.phi!==0)||l.bottom>=(i?layers[i-1].bottom:crest))throw Error("Invalid layers");}
+  if(layers.at(-1).bottom>base+1e-9)throw Error("Layers do not cover model base");
+  const run=(crest-toe)*ratio, ground=x=>toe+Math.max(0,Math.min(crest-toe,x/ratio));
+  if(x1< -15||x2>run+25)return null;
+  const z1=ground(x1),z2=ground(x2),dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);
+  if(sag>=L/2)return null;
+  const t=L*L/(8*sag)-sag/2,R=L*L/(8*sag)+sag/2,cx=(x1+x2)/2-t*dz/L,cy=(z1+z2)/2+t*dx/L;
+  const bottom=x=>cy-Math.sqrt(Math.max(0,R*R-(x-cx)**2));
+  if(cy<Math.max(z1,z2)||Math.abs(bottom(x1)-z1)>1e-6||Math.abs(bottom(x2)-z2)>1e-6||bottom(Math.max(x1,Math.min(x2,cx)))<base)return null;
+  for(const x of [0,run])if(x>x1&&x<x2&&bottom(x)>ground(x)+1e-8)return null;
+  const breaks=[x1,x2, ...Array.from({length:count-1},(_,i)=>x1+(i+1)*(x2-x1)/count)];
+  for(const x of [0,run,(head-toe)*ratio,(river-toe)*ratio])if(x>x1&&x<x2)breaks.push(x);
+  for(const l of layers){let z=l.bottom;if(cy>=z&&R*R-(cy-z)**2>=0){let u=Math.sqrt(R*R-(cy-z)**2);for(const x of [cx-u,cx+u])if(x>x1&&x<x2)breaks.push(x);}}
+  breaks.sort((a,b)=>a-b);
+  const slices=[];
+  for(let i=1;i<breaks.length;i++){const a=breaks[i-1],b=breaks[i]-a;if(b<1e-8)continue;const x=a+b/2,z=ground(x),y=bottom(x),alpha=Math.asin((x-cx)/R);
+    if(z-y<=0)return null;
+    let W=0,top=crest,material=null;
+    for(const l of layers){const hi=Math.min(top,z),lo=Math.max(l.bottom,y);if(hi>lo){const wet=Math.max(0,Math.min(hi,head)-lo);W+=b*((hi-lo-wet)*l.dry+wet*l.sat);}
+      if(!material&&y>=l.bottom-1e-9)material=l;top=l.bottom;}
+    if(!material)return null;
+    W+=x>=run?q*b:0;
+    const slope=x>0&&x<run?1/ratio:0, Pv=x<run?gw*Math.max(river-z,0)*b:0,Ph=Pv*slope;
+    const drive=((x-cx)*(W+Pv)+(z-cy)*Ph)/R;
+    slices.push({b,x,z,y,alpha,W,Pv,Ph,u:material.basis==="effective"?gw*Math.max(head-y,0):0,c:material.c,phi:material.phi,drive,basis:material.basis});
+  }
+  return {x1,x2,sag,cx,cy,R,slices};
+}
+
+function searchSlope(p,count=64) {
+  const run=(p.crest-p.toe)*p.ratio;
+  let best=null,tested=0,valid=0,rejected={};
+  function assess(x1,x2,sag) {
+    tested++;
+    const circle=makeSlices(p,x1,x2,sag,count);
+    if(!circle){rejected.geometry=(rejected.geometry||0)+1;return;}
+    const r=bishop(circle.slices);
+    if(!r.ok){rejected[r.reason]=(rejected[r.reason]||0)+1;return;}
+    valid++;if(!best||r.fs<best.fs)best={...circle,...r};
+  }
+  for(let i=0;i<=12;i++)for(let j=0;j<=10;j++){
+    const x1=-8+(run*0.82+8)*i/12,x2=run-4+24*j/10;
+    if(x2-x1<5)continue;
+    const L=Math.hypot(x2-x1,Math.max(0,Math.min(p.crest-p.toe,x2/p.ratio))-Math.max(0,Math.min(p.crest-p.toe,x1/p.ratio)));
+    for(let k=1;k<=10;k++)assess(x1,x2,L*(0.035+0.022*k));
+  }
+  if(best)for(let pass=0;pass<2;pass++){const seed=best;const step=2/(2**pass);
+    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)assess(seed.x1+i*step,seed.x2+j*step,seed.sag+k*step/3);
+  }
+  let refined=null;if(best){const c=makeSlices(p,best.x1,best.x2,best.sag,Math.min(count*2,1024));if(c)refined=bishop(c.slices);}
+  return {best,tested,valid,rejected,refined};
+}
+
+function trialProject() {
+  return {toe:88,crest:101,ratio:2.5,base:78,river:87.4,head:99.1,q:9.80665,gw:9.81,layers:[
+    {name:"Sand fill",bottom:99,dry:18,sat:20,basis:"effective",c:0,phi:32},
+    {name:"CL medium",bottom:94,dry:18,sat:20,basis:"total",c:30,phi:0},
+    {name:"CL very stiff",bottom:86,dry:19,sat:21,basis:"total",c:90,phi:0},
+    {name:"CL hard",bottom:78,dry:20,sat:22,basis:"total",c:500,phi:0}
+  ]};
+}
+
+const $=id=>document.getElementById(id);
+const fmt=(x,n=4)=>Number.isFinite(x)?x.toFixed(n):'—';
+let latest=null,baseModel=trialProject();
+function htmlRows(){ $('layers').innerHTML=baseModel.layers.map((l,i)=>'<tr><th>'+l.name+'</th>'+['bottom','dry','sat','c','phi'].map(k=>'<td><input aria-label="'+l.name+' '+k+'" data-i="'+i+'" data-k="'+k+'" type="number" step="any" value="'+l[k]+'"></td>').join('')+'<td><select data-i="'+i+'" data-k="basis"><option value="effective" '+(l.basis==='effective'?'selected':'')+'>Effective</option><option value="total" '+(l.basis==='total'?'selected':'')+'>Total (φ=0)</option></select></td></tr>').join('');}
+function readProject(){let p=structuredClone(baseModel);for(const k of ['toe','crest','ratio','base','river','head','q','gw']){const e=$(k);if(e.value.trim()==='')throw Error('Missing '+k);p[k]=Number(e.value);}for(const el of document.querySelectorAll('[data-i]')){if(el.value.trim()==='')throw Error('Missing material field');p.layers[+el.dataset.i][el.dataset.k]=el.dataset.k==='basis'?el.value:Number(el.value);}return p;}
+function clearResult(){latest=null;$('fs').textContent='—';$('summary').textContent='ปรับข้อมูลแล้ว — คำนวณใหม่';$('export').disabled=true;$('plot').replaceChildren();$('slice-table').replaceChildren();}
+function draw(p,r){const NS='http://www.w3.org/2000/svg',svg=$('plot'),run=(p.crest-p.toe)*p.ratio,lo=-15,hi=run+25,zlo=Math.min(p.base,p.toe-1,p.river),zhi=p.crest+4;svg.replaceChildren();
+ const X=x=>48+(x-lo)/(hi-lo)*780,Y=z=>330-(z-zlo)/(zhi-zlo)*285;
+ const ground=x=>p.toe+Math.max(0,Math.min(p.crest-p.toe,x/p.ratio));
+ const add=(tag,attrs,text)=>{let e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;svg.appendChild(e);return e;};
+ const clip=add('clipPath',{id:'soilclip'});const poly=document.createElementNS(NS,'polygon');poly.setAttribute('points',[[lo,p.base],[lo,p.toe],[0,p.toe],[run,p.crest],[hi,p.crest],[hi,p.base]].map(([x,y])=>X(x)+','+Y(y)).join(' '));clip.append(poly);
+ let top=p.crest;const colors=['#ddbc78','#a88365','#9a786b','#6e7888'];p.layers.forEach((l,i)=>{add('rect',{x:X(lo),y:Y(top),width:X(hi)-X(lo),height:Y(l.bottom)-Y(top),fill:colors[i%4],'clip-path':'url(#soilclip)'});top=l.bottom;});
+ add('polyline',{points:[[lo,p.toe],[0,p.toe],[run,p.crest],[hi,p.crest]].map(([x,y])=>X(x)+','+Y(y)).join(' '),fill:'none',stroke:'#233c49','stroke-width':3});
+ if(p.river>=zlo&&p.river<=zhi)add('line',{x1:X(lo),x2:X(Math.max(0,Math.min(run,(p.river-p.toe)*p.ratio))),y1:Y(p.river),y2:Y(p.river),stroke:'#1683bd','stroke-width':3});
+ if(p.head>=zlo&&p.head<=zhi)add('line',{x1:X(lo),x2:X(hi),y1:Y(p.head),y2:Y(p.head),stroke:'#007f92','stroke-width':2,'stroke-dasharray':'7 5'});
+ if(r.best){const b=r.best,points=Array.from({length:101},(_,i)=>{let x=b.x1+(b.x2-b.x1)*i/100;return X(x)+','+Y(b.cy-Math.sqrt(Math.max(0,b.R*b.R-(x-b.cx)**2)));});add('polyline',{points:points.join(' '),fill:'none',stroke:'#d33b35','stroke-width':3});for(const s of b.slices.filter((_,i)=>i%3===0))add('line',{x1:X(s.x),x2:X(s.x),y1:Y(s.y),y2:Y(s.z),stroke:'#263f50','stroke-width':.7,opacity:.7});}
+ for(let i=0;i<=4;i++){let z=zlo+(zhi-zlo)*i/4;add('text',{x:5,y:Y(z)+4,fill:'#455966','font-size':11},fmt(z,1));}add('text',{x:X(0),y:350,fill:'#455966','font-size':11},'TOE');add('text',{x:X(run),y:350,fill:'#455966','font-size':11},'CREST');}
+$('run').onclick=()=>{clearResult();try{const p=readProject(),count=Number($('count').value),t=performance.now(),r=searchSlope(p,count);draw(p,r);
+ $('fs').textContent=r.best?fmt(r.best.fs):'ไม่มีวงที่ผ่าน';$('summary').textContent='ค้น '+r.tested+' วง · ใช้ได้ '+r.valid+' วง · '+fmt((performance.now()-t)/1000,2)+' s'+(r.refined?.ok?' · วงเดียวกัน '+(count*2)+' slices: '+fmt(r.refined.fs):' · ตรวจละเอียดไม่ผ่าน/ไม่มีผล');$('rejects').textContent=JSON.stringify(r.rejected,null,2);
+ if(r.best){$('slice-table').innerHTML=r.best.slices.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+fmt(s.x,2)+'</td><td>'+fmt(s.y,2)+'</td><td>'+fmt(s.alpha*180/Math.PI,2)+'</td><td>'+fmt(s.W,2)+'</td><td>'+fmt(s.u,2)+'</td><td>'+fmt(s.c,2)+'</td><td>'+fmt(s.phi,1)+'</td><td>'+s.basis+'</td></tr>').join('');latest={model:p,result:r,sliceCount:count,method:'Simplified Bishop circular search / 2D trial; not SSR or project verification'};$('export').disabled=false;}
+ }catch(e){$('summary').textContent=e.message;}};
+$('case').onchange=()=>{const v={high:[99.1,99.1],survey:[97.3,97.3],low:[87.4,87.4],drawdown:[87.4,99.1]}[$('case').value];$('river').value=v[0];$('head').value=v[1];clearResult();};
+$('slope').addEventListener('input',e=>{if(e.target.matches('input,select'))clearResult();});
+$('export').onclick=()=>{if(!latest)return;const u=URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='S6006-trial-bishop.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+$('mc-run').onclick=()=>{try{let p={};for(const k of ['E','nu','c','phi','psi','ft']){if($('mc-'+k).value==='')throw Error('Missing '+k);p[k]=Number($('mc-'+k).value);}const conf=Number($('mc-conf').value),de=Number($('mc-de').value),steps=Number($('mc-steps').value);
+ if(!Number.isFinite(conf)||conf<0||!Number.isFinite(de)||!Number.isInteger(steps)||steps<1||steps>300)throw Error('Invalid loading path');let stress=[conf,conf,conf],pe=[0,0,0],rows=[],series=[[0,0]];
+ for(let i=1;i<=steps;i++){let r=mcStep(stress,[de,-de/2,-de/2],p);stress=r.stress;pe=pe.map((v,k)=>v+r.plastic[k]);rows.push('<tr><td>'+i+'</td><td>'+fmt(i*de*100,3)+'</td><td>'+stress.map(v=>fmt(v,3)).join(' / ')+'</td><td>'+r.state+'</td><td>'+fmt(r.yield,8)+'</td><td>'+fmt(pe.reduce((a,b)=>a+b,0)*100,5)+'</td></tr>');series.push([i*de*100,Math.max(...stress)-Math.min(...stress)]);}
+ $('mc-table').innerHTML=rows.join('');$('mc-status').textContent='สำเร็จ '+steps+' increments · Δεvᵖ = '+fmt(pe.reduce((a,b)=>a+b,0)*100,5)+'%';const maxX=Math.max(1e-12,...series.map(v=>Math.abs(v[0]))),maxY=Math.max(1,...series.map(v=>v[1]));$('mc-curve').setAttribute('points',series.map(v=>(35+Math.abs(v[0])/maxX*730)+','+(220-v[1]/maxY*185)).join(' '));
+ }catch(e){$('mc-status').textContent='หยุด: '+e.message;$('mc-table').replaceChildren();$('mc-curve').setAttribute('points','');}};
+$('material').addEventListener('input',()=>{$('mc-status').textContent='ปรับข้อมูลแล้ว — คำนวณใหม่';$('mc-table').replaceChildren();$('mc-curve').setAttribute('points','');});
+for(const k of ['toe','crest','ratio','base','river','head','q','gw'])$(k).value=baseModel[k];htmlRows();$('run').click();$('mc-run').click();
+
+</script></html>
