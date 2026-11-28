@@ -56,3 +56,11 @@ jobs:
           path: dist/S6006-Nonlinear-Tet10.html
           if-no-files-found: error
           retention-days: 90
+
+      - name: Package transient seepage and rapid drawdown
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Rapid-Drawdown
+          path: dist/S6006-Rapid-Drawdown.html
+          if-no-files-found: error
+          retention-days: 90
