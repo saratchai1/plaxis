@@ -1,4 +1,6 @@
 /** Experimental global plastic Tet10. No certified SSR/failure criterion. */
+import { mcAlgorithmicTangent } from './plastic-tangent.mjs';
+import { solveTangentKrylov } from './tangent-krylov.mjs';
 import { solveSparseSystem } from './fem.mjs';
 import { createTet10System } from './tet10.mjs';
 import { buildAdvancedMesh } from './advanced-fem.mjs';
@@ -39,6 +41,40 @@ export function evaluatePlastic(system,previous,u,laws){
   if(!internal.every(Number.isFinite)||!stress.every(Number.isFinite)||!history.every(Number.isFinite))throw Error('Nonfinite internal forces or plastic state');
   return {u,stress,history,shearHistory,plastic,stepPlastic,active,tension,internal,maxYield};
 }
+function prepareTangentAction(system,previous,u,laws,active){
+  const du=Float64Array.from(u,(v,i)=>v-previous.u[i]),updates=[];
+  let guarded=0,k=0;
+  for(let e=0;e<system.tetrahedra.length;e++){
+    const tet=system.tetrahedra[e],law=laws[e];
+    for(const q of tet.quadrature){
+      if(active[k]){
+        const de=strainAt(tet,q.gradients,du),trial=elasticIncrement(de,law.E,law.nu).map((v,i)=>v+previous.stress[6*k+i]);
+        const r=mcAlgorithmicTangent(trial,law);
+        if(!r.available)guarded++;
+        else {
+          const elastic=Array.from({length:6},(_,i)=>elasticIncrement(Array.from({length:6},(_,j)=>Number(j===i)),law.E,law.nu));
+          const delta=r.matrix.map((row,i)=>row.map((value,j)=>value-elastic[j][i]));
+          updates.push({tet,q,delta});
+        }
+      }
+      k++;
+    }
+  }
+  return {smooth:updates.length,guarded,apply(reduced){
+    const direction=new Float64Array(u.length),out=new Float64Array(u.length);
+    system.freeDofs.forEach((dof,i)=>direction[dof]=reduced[i]);
+    for(const {tet,q,delta} of updates){
+      const de=strainAt(tet,q.gradients,direction),s=delta.map(row=>row.reduce((v,w,j)=>v+w*de[j],0)),w=tet.volume*q.weight;
+      for(let i=0;i<tet.ids.length;i++){
+        const g=q.gradients[i],o=3*tet.ids[i];
+        out[o]+=w*(g[0]*s[0]+g[1]*s[3]+g[2]*s[5]);
+        out[o+1]+=w*(g[0]*s[3]+g[1]*s[1]+g[2]*s[4]);
+        out[o+2]+=w*(g[0]*s[5]+g[1]*s[4]+g[2]*s[2]);
+      }
+    }
+    return Float64Array.from(system.freeDofs,i=>out[i]);
+  }};
+}
 function diagnostics(system,ev,forces){
   const ext=[0,0,0],reaction=[0,0,0];for(let i=0;i<forces.length;i++){ext[i%3]+=forces[i];if(system.fixed[i])reaction[i%3]+=ev.internal[i]-forces[i];}
   const imbalance=ext.map((v,i)=>v+reaction[i]);
@@ -49,9 +85,13 @@ function diagnostics(system,ev,forces){
 /** Elastic-tangent modified Newton. All local iterations are based on the
  * immutable last converged state, not plastic history from rejected iterates.
  * A nonzero prescribed vector is supported for zero-force displacement tests. */
-export function equilibratePlastic(system,previous,forces,laws,{maxIter=70,tol=1e-5,prescribed=null,onProgress=()=>{}}={}){
+export function equilibratePlastic(system,previous,forces,laws,{maxIter=70,tol=1e-5,prescribed=null,useTangent=false,onProgress=()=>{}}={}){
   if(!Number.isInteger(maxIter)||maxIter<1||maxIter>400||!Number.isFinite(tol)||tol<1e-8||tol>.01||forces.length!==previous.u.length||!Array.from(forces).every(Number.isFinite)||laws.length!==system.tetrahedra.length)throw Error('Invalid nonlinear settings/force vector');
   if(prescribed&& (prescribed.length!==forces.length||!Array.from(prescribed).every(Number.isFinite)))throw Error('Invalid prescribed displacement');
+  if(typeof useTangent!=='boolean')throw Error('Tangent option must be boolean');
+  if(useTangent&&laws.some((law,e)=>law.E!==system.tetrahedra[e].material.E||law.nu!==system.tetrahedra[e].material.nu))
+    throw Error('Tangent option requires the constitutive and elastic-preconditioner moduli to match');
+  let tangentSteps=0,guardedPoints=0;
   let u=new Float64Array(previous.u);if(prescribed)for(let i=0;i<u.length;i++)if(system.fixed[i])u[i]=prescribed[i];
   const evalAt=v=>{const ev=evaluatePlastic(system,previous,v,laws);return {ev,d:diagnostics(system,ev,forces)};};
   let cur;try{cur=evalAt(u);}catch(e){return {ok:false,reason:'constitutive: '+e.message,iterations:0,residual:null};}
@@ -59,18 +99,32 @@ export function equilibratePlastic(system,previous,forces,laws,{maxIter=70,tol=1
     const {ev,d}=cur;
     onProgress({iteration:it,residual:d.relativeResidual});
     if(d.relativeResidual<=tol&&d.reactionBalance<=Math.max(5e-5,10*tol)){
-      return {ok:true,iterations:it,residual:d.relativeResidual,reactionBalance:d.reactionBalance,
+      return {ok:true,iterations:it,tangentSteps,guardedPoints,residual:d.relativeResidual,reactionBalance:d.reactionBalance,
         externalForce:d.externalForce,supportReaction:d.supportReaction,activePoints:ev.active.reduce((a,b)=>a+b,0),tensionPoints:ev.tension.reduce((a,b)=>a+b,0),
         maxYield:ev.maxYield,maxDisplacement:maxU(u),state:{...ev,forces:new Float64Array(forces)}};
     }
-    if(it===maxIter)return {ok:false,reason:'iteration limit',iterations:it,residual:d.relativeResidual};
-    let step;try{step=solveSparseSystem(system,d.residual,{tolerance:Math.max(1e-8,tol*.05),maxIterations:6000}).x;}catch(e){return {ok:false,reason:'linear correction: '+e.message,iterations:it,residual:d.relativeResidual};}
+    if(it===maxIter)return {ok:false,reason:'iteration limit',iterations:it,tangentSteps,guardedPoints,residual:d.relativeResidual};
+    let step;try{step=solveSparseSystem(system,d.residual,{tolerance:Math.max(1e-8,tol*.05),maxIterations:6000}).x;}catch(e){return {ok:false,reason:'linear correction: '+e.message,iterations:it,tangentSteps,guardedPoints,residual:d.relativeResidual};}
     let next=null,nextU=null,lastReason='';
-    for(let ls=0;ls<8;ls++){
+    if(useTangent&&it>=3&&(it-3)%3===0&&ev.active.some(Boolean)){
+      try{
+        const action=prepareTangentAction(system,previous,u,laws,ev.active);guardedPoints=Math.max(guardedPoints,action.guarded);
+        const preconditioned=v=>{
+          const d=solveSparseSystem(system,action.apply(v),{tolerance:3e-4,maxIterations:3000}).x;
+          return Float64Array.from(v,(x,i)=>x+d[i]);
+        };
+        const proposal=action.smooth?solveTangentKrylov(preconditioned,step):null;
+        if(proposal&&norm(proposal)<=30*norm(step))for(let ls=0;ls<6;ls++){
+          const alpha=2**(-ls),v=new Float64Array(u);system.freeDofs.forEach((dof,i)=>v[dof]+=alpha*proposal[i]);
+          try{const candidate=evalAt(v);if(candidate.d.relativeResidual<d.relativeResidual*.9||candidate.d.relativeResidual<=tol){next=candidate;nextU=v;tangentSteps++;break;}}catch{}
+        }
+      }catch{} // The existing elastic direction remains available for rejected proposals.
+    }
+    for(let ls=0;!next&&ls<8;ls++){
       const alpha=2**(-ls),v=new Float64Array(u);system.freeDofs.forEach((dof,i)=>v[dof]+=alpha*step[i]);
       try{const c=evalAt(v);if(c.d.relativeResidual<d.relativeResidual*(1-1e-5*alpha)||c.d.relativeResidual<=tol){next=c;nextU=v;break;}}catch(e){lastReason=e.message;}
     }
-    if(!next)return {ok:false,reason:'line search stalled'+(lastReason?': '+lastReason:''),iterations:it,residual:d.relativeResidual};
+    if(!next)return {ok:false,reason:'line search stalled'+(lastReason?': '+lastReason:''),iterations:it,tangentSteps,guardedPoints,residual:d.relativeResidual};
     cur=next;u=nextU;
   }
   throw Error('Unexpected solver exit');
@@ -81,7 +135,7 @@ export function advanceLoad(system,state,target,laws,options={}){
   while(fraction<1-1e-10){
     const next=Math.min(1,fraction+step),F=Float64Array.from(target,(v,i)=>origin[i]+next*(v-origin[i]));
     const r=equilibratePlastic(system,current,F,laws,options);
-    log.push({fraction:next,accepted:r.ok,iterations:r.iterations,residual:r.residual,reason:r.reason??null,activePoints:r.activePoints??null});
+    log.push({fraction:next,accepted:r.ok,iterations:r.iterations,tangentSteps:r.tangentSteps??0,guardedPoints:r.guardedPoints??0,residual:r.residual,reason:r.reason??null,activePoints:r.activePoints??null});
     options.onStep?.({type:'load',...log.at(-1)});
     if(r.ok){current={...r.state,multiplier:1};fraction=next;step=Math.min(1-fraction,step*1.5);}
     else{step/=2;if(step<1/128||log.length>=64)return {ok:false,state:current,fraction,log,reason:r.reason};}
