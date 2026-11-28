@@ -76,10 +76,12 @@ export function biotEquilibrium(model,f,p){
  * Used for initial state, not an unsaturated or seepage-face solution. */
 export function steadyBiotPressure(model,bc,{tolerance=1e-10}={}){
   const free=pressureMask(bc,model.n);if(free.length===model.n)throw Error('Steady Darcy requires a prescribed pressure');
-  const h=Float64Array.from(bc,(v,i)=>Number.isFinite(v)?v+model.gravity[i]:0);
+  const anchor=Array.from(bc).findIndex(Number.isFinite),datum=bc[anchor]+model.gravity[anchor];
+  // Work with head differences, removing the large arbitrary elevation datum.
+  const h=Float64Array.from(bc,(v,i)=>Number.isFinite(v)?v+model.gravity[i]-datum:0);
   if(free.length){const rhs=model.diffusion(h),A=restrictMatrix(model.H,free,model.n),b=Float64Array.from(free,i=>-rhs[i]);
     const r=solveSparseSystem(A,b,{tolerance,maxIterations:6000});free.forEach((i,k)=>h[i]=r.x[k]);}
-  const p=Float64Array.from(h,(v,i)=>v-model.gravity[i]),flow=model.diffusion(h);
+  const p=Float64Array.from(h,(v,i)=>v+datum-model.gravity[i]),flow=model.diffusion(h);
   const residual=norm(Float64Array.from(free,i=>flow[i]))/Math.max(1e-14,norm(flow));
   if(residual>1e-6)throw Error('Steady Darcy residual failed: '+residual);
   return {pressure:p,freeResidual:residual,netBoundaryInflow:sum(Array.from({length:model.n},(_,i)=>Number.isFinite(bc[i])?flow[i]:0))};
@@ -108,7 +110,9 @@ export function stepSparseBiot(model,previous,f,bc,{dt,fluidInput=null,gravity=t
   const source=fluidInput===null?new Float64Array(n):Float64Array.from(fluidInput);if(!finiteVector(source,n))throw Error('Invalid nodal fluid volume');
   const free=pressureMask(bc,n),before={...model.stats},deltaF=Float64Array.from(f,(v,i)=>v-previous.f[i]),duLoad=model.solveK(deltaF);
   const apply=v=>{const a=model.mass(v),b=model.diffusion(v),q=model.q(model.solveK(model.qt(v)));return Float64Array.from(a,(x,i)=>x+dt*b[i]+q[i]);};
-  const headOld=Float64Array.from(previous.p,(v,i)=>v+(gravity?model.gravity[i]:0)),oldDiff=model.diffusion(headOld),loadContent=model.q(duLoad);
+  const headOld=Float64Array.from(previous.p,(v,i)=>v+(gravity?model.gravity[i]:0)),datum=headOld[0];
+  for(let i=0;i<n;i++)headOld[i]-=datum;
+  const oldDiff=model.diffusion(headOld),loadContent=model.q(duLoad);
   const prescribed=Float64Array.from(bc,(v,i)=>Number.isFinite(v)?v-previous.p[i]:0);
   const c=apply(prescribed),b=Float64Array.from(free,i=>source[i]-loadContent[i]-dt*oldDiff[i]-c[i]);
   let dp=prescribed.slice(),iterations=0,relativeResidual=0;
@@ -128,7 +132,9 @@ export function stepSparseBiot(model,previous,f,bc,{dt,fluidInput=null,gravity=t
   const coupled=model.qt(pressure);for(let i=0;i<d;i++)coupled[i]+=f[i];
   const mech=solveTet10System(model.system,coupled,{tolerance:1e-9,maxIterations:6000});
   const u=mech.displacements,content=model.zeta(u,pressure),old=model.zeta(previous.u,previous.p);
-  const h=Float64Array.from(pressure,(v,i)=>v+(gravity?model.gravity[i]:0)),flux=model.diffusion(h);
+  const h=Float64Array.from(pressure,(v,i)=>v+(gravity?model.gravity[i]:0));
+  const h0=h[0];for(let i=0;i<n;i++)h[i]-=h0;
+  const flux=model.diffusion(h);
   const fluid=Float64Array.from(content,(v,i)=>v-old[i]+dt*flux[i]-source[i]);
   let boundaryInflow=0,freeAbs=0,maxFree=0;
   for(let i=0;i<n;i++)if(Number.isFinite(bc[i]))boundaryInflow+=fluid[i];else{freeAbs+=Math.abs(fluid[i]);maxFree=Math.max(maxFree,Math.abs(fluid[i]));}
