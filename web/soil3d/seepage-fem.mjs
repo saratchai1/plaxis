@@ -16,7 +16,7 @@ const finite=(v,name)=>{if(typeof v!=='number'||!Number.isFinite(v))throw Error(
 export function hydraulicLaw(psi,m){
   const {thetaR,thetaS,alpha,n,Ss,krFloor}=m;
   if(psi>=0)return {theta:thetaS,storage:thetaS+Ss*psi,capacity:Ss,Se:1,kr:1};
-  const h=-psi,b=n===undefined?0:1-1/n,x=(alpha*h)**n,Se=(1+x)**(-b);
+  const h=-psi,b=1-1/n,x=(alpha*h)**n,Se=(1+x)**(-b);
   const theta=thetaR+(thetaS-thetaR)*Se;
   const capacity=(thetaS-thetaR)*b*n*alpha*(alpha*h)**(n-1)*(1+x)**(-b-1);
   // Numerically stable Mualem expression; the floor is explicit regularization.
@@ -124,7 +124,7 @@ export function trialFlowConfig(){
   const mechanical=trialNonlinearProject(),p=mechanical.project;
   const params={'sand-fill':[.055,.36,3.0,2.1,1e-4],'cl-medium':[.08,.44,.7,1.35,3e-4],'cl-very-stiff':[.07,.42,.5,1.3,1e-4],'cl-hard':[.06,.38,.35,1.25,5e-5],'riprap':[.01,.30,6,2.5,1e-5],'clay-effective-trial':[.08,.44,.7,1.35,3e-4]};
   const conductivity={'sand-fill':[1e-4,5e-5,1e-4],'cl-medium':[2e-9,1e-9,2e-9],'cl-very-stiff':[6e-10,3e-10,6e-10],'cl-hard':[2e-10,1e-10,2e-10],'riprap':[1e-2,1e-2,1e-2],'clay-effective-trial':[2e-9,1e-9,2e-9]};
-  return {mechanical,hydraulics:p.materials.map(m=>{const [thetaR,thetaS,alpha,n,Ss]=params[m.id];const [kx,ky,kz]=conductivity[m.id];return {id:m.id,kx,ky,kz,thetaR,thetaS,alpha,n,Ss,krFloor:1e-7,source:'Illustrative hydraulic trial, not measured'};}),initialRiver:99.1,finalRiver:87.4,inlandHead:99.1,drawdownDays:1,durationDays:30,initialDt:.125,maxDt:2,headTol:2e-5,massTol:2e-6,maxIter:150,mechanics:false,mechanicalSnapshots:3};
+  return {mechanical,hydraulics:p.materials.map(m=>{const [thetaR,thetaS,alpha,n,Ss]=params[m.id];const [kx,ky,kz]=conductivity[m.id];return {id:m.id,kx,ky,kz,thetaR,thetaS,alpha,n,Ss,krFloor:1e-7,source:'Illustrative hydraulic trial, not measured'};}),initialRiver:99.1,finalRiver:87.4,inlandHead:99.1,drawdownDays:1,durationDays:30,initialDt:.125,maxDt:2,headTol:2e-5,massTol:2e-6,maxIter:150,mechanicsMode:'elastic',mechanicalSnapshots:4};
 }
 export function flowMesh(cfg){
   const p=normalizeAdvancedProject(cfg.mechanical.project),resolution=cfg.mechanical.resolution;
