@@ -19,3 +19,5 @@ Seven tests: material derivative, hydrostatic equilibrium, analytic Darcy slab, 
 References: Celia et al. (1990) https://doi.org/10.1029/WR026i007p01483; van Genuchten (1980) https://doi.org/10.2136/sssaj1980.03615995004400050002x; Bentley rapid drawdown example https://bentleysystems.service-now.com/community?id=kb_article_view&sysparm_article=KB0047049. Full published unsaturated benchmark and native PLAXIS comparison still required. 
 
 ก่อนส่งผลไหลซึมเข้า Tet10 ระบบตรวจตัวตนของชุดคำนวณและข้อมูลที่ส่งต่อ ดู [การตรวจการส่งผลน้ำและผลทดสอบ](drawdown-handoff.md)
+
+ตัวเลือกทดลองตัวแก้สมการพลาสติกและผลเปรียบเทียบ: [Algorithmic tangent](plastic-tangent.md)

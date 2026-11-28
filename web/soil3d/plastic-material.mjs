@@ -81,11 +81,11 @@ export function returnMC(trial,law){
     // A valid associated solution is the unique convex projection. Nonassociated
     // edge/apex ambiguity is rejected rather than selecting an arbitrary root.
     if(chosen&&Math.hypot(...u.map((x,i)=>x-chosen.u[i]))>tol*12)throw Error('Ambiguous nonassociated return at edge/apex');
-    if(!chosen)chosen={u,pp,res,tension:set.P.some((q,i)=>q.type==='tension'&&m[i]>tol/law.E)};
+    if(!chosen)chosen={u,pp,res,ids:set.ids,multipliers:m,yieldValues:fy,tension:set.P.some((q,i)=>q.type==='tension'&&m[i]>tol/law.E)};
     if(law.associated)break;
   }
   if(!chosen)throw Error('No admissible principal-stress return; try smaller increments or associated trial flow');
   const plastic=spectralTensor(chosen.pp.map(v=>-v),eig.vectors),stress=spectralTensor(chosen.u.map(v=>-v),eig.vectors);
   const mean=(plastic[0]+plastic[1]+plastic[2])/3,dev=plastic.map((v,i)=>i<3?v-mean:v);
-  return {stress,plastic,norm:norm6(plastic),shearNorm:Math.sqrt(2/3)*norm6(dev),yieldResidual:chosen.res,active:true,tension:chosen.tension};
+  return {stress,plastic,norm:norm6(plastic),shearNorm:Math.sqrt(2/3)*norm6(dev),yieldResidual:chosen.res,active:true,tension:chosen.tension,activeSet:{ids:[...chosen.ids],multipliers:chosen.multipliers,yieldValues:chosen.yieldValues,principalStress:chosen.u}};
 }

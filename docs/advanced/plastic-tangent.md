@@ -1,0 +1,16 @@
+# S6006 · Algorithmic tangent for the Mohr–Coulomb drawdown solver
+
+## What this adds
+
+Optional **Experimental tangent correction** in the rapid drawdown workbench, used only in nonlinear (plastic) mode. Default remains off. The elastic baseline and material model are unchanged. The option differentiates the existing spectral return at a Gauss point where the active planes, positive plastic multipliers and distinct trial principal directions define a smooth map. For a fixed active set, the principal derivative is I − DB(ADB)⁻¹A. Rotation of principal directions is also differentiated via the spectral divided differences, and the six strain columns use engineering shear. This is an analytic derivative of the discrete material update, not a secant fit. Local states near a yield switch, near repeated trial principal values or at a degenerate active set do not claim a unique tangent.
+
+The assembled global action starts from the elastic matrix and adds the analytical correction only at smooth active points. Guarded points keep the elastic correction for the global proposal; whole-model use is therefore a hybrid, **not** a globally consistent tangent at nonsmooth points. Left elastic-preconditioned GMRES handles nonsymmetric correction, and a line search accepts a proposal only if the actual nonlinear force residual improves sufficiently or meets the unchanged tolerance. Local material updates use the last accepted state; a rejected proposal does not commit plastic history. If the proposed direction fails, the original correction is tried. JSON records the solver mode, accepted tangent steps, guarded point count where used, and the hydraulic handoff fingerprint.
+
+## Reproduced evidence
+
+- Unit tests compare rotated nonassociated derivatives in all six independent directions, a Tresca shear plateau, a smooth tension cutoff and an elastic closed form; switches and repeated principal values are explicitly refused. A nonsymmetric GMRES system is checked against a known solution.
+- In the trial preview mesh (354 Tet10), lower water **99.1 → 96.9 m in 1 day**, run to day 30, numerical tolerance **2e−5**, same hydraulic input and substep settings in both runs. Both complete; all accepted steps meet the same tolerance. Total reported nonlinear iterations **130 → 87** (33% reduction in this trial, not a general speed claim). Day-1 peak nodal incremental displacement **6.336654 → 6.336618 mm**; difference about 0.000036 mm. This is a numerical cross-check, not field calibration.
+- Main trial **99.1 → 87.4 m** still stops on the first target (day 0.25) at the same accepted load fraction **0.76708984375** with the experimental option. The solver does not publish a field at that target or provide any certified FS. More iterations, a different tangent or a failed solve alone cannot establish a failure mechanism.
+- To reproduce the completed comparison in the UI, choose Nonlinear Tet10, preview mesh, set the final river to 96.9 m, set mechanical residual tolerance to 0.00002, keep trial dates and materials, and run twice with the checkbox off/on. Compare both reports with identical geometry, water and material settings. The inlined offline worker is exercised in `npm run verify:portable`.
+
+No Hardening Soil law, strain-to-flow feedback/consolidation, mesh-independence, PLAXIS result parity or engineering sign-off is implied.
