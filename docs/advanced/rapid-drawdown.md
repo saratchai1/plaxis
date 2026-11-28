@@ -17,3 +17,5 @@ Elastic Tet10 snapshot max nodal incremental displacement versus day 0: 0, 7.352
 Seven tests: material derivative, hydrostatic equilibrium, analytic Darcy slab, transient saturated Fourier series, trial 30-day mass balance, exact saturated Tet10 load equivalence, short coupled elastic snapshots. All passed in V8. Additional browser/CI evidence in PR.
 
 References: Celia et al. (1990) https://doi.org/10.1029/WR026i007p01483; van Genuchten (1980) https://doi.org/10.2136/sssaj1980.03615995004400050002x; Bentley rapid drawdown example https://bentleysystems.service-now.com/community?id=kb_article_view&sysparm_article=KB0047049. Full published unsaturated benchmark and native PLAXIS comparison still required. 
+
+ก่อนส่งผลไหลซึมเข้า Tet10 ระบบตรวจตัวตนของชุดคำนวณและข้อมูลที่ส่งต่อ ดู [การตรวจการส่งผลน้ำและผลทดสอบ](drawdown-handoff.md)
