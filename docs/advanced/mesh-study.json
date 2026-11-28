@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": "riverbank-mesh-study/1",
+  "createdAt": "2026-11-28T14:36:04.665Z",
+  "engineVersion": "0.4.0",
+  "elementType": "tet10",
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "project": {
+    "schemaVersion": "riverbank-geotechnical/1",
+    "name": "S6006 · บ้านแดนเมือง · Layered study",
+    "geometry": {
+      "toeElevation": 88,
+      "crestElevation": 101,
+      "slopeHV": 2.5,
+      "riverBench": 12,
+      "crestWidth": 14,
+      "foundationDepth": 10,
+      "segmentLength": 20,
+      "rockThickness": 0.5,
+      "sandThickness": 1,
+      "toeEmbedment": 2
+    },
+    "loads": {
+      "surcharge": 9.80665,
+      "surchargeWidth": 6,
+      "surchargeOffset": 2,
+      "surchargeLength": 8,
+      "rockUnitWeight": 22
+    },
+    "water": {
+      "gammaW": 9.81,
+      "referenceRiver": 97.3,
+      "referenceGround": 97.3
+    },
+    "initial": {
+      "rockFactor": 0,
+      "surchargeFactor": 0
+    },
+    "materials": [
+      {
+        "id": "cl-medium",
+        "name": "CL · Medium",
+        "color": "#c7a56a",
+        "constitutiveModel": "linear-elastic",
+        "E": 12000,
+        "nu": 0.33,
+        "gammaDry": 18,
+        "gammaSat": 20,
+        "c": 0,
+        "phi": 0,
+        "strengthBasis": "undrained",
+        "su": 30,
+        "kx": 2e-9,
+        "ky": 1e-9,
+        "kz": 2e-9,
+        "K0": 0.65,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 20,
+          "c": 30,
+          "phi": null,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=12000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.33 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=18 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=20 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 20
+          },
+          "c": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ช่อง c′ ไม่ใช้งานในชุด strengthBasis=undrained; ค่า 0 เป็น placeholder ภายในโปรแกรม ไม่ใช่ผลทดสอบหรือการแปลง c ต้นฉบับเป็น c′"
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ช่อง φ′ ไม่ใช้งานในชุด strengthBasis=undrained; placeholder 0 ไม่ได้เปลี่ยนขีดในต้นฉบับเป็นผลทดสอบ φ=0",
+            "sourceValue": null
+          },
+          "su": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองจับคู่ c=30 kPa ของหน้า 16 ไว้ในช่อง su เพื่อคัดกรอง τmax/su หลังวิเคราะห์ elastic; ไม่ใช่หลักฐานว่าตารางเดิมระบุ su และไม่ได้ใช้สร้าง undrained constitutive response",
+            "sourceValue": 30
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "K₀ ทดลอง ไม่ได้อนุมานจาก c หรือ OCR; เก็บไว้ในทะเบียน ยังไม่ใช้สร้าง initial stress"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "จัดเก็บเป็นกลุ่มกำลังแบบ undrained เพื่อหลีกเลี่ยงการตีความ c เป็น c′; ยังต้องให้ผู้ออกแบบยืนยัน และตัวคำนวณยังเป็น effective elastic พร้อม prescribed pore pressure",
+            "sourceValue": 30
+          }
+        }
+      },
+      {
+        "id": "cl-very-stiff",
+        "name": "CL · Very stiff",
+        "color": "#af8055",
+        "constitutiveModel": "linear-elastic",
+        "E": 40000,
+        "nu": 0.3,
+        "gammaDry": 19,
+        "gammaSat": 21,
+        "c": 0,
+        "phi": 0,
+        "strengthBasis": "undrained",
+        "su": 90,
+        "kx": 6e-10,
+        "ky": 3e-10,
+        "kz": 6e-10,
+        "K0": 0.7,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 21,
+          "c": 90,
+          "phi": null,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=40000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.3 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=19 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=21 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 21
+          },
+          "c": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ช่อง c′ ไม่ใช้งานในชุด strengthBasis=undrained; ค่า 0 เป็น placeholder ภายในโปรแกรม ไม่ใช่ผลทดสอบหรือการแปลง c ต้นฉบับเป็น c′"
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ช่อง φ′ ไม่ใช้งานในชุด strengthBasis=undrained; placeholder 0 ไม่ได้เปลี่ยนขีดในต้นฉบับเป็นผลทดสอบ φ=0",
+            "sourceValue": null
+          },
+          "su": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองจับคู่ c=90 kPa ของหน้า 16 ไว้ในช่อง su เพื่อคัดกรอง τmax/su หลังวิเคราะห์ elastic; ไม่ใช่หลักฐานว่าตารางเดิมระบุ su และไม่ได้ใช้สร้าง undrained constitutive response",
+            "sourceValue": 90
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "K₀ ทดลอง ไม่ได้อนุมานจาก c หรือ OCR; เก็บไว้ในทะเบียน ยังไม่ใช้สร้าง initial stress"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "จัดเก็บเป็นกลุ่มกำลังแบบ undrained เพื่อหลีกเลี่ยงการตีความ c เป็น c′; ยังต้องให้ผู้ออกแบบยืนยัน และตัวคำนวณยังเป็น effective elastic พร้อม prescribed pore pressure",
+            "sourceValue": 90
+          }
+        }
+      },
+      {
+        "id": "cl-hard",
+        "name": "CL · Hard",
+        "color": "#765848",
+        "constitutiveModel": "linear-elastic",
+        "E": 150000,
+        "nu": 0.28,
+        "gammaDry": 20,
+        "gammaSat": 22,
+        "c": 0,
+        "phi": 0,
+        "strengthBasis": "undrained",
+        "su": 500,
+        "kx": 2e-10,
+        "ky": 1e-10,
+        "kz": 2e-10,
+        "K0": 0.8,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 22,
+          "c": 500,
+          "phi": null,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=150000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.28 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=20 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=22 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 22
+          },
+          "c": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ช่อง c′ ไม่ใช้งานในชุด strengthBasis=undrained; ค่า 0 เป็น placeholder ภายในโปรแกรม ไม่ใช่ผลทดสอบหรือการแปลง c ต้นฉบับเป็น c′"
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ช่อง φ′ ไม่ใช้งานในชุด strengthBasis=undrained; placeholder 0 ไม่ได้เปลี่ยนขีดในต้นฉบับเป็นผลทดสอบ φ=0",
+            "sourceValue": null
+          },
+          "su": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองจับคู่ c=500 kPa ของหน้า 16 ไว้ในช่อง su เพื่อคัดกรอง τmax/su หลังวิเคราะห์ elastic; ไม่ใช่หลักฐานว่าตารางเดิมระบุ su และไม่ได้ใช้สร้าง undrained constitutive response",
+            "sourceValue": 500
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "K₀ ทดลอง ไม่ได้อนุมานจาก c หรือ OCR; เก็บไว้ในทะเบียน ยังไม่ใช้สร้าง initial stress"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "จัดเก็บเป็นกลุ่มกำลังแบบ undrained เพื่อหลีกเลี่ยงการตีความ c เป็น c′; ยังต้องให้ผู้ออกแบบยืนยัน และตัวคำนวณยังเป็น effective elastic พร้อม prescribed pore pressure",
+            "sourceValue": 500
+          }
+        }
+      },
+      {
+        "id": "sand-fill",
+        "name": "Sand · Filled",
+        "color": "#decf97",
+        "constitutiveModel": "linear-elastic",
+        "E": 30000,
+        "nu": 0.28,
+        "gammaDry": 18,
+        "gammaSat": 20,
+        "c": 0,
+        "phi": 32,
+        "strengthBasis": "effective",
+        "su": 0,
+        "kx": 0.0001,
+        "ky": 0.00005,
+        "kz": 0.0001,
+        "K0": 0.4700807357667951,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 20,
+          "c": null,
+          "phi": 32,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=30000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.28 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=18 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=20 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 20
+          },
+          "c": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "สมมติ c′=0 สำหรับทดลองวัสดุเม็ด; ขีดในตารางต้นฉบับยังคงเป็น null ไม่ได้ตีความว่าต้นฉบับระบุศูนย์",
+            "sourceValue": null
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ตัวเลข φ=32° จากหน้า 16; การใช้เป็น effective φ′ เป็นสมมติฐานจนกว่าจะยืนยันฐานการวิเคราะห์",
+            "sourceValue": 32
+          },
+          "su": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "su ไม่ใช้งานในชุด effective; ค่า 0 เป็น placeholder สำหรับทะเบียน ไม่ใช่ผลทดสอบ"
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "derived",
+            "source": "https://bentleysystems.service-now.com/community?id=kb_article&sysparm_article=KB0107800",
+            "page": null,
+            "formula": "K0 = 1 - sin(phi * pi / 180)",
+            "note": "คำนวณตาม Jaky จาก φ′ ที่ยังเป็นสมมติฐานการตีความ ใช้แสดงในทะเบียนเท่านั้น ไม่ใช่ initial stress ของลาดที่แก้สมการจริง"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองใช้มุมเสียดทานในฐาน effective; ตารางหน้า 16 ไม่ได้ระบุ drainage/stress basis ครบถ้วน",
+            "sourceValue": 32
+          }
+        }
+      },
+      {
+        "id": "riprap",
+        "name": "Rip-rap",
+        "color": "#758b8e",
+        "constitutiveModel": "linear-elastic",
+        "E": 80000,
+        "nu": 0.25,
+        "gammaDry": 20,
+        "gammaSat": 22,
+        "c": 0,
+        "phi": 36,
+        "strengthBasis": "effective",
+        "su": 0,
+        "kx": 0.01,
+        "ky": 0.01,
+        "kz": 0.01,
+        "K0": 0.41221474770752686,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": 22,
+          "c": null,
+          "phi": 36,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "unspecified",
+          "gammaState": "unspecified",
+          "documentId": "calculations",
+          "page": 16,
+          "url": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+          "sha256": "5fe3eaf702d24d090fc51a502d19378b2c60584dde1e0e13669590340a1462f3"
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "E′=80000 kPa เป็นค่าทดลองเพื่อรัน FEM ไม่ใช่ค่าจากผลทดสอบ และไม่ได้คำนวณจาก c หรือ SPT"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ν′=0.25 เป็นค่าทดลองของโครงดิน ไม่มี ν′ ในตารางหน้า 16"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "γunsat=20 kN/m³ เป็นค่าทดลอง; ตารางหน้า 16 ให้ γ ค่าเดียวโดยไม่แยกสภาวะน้ำ"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "นำตัวเลข γ=22 จากหน้า 16 มาใช้เป็น γsat เพื่อทดลอง; การกำหนดว่าเป็น saturated เป็นสมมติฐานเพิ่มเติม",
+            "sourceValue": 22
+          },
+          "c": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "สมมติ c′=0 สำหรับทดลองวัสดุเม็ด; ขีดในตารางต้นฉบับยังคงเป็น null ไม่ได้ตีความว่าต้นฉบับระบุศูนย์",
+            "sourceValue": null
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ตัวเลข φ=36° จากหน้า 16; การใช้เป็น effective φ′ เป็นสมมติฐานจนกว่าจะยืนยันฐานการวิเคราะห์",
+            "sourceValue": 36
+          },
+          "su": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "su ไม่ใช้งานในชุด effective; ค่า 0 เป็น placeholder สำหรับทะเบียน ไม่ใช่ผลทดสอบ"
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ค่าการซึมผ่านสมมติ หน่วย m/s; ใช้เตรียมทะเบียนเท่านั้น ยังไม่มีสมการไหลซึม/การยุบตัวตามเวลา"
+          },
+          "K0": {
+            "kind": "derived",
+            "source": "https://bentleysystems.service-now.com/community?id=kb_article&sysparm_article=KB0107800",
+            "page": null,
+            "formula": "K0 = 1 - sin(phi * pi / 180)",
+            "note": "คำนวณตาม Jaky จาก φ′ ที่ยังเป็นสมมติฐานการตีความ ใช้แสดงในทะเบียนเท่านั้น ไม่ใช่ initial stress ของลาดที่แก้สมการจริง"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ψ=0° เป็นค่าทดลอง ไม่มี plastic flow rule ในรุ่นนี้ จึงยังไม่ใช้คำนวณ"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": "https://drive.google.com/file/d/1rPYcaPaZLdxwgJ9XuI808WJnzTBlBTnh/view",
+            "page": 16,
+            "note": "ทดลองใช้มุมเสียดทานในฐาน effective; ตารางหน้า 16 ไม่ได้ระบุ drainage/stress basis ครบถ้วน",
+            "sourceValue": 36
+          }
+        }
+      },
+      {
+        "id": "clay-effective-trial",
+        "name": "Clay · effective trial",
+        "color": "#9b8aaf",
+        "constitutiveModel": "linear-elastic",
+        "E": 20000,
+        "nu": 0.3,
+        "gammaDry": 18,
+        "gammaSat": 20,
+        "c": 5,
+        "phi": 25,
+        "strengthBasis": "effective",
+        "su": 0,
+        "kx": 2e-9,
+        "ky": 1e-9,
+        "kz": 2e-9,
+        "K0": 0.6,
+        "psi": 0,
+        "sourceValues": {
+          "gamma": null,
+          "c": null,
+          "phi": null,
+          "gammaUnit": "kN/m³",
+          "cUnit": "kPa",
+          "phiUnit": "°",
+          "stressBasis": "no-project-source",
+          "gammaState": "no-project-source",
+          "documentId": null,
+          "page": null,
+          "url": null,
+          "sha256": null
+        },
+        "provenance": {
+          "E": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "nu": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "gammaDry": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "gammaSat": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "c": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "phi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "su": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "su ไม่ใช้งานสำหรับชุด effective; ค่า 0 เป็น placeholder"
+          },
+          "kx": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "ky": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "kz": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "K0": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "psi": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "ชุดดินสมมติแยกต่างหากสำหรับทดลองความไวของแบบจำลอง ไม่มีพารามิเตอร์ชุดนี้ในรายงาน S6006"
+          },
+          "strengthBasis": {
+            "kind": "assumed",
+            "source": null,
+            "page": null,
+            "note": "เลือก effective สำหรับการตรวจ Mohr–Coulomb เฉพาะ element หลังวิเคราะห์ elastic; ไม่ใช่กำลังดินโครงการที่สอบเทียบแล้ว"
+          }
+        }
+      }
+    ],
+    "layers": [
+      {
+        "id": "fill",
+        "name": "ดินถม · ชั้นทดลอง",
+        "materialId": "sand-fill",
+        "bottomElevation": 99
+      },
+      {
+        "id": "upper-clay",
+        "name": "ดินเหนียวปานกลาง · ชั้นทดลอง",
+        "materialId": "cl-medium",
+        "bottomElevation": 94
+      },
+      {
+        "id": "lower-clay",
+        "name": "ดินเหนียวแข็งมาก · ชั้นทดลอง",
+        "materialId": "cl-very-stiff",
+        "bottomElevation": 86
+      },
+      {
+        "id": "foundation",
+        "name": "ดินเหนียวแข็ง · ชั้นทดลอง",
+        "materialId": "cl-hard",
+        "bottomElevation": 78
+      }
+    ],
+    "phases": [
+      {
+        "id": "initial",
+        "label": "Initial · ตลิ่งเดิม",
+        "parentId": null,
+        "riverLevel": 97.3,
+        "groundwaterLevel": 97.3,
+        "surchargeFactor": 0,
+        "rockFactor": 0,
+        "enabled": true
+      },
+      {
+        "id": "revetment",
+        "label": "Protection · เพิ่มหินเรียง",
+        "parentId": "initial",
+        "riverLevel": 97.3,
+        "groundwaterLevel": 97.3,
+        "surchargeFactor": 0,
+        "rockFactor": 1,
+        "enabled": true
+      },
+      {
+        "id": "service",
+        "label": "Service · เพิ่มโหลดใช้งาน",
+        "parentId": "revetment",
+        "riverLevel": 97.3,
+        "groundwaterLevel": 97.3,
+        "surchargeFactor": 1,
+        "rockFactor": 1,
+        "enabled": true
+      },
+      {
+        "id": "high",
+        "label": "High water · น้ำสูง",
+        "parentId": "service",
+        "riverLevel": 99.1,
+        "groundwaterLevel": 99.1,
+        "surchargeFactor": 1,
+        "rockFactor": 1,
+        "enabled": true
+      },
+      {
+        "id": "low",
+        "label": "Low water · น้ำต่ำ",
+        "parentId": "service",
+        "riverLevel": 87.4,
+        "groundwaterLevel": 87.4,
+        "surchargeFactor": 1,
+        "rockFactor": 1,
+        "enabled": true
+      },
+      {
+        "id": "drawdown",
+        "label": "Drawdown · ลดน้ำภายนอก",
+        "parentId": "high",
+        "riverLevel": 87.4,
+        "groundwaterLevel": 99.1,
+        "surchargeFactor": 1,
+        "rockFactor": 1,
+        "enabled": true
+      }
+    ],
+    "analysis": {
+      "elementType": "tet10",
+      "mesh": "standard",
+      "tolerance": 1e-8,
+      "maxIterations": 6000
+    },
+    "basis": {
+      "layering": "illustrative-horizontal",
+      "calibration": "unverified",
+      "notes": "รูปตัดจากแบบ S6006; ระดับรอยต่อชั้นดิน +99/+94/+86/+78 เป็นสมมติฐานสำหรับทดลอง ยังไม่ได้จับคู่หลุมเจาะกับสถานีจริง E/ν และพารามิเตอร์ที่ไม่มีในเอกสารเป็นค่าทดลอง แยกจากตารางต้นฉบับในทุกวัสดุ"
+    }
+  },
+  "probe": {
+    "name": "Crest surcharge-patch centre",
+    "coordinates": [
+      37.5,
+      101,
+      10
+    ],
+    "coordinateUnits": "m",
+    "displacementUnits": "mm",
+    "interpolation": "Tet10 quadratic shape functions at exact barycentric location; no nearest-node substitution"
+  },
+  "levels": [
+    {
+      "level": "coarse",
+      "elementType": "tet10",
+      "projectHash": "30143152b9cb07874003c902dc915a5acb817ba1e580b8b9b1720f63213b31f5",
+      "nodes": 2682,
+      "elements": 1572,
+      "elapsedMs": 2033.6809439999997,
+      "maximumRelativeResidual": 9.996523873583268e-9,
+      "maximumReactionBalance": 1.7117061149854915e-9,
+      "minimumElementVolume": 2.0833333333333335,
+      "maximumAspectRatio": 8.957678270623475,
+      "volumeRelativeError": 5.950182562071802e-15,
+      "phases": [
+        {
+          "id": "initial",
+          "label": "Initial · ตลิ่งเดิม",
+          "parentId": null,
+          "globalMaximumDisplacementMm": 0,
+          "globalMaximumCoordinates": [
+            -12,
+            78,
+            0
+          ],
+          "globalMaximumNode": 0,
+          "probe": {
+            "vectorMm": [
+              0,
+              0,
+              0
+            ],
+            "magnitudeMm": 0,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.996523873583268e-9,
+          "reactionBalance": 5.752623934579069e-10,
+          "iterations": 0,
+          "tensionElements": 8,
+          "excludedElements": 8
+        },
+        {
+          "id": "revetment",
+          "label": "Protection · เพิ่มหินเรียง",
+          "parentId": "initial",
+          "globalMaximumDisplacementMm": 5.5820759024614315,
+          "globalMaximumCoordinates": [
+            27.5,
+            99,
+            20
+          ],
+          "globalMaximumNode": 219,
+          "probe": {
+            "vectorMm": [
+              -0.6297175131727522,
+              -0.3480236163935915,
+              -0.00023210582809162094
+            ],
+            "magnitudeMm": 0.7194891506042773,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 8.429588899984321e-9,
+          "reactionBalance": 1.7117061149854915e-9,
+          "iterations": 201,
+          "tensionElements": 32,
+          "excludedElements": 32
+        },
+        {
+          "id": "service",
+          "label": "Service · เพิ่มโหลดใช้งาน",
+          "parentId": "revetment",
+          "globalMaximumDisplacementMm": 5.614136888060545,
+          "globalMaximumCoordinates": [
+            27.5,
+            99,
+            20
+          ],
+          "globalMaximumNode": 219,
+          "probe": {
+            "vectorMm": [
+              -0.6580663157828418,
+              -3.4259969201777065,
+              -0.0005728997675210578
+            ],
+            "magnitudeMm": 3.4886253025008687,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.754389027093858e-9,
+          "reactionBalance": 1.2574122704021162e-9,
+          "iterations": 182,
+          "tensionElements": 24,
+          "excludedElements": 24
+        },
+        {
+          "id": "high",
+          "label": "High water · น้ำสูง",
+          "parentId": "service",
+          "globalMaximumDisplacementMm": 6.420207564852939,
+          "globalMaximumCoordinates": [
+            46.5,
+            99,
+            20
+          ],
+          "globalMaximumNode": 414,
+          "probe": {
+            "vectorMm": [
+              -0.4975261721477639,
+              2.7313873162235005,
+              0.012440643267905666
+            ],
+            "magnitudeMm": 2.7763579979540722,
+            "sharedFaceSpreadMm": 5.551115123125783e-17,
+            "containingElements": 3
+          },
+          "relativeResidual": 8.642838160235279e-9,
+          "reactionBalance": 3.8757951453004383e-10,
+          "iterations": 193,
+          "tensionElements": 22,
+          "excludedElements": 22
+        },
+        {
+          "id": "low",
+          "label": "Low water · น้ำต่ำ",
+          "parentId": "service",
+          "globalMaximumDisplacementMm": 19.62313012180518,
+          "globalMaximumCoordinates": [
+            28.75,
+            99.5,
+            12.5
+          ],
+          "globalMaximumNode": 1752,
+          "probe": {
+            "vectorMm": [
+              -0.8470540176464599,
+              -17.562129690362255,
+              0.012220325792599435
+            ],
+            "magnitudeMm": 17.5825495621732,
+            "sharedFaceSpreadMm": 1.1102230246251565e-16,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.841753686932036e-9,
+          "reactionBalance": 8.054835111116665e-10,
+          "iterations": 228,
+          "tensionElements": 33,
+          "excludedElements": 33
+        },
+        {
+          "id": "drawdown",
+          "label": "Drawdown · ลดน้ำภายนอก",
+          "parentId": "high",
+          "globalMaximumDisplacementMm": 11.188741507295497,
+          "globalMaximumCoordinates": [
+            7.5,
+            91,
+            15
+          ],
+          "globalMaximumNode": 113,
+          "probe": {
+            "vectorMm": [
+              -1.7475480511872084,
+              1.829761673377244,
+              0.01107717503885395
+            ],
+            "magnitudeMm": 2.5302321388314044,
+            "sharedFaceSpreadMm": 2.220446049250313e-16,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.52338674033353e-9,
+          "reactionBalance": 7.220255033036912e-10,
+          "iterations": 229,
+          "tensionElements": 548,
+          "excludedElements": 548
+        }
+      ]
+    },
+    {
+      "level": "standard",
+      "elementType": "tet10",
+      "projectHash": "32d8275875589e13b58177aedf00e069058caccb4f0a8627664840c6d68d17ac",
+      "nodes": 6622,
+      "elements": 4125,
+      "elapsedMs": 4492.873942,
+      "maximumRelativeResidual": 9.909856008530463e-9,
+      "maximumReactionBalance": 1.1192015192384183e-9,
+      "minimumElementVolume": 1.6666666666666667,
+      "maximumAspectRatio": 6.561249880929699,
+      "volumeRelativeError": 4.0907505114243645e-15,
+      "phases": [
+        {
+          "id": "initial",
+          "label": "Initial · ตลิ่งเดิม",
+          "parentId": null,
+          "globalMaximumDisplacementMm": 0,
+          "globalMaximumCoordinates": [
+            -12,
+            78,
+            0
+          ],
+          "globalMaximumNode": 0,
+          "probe": {
+            "vectorMm": [
+              0,
+              0,
+              0
+            ],
+            "magnitudeMm": 0,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 1
+          },
+          "relativeResidual": 8.634499129772133e-9,
+          "reactionBalance": 5.844548054897813e-10,
+          "iterations": 0,
+          "tensionElements": 20,
+          "excludedElements": 20
+        },
+        {
+          "id": "revetment",
+          "label": "Protection · เพิ่มหินเรียง",
+          "parentId": "initial",
+          "globalMaximumDisplacementMm": 5.464946468589959,
+          "globalMaximumCoordinates": [
+            27.5,
+            99,
+            20
+          ],
+          "globalMaximumNode": 587,
+          "probe": {
+            "vectorMm": [
+              -0.6346883115318379,
+              -0.33658117412931776,
+              0.00016343353080545712
+            ],
+            "magnitudeMm": 0.718412253712257,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 1
+          },
+          "relativeResidual": 9.380967409671986e-9,
+          "reactionBalance": 8.987785083622503e-10,
+          "iterations": 266,
+          "tensionElements": 50,
+          "excludedElements": 50
+        },
+        {
+          "id": "service",
+          "label": "Service · เพิ่มโหลดใช้งาน",
+          "parentId": "revetment",
+          "globalMaximumDisplacementMm": 5.545191546054891,
+          "globalMaximumCoordinates": [
+            28.75,
+            99.5,
+            10
+          ],
+          "globalMaximumNode": 4627,
+          "probe": {
+            "vectorMm": [
+              -0.6690387347389488,
+              -3.3739410680450153,
+              -0.006478257712590706
+            ],
+            "magnitudeMm": 3.4396414241959614,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 1
+          },
+          "relativeResidual": 9.729479604305994e-9,
+          "reactionBalance": 1.1192015192384183e-9,
+          "iterations": 247,
+          "tensionElements": 46,
+          "excludedElements": 46
+        },
+        {
+          "id": "high",
+          "label": "High water · น้ำสูง",
+          "parentId": "service",
+          "globalMaximumDisplacementMm": 6.2511713620769305,
+          "globalMaximumCoordinates": [
+            46.5,
+            99,
+            20
+          ],
+          "globalMaximumNode": 977,
+          "probe": {
+            "vectorMm": [
+              -0.5117624034997886,
+              2.7601857021262726,
+              -0.004345974069858424
+            ],
+            "magnitudeMm": 2.8072307983756524,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 1
+          },
+          "relativeResidual": 9.667687285191317e-9,
+          "reactionBalance": 3.6050704726383953e-10,
+          "iterations": 273,
+          "tensionElements": 41,
+          "excludedElements": 41
+        },
+        {
+          "id": "low",
+          "label": "Low water · น้ำต่ำ",
+          "parentId": "service",
+          "globalMaximumDisplacementMm": 19.617604628825728,
+          "globalMaximumCoordinates": [
+            28.75,
+            99.5,
+            10
+          ],
+          "globalMaximumNode": 4627,
+          "probe": {
+            "vectorMm": [
+              -0.8664724302612941,
+              -17.52918349639159,
+              -0.004482614342302002
+            ],
+            "magnitudeMm": 17.55058599068423,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 1
+          },
+          "relativeResidual": 9.656323233335077e-9,
+          "reactionBalance": 6.637061438437221e-10,
+          "iterations": 288,
+          "tensionElements": 59,
+          "excludedElements": 59
+        },
+        {
+          "id": "drawdown",
+          "label": "Drawdown · ลดน้ำภายนอก",
+          "parentId": "high",
+          "globalMaximumDisplacementMm": 11.186651735637627,
+          "globalMaximumCoordinates": [
+            7.5,
+            91,
+            20
+          ],
+          "globalMaximumNode": 263,
+          "probe": {
+            "vectorMm": [
+              -1.7704320950155847,
+              1.866166927748505,
+              -0.004573003340159698
+            ],
+            "magnitudeMm": 2.5723587847816085,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 1
+          },
+          "relativeResidual": 9.909856008530463e-9,
+          "reactionBalance": 6.624948519754024e-10,
+          "iterations": 288,
+          "tensionElements": 1526,
+          "excludedElements": 1526
+        }
+      ]
+    },
+    {
+      "level": "fine",
+      "elementType": "tet10",
+      "projectHash": "aa2e833da306ae0dcc06be4ae85c3bf2797facbaaf5720a821fba9cd11a6a59c",
+      "nodes": 13546,
+      "elements": 8730,
+      "elapsedMs": 12566.930164000001,
+      "maximumRelativeResidual": 9.949117899490872e-9,
+      "maximumReactionBalance": 1.4736184115150784e-9,
+      "minimumElementVolume": 0.15432098765431654,
+      "maximumAspectRatio": 14.874325381527775,
+      "volumeRelativeError": 1.4875456405179506e-14,
+      "phases": [
+        {
+          "id": "initial",
+          "label": "Initial · ตลิ่งเดิม",
+          "parentId": null,
+          "globalMaximumDisplacementMm": 0,
+          "globalMaximumCoordinates": [
+            -12,
+            78,
+            0
+          ],
+          "globalMaximumNode": 0,
+          "probe": {
+            "vectorMm": [
+              0,
+              0,
+              0
+            ],
+            "magnitudeMm": 0,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.936641872267693e-9,
+          "reactionBalance": 9.06326072826333e-10,
+          "iterations": 0,
+          "tensionElements": 78,
+          "excludedElements": 78
+        },
+        {
+          "id": "revetment",
+          "label": "Protection · เพิ่มหินเรียง",
+          "parentId": "initial",
+          "globalMaximumDisplacementMm": 5.4590799524517335,
+          "globalMaximumCoordinates": [
+            27.5,
+            99,
+            20
+          ],
+          "globalMaximumNode": 1112,
+          "probe": {
+            "vectorMm": [
+              -0.6262854914739481,
+              -0.32764903905519177,
+              -0.000017252038368572442
+            ],
+            "magnitudeMm": 0.7068149757342357,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.726499132590642e-9,
+          "reactionBalance": 2.561474524287859e-10,
+          "iterations": 448,
+          "tensionElements": 126,
+          "excludedElements": 126
+        },
+        {
+          "id": "service",
+          "label": "Service · เพิ่มโหลดใช้งาน",
+          "parentId": "revetment",
+          "globalMaximumDisplacementMm": 5.551242303100759,
+          "globalMaximumCoordinates": [
+            28.333333333333336,
+            99.33333333333334,
+            10
+          ],
+          "globalMaximumNode": 8968,
+          "probe": {
+            "vectorMm": [
+              -0.6407361887421951,
+              -3.4408379486847607,
+              0.0010643484066460553
+            ],
+            "magnitudeMm": 3.499987112192066,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.704615907342725e-9,
+          "reactionBalance": 6.096114546624512e-10,
+          "iterations": 399,
+          "tensionElements": 112,
+          "excludedElements": 112
+        },
+        {
+          "id": "high",
+          "label": "High water · น้ำสูง",
+          "parentId": "service",
+          "globalMaximumDisplacementMm": 6.189355690710004,
+          "globalMaximumCoordinates": [
+            46.5,
+            99.5,
+            20
+          ],
+          "globalMaximumNode": 13486,
+          "probe": {
+            "vectorMm": [
+              -0.48464938365135346,
+              2.6971691581615542,
+              0.0010793577155796515
+            ],
+            "magnitudeMm": 2.7403663364274164,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.949117899490872e-9,
+          "reactionBalance": 7.621208214021348e-10,
+          "iterations": 422,
+          "tensionElements": 108,
+          "excludedElements": 108
+        },
+        {
+          "id": "low",
+          "label": "Low water · น้ำต่ำ",
+          "parentId": "service",
+          "globalMaximumDisplacementMm": 19.603573485085835,
+          "globalMaximumCoordinates": [
+            28.333333333333336,
+            99.33333333333334,
+            10
+          ],
+          "globalMaximumNode": 8968,
+          "probe": {
+            "vectorMm": [
+              -0.8401583733638733,
+              -17.591131576857634,
+              0.0010788987220541643
+            ],
+            "magnitudeMm": 17.61118330523743,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.779520825287886e-9,
+          "reactionBalance": 1.1058021877254598e-9,
+          "iterations": 464,
+          "tensionElements": 119,
+          "excludedElements": 119
+        },
+        {
+          "id": "drawdown",
+          "label": "Drawdown · ลดน้ำภายนอก",
+          "parentId": "high",
+          "globalMaximumDisplacementMm": 11.186514339600334,
+          "globalMaximumCoordinates": [
+            7.5,
+            91,
+            20
+          ],
+          "globalMaximumNode": 468,
+          "probe": {
+            "vectorMm": [
+              -1.7447816056715324,
+              1.8049480981059665,
+              0.0010909650963668034
+            ],
+            "magnitudeMm": 2.5103987090800772,
+            "sharedFaceSpreadMm": 0,
+            "containingElements": 3
+          },
+          "relativeResidual": 9.573364276235408e-9,
+          "reactionBalance": 1.4736184115150784e-9,
+          "iterations": 454,
+          "tensionElements": 3088,
+          "excludedElements": 3088
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "coarse",
+      "to": "standard",
+      "phases": [
+        {
+          "id": "initial",
+          "globalMaximumChangePercent": null,
+          "probeMagnitudeChangePercent": null,
+          "probeVectorChangeMm": 0,
+          "probeVectorChangePercent": null
+        },
+        {
+          "id": "revetment",
+          "globalMaximumChangePercent": -2.098313170908762,
+          "probeMagnitudeChangePercent": -0.1496752092947936,
+          "probeVectorChangeMm": 0.012481777625096663,
+          "probeVectorChangePercent": 1.7348110968196802
+        },
+        {
+          "id": "service",
+          "globalMaximumChangePercent": -1.2280666357152554,
+          "probeMagnitudeChangePercent": -1.4041025922099597,
+          "probeVectorChangeMm": 0.053526432456015134,
+          "probeVectorChangePercent": 1.5343130263271318
+        },
+        {
+          "id": "high",
+          "globalMaximumChangePercent": -2.6328775365673174,
+          "probeMagnitudeChangePercent": 1.1119891759034906,
+          "probeVectorChangeMm": 0.03624648721404427,
+          "probeVectorChangePercent": 1.3055408286955317
+        },
+        {
+          "id": "low",
+          "globalMaximumChangePercent": -0.028158061151067684,
+          "probeMagnitudeChangePercent": -0.18179144825352925,
+          "probeVectorChangeMm": 0.04173145881445803,
+          "probeVectorChangePercent": 0.2373458904062377
+        },
+        {
+          "id": "drawdown",
+          "globalMaximumChangePercent": -0.018677450511366444,
+          "probeMagnitudeChangePercent": 1.6649320551931817,
+          "probeVectorChangeMm": 0.0457596994206716,
+          "probeVectorChangePercent": 1.8085178319569468
+        }
+      ]
+    },
+    {
+      "from": "standard",
+      "to": "fine",
+      "phases": [
+        {
+          "id": "initial",
+          "globalMaximumChangePercent": null,
+          "probeMagnitudeChangePercent": null,
+          "probeVectorChangeMm": 0,
+          "probeVectorChangePercent": null
+        },
+        {
+          "id": "revetment",
+          "globalMaximumChangePercent": -0.10734809886873958,
+          "probeMagnitudeChangePercent": -1.6142928963272336,
+          "probeVectorChangeMm": 0.012264708279556233,
+          "probeVectorChangePercent": 1.7071964204648118
+        },
+        {
+          "id": "service",
+          "globalMaximumChangePercent": 0.1091171873074912,
+          "probeMagnitudeChangePercent": 1.754417991701289,
+          "probeVectorChangeMm": 0.07302819767936666,
+          "probeVectorChangePercent": 2.1231340326829993
+        },
+        {
+          "id": "high",
+          "globalMaximumChangePercent": -0.9888654107602103,
+          "probeMagnitudeChangePercent": -2.3818655020073765,
+          "probeVectorChangeMm": 0.06881594933982241,
+          "probeVectorChangePercent": 2.4513819590338413
+        },
+        {
+          "id": "low",
+          "globalMaximumChangePercent": -0.07152322623158092,
+          "probeMagnitudeChangePercent": 0.3452723150404427,
+          "probeVectorChangeMm": 0.06753461846633434,
+          "probeVectorChangePercent": 0.38479979245240814
+        },
+        {
+          "id": "drawdown",
+          "globalMaximumChangePercent": -0.0012282141300121229,
+          "probeMagnitudeChangePercent": -2.4086871577983104,
+          "probeVectorChangeMm": 0.06661661388003337,
+          "probeVectorChangePercent": 2.5897092689458976
+        }
+      ]
+    }
+  ],
+  "comparisonDefinition": "Successive-level signed scalar change = 100*(new-old)/abs(old). Probe vector change uses ||u_new-u_old||/||u_old||. A zero denominator yields null.",
+  "displacementBasis": "Each phase minus the bare-bank reference on its own mesh; all physical inputs and layer interfaces are fixed across mesh levels.",
+  "maximumLocationDefinition": "Maximum over all corner and midside nodes; this is not an optimized maximum inside the continuous quadratic element field.",
+  "interpretation": [
+    "Three discretizations provide mesh sensitivity evidence, not proof of convergence or a continuum error bound. No project-specific acceptance tolerance is assumed.",
+    "A true algebraic residual below tolerance checks the assembled linear system; it does not quantify mesh error, model-form error or parameter uncertainty.",
+    "The fixed physical probe avoids confusing a moving mesh node with a change in physical position. Global maxima and their locations are recorded separately.",
+    "Stress peaks, corner singularities and local strength-ratio maxima are not used as convergence criteria in this study.",
+    "No domain-boundary sensitivity was tested. The same finite domain and roller conditions remain in every run.",
+    "This study uses the independent tet10 linear-elastic solver. It is not a PLAXIS run or a numerical equivalence certificate."
+  ]
+}

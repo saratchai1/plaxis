@@ -22,11 +22,21 @@ jobs:
       - run: npm run build
       - run: npm run verify:portable
       - run: npm run package:review
+      - run: npm run package:geotech
       - name: Package standalone program
         uses: actions/upload-artifact@v7
         with:
           name: Riverbank3D-S6006
           path: dist/Riverbank3D-S6006.html
+          if-no-files-found: error
+          retention-days: 90
+      - name: Package quadratic geotechnical studio
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Geotechnical-Studio
+          path: |
+            dist/S6006-Geotechnical-Studio.html
+            dist/S6006-Geotechnical-Kit.zip
           if-no-files-found: error
           retention-days: 90
       - name: Package engineering review studio

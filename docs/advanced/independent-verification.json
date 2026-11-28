@@ -1,0 +1,2436 @@
+{
+  "format": "riverbank-independent-fem-verification/1",
+  "createdAt": "2026-11-28T14:35:01.751714+00:00",
+  "runtime": {
+    "node": "v24.22.3",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "criterion": {
+    "relativeInfinityTolerance": 0.000001,
+    "absoluteFloors": {
+      "displacement": 1e-10,
+      "stress": 0.000001,
+      "strain": 1e-12
+    },
+    "definition": "max(abs(JS-Python)) <= absoluteFloor + rtol*max(abs(Python)); per output field and state, including zero fields",
+    "pythonFreeDofRelativeResidualLimit": 1e-10
+  },
+  "independence": {
+    "independent": [
+      "barycentric gradients by inverted 4x4 corner coordinates",
+      "linear/quadratic shape-function derivatives",
+      "strain-displacement matrix B",
+      "D from inverted compliance",
+      "B.T D B stiffness with one/4-point exact elastic integration",
+      "SciPy SuperLU sparse direct solver",
+      "stress and strain at integration points and element averages"
+    ],
+    "shared": [
+      "bank nodal coordinates and element topology",
+      "material properties",
+      "fixed DOF specification",
+      "bank force vector integrated by JS load assembler"
+    ],
+    "notEstablished": [
+      "independent bank load-integration validation",
+      "PLAXIS numerical equivalence",
+      "field calibration",
+      "nonlinear failure/global FS"
+    ]
+  },
+  "banks": [
+    {
+      "id": "s6006-tet4-coarse",
+      "elementType": "tet4",
+      "projectHash": "37c75b7c4c9338ce2b50eb8856f30e3e30684af6d1466fd90f7477d9936e7131",
+      "nodes": 420,
+      "elements": 1572,
+      "freeDofs": 873,
+      "stages": [
+        {
+          "id": "reference",
+          "pythonRelativeResidual": 6.303450067180507e-15,
+          "jsRelativeResidual": 9.36196679298297e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.22559776164033e-10,
+              "referenceScale": 0.05845259719306676,
+              "relativeInfinity": 3.807525873126327e-9,
+              "threshold": 5.8552597193066756e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000010665345300253648,
+              "referenceScale": 257.69631596675174,
+              "relativeInfinity": 4.138726337721375e-9,
+              "threshold": 0.0002586963159667518,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.464341785447064e-11,
+              "referenceScale": 0.004877918512492051,
+              "relativeInfinity": 7.102090321056199e-9,
+              "threshold": 4.878918512492051e-9,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "initial",
+          "pythonRelativeResidual": 6.303450067180507e-15,
+          "jsRelativeResidual": 9.36196679298297e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.22559776164033e-10,
+              "referenceScale": 0.05845259719306676,
+              "relativeInfinity": 3.807525873126327e-9,
+              "threshold": 5.8552597193066756e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000010665345300253648,
+              "referenceScale": 257.69631596675174,
+              "relativeInfinity": 4.138726337721375e-9,
+              "threshold": 0.0002586963159667518,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.464341785447064e-11,
+              "referenceScale": 0.004877918512492051,
+              "relativeInfinity": 7.102090321056199e-9,
+              "threshold": 4.878918512492051e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 1e-10,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 1e-10,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 0.000001,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "revetment",
+          "pythonRelativeResidual": 6.674269980746541e-15,
+          "jsRelativeResidual": 9.779238335270031e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.4364173178970105e-10,
+              "referenceScale": 0.0583270527797981,
+              "relativeInfinity": 4.177165143411596e-9,
+              "threshold": 5.8427052779798093e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.000001099469884024984,
+              "referenceScale": 259.10218302148724,
+              "relativeInfinity": 4.243383329324575e-9,
+              "threshold": 0.00026010218302148725,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 9.155705056954067e-11,
+              "referenceScale": 0.004857550058109348,
+              "relativeInfinity": 1.884840083463318e-8,
+              "threshold": 4.858550058109347e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 1.5034512523826038e-10,
+              "referenceScale": 0.005162441945045455,
+              "relativeInfinity": 2.9122869920610137e-8,
+              "threshold": 5.262441945045455e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 1.5034512523826038e-10,
+              "referenceScale": 0.005162441945045455,
+              "relativeInfinity": 2.9122869920610137e-8,
+              "threshold": 5.262441945045455e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.000001453348446034397,
+              "referenceScale": 11.602547021716633,
+              "relativeInfinity": 1.2526115544407159e-7,
+              "threshold": 0.000012602547021716634,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "service",
+          "pythonRelativeResidual": 6.6450452248756584e-15,
+          "jsRelativeResidual": 8.17442502505333e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.84752234344554e-10,
+              "referenceScale": 0.05855900764621276,
+              "relativeInfinity": 3.1549754985730646e-9,
+              "threshold": 5.865900764621276e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 8.48142860832013e-7,
+              "referenceScale": 260.0449916550766,
+              "relativeInfinity": 3.2615235365001324e-9,
+              "threshold": 0.0002610449916550766,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 5.56076512961412e-11,
+              "referenceScale": 0.004876257895860272,
+              "relativeInfinity": 1.1403755191732095e-8,
+              "threshold": 4.877257895860273e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 3.4223396339072565e-10,
+              "referenceScale": 0.005203527870748154,
+              "relativeInfinity": 6.576960321758013e-8,
+              "threshold": 5.303527870748153e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 2.300656956610858e-10,
+              "referenceScale": 0.002080708169396983,
+              "relativeInfinity": 1.1057086190408043e-7,
+              "threshold": 2.180708169396983e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000015012643252987345,
+              "referenceScale": 7.028798686683494,
+              "relativeInfinity": 2.1358761179815482e-7,
+              "threshold": 0.000008028798686683494,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "high",
+          "pythonRelativeResidual": 6.589680149879552e-15,
+          "jsRelativeResidual": 7.277564354138823e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.1906700758966835e-10,
+              "referenceScale": 0.05194152339073517,
+              "relativeInfinity": 4.217569938057369e-9,
+              "threshold": 5.204152339073517e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 7.754782700430951e-7,
+              "referenceScale": 247.20847849410055,
+              "relativeInfinity": 3.1369404268292577e-9,
+              "threshold": 0.00024820847849410055,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 4.9285398895718147e-11,
+              "referenceScale": 0.004090553633987681,
+              "relativeInfinity": 1.204858884778201e-8,
+              "threshold": 4.091553633987681e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 3.792248876033355e-10,
+              "referenceScale": 0.006511073802331589,
+              "relativeInfinity": 5.82430639117524e-8,
+              "threshold": 6.611073802331589e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 2.82447801258634e-10,
+              "referenceScale": 0.00661748425547759,
+              "relativeInfinity": 4.2682051117059964e-8,
+              "threshold": 6.71748425547759e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000011930497407774965,
+              "referenceScale": 14.718531437369364,
+              "relativeInfinity": 8.105766161890467e-8,
+              "threshold": 0.000015718531437369362,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "low",
+          "pythonRelativeResidual": 7.312057951594953e-15,
+          "jsRelativeResidual": 9.25675942787581e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 3.675134085945331e-10,
+              "referenceScale": 0.07462270331400511,
+              "relativeInfinity": 4.924954367413791e-9,
+              "threshold": 7.47227033140051e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000013243129046713875,
+              "referenceScale": 334.93102262145186,
+              "relativeInfinity": 3.953986986055221e-9,
+              "threshold": 0.0003359310226214519,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 5.94703514949016e-11,
+              "referenceScale": 0.005704043335085491,
+              "relativeInfinity": 1.0425999243221084e-8,
+              "threshold": 5.705043335085491e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 1.8793307882125632e-10,
+              "referenceScale": 0.020698881508360918,
+              "relativeInfinity": 9.079383286741573e-9,
+              "threshold": 2.0798881508360917e-8,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 4.822174951013558e-10,
+              "referenceScale": 0.016063695667792352,
+              "relativeInfinity": 3.001908807748394e-8,
+              "threshold": 1.6163695667792352e-8,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000016487602465531381,
+              "referenceScale": 78.52440360076915,
+              "relativeInfinity": 2.099678788947833e-8,
+              "threshold": 0.00007952440360076914,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "drawdown",
+          "pythonRelativeResidual": 5.0625171831807374e-15,
+          "jsRelativeResidual": 7.393492237413172e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.6073920016193566e-10,
+              "referenceScale": 0.05267988083286637,
+              "relativeInfinity": 3.05124456662879e-9,
+              "threshold": 5.277988083286637e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000018299951491940192,
+              "referenceScale": 242.75166041420545,
+              "relativeInfinity": 7.53854843287791e-9,
+              "threshold": 0.00024375166041420542,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.2655814684312556e-11,
+              "referenceScale": 0.004171028048207376,
+              "relativeInfinity": 7.829200452954847e-9,
+              "threshold": 4.172028048207376e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 3.62609463289143e-10,
+              "referenceScale": 0.008839090159319734,
+              "relativeInfinity": 4.10233923122524e-8,
+              "threshold": 8.939090159319733e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 1.7612932640131973e-10,
+              "referenceScale": 0.009283404461259026,
+              "relativeInfinity": 1.8972493026274205e-8,
+              "threshold": 9.383404461259024e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000019301482012679116,
+              "referenceScale": 112.99247517493477,
+              "relativeInfinity": 1.7082095053495015e-8,
+              "threshold": 0.00011399247517493476,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 3.675134085945331e-10,
+          "maxAbsoluteState": "low",
+          "maxRelativeInfinity": 4.924954367413791e-9,
+          "passed": true
+        },
+        "commonReferenceDisplacement": {
+          "maxAbsolute": 3.792248876033355e-10,
+          "maxAbsoluteState": "high",
+          "maxRelativeInfinity": 6.576960321758013e-8,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 0.0000018299951491940192,
+          "maxAbsoluteState": "drawdown",
+          "maxRelativeInfinity": 7.53854843287791e-9,
+          "passed": true
+        },
+        "parentDisplacement": {
+          "maxAbsolute": 4.822174951013558e-10,
+          "maxAbsoluteState": "low",
+          "maxRelativeInfinity": 1.1057086190408043e-7,
+          "passed": true
+        },
+        "parentEffectiveStress": {
+          "maxAbsolute": 0.0000019301482012679116,
+          "maxAbsoluteState": "drawdown",
+          "maxRelativeInfinity": 2.1358761179815482e-7,
+          "passed": true
+        },
+        "strain": {
+          "maxAbsolute": 9.155705056954067e-11,
+          "maxAbsoluteState": "revetment",
+          "maxRelativeInfinity": 1.884840083463318e-8,
+          "passed": true
+        }
+      },
+      "seconds": 0.38250016599977243,
+      "analyticalDescription": null,
+      "passed": true
+    },
+    {
+      "id": "s6006-tet4-standard",
+      "elementType": "tet4",
+      "projectHash": "50da72b79416f9fdf2c65c478a4815310ab257d6b48944cb92464a6fb7a10523",
+      "nodes": 984,
+      "elements": 4125,
+      "freeDofs": 2230,
+      "stages": [
+        {
+          "id": "reference",
+          "pythonRelativeResidual": 1.3542111355694369e-14,
+          "jsRelativeResidual": 9.395540061169445e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 9.812194806668728e-11,
+              "referenceScale": 0.05688025799726117,
+              "relativeInfinity": 1.7250615858917505e-9,
+              "threshold": 5.698025799726117e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000010054674248749507,
+              "referenceScale": 263.90442225324244,
+              "relativeInfinity": 3.809968079694038e-9,
+              "threshold": 0.00026490442225324246,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.478560538575093e-11,
+              "referenceScale": 0.005266019699963783,
+              "relativeInfinity": 6.605673234756445e-9,
+              "threshold": 5.267019699963783e-9,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "initial",
+          "pythonRelativeResidual": 1.3542111355694369e-14,
+          "jsRelativeResidual": 9.395540061169445e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 9.812194806668728e-11,
+              "referenceScale": 0.05688025799726117,
+              "relativeInfinity": 1.7250615858917505e-9,
+              "threshold": 5.698025799726117e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000010054674248749507,
+              "referenceScale": 263.90442225324244,
+              "relativeInfinity": 3.809968079694038e-9,
+              "threshold": 0.00026490442225324246,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.478560538575093e-11,
+              "referenceScale": 0.005266019699963783,
+              "relativeInfinity": 6.605673234756445e-9,
+              "threshold": 5.267019699963783e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 1e-10,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 1e-10,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 0.000001,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "revetment",
+          "pythonRelativeResidual": 1.4203907202467106e-14,
+          "jsRelativeResidual": 8.551789032021963e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.477468789673475e-10,
+              "referenceScale": 0.05671302759895844,
+              "relativeInfinity": 2.605166488591079e-9,
+              "threshold": 5.681302759895844e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 7.793994605265198e-7,
+              "referenceScale": 265.3697247950674,
+              "relativeInfinity": 2.9370323277397732e-9,
+              "threshold": 0.0002663697247950674,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 4.182688612510473e-11,
+              "referenceScale": 0.005242694337293668,
+              "relativeInfinity": 7.978127930818144e-9,
+              "threshold": 5.243694337293668e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 2.1396370439297208e-10,
+              "referenceScale": 0.0053110426262110225,
+              "relativeInfinity": 4.028657260949476e-8,
+              "threshold": 5.4110426262110226e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 2.1396370439297208e-10,
+              "referenceScale": 0.0053110426262110225,
+              "relativeInfinity": 4.028657260949476e-8,
+              "threshold": 5.4110426262110226e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.000001211040896009763,
+              "referenceScale": 12.242797559750072,
+              "relativeInfinity": 9.89186409478199e-8,
+              "threshold": 0.000013242797559750071,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "service",
+          "pythonRelativeResidual": 1.3231422238104956e-14,
+          "jsRelativeResidual": 9.309856452338191e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.6528187846143183e-10,
+              "referenceScale": 0.056855517463695146,
+              "relativeInfinity": 2.907050816430822e-9,
+              "threshold": 5.695551746369514e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 9.621288654670934e-7,
+              "referenceScale": 266.34015372494383,
+              "relativeInfinity": 3.612406360855029e-9,
+              "threshold": 0.0002673401537249438,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.0784001019688086e-11,
+              "referenceScale": 0.005264740942053436,
+              "relativeInfinity": 5.847201478384848e-9,
+              "threshold": 5.2657409420534354e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 1.7975112370782753e-10,
+              "referenceScale": 0.005339523083440614,
+              "relativeInfinity": 3.366426568419324e-8,
+              "threshold": 5.439523083440614e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 1.603092728008626e-10,
+              "referenceScale": 0.001994129237624466,
+              "relativeInfinity": 8.039061349495745e-8,
+              "threshold": 2.094129237624466e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.000001094484417762942,
+              "referenceScale": 6.709649184805002,
+              "relativeInfinity": 1.631209602197332e-7,
+              "threshold": 0.000007709649184805002,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "high",
+          "pythonRelativeResidual": 1.3487237239684935e-14,
+          "jsRelativeResidual": 8.511090549884146e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 9.450578514202945e-11,
+              "referenceScale": 0.05032778181388407,
+              "relativeInfinity": 1.8778054930280647e-9,
+              "threshold": 5.0427781813884074e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.000001215144010302538,
+              "referenceScale": 253.32696101364152,
+              "relativeInfinity": 4.796741750030717e-9,
+              "threshold": 0.0002543269610136415,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 4.2148413882323044e-11,
+              "referenceScale": 0.0044732896459299815,
+              "relativeInfinity": 9.422241173377123e-9,
+              "threshold": 4.474289645929982e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 1.4655632957216724e-10,
+              "referenceScale": 0.0065524761833771,
+              "relativeInfinity": 2.2366556622359693e-8,
+              "threshold": 6.652476183377099e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 2.4307127144407303e-10,
+              "referenceScale": 0.006527735649811073,
+              "relativeInfinity": 3.723669040597685e-8,
+              "threshold": 6.627735649811073e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000014134064727500117,
+              "referenceScale": 14.697972131139835,
+              "relativeInfinity": 9.616336594866038e-8,
+              "threshold": 0.000015697972131139834,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "low",
+          "pythonRelativeResidual": 1.5716726347926182e-14,
+          "jsRelativeResidual": 9.093448868152402e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.5506863154657324e-10,
+              "referenceScale": 0.07188233838384432,
+              "relativeInfinity": 2.1572563585581013e-9,
+              "threshold": 7.198233838384431e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000011868812066495593,
+              "referenceScale": 342.30843100243,
+              "relativeInfinity": 3.467285930334371e-9,
+              "threshold": 0.00034330843100243,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.0707480178429614e-11,
+              "referenceScale": 0.006375493658897502,
+              "relativeInfinity": 4.816486663048424e-9,
+              "threshold": 6.376493658897502e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 1.1188739301379313e-10,
+              "referenceScale": 0.01994335092272493,
+              "relativeInfinity": 5.610260454590927e-9,
+              "threshold": 2.004335092272493e-8,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 2.005089774770319e-10,
+              "referenceScale": 0.015026820920149175,
+              "relativeInfinity": 1.3343406336078263e-8,
+              "threshold": 1.5126820920149175e-8,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000014575734326172096,
+              "referenceScale": 78.95937638680365,
+              "relativeInfinity": 1.8459789062630076e-8,
+              "threshold": 0.00007995937638680365,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "drawdown",
+          "pythonRelativeResidual": 9.38559307455451e-15,
+          "jsRelativeResidual": 9.569780418791198e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.1091241900601512e-10,
+              "referenceScale": 0.05109651356063839,
+              "relativeInfinity": 2.170645534834596e-9,
+              "threshold": 5.1196513560638394e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000012816502419354947,
+              "referenceScale": 249.03443450306358,
+              "relativeInfinity": 5.1464780141467865e-9,
+              "threshold": 0.00025003443450306357,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.335198350135071e-11,
+              "referenceScale": 0.0045529113818692304,
+              "relativeInfinity": 7.32541899105838e-9,
+              "threshold": 4.5539113818692305e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 2.0354976038028383e-10,
+              "referenceScale": 0.008809065803378528,
+              "relativeInfinity": 2.310684979810421e-8,
+              "threshold": 8.909065803378527e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 1.3798415882115833e-10,
+              "referenceScale": 0.009392148625948938,
+              "relativeInfinity": 1.4691436892292264e-8,
+              "threshold": 9.492148625948936e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000019442200596131443,
+              "referenceScale": 115.5762324120742,
+              "relativeInfinity": 1.6821971256869177e-8,
+              "threshold": 0.0001165762324120742,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 1.6528187846143183e-10,
+          "maxAbsoluteState": "service",
+          "maxRelativeInfinity": 2.907050816430822e-9,
+          "passed": true
+        },
+        "commonReferenceDisplacement": {
+          "maxAbsolute": 2.1396370439297208e-10,
+          "maxAbsoluteState": "revetment",
+          "maxRelativeInfinity": 4.028657260949476e-8,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 0.0000012816502419354947,
+          "maxAbsoluteState": "drawdown",
+          "maxRelativeInfinity": 5.1464780141467865e-9,
+          "passed": true
+        },
+        "parentDisplacement": {
+          "maxAbsolute": 2.4307127144407303e-10,
+          "maxAbsoluteState": "high",
+          "maxRelativeInfinity": 8.039061349495745e-8,
+          "passed": true
+        },
+        "parentEffectiveStress": {
+          "maxAbsolute": 0.0000019442200596131443,
+          "maxAbsoluteState": "drawdown",
+          "maxRelativeInfinity": 1.631209602197332e-7,
+          "passed": true
+        },
+        "strain": {
+          "maxAbsolute": 4.2148413882323044e-11,
+          "maxAbsoluteState": "high",
+          "maxRelativeInfinity": 9.422241173377123e-9,
+          "passed": true
+        }
+      },
+      "seconds": 0.8110378640003546,
+      "analyticalDescription": null,
+      "passed": true
+    },
+    {
+      "id": "s6006-tet10-coarse",
+      "elementType": "tet10",
+      "projectHash": "30143152b9cb07874003c902dc915a5acb817ba1e580b8b9b1720f63213b31f5",
+      "nodes": 2682,
+      "elements": 1572,
+      "freeDofs": 6645,
+      "stages": [
+        {
+          "id": "reference",
+          "pythonRelativeResidual": 2.874511311948929e-14,
+          "jsRelativeResidual": 9.996523873583268e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.693494866908396e-10,
+              "referenceScale": 0.05424561810692105,
+              "relativeInfinity": 3.121901687193288e-9,
+              "threshold": 5.434561810692105e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 8.532836091035279e-7,
+              "referenceScale": 265.7485033786293,
+              "relativeInfinity": 3.210868916495077e-9,
+              "threshold": 0.00026674850337862934,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.774829969817924e-11,
+              "referenceScale": 0.0050842899391521975,
+              "relativeInfinity": 7.424497845312447e-9,
+              "threshold": 5.0852899391521974e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000011396176660127821,
+              "referenceScale": 270.7059753705415,
+              "relativeInfinity": 4.209798710401117e-9,
+              "threshold": 0.0002717059753705415,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 5.2284834664920177e-11,
+              "referenceScale": 0.005482985600260267,
+              "relativeInfinity": 9.535832934239024e-9,
+              "threshold": 5.483985600260267e-9,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "initial",
+          "pythonRelativeResidual": 2.874511311948929e-14,
+          "jsRelativeResidual": 9.996523873583268e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.693494866908396e-10,
+              "referenceScale": 0.05424561810692105,
+              "relativeInfinity": 3.121901687193288e-9,
+              "threshold": 5.434561810692105e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 8.532836091035279e-7,
+              "referenceScale": 265.7485033786293,
+              "relativeInfinity": 3.210868916495077e-9,
+              "threshold": 0.00026674850337862934,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.774829969817924e-11,
+              "referenceScale": 0.0050842899391521975,
+              "relativeInfinity": 7.424497845312447e-9,
+              "threshold": 5.0852899391521974e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000011396176660127821,
+              "referenceScale": 270.7059753705415,
+              "relativeInfinity": 4.209798710401117e-9,
+              "threshold": 0.0002717059753705415,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 5.2284834664920177e-11,
+              "referenceScale": 0.005482985600260267,
+              "relativeInfinity": 9.535832934239024e-9,
+              "threshold": 5.483985600260267e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 1e-10,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 1e-10,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 0.000001,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "revetment",
+          "pythonRelativeResidual": 3.126439431811673e-14,
+          "jsRelativeResidual": 8.429588899984321e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 5.081485579538914e-10,
+              "referenceScale": 0.05414800134306614,
+              "relativeInfinity": 9.384437935841961e-9,
+              "threshold": 5.424800134306614e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000015382508422590035,
+              "referenceScale": 267.36832924942456,
+              "relativeInfinity": 5.753302369720793e-9,
+              "threshold": 0.00026836832924942455,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 5.4631047515657505e-11,
+              "referenceScale": 0.005076963597355566,
+              "relativeInfinity": 1.0760574990947962e-8,
+              "threshold": 5.0779635973555665e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000017301001946634642,
+              "referenceScale": 272.37283605529433,
+              "relativeInfinity": 6.351955722604574e-9,
+              "threshold": 0.00027337283605529436,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 7.325886121692382e-11,
+              "referenceScale": 0.005473120306926426,
+              "relativeInfinity": 1.3385209370276798e-8,
+              "threshold": 5.474120306926426e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 4.942260281581845e-10,
+              "referenceScale": 0.005515670514465609,
+              "relativeInfinity": 8.960397958181301e-8,
+              "threshold": 5.615670514465609e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 4.942260281581845e-10,
+              "referenceScale": 0.005515670514465609,
+              "relativeInfinity": 8.960397958181301e-8,
+              "threshold": 5.615670514465609e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000023349897730895464,
+              "referenceScale": 12.250001811285703,
+              "relativeInfinity": 1.9061138186431638e-7,
+              "threshold": 0.000013250001811285703,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "service",
+          "pythonRelativeResidual": 3.0354325471535285e-14,
+          "jsRelativeResidual": 9.754389027093858e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 5.610908196396203e-10,
+              "referenceScale": 0.056959169640971426,
+              "relativeInfinity": 9.850754903491795e-9,
+              "threshold": 5.705916964097142e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000013142875445737445,
+              "referenceScale": 268.50903873379866,
+              "relativeInfinity": 4.894760901798678e-9,
+              "threshold": 0.0002695090387337987,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 7.337871781552818e-11,
+              "referenceScale": 0.005324897115415502,
+              "relativeInfinity": 1.3780307154310611e-8,
+              "threshold": 5.325897115415502e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000019307085405984026,
+              "referenceScale": 273.5154480262802,
+              "relativeInfinity": 7.0588646986143695e-9,
+              "threshold": 0.0002745154480262802,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 1.2356987958914156e-10,
+              "referenceScale": 0.005754531507023996,
+              "relativeInfinity": 2.1473490837318704e-8,
+              "threshold": 5.755531507023996e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 4.459098715270393e-10,
+              "referenceScale": 0.005533128730319942,
+              "relativeInfinity": 8.058910125903676e-8,
+              "threshold": 5.633128730319942e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 5.404372088735343e-10,
+              "referenceScale": 0.0031166808094389153,
+              "relativeInfinity": 1.7340152614820613e-7,
+              "threshold": 3.2166808094389153e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.000001948797194728513,
+              "referenceScale": 8.66518942476561,
+              "relativeInfinity": 2.2489954912684757e-7,
+              "threshold": 0.00000966518942476561,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "high",
+          "pythonRelativeResidual": 2.928425631312308e-14,
+          "jsRelativeResidual": 8.642838160235279e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 3.550242114180868e-10,
+              "referenceScale": 0.05079691555132514,
+              "relativeInfinity": 6.989089939119842e-9,
+              "threshold": 5.089691555132514e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 7.156853030210186e-7,
+              "referenceScale": 255.34989298710002,
+              "relativeInfinity": 2.8027632776692574e-9,
+              "threshold": 0.0002563498929871,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 5.387584909449794e-11,
+              "referenceScale": 0.004503338920589019,
+              "relativeInfinity": 1.1963534178646984e-8,
+              "threshold": 4.504338920589019e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.000001269218397936811,
+              "referenceScale": 260.4165302394612,
+              "relativeInfinity": 4.873801201366613e-9,
+              "threshold": 0.0002614165302394612,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 8.0588267612966e-11,
+              "referenceScale": 0.0048740566276032835,
+              "relativeInfinity": 1.6534126246414502e-8,
+              "threshold": 4.875056627603284e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 4.196011732515714e-10,
+              "referenceScale": 0.006420207811958928,
+              "relativeInfinity": 6.53563226520456e-8,
+              "threshold": 6.520207811958928e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 7.566492224442278e-10,
+              "referenceScale": 0.006483571481368758,
+              "relativeInfinity": 1.1670253418483023e-7,
+              "threshold": 6.583571481368758e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000018753547124106262,
+              "referenceScale": 14.667555699264923,
+              "relativeInfinity": 1.2785734384527417e-7,
+              "threshold": 0.00001566755569926492,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "low",
+          "pythonRelativeResidual": 3.446104290332171e-14,
+          "jsRelativeResidual": 9.841753686932036e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.910505031428201e-10,
+              "referenceScale": 0.07109029544404637,
+              "relativeInfinity": 4.094096125566107e-9,
+              "threshold": 7.119029544404636e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000013898802428968793,
+              "referenceScale": 344.98639675157364,
+              "relativeInfinity": 4.0287972394973555e-9,
+              "threshold": 0.00034598639675157366,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 4.352809012211391e-11,
+              "referenceScale": 0.006229589841475693,
+              "relativeInfinity": 6.987312364019584e-9,
+              "threshold": 6.2305898414756925e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.000002379027787213772,
+              "referenceScale": 349.9235703111594,
+              "relativeInfinity": 6.798706886473211e-9,
+              "threshold": 0.0003509235703111594,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 6.43137249185799e-11,
+              "referenceScale": 0.0068451292757634764,
+              "relativeInfinity": 9.395545697916219e-9,
+              "threshold": 6.846129275763476e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 1.9113078481014512e-10,
+              "referenceScale": 0.01958474044583043,
+              "relativeInfinity": 9.75916864146324e-9,
+              "threshold": 1.9684740445830432e-8,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 3.2855022175093396e-10,
+              "referenceScale": 0.014215240585595992,
+              "relativeInfinity": 2.3112533324539512e-8,
+              "threshold": 1.4315240585595991e-8,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.000002159371888410533,
+              "referenceScale": 77.35805510361055,
+              "relativeInfinity": 2.7913988860220814e-8,
+              "threshold": 0.00007835805510361054,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "drawdown",
+          "pythonRelativeResidual": 2.2130198561779e-14,
+          "jsRelativeResidual": 9.52338674033353e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.3790514957350295e-10,
+              "referenceScale": 0.05170536316627286,
+              "relativeInfinity": 4.601169685404844e-9,
+              "threshold": 5.180536316627286e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 9.294957763472667e-7,
+              "referenceScale": 251.08125584262396,
+              "relativeInfinity": 3.7019719900153295e-9,
+              "threshold": 0.00025208125584262397,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 4.426366087897926e-11,
+              "referenceScale": 0.0046060168507279136,
+              "relativeInfinity": 9.609965033450547e-9,
+              "threshold": 4.607016850727914e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.000001177561117060577,
+              "referenceScale": 255.89052306394038,
+              "relativeInfinity": 4.601816053837739e-9,
+              "threshold": 0.0002568905230639404,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 5.902941677127238e-11,
+              "referenceScale": 0.0049623579065382045,
+              "relativeInfinity": 1.1895437185918731e-8,
+              "threshold": 4.9633579065382046e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 2.603673006362772e-10,
+              "referenceScale": 0.008783807666945538,
+              "relativeInfinity": 2.964173516868645e-8,
+              "threshold": 8.883807666945537e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 4.133778042092473e-10,
+              "referenceScale": 0.009219018806125967,
+              "relativeInfinity": 4.483967468800052e-8,
+              "threshold": 9.319018806125966e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.000001115318241318164,
+              "referenceScale": 109.3279065458795,
+              "relativeInfinity": 1.0201587833844785e-8,
+              "threshold": 0.00011032790654587949,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 5.610908196396203e-10,
+          "maxAbsoluteState": "service",
+          "maxRelativeInfinity": 9.850754903491795e-9,
+          "passed": true
+        },
+        "commonReferenceDisplacement": {
+          "maxAbsolute": 4.942260281581845e-10,
+          "maxAbsoluteState": "revetment",
+          "maxRelativeInfinity": 8.960397958181301e-8,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 0.0000015382508422590035,
+          "maxAbsoluteState": "revetment",
+          "maxRelativeInfinity": 5.753302369720793e-9,
+          "passed": true
+        },
+        "integrationPointStrain": {
+          "maxAbsolute": 1.2356987958914156e-10,
+          "maxAbsoluteState": "service",
+          "maxRelativeInfinity": 2.1473490837318704e-8,
+          "passed": true
+        },
+        "integrationPointStress": {
+          "maxAbsolute": 0.000002379027787213772,
+          "maxAbsoluteState": "low",
+          "maxRelativeInfinity": 7.0588646986143695e-9,
+          "passed": true
+        },
+        "parentDisplacement": {
+          "maxAbsolute": 7.566492224442278e-10,
+          "maxAbsoluteState": "high",
+          "maxRelativeInfinity": 1.7340152614820613e-7,
+          "passed": true
+        },
+        "parentEffectiveStress": {
+          "maxAbsolute": 0.0000023349897730895464,
+          "maxAbsoluteState": "revetment",
+          "maxRelativeInfinity": 2.2489954912684757e-7,
+          "passed": true
+        },
+        "strain": {
+          "maxAbsolute": 7.337871781552818e-11,
+          "maxAbsoluteState": "service",
+          "maxRelativeInfinity": 1.3780307154310611e-8,
+          "passed": true
+        }
+      },
+      "seconds": 1.2223090979996414,
+      "analyticalDescription": null,
+      "passed": true
+    },
+    {
+      "id": "s6006-tet10-standard",
+      "elementType": "tet10",
+      "projectHash": "32d8275875589e13b58177aedf00e069058caccb4f0a8627664840c6d68d17ac",
+      "nodes": 6622,
+      "elements": 4125,
+      "freeDofs": 17185,
+      "stages": [
+        {
+          "id": "reference",
+          "pythonRelativeResidual": 7.382468676015981e-14,
+          "jsRelativeResidual": 8.634499129772133e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 3.1142944755153945e-10,
+              "referenceScale": 0.054094721719714356,
+              "relativeInfinity": 5.757113404985716e-9,
+              "threshold": 5.4194721719714357e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000011325364539516158,
+              "referenceScale": 269.506261077257,
+              "relativeInfinity": 4.2022639823828115e-9,
+              "threshold": 0.00027050626107725704,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 4.5903498558687306e-11,
+              "referenceScale": 0.005423509104457188,
+              "relativeInfinity": 8.46380040571197e-9,
+              "threshold": 5.424509104457188e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000013514816714632616,
+              "referenceScale": 272.8068064594636,
+              "relativeInfinity": 4.95398809510304e-9,
+              "threshold": 0.0002738068064594636,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 5.2007618264043876e-11,
+              "referenceScale": 0.005592297496351099,
+              "relativeInfinity": 9.299866163768678e-9,
+              "threshold": 5.5932974963510984e-9,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "initial",
+          "pythonRelativeResidual": 7.382468676015981e-14,
+          "jsRelativeResidual": 8.634499129772133e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 3.1142944755153945e-10,
+              "referenceScale": 0.054094721719714356,
+              "relativeInfinity": 5.757113404985716e-9,
+              "threshold": 5.4194721719714357e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000011325364539516158,
+              "referenceScale": 269.506261077257,
+              "relativeInfinity": 4.2022639823828115e-9,
+              "threshold": 0.00027050626107725704,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 4.5903498558687306e-11,
+              "referenceScale": 0.005423509104457188,
+              "relativeInfinity": 8.46380040571197e-9,
+              "threshold": 5.424509104457188e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000013514816714632616,
+              "referenceScale": 272.8068064594636,
+              "relativeInfinity": 4.95398809510304e-9,
+              "threshold": 0.0002738068064594636,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 5.2007618264043876e-11,
+              "referenceScale": 0.005592297496351099,
+              "relativeInfinity": 9.299866163768678e-9,
+              "threshold": 5.5932974963510984e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 1e-10,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 1e-10,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0,
+              "referenceScale": 0,
+              "relativeInfinity": null,
+              "threshold": 0.000001,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "revetment",
+          "pythonRelativeResidual": 7.873417793493084e-14,
+          "jsRelativeResidual": 9.380967409671986e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.2040211322682524e-10,
+              "referenceScale": 0.05400814408399284,
+              "relativeInfinity": 4.080905148009871e-9,
+              "threshold": 5.410814408399284e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 7.640440671252691e-7,
+              "referenceScale": 271.1482820405296,
+              "relativeInfinity": 2.8178089913587005e-9,
+              "threshold": 0.0002721482820405296,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 3.69204071070002e-11,
+              "referenceScale": 0.005415196771709758,
+              "relativeInfinity": 6.817925306035223e-9,
+              "threshold": 5.416196771709758e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000011284665077937461,
+              "referenceScale": 274.48376141421437,
+              "relativeInfinity": 4.11123230743991e-9,
+              "threshold": 0.00027548376141421437,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 4.4688536291609404e-11,
+              "referenceScale": 0.0055819969121068715,
+              "relativeInfinity": 8.00583321618896e-9,
+              "threshold": 5.582996912106871e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 2.1402925959312924e-10,
+              "referenceScale": 0.00538992921194497,
+              "relativeInfinity": 3.9709103993203694e-8,
+              "threshold": 5.48992921194497e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 2.1402925959312924e-10,
+              "referenceScale": 0.00538992921194497,
+              "relativeInfinity": 3.9709103993203694e-8,
+              "threshold": 5.48992921194497e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 9.810349013150699e-7,
+              "referenceScale": 12.522974312326996,
+              "relativeInfinity": 7.83388096827275e-8,
+              "threshold": 0.000013522974312326995,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "service",
+          "pythonRelativeResidual": 7.697240708583866e-14,
+          "jsRelativeResidual": 9.729479604305994e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 3.7188741669469394e-10,
+              "referenceScale": 0.056889850753434314,
+              "relativeInfinity": 6.536972970916854e-9,
+              "threshold": 5.698985075343431e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 7.996723070391454e-7,
+              "referenceScale": 272.3024172132782,
+              "relativeInfinity": 2.9367066044544508e-9,
+              "threshold": 0.0002733024172132782,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 5.340766381662504e-11,
+              "referenceScale": 0.005682480339541348,
+              "relativeInfinity": 9.398653514907848e-9,
+              "threshold": 5.683480339541349e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000012358648859844834,
+              "referenceScale": 275.6289728189865,
+              "relativeInfinity": 4.483798903085967e-9,
+              "threshold": 0.0002766289728189865,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 7.848749167954638e-11,
+              "referenceScale": 0.005867358007744253,
+              "relativeInfinity": 1.3376973345746368e-8,
+              "threshold": 5.868358007744253e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 3.6551456306099794e-10,
+              "referenceScale": 0.005461905657652824,
+              "relativeInfinity": 6.69207024015264e-8,
+              "threshold": 5.561905657652824e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 3.028729420040399e-10,
+              "referenceScale": 0.003030560181446783,
+              "relativeInfinity": 9.993958999997454e-8,
+              "threshold": 3.1305601814467827e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 8.689726200827863e-7,
+              "referenceScale": 10.046104555485973,
+              "relativeInfinity": 8.649846468184109e-8,
+              "threshold": 0.000011046104555485974,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "high",
+          "pythonRelativeResidual": 7.695892734746569e-14,
+          "jsRelativeResidual": 9.667687285191317e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.3751038502318735e-10,
+              "referenceScale": 0.0507545553810708,
+              "relativeInfinity": 2.7093210449927935e-9,
+              "threshold": 5.08545553810708e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.000001013585460896138,
+              "referenceScale": 259.19065603022364,
+              "relativeInfinity": 3.910578708431319e-9,
+              "threshold": 0.0002601906560302236,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 2.8371384235004182e-11,
+              "referenceScale": 0.00487614576979623,
+              "relativeInfinity": 5.818403627459602e-9,
+              "threshold": 4.87714576979623e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000011770109153985686,
+              "referenceScale": 262.5569235570734,
+              "relativeInfinity": 4.482878986593228e-9,
+              "threshold": 0.0002635569235570734,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 3.526825879951456e-11,
+              "referenceScale": 0.005053146760496317,
+              "relativeInfinity": 6.9794645734869845e-9,
+              "threshold": 5.054146760496317e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 3.8344856174814257e-10,
+              "referenceScale": 0.006251171353434365,
+              "relativeInfinity": 6.134027369726118e-8,
+              "threshold": 6.351171353434365e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 3.663525385833033e-10,
+              "referenceScale": 0.006183376627897023,
+              "relativeInfinity": 5.9247974145786494e-8,
+              "threshold": 6.2833766278970235e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 9.743446867105376e-7,
+              "referenceScale": 14.420196564698337,
+              "relativeInfinity": 6.756805861411089e-8,
+              "threshold": 0.000015420196564698337,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "low",
+          "pythonRelativeResidual": 8.186910567197918e-14,
+          "jsRelativeResidual": 9.656323233335077e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.8444909969116416e-10,
+              "referenceScale": 0.0710441888906947,
+              "relativeInfinity": 4.003833446938276e-9,
+              "threshold": 7.11441888906947e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000015433248563567759,
+              "referenceScale": 348.7425808281391,
+              "relativeInfinity": 4.425398391822216e-9,
+              "threshold": 0.0003497425808281391,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 4.353310181955117e-11,
+              "referenceScale": 0.006876434441985235,
+              "relativeInfinity": 6.330766647574279e-9,
+              "threshold": 6.877434441985235e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000017652472479312564,
+              "referenceScale": 352.0242009011563,
+              "relativeInfinity": 5.014562190361777e-9,
+              "threshold": 0.0003530242009011563,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 6.061154356196141e-11,
+              "referenceScale": 0.007177556789027421,
+              "relativeInfinity": 8.444592685720073e-9,
+              "threshold": 7.178556789027421e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 1.6125081955462028e-10,
+              "referenceScale": 0.019576400716060385,
+              "relativeInfinity": 8.237000350239607e-9,
+              "threshold": 1.9676400716060384e-8,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 3.0943306250641456e-10,
+              "referenceScale": 0.014195290976103614,
+              "relativeInfinity": 2.1798289519201465e-8,
+              "threshold": 1.4295290976103612e-8,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.00000225303659817655,
+              "referenceScale": 77.27655767766154,
+              "relativeInfinity": 2.9155498975180656e-8,
+              "threshold": 0.00007827655767766153,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "drawdown",
+          "pythonRelativeResidual": 5.358597760820371e-14,
+          "jsRelativeResidual": 9.909856008530463e-9,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 2.409067112463248e-10,
+              "referenceScale": 0.05164381628776222,
+              "relativeInfinity": 4.6647736082085646e-9,
+              "threshold": 5.1743816287762216e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 0.0000013109905694363988,
+              "referenceScale": 254.75612658363815,
+              "relativeInfinity": 5.146061007510223e-9,
+              "threshold": 0.00025575612658363815,
+              "passed": true
+            },
+            "strain": {
+              "maxAbsolute": 2.7721236764421953e-11,
+              "referenceScale": 0.004968169743199285,
+              "relativeInfinity": 5.57976844538542e-9,
+              "threshold": 4.969169743199285e-9,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 0.0000015552522825146298,
+              "referenceScale": 257.95134271346564,
+              "relativeInfinity": 6.029246702709418e-9,
+              "threshold": 0.0002589513427134657,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 3.91624345799646e-11,
+              "referenceScale": 0.005149152329306888,
+              "relativeInfinity": 7.605608083697175e-9,
+              "threshold": 5.150152329306888e-9,
+              "passed": true
+            },
+            "commonReferenceDisplacement": {
+              "maxAbsolute": 3.238033148902919e-10,
+              "referenceScale": 0.008782188646844533,
+              "relativeInfinity": 3.687045768558336e-8,
+              "threshold": 8.882188646844532e-9,
+              "passed": true
+            },
+            "parentDisplacement": {
+              "maxAbsolute": 2.2424827966771588e-10,
+              "referenceScale": 0.00920721319752651,
+              "relativeInfinity": 2.4355717072779363e-8,
+              "threshold": 9.307213197526509e-9,
+              "passed": true
+            },
+            "parentEffectiveStress": {
+              "maxAbsolute": 0.0000010098367084765414,
+              "referenceScale": 109.33154409627161,
+              "relativeInfinity": 9.236462512477938e-9,
+              "threshold": 0.0001103315440962716,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 3.7188741669469394e-10,
+          "maxAbsoluteState": "service",
+          "maxRelativeInfinity": 6.536972970916854e-9,
+          "passed": true
+        },
+        "commonReferenceDisplacement": {
+          "maxAbsolute": 3.8344856174814257e-10,
+          "maxAbsoluteState": "high",
+          "maxRelativeInfinity": 6.69207024015264e-8,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 0.0000015433248563567759,
+          "maxAbsoluteState": "low",
+          "maxRelativeInfinity": 5.146061007510223e-9,
+          "passed": true
+        },
+        "integrationPointStrain": {
+          "maxAbsolute": 7.848749167954638e-11,
+          "maxAbsoluteState": "service",
+          "maxRelativeInfinity": 1.3376973345746368e-8,
+          "passed": true
+        },
+        "integrationPointStress": {
+          "maxAbsolute": 0.0000017652472479312564,
+          "maxAbsoluteState": "low",
+          "maxRelativeInfinity": 6.029246702709418e-9,
+          "passed": true
+        },
+        "parentDisplacement": {
+          "maxAbsolute": 3.663525385833033e-10,
+          "maxAbsoluteState": "high",
+          "maxRelativeInfinity": 9.993958999997454e-8,
+          "passed": true
+        },
+        "parentEffectiveStress": {
+          "maxAbsolute": 0.00000225303659817655,
+          "maxAbsoluteState": "low",
+          "maxRelativeInfinity": 8.649846468184109e-8,
+          "passed": true
+        },
+        "strain": {
+          "maxAbsolute": 5.340766381662504e-11,
+          "maxAbsoluteState": "service",
+          "maxRelativeInfinity": 9.398653514907848e-9,
+          "passed": true
+        }
+      },
+      "seconds": 5.478654229999847,
+      "analyticalDescription": null,
+      "passed": true
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "two-layer-column",
+      "elementType": "tet4",
+      "projectHash": null,
+      "nodes": 12,
+      "elements": 12,
+      "freeDofs": 8,
+      "stages": [
+        {
+          "id": "compression",
+          "pythonRelativeResidual": 8.613499180706768e-16,
+          "jsRelativeResidual": 1.5931603693754767e-15,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 6.938893903907228e-18,
+              "referenceScale": 0.014999999999999994,
+              "relativeInfinity": 4.625929269271487e-16,
+              "threshold": 1.5099999999999993e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 1.0658141036401503e-14,
+              "referenceScale": 9.999999999999998,
+              "relativeInfinity": 1.0658141036401504e-15,
+              "threshold": 0.000010999999999999998,
+              "passed": true
+            },
+            "analyticalPythonDisplacement": {
+              "maxAbsolute": 1.0408340855860843e-17,
+              "referenceScale": 0.015,
+              "relativeInfinity": 6.938893903907228e-16,
+              "threshold": 1.51e-8,
+              "passed": true
+            },
+            "analyticalJSDisplacement": {
+              "maxAbsolute": 6.938893903907228e-18,
+              "referenceScale": 0.015,
+              "relativeInfinity": 4.625929269271486e-16,
+              "threshold": 1.51e-8,
+              "passed": true
+            },
+            "analyticalPythonStress": {
+              "maxAbsolute": 8.881784197001252e-15,
+              "referenceScale": 10,
+              "relativeInfinity": 8.881784197001252e-16,
+              "threshold": 0.000011,
+              "passed": true
+            },
+            "analyticalJSStress": {
+              "maxAbsolute": 8.881784197001252e-15,
+              "referenceScale": 10,
+              "relativeInfinity": 8.881784197001252e-16,
+              "threshold": 0.000011,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 6.938893903907228e-18,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 4.625929269271487e-16,
+          "passed": true
+        },
+        "analyticalJSDisplacement": {
+          "maxAbsolute": 6.938893903907228e-18,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 4.625929269271486e-16,
+          "passed": true
+        },
+        "analyticalJSStress": {
+          "maxAbsolute": 8.881784197001252e-15,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 8.881784197001252e-16,
+          "passed": true
+        },
+        "analyticalPythonDisplacement": {
+          "maxAbsolute": 1.0408340855860843e-17,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 6.938893903907228e-16,
+          "passed": true
+        },
+        "analyticalPythonStress": {
+          "maxAbsolute": 8.881784197001252e-15,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 8.881784197001252e-16,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 1.0658141036401503e-14,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 1.0658141036401504e-15,
+          "passed": true
+        }
+      },
+      "seconds": 0.0020652969997172477,
+      "analyticalDescription": "Two 1 m layers, E=1000/2000 kPa, nu=0, area=1 m², q=10 kPa: top displacement=-0.015 m, sigmaYY=-10 kPa.",
+      "passed": true
+    },
+    {
+      "id": "constant-stress-patch",
+      "elementType": "tet4",
+      "projectHash": null,
+      "nodes": 4,
+      "elements": 1,
+      "freeDofs": 6,
+      "stages": [
+        {
+          "id": "mixed-normal-shear",
+          "pythonRelativeResidual": 6.93316001786865e-17,
+          "jsRelativeResidual": 2.617210512407355e-16,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.734723475976807e-18,
+              "referenceScale": 0.004500000000000001,
+              "relativeInfinity": 3.8549410577262366e-16,
+              "threshold": 4.6000000000000015e-9,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 7.105427357601002e-15,
+              "referenceScale": 30,
+              "relativeInfinity": 2.3684757858670006e-16,
+              "threshold": 0.000030999999999999995,
+              "passed": true
+            },
+            "analyticalPythonDisplacement": {
+              "maxAbsolute": 2.168404344971009e-18,
+              "referenceScale": 0.0045,
+              "relativeInfinity": 4.818676322157797e-16,
+              "threshold": 4.6e-9,
+              "passed": true
+            },
+            "analyticalJSDisplacement": {
+              "maxAbsolute": 2.168404344971009e-18,
+              "referenceScale": 0.0045,
+              "relativeInfinity": 4.818676322157797e-16,
+              "threshold": 4.6e-9,
+              "passed": true
+            },
+            "analyticalPythonStress": {
+              "maxAbsolute": 4.440892098500626e-15,
+              "referenceScale": 30,
+              "relativeInfinity": 1.4802973661668753e-16,
+              "threshold": 0.000030999999999999995,
+              "passed": true
+            },
+            "analyticalJSStress": {
+              "maxAbsolute": 7.105427357601002e-15,
+              "referenceScale": 30,
+              "relativeInfinity": 2.3684757858670006e-16,
+              "threshold": 0.000030999999999999995,
+              "passed": true
+            },
+            "analyticalPythonStrain": {
+              "maxAbsolute": 2.168404344971009e-18,
+              "referenceScale": 0.0045,
+              "relativeInfinity": 4.818676322157797e-16,
+              "threshold": 4.501e-9,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 1.734723475976807e-18,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 3.8549410577262366e-16,
+          "passed": true
+        },
+        "analyticalJSDisplacement": {
+          "maxAbsolute": 2.168404344971009e-18,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 4.818676322157797e-16,
+          "passed": true
+        },
+        "analyticalJSStress": {
+          "maxAbsolute": 7.105427357601002e-15,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 2.3684757858670006e-16,
+          "passed": true
+        },
+        "analyticalPythonDisplacement": {
+          "maxAbsolute": 2.168404344971009e-18,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 4.818676322157797e-16,
+          "passed": true
+        },
+        "analyticalPythonStrain": {
+          "maxAbsolute": 2.168404344971009e-18,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 4.818676322157797e-16,
+          "passed": true
+        },
+        "analyticalPythonStress": {
+          "maxAbsolute": 4.440892098500626e-15,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 1.4802973661668753e-16,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 7.105427357601002e-15,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 2.3684757858670006e-16,
+          "passed": true
+        }
+      },
+      "seconds": 0.0005268459999570041,
+      "analyticalDescription": "Unit tetrahedron, E=5000 kPa, nu=.25; exact stress [10,20,30,4,5,6] kPa under matching boundary tractions.",
+      "passed": true
+    },
+    {
+      "id": "two-layer-column-tet10",
+      "elementType": "tet10",
+      "projectHash": null,
+      "nodes": 45,
+      "elements": 12,
+      "freeDofs": 36,
+      "stages": [
+        {
+          "id": "compression",
+          "pythonRelativeResidual": 3.0082690840752898e-15,
+          "jsRelativeResidual": 2.0187213591056026e-13,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.1102230246251565e-16,
+              "referenceScale": 0.014999999999999973,
+              "relativeInfinity": 7.40148683083439e-15,
+              "threshold": 1.5099999999999973e-8,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 5.009326287108706e-13,
+              "referenceScale": 9.999999999999995,
+              "relativeInfinity": 5.009326287108709e-14,
+              "threshold": 0.000010999999999999995,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 8.739675649849232e-13,
+              "referenceScale": 10.000000000000009,
+              "relativeInfinity": 8.739675649849224e-14,
+              "threshold": 0.000011000000000000008,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 5.134781488891349e-16,
+              "referenceScale": 0.009999999999999983,
+              "relativeInfinity": 5.134781488891358e-14,
+              "threshold": 1.0000999999999981e-8,
+              "passed": true
+            },
+            "analyticalPythonDisplacement": {
+              "maxAbsolute": 4.683753385137379e-17,
+              "referenceScale": 0.015,
+              "relativeInfinity": 3.1225022567582528e-15,
+              "threshold": 1.51e-8,
+              "passed": true
+            },
+            "analyticalJSDisplacement": {
+              "maxAbsolute": 1.2836953722228372e-16,
+              "referenceScale": 0.015,
+              "relativeInfinity": 8.55796914815225e-15,
+              "threshold": 1.51e-8,
+              "passed": true
+            },
+            "analyticalPythonStress": {
+              "maxAbsolute": 2.4868995751603507e-14,
+              "referenceScale": 10,
+              "relativeInfinity": 2.4868995751603505e-15,
+              "threshold": 0.000011,
+              "passed": true
+            },
+            "analyticalJSStress": {
+              "maxAbsolute": 4.867217739956686e-13,
+              "referenceScale": 10,
+              "relativeInfinity": 4.867217739956686e-14,
+              "threshold": 0.000011,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 1.1102230246251565e-16,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 7.40148683083439e-15,
+          "passed": true
+        },
+        "analyticalJSDisplacement": {
+          "maxAbsolute": 1.2836953722228372e-16,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 8.55796914815225e-15,
+          "passed": true
+        },
+        "analyticalJSStress": {
+          "maxAbsolute": 4.867217739956686e-13,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 4.867217739956686e-14,
+          "passed": true
+        },
+        "analyticalPythonDisplacement": {
+          "maxAbsolute": 4.683753385137379e-17,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 3.1225022567582528e-15,
+          "passed": true
+        },
+        "analyticalPythonStress": {
+          "maxAbsolute": 2.4868995751603507e-14,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 2.4868995751603505e-15,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 5.009326287108706e-13,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 5.009326287108709e-14,
+          "passed": true
+        },
+        "integrationPointStrain": {
+          "maxAbsolute": 5.134781488891349e-16,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 5.134781488891358e-14,
+          "passed": true
+        },
+        "integrationPointStress": {
+          "maxAbsolute": 8.739675649849232e-13,
+          "maxAbsoluteState": "compression",
+          "maxRelativeInfinity": 8.739675649849224e-14,
+          "passed": true
+        }
+      },
+      "seconds": 0.006414032000066072,
+      "analyticalDescription": "Two 1 m layers, E=1000/2000 kPa, nu=0, area=1 m², q=10 kPa: top displacement=-0.015 m, sigmaYY=-10 kPa. Quadratic nodes also satisfy the exact layerwise linear solution.",
+      "passed": true
+    },
+    {
+      "id": "constant-stress-patch-tet10",
+      "elementType": "tet10",
+      "projectHash": null,
+      "nodes": 10,
+      "elements": 1,
+      "freeDofs": 24,
+      "stages": [
+        {
+          "id": "mixed-normal-shear",
+          "pythonRelativeResidual": 5.294821756675767e-16,
+          "jsRelativeResidual": 2.1116128526779924e-13,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 6.713379852030243e-16,
+              "referenceScale": 0.004499999999999979,
+              "relativeInfinity": 1.4918621893400612e-13,
+              "threshold": 4.599999999999978e-9,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 3.8973269056441495e-12,
+              "referenceScale": 29.999999999999986,
+              "relativeInfinity": 1.2991089685480505e-13,
+              "threshold": 0.00003099999999999998,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 5.9685589803848416e-12,
+              "referenceScale": 30.00000000000005,
+              "relativeInfinity": 1.9895196601282772e-13,
+              "threshold": 0.00003100000000000005,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 2.8488496284229115e-15,
+              "referenceScale": 0.00450000000000001,
+              "relativeInfinity": 6.3307769520509e-13,
+              "threshold": 4.50100000000001e-9,
+              "passed": true
+            },
+            "analyticalPythonDisplacement": {
+              "maxAbsolute": 4.640385298237959e-17,
+              "referenceScale": 0.0045,
+              "relativeInfinity": 1.0311967329417688e-14,
+              "threshold": 4.6e-9,
+              "passed": true
+            },
+            "analyticalJSDisplacement": {
+              "maxAbsolute": 7.008282842946301e-16,
+              "referenceScale": 0.0045,
+              "relativeInfinity": 1.5573961873214002e-13,
+              "threshold": 4.6e-9,
+              "passed": true
+            },
+            "analyticalPythonStress": {
+              "maxAbsolute": 1.4210854715202004e-14,
+              "referenceScale": 30,
+              "relativeInfinity": 4.736951571734001e-16,
+              "threshold": 0.000030999999999999995,
+              "passed": true
+            },
+            "analyticalJSStress": {
+              "maxAbsolute": 3.8973269056441495e-12,
+              "referenceScale": 30,
+              "relativeInfinity": 1.29910896854805e-13,
+              "threshold": 0.000030999999999999995,
+              "passed": true
+            },
+            "analyticalPythonStrain": {
+              "maxAbsolute": 2.168404344971009e-18,
+              "referenceScale": 0.0045,
+              "relativeInfinity": 4.818676322157797e-16,
+              "threshold": 4.501e-9,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 6.713379852030243e-16,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 1.4918621893400612e-13,
+          "passed": true
+        },
+        "analyticalJSDisplacement": {
+          "maxAbsolute": 7.008282842946301e-16,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 1.5573961873214002e-13,
+          "passed": true
+        },
+        "analyticalJSStress": {
+          "maxAbsolute": 3.8973269056441495e-12,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 1.29910896854805e-13,
+          "passed": true
+        },
+        "analyticalPythonDisplacement": {
+          "maxAbsolute": 4.640385298237959e-17,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 1.0311967329417688e-14,
+          "passed": true
+        },
+        "analyticalPythonStrain": {
+          "maxAbsolute": 2.168404344971009e-18,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 4.818676322157797e-16,
+          "passed": true
+        },
+        "analyticalPythonStress": {
+          "maxAbsolute": 1.4210854715202004e-14,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 4.736951571734001e-16,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 3.8973269056441495e-12,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 1.2991089685480505e-13,
+          "passed": true
+        },
+        "integrationPointStrain": {
+          "maxAbsolute": 2.8488496284229115e-15,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 6.3307769520509e-13,
+          "passed": true
+        },
+        "integrationPointStress": {
+          "maxAbsolute": 5.9685589803848416e-12,
+          "maxAbsoluteState": "mixed-normal-shear",
+          "maxRelativeInfinity": 1.9895196601282772e-13,
+          "passed": true
+        }
+      },
+      "seconds": 0.0010309560002497165,
+      "analyticalDescription": "Unit tetrahedron, E=5000 kPa, nu=.25; exact stress [10,20,30,4,5,6] kPa under matching boundary tractions. Quadratic interpolation reproduces the exact affine field.",
+      "passed": true
+    },
+    {
+      "id": "quadratic-displacement-patch-tet10",
+      "elementType": "tet10",
+      "projectHash": null,
+      "nodes": 10,
+      "elements": 1,
+      "freeDofs": 24,
+      "stages": [
+        {
+          "id": "quadratic-ux",
+          "pythonRelativeResidual": 3.4520468025687684e-16,
+          "jsRelativeResidual": 2.101449318356709e-13,
+          "checks": {
+            "absoluteDisplacement": {
+              "maxAbsolute": 1.3395844703600208e-17,
+              "referenceScale": 0.001,
+              "relativeInfinity": 1.3395844703600207e-14,
+              "threshold": 1.1000000000000001e-9,
+              "passed": true
+            },
+            "effectiveStress": {
+              "maxAbsolute": 1.389999226830696e-13,
+              "referenceScale": 2.5,
+              "relativeInfinity": 5.559996907322784e-14,
+              "threshold": 0.0000034999999999999995,
+              "passed": true
+            },
+            "integrationPointStress": {
+              "maxAbsolute": 2.2293278334473143e-13,
+              "referenceScale": 5.854101966249685,
+              "relativeInfinity": 3.808146571925001e-14,
+              "threshold": 0.000006854101966249684,
+              "passed": true
+            },
+            "integrationPointStrain": {
+              "maxAbsolute": 7.225737596822505e-17,
+              "referenceScale": 0.0011708203932499369,
+              "relativeInfinity": 6.171516689050373e-14,
+              "threshold": 1.1718203932499369e-9,
+              "passed": true
+            },
+            "analyticalPythonDisplacement": {
+              "maxAbsolute": 1.128677706851988e-18,
+              "referenceScale": 0.001,
+              "relativeInfinity": 1.1286777068519879e-15,
+              "threshold": 1.1000000000000001e-9,
+              "passed": true
+            },
+            "analyticalJSDisplacement": {
+              "maxAbsolute": 1.4474319958235192e-17,
+              "referenceScale": 0.001,
+              "relativeInfinity": 1.447431995823519e-14,
+              "threshold": 1.1000000000000001e-9,
+              "passed": true
+            },
+            "analyticalPythonStress": {
+              "maxAbsolute": 4.617253815418219e-16,
+              "referenceScale": 2.5,
+              "relativeInfinity": 1.8469015261672876e-16,
+              "threshold": 0.0000034999999999999995,
+              "passed": true
+            },
+            "analyticalJSStress": {
+              "maxAbsolute": 1.389999226830696e-13,
+              "referenceScale": 2.5,
+              "relativeInfinity": 5.559996907322784e-14,
+              "threshold": 0.0000034999999999999995,
+              "passed": true
+            },
+            "analyticalPythonStrain": {
+              "maxAbsolute": 1.0842021724855044e-19,
+              "referenceScale": 0.0005,
+              "relativeInfinity": 2.1684043449710089e-16,
+              "threshold": 5.01e-10,
+              "passed": true
+            },
+            "analyticalPythonIntegrationPointStress": {
+              "maxAbsolute": 1.3552527156068805e-15,
+              "referenceScale": 5.854101966249685,
+              "relativeInfinity": 2.3150480183301223e-16,
+              "threshold": 0.000006854101966249684,
+              "passed": true
+            },
+            "analyticalJSIntegrationPointStress": {
+              "maxAbsolute": 2.2293278334473143e-13,
+              "referenceScale": 5.854101966249685,
+              "relativeInfinity": 3.808146571925001e-14,
+              "threshold": 0.000006854101966249684,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "maximumErrors": {
+        "absoluteDisplacement": {
+          "maxAbsolute": 1.3395844703600208e-17,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 1.3395844703600207e-14,
+          "passed": true
+        },
+        "analyticalJSDisplacement": {
+          "maxAbsolute": 1.4474319958235192e-17,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 1.447431995823519e-14,
+          "passed": true
+        },
+        "analyticalJSIntegrationPointStress": {
+          "maxAbsolute": 2.2293278334473143e-13,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 3.808146571925001e-14,
+          "passed": true
+        },
+        "analyticalJSStress": {
+          "maxAbsolute": 1.389999226830696e-13,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 5.559996907322784e-14,
+          "passed": true
+        },
+        "analyticalPythonDisplacement": {
+          "maxAbsolute": 1.128677706851988e-18,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 1.1286777068519879e-15,
+          "passed": true
+        },
+        "analyticalPythonIntegrationPointStress": {
+          "maxAbsolute": 1.3552527156068805e-15,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 2.3150480183301223e-16,
+          "passed": true
+        },
+        "analyticalPythonStrain": {
+          "maxAbsolute": 1.0842021724855044e-19,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 2.1684043449710089e-16,
+          "passed": true
+        },
+        "analyticalPythonStress": {
+          "maxAbsolute": 4.617253815418219e-16,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 1.8469015261672876e-16,
+          "passed": true
+        },
+        "effectiveStress": {
+          "maxAbsolute": 1.389999226830696e-13,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 5.559996907322784e-14,
+          "passed": true
+        },
+        "integrationPointStrain": {
+          "maxAbsolute": 7.225737596822505e-17,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 6.171516689050373e-14,
+          "passed": true
+        },
+        "integrationPointStress": {
+          "maxAbsolute": 2.2293278334473143e-13,
+          "maxAbsoluteState": "quadratic-ux",
+          "maxRelativeInfinity": 3.808146571925001e-14,
+          "passed": true
+        }
+      },
+      "seconds": 0.0009349809997729608,
+      "analyticalDescription": "True quadratic ux=0.001*x², E=5000 kPa, nu=0, unit tetrahedron, exact body force and linear face traction: mean sigmaXX=2.5 kPa; all four Gauss stresses checked.",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

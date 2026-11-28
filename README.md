@@ -1,16 +1,16 @@
-# S6006 · Design Review Studio
+# S6006 · Geotechnical Studio 3D
 
-พื้นที่นำเสนอและตรวจรายการคำนวณ **เขื่อนป้องกันตลิ่งริมแม่น้ำโขง บ้านแดนเมือง ต.วัดหลวง อ.โพนพิสัย จ.หนองคาย** ในเบราว์เซอร์ รุ่น 0.3.0
+พื้นที่สร้างแบบจำลองดินหลายชั้น วิเคราะห์ FEM และตรวจรายการคำนวณ **เขื่อนป้องกันตลิ่งริมแม่น้ำโขง บ้านแดนเมือง ต.วัดหลวง อ.โพนพิสัย จ.หนองคาย** ในเบราว์เซอร์ รุ่น **0.4.0**
 
-โปรแกรมเชื่อม **ต้นฉบับ → ค่าและสมมติฐาน → สมการ → ผล → คำถามที่ต้องยืนยัน** เข้ากับตัวคำนวณ 3D ที่ทำงานได้ด้วยตัวเอง ไม่ต้องมี PLAXIS หรือ API key
+โปรแกรมหลักใช้ **Tet10 quadratic FEM จริง**: 10 โหนดต่อ tetrahedron, midside DOFs ร่วมกัน, stiffness integration 4 Gauss points และความเค้น/ความเครียดทั้ง 4 จุดในทุก element รองรับ E, ν และน้ำหนักจำเพาะที่แตกต่างกันตามชั้นดิน ไม่ต้องมี PLAXIS หรือ API key
 
-![หน้าจอจริงของ S6006 Design Review](docs/review/preview.jpg)
+![หน้าจอจริงของ S6006 Geotechnical Studio](docs/advanced/preview.jpg)
 
 ## เริ่มใช้งาน
 
-สำหรับการประชุม เปิดไฟล์ **`S6006-Design-Review.html`** ที่ได้จาก build/CI ใน Chrome หรือ Edge ที่รองรับ ES modules, Canvas, Web Worker และ Web Crypto ตัวไฟล์รวมโค้ด ตัวคำนวณ ภาพหลักฐาน 11 ภาพ และเครื่องมือ 3D เต็มไว้ด้วยกัน การคำนวณไม่ส่งข้อมูลไปเซิร์ฟเวอร์; ลิงก์เปิด PDF ฉบับเต็มต้องใช้เครือข่าย
+สำหรับการประชุม เปิด **`S6006-Geotechnical-Studio.html`** จาก build/CI หรือแตก **`S6006-Geotechnical-Kit.zip`** ตัวโปรแกรมรวม 3D viewer, ตัวคำนวณ, ค่าดินเริ่มต้น และ Design Review Studio รุ่นเดิมพร้อมภาพหลักฐานไว้ในไฟล์เดียว การคำนวณทำในเครื่องผู้ใช้; ลิงก์เปิด PDF ฉบับเต็มต้องใช้เครือข่าย
 
-การทดสอบเบราว์เซอร์ในสภาพแวดล้อมนี้ใช้ HTTP preview; การเปิดไฟล์จากเครื่องผู้ใช้โดยตรงยังต้อง smoke-test กับเบราว์เซอร์ที่จะนำไปใช้จริง โปรดอ่าน [ผลทดสอบและขอบเขต](docs/review/verification.md)
+ทดสอบหน้าจอจริงผ่าน HTTP preview และตรวจ inlined worker เทียบ source solver ทุก phase แล้ว การเปิดไฟล์จากเครื่องผู้ใช้โดยตรงยังต้อง smoke-test กับ Chrome/Edge ที่จะใช้ประชุม อ่าน [คู่มือภาษาไทย](docs/advanced/quickstart-th.md) และ [ผลตรวจสอบ](docs/advanced/verification.md)
 
 สำหรับผู้พัฒนา (ไม่มี dependency ที่ต้อง npm install):
 
@@ -18,13 +18,56 @@
 npm test
 npm run build
 npm run verify:portable
+npm run package:geotech
 npm run package:review
 npm run dev
 ```
 
-หน้าแรกเปิด Review Studio; `/soil3d/index.html` เปิดเครื่องมือ 3D เต็ม; `/automation.html` เปิดเครื่องมือ PLAXIS automation เดิม
+หน้าแรกเปิด Geotechnical Studio; `/soil3d/advanced.html` เปิดตรง, `/soil3d/review.html` เปิด Design Review, `/soil3d/index.html` เปิด Tet4 รุ่นเดิม และ `/automation.html` เปิดเครื่องมือ PLAXIS automation
 
-## สิ่งที่ทำได้
+## สิ่งที่เพิ่มในรุ่น 0.4
+
+| งาน | พฤติกรรมจริง |
+| --- | --- |
+| 3D model | หมุน/ซูม, layer colors, mesh, รูปตัดที่ปลายช่วง Z, water plane, deformed view และ node/element probe |
+| Materials | พารามิเตอร์ 12 ค่าใน 6 ชุดวัสดุ พร้อมที่มารายช่อง แยกค่าตารางเดิม ค่าตีความ ค่าทดลองและค่าที่แก้ |
+| Soil layers | รอยต่อชั้นแนวนอนเป็นขอบ element จริง; E, ν, γ ของวัสดุแต่ละ element เข้าสมการ |
+| Mesh | เลือก quadratic Tet10 หรือ linear Tet4 และความละเอียด coarse/standard/fine |
+| Phases | 6 สมดุลสำหรับตลิ่งเดิม เพิ่มหิน เพิ่มโหลด น้ำสูง น้ำต่ำและ drawdown; parent เป็นฐานหาผลต่าง |
+| Output | Δu ร่วมกับ reference/parent, stress, strain, prescribed pore pressure, local strength diagnostics และ residual |
+| Verification | ปุ่มรันโจทย์ analytical 5 ข้อสด, โปรแกรม Python/SciPy ตรวจอิสระ และ mesh sensitivity study |
+| Records | บันทึก/เปิด project JSON, CSV, full numerical JSON และรายงาน HTML พร้อม hash ข้อมูลเข้า |
+
+### ค่าตั้งต้นและการตีความ
+
+ขอบชั้น +99/+94/+86/+78 m เป็น **ชั้นทดลอง** ไม่ใช่ระดับหลุมเจาะที่สอบเทียบแล้ว ระดับน้ำเริ่มจากแบบ +99.10/+97.30/+87.40 m ส่วนความขัดแย้งกับรายการคำนวณยังคงแสดงใน Review Studio
+
+| วัสดุ | E (kPa), ทดลอง | ν, ทดลอง | γ unsat / sat (kN/m³), กำหนดใช้งาน | เกณฑ์กำลังเฉพาะ element |
+| --- | ---: | ---: | ---: | --- |
+| CL ปานกลาง | 12,000 | 0.33 | 18 / 20 | su = 30 kPa จากสมมติฐานตีความคอลัมน์ c เดิม |
+| CL แข็งมาก | 40,000 | 0.30 | 19 / 21 | su = 90 kPa จากสมมติฐานตีความ |
+| CL แข็ง | 150,000 | 0.28 | 20 / 22 | su = 500 kPa จากสมมติฐานตีความ |
+| ทรายถม | 30,000 | 0.28 | 18 / 20 | c′ = 0 สมมติ, φ′ = 32° ตีความจากตาราง |
+| หินเรียงในทะเบียนวัสดุ | 80,000 | 0.25 | 20 / 22 | c′ = 0 สมมติ, φ′ = 36° ตีความ; หินในโมเดลเริ่มต้นเป็น surface weight |
+| ดินเหนียว effective ทดลอง | 20,000 | 0.30 | 18 / 20 | c′ = 5 kPa, φ′ = 25° เป็นค่าทดลองทั้งหมด |
+
+ตารางต้นฉบับไม่ได้แยก γ dry/sat หรือระบุ E/ν จึงไม่แสดงค่าทดลองเป็นค่าที่ได้รับรอง ช่องเดิม “—” คงเป็น `null` ใน sourceValues ค่า kx/ky/kz, K0, ψ จัดเก็บไว้ แต่ยังไม่มี seepage, K0 procedure หรือ plasticity ที่ใช้ค่าเหล่านั้น อ่าน [parameter register](docs/advanced/parameters.md)
+
+### เหมือน PLAXIS ในส่วนใด
+
+ใช้ element family **10-node quadratic tetrahedron / 4 Gauss points** เช่นเดียวกับ soil element ที่อธิบายใน PLAXIS 3D Scientific Manual แต่ตัวแก้สมการปัจจุบันเป็น **small-strain isotropic linear elasticity** ยังไม่มี Mohr–Coulomb plastic return mapping, Hardening Soil, consolidation, strength reduction/global FS, plate/beam/interface elements หรือ plastic construction history
+
+Python/SciPy ที่ประกอบ stiffness และแก้สมการแยกจาก JavaScript ตรวจผ่าน **28 สภาวะ + 5 analytical benchmarks** รวมทุก Gauss-point stress/strain ของ Tet10; RHS ของ bank cases ใช้ร่วมกันและมี analytical load tests แยกต่างหาก ผลนี้เป็นการตรวจ implementation ไม่ใช่ผลเทียบโปรแกรม PLAXIS ที่รันจริง อ่าน [capability map](docs/advanced/plaxis-capability-map.md), [independent verification](docs/advanced/independent-verification.md), [สมการ](docs/advanced/solver.md) และ [mesh study](docs/advanced/mesh-convergence.md)
+
+Standard Tet10 มี 6,622 nodes / 4,125 elements ค่าเริ่มต้นให้ max common-reference Δu ของ service 5.545 mm และ drawdown 11.187 mm เป็นผลของแบบจำลองทดลองนี้ การเปลี่ยน standard → fine ให้ global maximum เปลี่ยน 0.001–0.989% แต่เวกเตอร์ที่จุดสันเดียวกันเปลี่ยนถึง 2.590%; ยังไม่มีเกณฑ์ยอมรับจากโครงการให้ตัดสิน convergence สำหรับงานออกแบบ
+
+## Design Review Studio ที่รวมมาด้วย
+
+โปรแกรมเชื่อม **ต้นฉบับ → ค่าและสมมติฐาน → สมการ → ผล → คำถามที่ต้องยืนยัน** หน้า Review และผล Tet4 รุ่นเดิมคงอยู่แยกจาก engine 0.4.0 เพื่อเก็บฐานอ้างอิงที่ตรวจไว้
+
+![หน้าจอจริงของ Design Review](docs/review/preview.jpg)
+
+### งานตรวจเอกสารและการนำเสนอ
 
 | พื้นที่ | การใช้งาน |
 | --- | --- |
@@ -63,9 +106,9 @@ npm run dev
 
 PDF 18 หน้าที่ตรวจมีเกณฑ์ออกแบบ ผลเจาะ/ทดสอบดินและผล Slope/W ไม่มีรายการ BF1 รายชิ้นส่วนให้ตรวจยืนยัน ค่า Qu/2 และช่อง “—” ในตารางดินไม่ถูกเปลี่ยนเป็น c′ หรือศูนย์โดยอัตโนมัติ
 
-## ความหมายของตัวคำนวณ 3D
+## ความหมายของตัวคำนวณ Tet4 รุ่นเดิมใน Review
 
-ตัวแก้สมการยังเป็น engine 0.2.0: ดินสมมติเนื้อเดียวแบบยืดหยุ่นเชิงเส้น ไม่ได้มี plasticity, strength reduction, soil layering, seepage ตามเวลา หรือ construction stages ผล Δu เป็นผลต่างจากสมดุลอ้างอิงร่วม ไม่มี surcharge ณ +97.30 / +97.30 m ไม่ใช่การทรุดตัวสะสมจริงของ S6006
+เฉพาะหน้า Review รุ่นเดิมใช้ engine 0.2.0: ดินสมมติเนื้อเดียวแบบยืดหยุ่นเชิงเส้น ไม่มี plasticity, strength reduction, soil layering, seepage ตามเวลา หรือ construction stages ผล Δu เป็นผลต่างจากสมดุลอ้างอิงร่วม ไม่มี surcharge ณ +97.30 / +97.30 m ไม่ใช่การทรุดตัวสะสมจริงของ S6006 โปรแกรมหลัก Geotechnical Studio ใช้ engine 0.4.0 หลายชั้นตามที่อธิบายข้างต้น
 
 **ค่าตั้งต้น Review:** surcharge 1 tf/m² ตามรายการหน้า 1 แปลงเป็น **9.80665 kPa** ด้วย standard gravity; พื้นที่ 6 × 8 m ระยะร่นและโดเมน 3D เป็นสมมติฐานเพิ่ม เครื่องมือ 3D เต็มที่เก็บจากรุ่นก่อนยังใช้ค่าเริ่มต้นทดลอง 10 kPa จึงต้องดู snapshot ข้อมูลเข้าก่อนเทียบตัวเลข
 
@@ -93,6 +136,6 @@ PDF 18 หน้าที่ตรวจมีเกณฑ์ออกแบบ 
 
 ## การพัฒนาและตรวจสอบ
 
-งานนี้เพิ่มบน PR #4 และแยกออกเป็น issue #5 / PR ของตัวเอง ไม่ได้ merge หรือ deploy อัตโนมัติ ทดสอบปัจจุบัน **62 JavaScript + 26 Python = 88 tests** พร้อม build/portable verification และ browser workflow; รายละเอียดผลจริงและข้อจำกัดอยู่ใน verification
+การอัปเกรด Geotechnical Studio อยู่ใน issue #7 ต่อยอด PR #6 โดยเปิด PR แยกสำหรับตรวจทาน ไม่มีการ merge หรือ deploy อัตโนมัติ คำสั่งทดสอบครอบคลุมสัญญาข้อมูล รูปทรง โหลด FEM benchmark สมการรายงานและ Python automation พร้อม build/portable verification; รายละเอียดผลจริงอยู่ใน [verification](docs/advanced/verification.md)
 
 เครื่องมือ PLAXIS เดิมและแนวทาง runner อยู่ที่ [plaxis-automation.md](docs/plaxis-automation.md) ตัวโปรแกรมใหม่นี้เป็น implementation อิสระ ไม่ใช้ซอร์สหรือ license ของ PLAXIS
