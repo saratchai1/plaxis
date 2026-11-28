@@ -133,7 +133,9 @@ export function stepSparseBiot(model,previous,f,bc,{dt,fluidInput=null,gravity=t
   let boundaryInflow=0,freeAbs=0,maxFree=0;
   for(let i=0;i<n;i++)if(Number.isFinite(bc[i]))boundaryInflow+=fluid[i];else{freeAbs+=Math.abs(fluid[i]);maxFree=Math.max(maxFree,Math.abs(fluid[i]));}
   const storageChange=sum(content)-sum(old),sourceVolume=sum(source),balance=storageChange-sourceVolume-boundaryInflow;
-  const fluidScale=Math.max(1e-8,sum(Array.from(content,(v,i)=>Math.abs(v-old[i])))+dt*sum(Array.from(flux,Math.abs))+sum(Array.from(source,Math.abs)));
+  const du=Float64Array.from(u,(v,i)=>v-previous.u[i]),dq=model.q(du),dm=model.mass(Float64Array.from(pressure,(v,i)=>v-previous.p[i]));
+  // Scale by separately integrated physical terms, not their nearly cancelling net content.
+  const fluidScale=Math.max(1e-8,sum(Array.from(dq,Math.abs))+sum(Array.from(dm,Math.abs))+dt*sum(Array.from(flux,Math.abs))+sum(Array.from(source,Math.abs)));
   const fluidRelative=freeAbs/fluidScale;
   if(![fluidRelative,balance,mech.solver.relativeResidual,mech.solver.reactionBalance].every(Number.isFinite)||fluidRelative>verifyTolerance||Math.abs(balance)>Math.max(1e-9,verifyTolerance*fluidScale)||mech.solver.relativeResidual>1e-8||mech.solver.reactionBalance>1e-6)throw Error('Independent Biot equilibrium check failed: fluid '+fluidRelative+'; balance '+balance+'; force '+mech.solver.relativeResidual);
   return {state:{u,p:pressure,f:Float64Array.from(f),content},diagnostics:{dt,iterations,relativeResidual,fluidRelative,freeFluidL1:freeAbs,maxFreeFluidResidual:maxFree,storageChange,sourceVolume,boundaryInflow,balance,mechanicalResidual:mech.solver.relativeResidual,reactionBalance:mech.solver.reactionBalance,supportReaction:mech.solver.supportReaction,
