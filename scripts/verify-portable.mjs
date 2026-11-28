@@ -10,6 +10,8 @@ import { createReviewProject } from '../web/soil3d/review-bridge.mjs';
 import { EVIDENCE } from '../web/soil3d/review-evidence.mjs';
 import { createAdvancedProject } from '../web/soil3d/advanced-project.mjs';
 import { solveAdvancedProject } from '../web/soil3d/advanced-fem.mjs';
+import { trialFlowConfig } from '../web/soil3d/seepage-fem.mjs';
+import { runDrawdown } from '../web/soil3d/drawdown-coupling.mjs';
 
 // Build verification, not a substitute for browser/file-origin testing.
 const html = await readFile(new URL('../dist/Riverbank3D-S6006.html', import.meta.url), 'utf8');
@@ -105,3 +107,24 @@ assert.ok(advancedLast.result.mesh.elements.every(t => t.length === 10));
 assert.equal(advancedLast.result.cases.length, 6);
 assert.ok(advancedLast.result.cases.every(c => c.solver.converged && c.integrationPointStress.every(points => points.length === 4)));
 console.log('Geotechnical portable verification passed: syntax, review preservation, real Tet10 connectivity/Gauss output, all six bundled cases exactly match source.');
+
+const drawdownHtml = await readFile(new URL('../dist/S6006-Rapid-Drawdown.html', import.meta.url), 'utf8');
+const drawdownScript = drawdownHtml.match(/<script type="module">\n([\s\S]*?)\n<\/script>/)?.[1];
+assert.ok(drawdownScript, 'Missing standalone drawdown application.');
+new vm.Script(drawdownScript);
+assert.ok(!/<(?:script|link)\b[^>]*(?:src|href)="\.\//.test(drawdownHtml), 'Drawdown contains a local asset dependency.');
+const drawdownPrefixEnd = drawdownScript.search(/^const __modules = Object\.create\(null\);/m);
+assert.ok(drawdownPrefixEnd>0);
+const drawdownGlobals={};
+vm.runInNewContext(drawdownScript.slice(0,drawdownPrefixEnd),drawdownGlobals,{timeout:5000});
+const drawdownMessages=[],drawdownSelf={postMessage:m=>drawdownMessages.push(m)};
+vm.runInNewContext(drawdownGlobals.__DRAWDOWN_WORKER__,{self:drawdownSelf,structuredClone,TextEncoder},{timeout:5000});
+const drawdownConfig={...trialFlowConfig(),durationDays:1,finalRiver:98.1,mechanicsMode:'plastic',mechanicalSnapshots:3};
+drawdownSelf.onmessage({data:drawdownConfig});
+const drawdownLast=drawdownMessages.at(-1),dd=drawdownLast.value;
+assert.equal(drawdownLast.type,'result',drawdownLast.message);
+assert.equal(dd.flow.status,'complete');
+assert.equal(dd.mechanical.status,'complete');
+assert.equal(dd.mechanical.hydraulicTransferHash,dd.flow.transferHash);
+assert.equal(JSON.stringify(dd),JSON.stringify(runDrawdown(drawdownConfig)),'Portable drawdown differs from the source solver.');
+console.log('Drawdown portable verification passed: bundled nonlinear run matches source and retains the exact hydraulic transfer fingerprint.');

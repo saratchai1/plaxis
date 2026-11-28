@@ -14,7 +14,10 @@ function row(p,vals,ok){const r=add(p,'tr',undefined,ok===undefined?'':ok?'ok':'
 function log(v){row($('log'),[(v.stage||v.type||'flow')+' · '+fmt(v.time,3),v.accepted?'Accepted':'Unresolved',v.iterations??'—',exp(v.relativeMassResidual??v.residual),v.reason??(Number.isFinite(v.waterBalanceError)?exp(v.waterBalanceError):'')],v.accepted);}
 function mechAt(s){return latest?.mechanical?.fields?.find(f=>Math.abs(f.time-s.time)<1e-8);}
 function selected(){return latest?.flow?.snapshots?.[Number($('snapshot').value)];}
-function complete(r){latest=r;$('status').textContent='Flow: '+r.flow.status+(r.flow.reason?' · '+r.flow.reason:'')+' | Mechanics: '+(r.mechanical?.status??'not requested')+' | No certified FS';$('snapshot').replaceChildren();$('timeline').replaceChildren();$('log').replaceChildren();
+function complete(r){latest=r;const mechanical=r.mechanical,failed=mechanical?.steps?.find(s=>!s.accepted);
+ const coverage=failed&&Number.isFinite(failed.fraction)?' · target day '+fmt(failed.time,2)+', '+fmt(100*failed.fraction,1)+'% of load increment equilibrated (not a safety factor)':'';
+ const binding=mechanical?.hydraulicTransferHash?' · verified flow '+mechanical.hydraulicTransferHash.slice(0,12):'';
+ $('status').textContent='Flow: '+r.flow.status+(r.flow.reason?' · '+r.flow.reason:'')+' | Mechanics: '+(mechanical?.status??'not requested')+coverage+binding+' | No certified FS';$('snapshot').replaceChildren();$('timeline').replaceChildren();$('log').replaceChildren();
  for(const v of r.flow.steps)log({type:'flow',...v});for(const v of r.mechanical?.steps||[]){if(v.loadLog)for(const l of v.loadLog)log({type:'mechanical',stage:v.stage,time:v.time,...l});else log({type:'mechanical',...v});}
  r.flow.snapshots.forEach((s,i)=>{const o=add($('snapshot'),'option','Day '+fmt(s.time,2));o.value=i;const m=mechAt(s);row($('timeline'),[fmt(s.time,2),fmt(s.river,3),fmt(s.probePressure,4),fmt(s.cumulativeBoundary,5),exp(s.cumulativeBalance),fmt(m?.maxDisplacement*1000,4)]);});
  if(r.flow.snapshots.length){$('snapshot').disabled=false;$('snapshot').value=r.flow.snapshots.length-1;$('csv').disabled=false;$('nodes').disabled=false;}else add($('snapshot'),'option','No accepted snapshot');$('json').disabled=false;refresh();chart();}
