@@ -446,3 +446,25 @@ jobs:
             dist/GeoFlow-Elliptic-Cap-v1.8-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  hs-reference-target-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reference targets and held-out material paths
+        run: node --test tests/soil3d/hs-target-calibration.test.mjs
+      - name: Export calibrated parameters and actual confined FE checks
+        run: node scripts/run-hs-target-calibration.mjs
+      - name: Package reference calibration evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeoFlow-HS-Target-Calibration-v1.9
+          path: |
+            dist/GeoFlow-HS-Target-Calibration-v1.9.json
+            dist/GeoFlow-HS-Target-Calibration-v1.9-*.csv
+          if-no-files-found: error
+          retention-days: 90
