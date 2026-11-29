@@ -279,6 +279,20 @@ jobs:
             mode: frozen-pressure
             max_multiplier: '2'
             increment: '.05'
+          - name: day1-frozen-report
+            run_args: '--one-day'
+            source: 'dist/S6006-Coupled-Plastic-one-day.json'
+            mode: frozen-pressure
+            max_multiplier: '3'
+            increment: '.1'
+            policy: report
+          - name: day30-sealed-report
+            run_args: ''
+            source: 'dist/S6006-Coupled-Plastic-preview.json'
+            mode: sealed-fluid
+            max_multiplier: '3'
+            increment: '.1'
+            policy: report
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -287,7 +301,7 @@ jobs:
       - name: Build accepted coupled baseline (including spatial refinement)
         run: node scripts/run-coupled-plastic.mjs ${{ matrix.run_args }}
       - name: Audit and extend strength continuation with strain localization diagnostics
-        run: node scripts/run-coupled-safety.mjs '${{ matrix.source }}' --mode=${{ matrix.mode }} --max=${{ matrix.max_multiplier }} --increment=${{ matrix.increment }} --attempts=60
+        run: node scripts/run-coupled-safety.mjs '${{ matrix.source }}' --mode=${{ matrix.mode }} --max=${{ matrix.max_multiplier }} --increment=${{ matrix.increment }} --attempts=60 --kinematic-policy=${{ matrix.policy || 'stop' }}
       - name: Package accepted numerical states and localization threshold sensitivity
         if: always()
         uses: actions/upload-artifact@v7

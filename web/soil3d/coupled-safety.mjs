@@ -11,8 +11,9 @@ import { coupledPlasticLaws, stepCoupledPlastic, COUPLED_PLASTIC_VERSION } from 
 import { elasticIncrement, eigenSymmetric, prepareMC, reduceStrength } from './plastic-material.mjs';
 import { sha256Text } from './advanced-project.mjs';
 import { buildLocalizationTopology, safetyLocalization, shearHistoryDifference } from './safety-localization.mjs';
+import { inspectKinematics, summarizeKinematics, kinematicControls } from './safety-kinematics.mjs';
 
-export const COUPLED_SAFETY_VERSION='1.2-safety-localization-research';
+export const COUPLED_SAFETY_VERSION='1.3-safety-applicability-research';
 const sum=a=>a.reduce((s,v)=>s+v,0);
 const norm=a=>Math.sqrt(sum(Array.from(a,v=>v*v)));
 const maxAbs=a=>a.reduce((s,v)=>Math.max(s,Math.abs(v)),0);
@@ -137,18 +138,22 @@ function metrics(model,state,baseline,previous,topology){
  * entire domain and is not an exposed seepage-face time step. Never mix
  * their results or treat a solver stopping multiplier as certified FS.
  */
-export function continueCoupledSafety(model,base,{mode='frozen-pressure',maxMultiplier=1.5,increment=.1,minIncrement=.025,maxAttempts=30,mechanicalTolerance=1e-6,fluidTolerance=1e-7,verifyTolerance=2e-6,maxIterations=60,krylovLimit=32,krylovTarget=.12,fdStep=1e-5,onStep=()=>{}}={}){
+export function continueCoupledSafety(model,base,{mode='frozen-pressure',maxMultiplier=1.5,increment=.1,minIncrement=.025,maxAttempts=30,mechanicalTolerance=1e-6,fluidTolerance=1e-7,verifyTolerance=2e-6,maxIterations=60,krylovLimit=32,krylovTarget=.12,fdStep=1e-5,kinematicPolicy='stop',warningGradient=.02,limitGradient=.05,onStep=()=>{}}={}){
   if(!['frozen-pressure','sealed-fluid'].includes(mode)||!finite(maxMultiplier)||maxMultiplier<1||maxMultiplier>5||
      !finite(increment)||increment<=0||increment>.5||!finite(minIncrement)||minIncrement<=0||minIncrement>increment||
      !Number.isInteger(maxAttempts)||maxAttempts<1||maxAttempts>100)throw Error('Invalid coupled safety controls');
   if(base.multiplier!==1)throw Error('Safety continuation requires an unreduced accepted baseline');
+  if(!['stop','report'].includes(kinematicPolicy))throw Error('Invalid kinematic policy');
+  const kinControls=kinematicControls({warningGradient,limitGradient});
   const baselineAudit=auditSafetyState(model,base,safetyLaws(model,1),{forceTolerance:mechanicalTolerance});
   const topology=buildLocalizationTopology(model);
   let state=base,lastPrevious=base,M=1,step=increment,unresolved=null,attempts=[];
+  let lastKinematics=inspectKinematics(model,base.u,base.u,kinControls),lastWithin=lastKinematics.withinScreen?1:null,firstOutside=lastKinematics.withinScreen?null:1;
+  let screenState=lastKinematics.withinScreen?base:null,screenKinematics=lastKinematics.withinScreen?lastKinematics:null;
   const fixed=mode==='frozen-pressure'?new Float64Array(base.p):new Float64Array(model.n).fill(NaN),force=new Float64Array(base.fSat);
   const round=v=>Math.round(v*1e12)/1e12;
-  const accepted=[{multiplier:1,...metrics(model,base,base,base,topology),audit:baselineAudit}];
-  while(M<maxMultiplier-1e-10&&attempts.length<maxAttempts){
+  const accepted=[{multiplier:1,...metrics(model,base,base,base,topology),audit:baselineAudit,kinematics:summarizeKinematics(lastKinematics)}];
+  while(M<maxMultiplier-1e-10&&attempts.length<maxAttempts&&!(kinematicPolicy==='stop'&&firstOutside!==null)){
     const next=Math.min(maxMultiplier,round(M+step));
     if(next<=M)break;
     try{
@@ -159,8 +164,11 @@ export function continueCoupledSafety(model,base,{mode='frozen-pressure',maxMult
       if(candidate.history.some((v,i)=>v+1e-12<state.history[i]))throw Error('Strength reduction lost committed plastic history');
       if(mode==='frozen-pressure'&&!same(candidate.p,base.p))throw Error('Frozen pressure changed');
       if(mode==='sealed-fluid'&&(Math.abs(r.diagnostics.boundaryInflow)>1e-12||m.fluidContentChangeL1>1e-5))throw Error('Sealed fluid content not conserved from baseline');
-      const {trace,...diag}=r.diagnostics,row={multiplier:next,accepted:true,...diag,...m,audit};
-      accepted.push(row);attempts.push(row);lastPrevious=state;state=candidate;M=next;unresolved=null;onStep(row);
+      const kinematics=inspectKinematics(model,candidate.u,base.u,kinControls);
+      const {trace,...diag}=r.diagnostics,row={multiplier:next,accepted:true,...diag,...m,audit,kinematics:summarizeKinematics(kinematics)};
+      accepted.push(row);attempts.push(row);lastPrevious=state;state=candidate;M=next;unresolved=null;lastKinematics=kinematics;
+      if(firstOutside===null){if(kinematics.withinScreen){lastWithin=M;screenState=state;screenKinematics=kinematics;}else firstOutside=M;}
+      onStep(row);
     }catch(e){
       const row={multiplier:next,accepted:false,reason:e.message};attempts.push(row);unresolved=next;onStep(row);step=round(step/2);
       if(step<minIncrement-1e-12)break;
@@ -172,10 +180,12 @@ export function continueCoupledSafety(model,base,{mode='frozen-pressure',maxMult
       effectiveStress:stride(state.stress,a,a+6),plasticTensor:stride(state.plastic,a,a+6),plasticSinceBase:state.history[i]-base.history[i],equivalentPlasticShearSinceBase:shearSinceBase[i],equivalentPlasticShearLastIncrement:shearLast[i],active:Boolean(state.active?.[i])};
   }));
   return {version:COUPLED_SAFETY_VERSION,mode,elapsedTimeDays:0,requestedCeiling:maxMultiplier,lastConverged:M,firstUnresolved:unresolved,
-    termination:M>=maxMultiplier-1e-10?'requested ceiling reached':attempts.length>=maxAttempts?'attempt cap':'numerical stopping interval',
+    termination:kinematicPolicy==='stop'&&firstOutside!==null?(firstOutside===1?'baseline outside kinematic screen':'kinematic screen limit reached'):M>=maxMultiplier-1e-10?'requested ceiling reached':attempts.length>=maxAttempts?'attempt cap':'numerical stopping interval',
+    lastWithinKinematicScreen:lastWithin,firstOutsideKinematicScreen:firstOutside,kinematicPolicy,
     certifiedFS:null,certifiedFailureMechanism:false,attempts,accepted,baselineAudit,
-    controls:{increment,minIncrement,maxAttempts,mechanicalTolerance,fluidTolerance,verifyTolerance,maxIterations,krylovLimit,krylovTarget,fdStep},
+    controls:{increment,minIncrement,maxAttempts,mechanicalTolerance,fluidTolerance,verifyTolerance,maxIterations,krylovLimit,krylovTarget,fdStep,kinematicPolicy,...kinControls},
     topology:{domainVolume:topology.domainVolume,pressureElements:topology.tets.length,gaussPoints:topology.pointCount,exteriorFaces:topology.exteriorFaces,unlabelledExteriorFaces:topology.unlabelledExteriorFaces},
-    output:{pressure:Array.from(state.p),deltaDisplacement:Array.from(difference(state.u,base.u)),gauss:fields},
+    output:{pressure:Array.from(state.p),deltaDisplacement:Array.from(difference(state.u,base.u)),absoluteDisplacement:Array.from(state.u),baselineDisplacement:Array.from(base.u),gauss:fields,kinematics:lastKinematics},
+    lastWithinScreenOutput:screenState?{multiplier:lastWithin,pressure:Array.from(screenState.p),absoluteDisplacement:Array.from(screenState.u),deltaDisplacement:Array.from(difference(screenState.u,base.u)),kinematics:screenKinematics}:null,
     applicability:mode==='frozen-pressure'?'All nodal pressures fixed; fluid content exchange needed to maintain them is a diagnostic, not physical seepage. No elapsed time or verified collapse.':'All fluid DOFs sealed, dt=0; hypothetical instantaneous content-conserving strength reduction, not the operating reservoir boundary. No verified collapse.'};
 }

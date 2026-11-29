@@ -6,7 +6,8 @@ function arg(name,fallback){const x=args.find(v=>v.startsWith('--'+name+'='));re
 const result=JSON.parse(await readFile(source,'utf8')),restored=restoreBankSafety(result);
 const mode=arg('mode','frozen-pressure'),maxMultiplier=Number(arg('max','1.5')),increment=Number(arg('increment','.1'));
 const maxAttempts=Number(arg('attempts','60'));
-const safety=continueCoupledSafety(restored.model,restored.state,{mode,maxMultiplier,increment,minIncrement:increment/4,maxAttempts,onStep:v=>{
+const kinematicPolicy=arg('kinematic-policy','stop');
+const safety=continueCoupledSafety(restored.model,restored.state,{mode,maxMultiplier,increment,minIncrement:increment/4,maxAttempts,kinematicPolicy,onStep:v=>{
  const {localization,...summary}=v;
  const pick=x=>x?.thresholds?.find(t=>t.fraction===.25);
  console.log(JSON.stringify({...summary,localization:localization?{sinceBaselinePeak:localization.sinceBaseline.peak,lastIncrementPeak:localization.lastIncrement.peak,sinceBaseline25:pick(localization.sinceBaseline),lastIncrement25:pick(localization.lastIncrement)}:undefined}));
@@ -20,8 +21,10 @@ await writeFile(name+'.csv',csv+'\n');
 
 const locCsv=['multiplier,field,relative_threshold,absolute_threshold,peak_equivalent_plastic_shear,selected_gauss,selected_elements,sampled_volume_m3,component_count,largest_component_fraction,largest_component_volume_m3,selected_element_boundary_kinds',...safety.accepted.flatMap(r=>['sinceBaseline','lastIncrement'].flatMap(key=>r.localization[key].thresholds.map(t=>[r.multiplier,key,t.fraction,t.threshold,r.localization[key].peak,t.selectedGauss,t.selectedElements,t.sampledVolume,t.componentCount,t.largestSelectedVolumeFraction,t.largestComponent?.sampledVolume??0,(t.largestComponent?.selectedElementBoundaryKinds??[]).join(';')].join(','))))].join('\n');
 await writeFile(name+'-localization.csv',locCsv+'\n');
+const kinCsv=['multiplier,screen_status,total_gradient_max,increment_gradient_max,total_strain_max,increment_strain_max,total_min_sampled_J,increment_min_sampled_J,quadratic_strain_bound,total_J_positive_bound',...safety.accepted.map(r=>[r.multiplier,r.kinematics.status,r.kinematics.total.maxGradient,r.kinematics.increment.maxGradient,r.kinematics.total.maxSymmetricStrain,r.kinematics.increment.maxSymmetricStrain,r.kinematics.total.minSampledJacobian,r.kinematics.increment.minSampledJacobian,r.kinematics.total.quadraticTermUpperBound,r.kinematics.total.positiveJacobianGuaranteedByGradientBound].join(','))].join('\n');
+await writeFile(name+'-kinematics.csv',kinCsv+'\n');
 
-console.log(JSON.stringify({source:restored.source,mode,lastConverged:safety.lastConverged,firstUnresolved:safety.firstUnresolved,termination:safety.termination,certifiedFS:null,accepted:safety.accepted.length-1,attempts:safety.attempts.length}));
+console.log(JSON.stringify({source:restored.source,mode,lastConverged:safety.lastConverged,firstUnresolved:safety.firstUnresolved,termination:safety.termination,lastWithinKinematicScreen:safety.lastWithinKinematicScreen,firstOutsideKinematicScreen:safety.firstOutsideKinematicScreen,certifiedFS:null,accepted:safety.accepted.length-1,attempts:safety.attempts.length}));
 // Numerical stop is an admissible diagnostic result, never a success claim
 // for collapse. Fail the workflow if no strength increment was accepted.
 if(safety.lastConverged<=1&&maxMultiplier>1)process.exitCode=2;
