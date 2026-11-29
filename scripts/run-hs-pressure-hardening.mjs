@@ -1,0 +1,20 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {buildPressureHardeningStudy} from '../web/soil3d/hs-pressure-hardening.mjs';
+import {buildHSTargetStudy} from '../web/soil3d/hs-target-calibration.mjs';
+import {pressureTriaxialPatch,pressureOedometerPatch} from '../web/soil3d/hs-pressure-fem.mjs';
+const study=buildPressureHardeningStudy(),legacy=buildHSTargetStudy();
+study.fem={triaxial:[50,200].map(confinement=>pressureTriaxialPatch(study.calibration,{confinement})),oedometer:pressureOedometerPatch(study.calibration)};
+study.legacyComparison={triaxial:legacy.triaxial.map(r=>({confinement:r.confinement,E50:r.E50,E50Target:r.E50Target,E50RelativeError:r.E50RelativeError})),oedometer:legacy.oedometer.map(r=>({verticalStress:r.verticalStress,Eoed:r.Eoed,EoedTarget:r.EoedTarget,EoedRelativeError:r.EoedRelativeError}))};
+await mkdir('dist',{recursive:true});
+const base='dist/GeoFlow-Pressure-Hardening-v2.0';
+await writeFile(base+'.json',JSON.stringify(study,null,2));
+const header='test,stress_kPa,target_modulus_kPa,computed_modulus_kPa,relative_error,legacy_relative_error,reference_fit';
+const rows=[...study.triaxial.map(r=>['triaxial_E50',r.confinement,r.E50Target,r.E50,r.E50RelativeError,study.legacyComparison.triaxial.find(a=>a.confinement===r.confinement)?.E50RelativeError??'',r.confinement===study.calibration.target.pref]),
+ ...study.oedometer.map(r=>['oedometer_Eoed',r.verticalStress,r.EoedTarget,r.Eoed,r.EoedRelativeError,study.legacyComparison.oedometer.find(a=>a.verticalStress===r.verticalStress)?.EoedRelativeError??'',r.verticalStress===study.calibration.target.pref])];
+await writeFile(base+'-moduli.csv',[header,...rows.map(r=>r.join(','))].join('\n')+'\n');
+const triHeader='confinement_kPa,segment,step,q_target_kPa,p_kPa,q_kPa,axial_strain,volumetric_strain,shear_history,scaled_shear_history,cap_history,scaled_cap_history,branch,stress_error_kPa';
+await writeFile(base+'-triaxial.csv',[triHeader,...study.triaxial.flatMap(s=>s.records.map(r=>[s.confinement,r.segment,r.step,r.qTarget,r.p,r.q,r.axialStrain,r.volumetricStrain,r.shearHistory,r.scaledShearHistory,r.capHistory,r.scaledCapHistory,r.branch,r.stressError].join(',')))].join('\n')+'\n');
+const oedHeader='initial_vertical_kPa,strain,vertical_stress_kPa,lateral_stress_kPa,shear_history,scaled_shear_history,cap_history,scaled_cap_history,cap_deviatoric_history,cap_pressure_kPa,branch';
+await writeFile(base+'-oedometer.csv',[oedHeader,...study.oedometer.flatMap(s=>s.records.map(r=>[s.verticalStress,r.strain,r.verticalStress,r.lateralStress,r.shearHistory,r.scaledShearHistory,r.capHistory,r.scaledCapHistory,r.capDeviatoricHistory,r.capPressure,r.branch].join(',')))].join('\n')+'\n');
+console.log(JSON.stringify({version:study.version,material:study.calibration.material,reference:study.calibration.reference,triaxial:study.triaxial.map(r=>({confinement:r.confinement,E50:r.E50,target:r.E50Target,error:r.E50RelativeError,maxStressError:r.maxStressError,maxScaledHistoryError:r.maxScaledHistoryError})),oedometer:study.oedometer.map(r=>({verticalStress:r.verticalStress,Eoed:r.Eoed,target:r.EoedTarget,error:r.EoedRelativeError,tangentProbeError:r.tangentProbeError})),legacy:study.legacyComparison,refinement:study.refinement,fem:{triaxial:study.fem.triaxial.map(r=>({confinement:r.confinement,E50:r.E50,pointE50:r.pointE50,maxForceResidual:r.maxForceResidual,maxMomentBalance:r.maxMomentBalance,maxStressError:r.maxStressError,maxDisplacementError:r.maxDisplacementError,maxScaledHistoryError:r.maxScaledHistoryError})),oedometer:{verticalStress:study.fem.oedometer.verticalStress,Eoed:study.fem.oedometer.Eoed,pointEoed:study.fem.oedometer.pointEoed,maxCapReconstructionError:study.fem.oedometer.maxCapReconstructionError,forceResidual:study.fem.oedometer.audit.relativeResidual}},certifiedFS:null}));
+if(study.triaxial.some(r=>Math.abs(r.E50RelativeError)>=.0003)||study.oedometer.some(r=>Math.abs(r.EoedRelativeError)>=.006)||study.fem.triaxial.some(r=>Math.abs(r.E50/r.pointE50-1)>=1e-5)||!study.fem.oedometer.audit.accepted)process.exitCode=2;
