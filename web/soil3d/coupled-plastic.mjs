@@ -138,13 +138,28 @@ export function stepCoupledPlastic(model,previous,fSat,bc,laws,{dt,fluidInput=nu
       return pre.pre(Float64Array.from(now.mechanical.residual,(x,i)=>(x-z.mechanical.residual[i])/fdStep),
         Float64Array.from(now.freeFluid,(x,i)=>(z.freeFluid[i]-x)/fdStep));
     };
-    const oldMerit=merit(now);let next=null,method='',alphaUsed=0;
+    // For an instantaneous content-conserving step, fluidScale is a norm
+    // of the *unknown change*. At the unchanged starting state it is almost
+    // zero. The change-normalized residual is a valid final audit but a
+    // discontinuous globalization merit: even a good first direction can
+    // change it from zero to order one. Use the norm of the true residual
+    // under this iteration's FIXED block preconditioner instead. Neither
+    // the physical acceptance tolerances nor the fluid balance are changed.
+    const zeroTimeCoupled=dt===0&&freeP.length>0;
+    const trialMerit=v=>zeroTimeCoupled
+      ?norm(pre.pre(v.mechanical.residual,Float64Array.from(v.freeFluid,x=>-x)))
+      :merit(v);
+    const oldMerit=zeroTimeCoupled?norm(rhs):merit(now);
+    let next=null,method='',alphaUsed=0,acceptedMerit=null;
     function search(direction,tag,required){
       if(!direction||!Array.from(direction).every(finite))return;
       for(let ls=0;ls<12;ls++){
         const alpha=2**(-ls),q=pre.shift(u,p,direction,alpha);
         if(q.p.some(v=>Math.abs(v)>1e5)||q.u.some(v=>Math.abs(v)>100))continue;
-        try{const z=ev(q.u,q.p);if(passes(z)||merit(z)<oldMerit*(1-required*alpha)){next=z;method=tag;alphaUsed=alpha;return;}}catch{}
+        try{
+          const z=ev(q.u,q.p),value=trialMerit(z);
+          if(passes(z)||value<oldMerit*(1-required*alpha)){next=z;method=tag;alphaUsed=alpha;acceptedMerit=value;return;}
+        }catch{}
       }
     }
     // Cheap block step for easy elastic regions; JFNK otherwise. A failed
@@ -156,7 +171,10 @@ export function stepCoupledPlastic(model,previous,fSat,bc,laws,{dt,fluidInput=nu
     if(!next)search(rhs,'elastic-block-fallback',1e-4);
     if(!next)throw Error('Coupled plastic residual line search stalled: force '+now.mechanical.relative+' fluid '+now.fluidRelative);
     if(method==='coupled-jfnk')krylovSteps++;else blockSteps++;
-    trace.at(-1).method=method;trace.at(-1).alpha=alphaUsed;now=next;u=now.u;p=now.p;
+    trace.at(-1).method=method;trace.at(-1).alpha=alphaUsed;
+    trace.at(-1).globalization=zeroTimeCoupled?'fixed-block-residual':'relative-residual';
+    trace.at(-1).meritBefore=oldMerit;trace.at(-1).meritAfter=acceptedMerit;
+    now=next;u=now.u;p=now.p;
   }
   throw Error('Coupled plastic iteration limit: force '+now.mechanical.relative+' fluid '+now.fluidRelative);
 }
