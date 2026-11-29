@@ -424,3 +424,25 @@ jobs:
             dist/GeoFlow-Double-Hardening-Tet10.csv
           if-no-files-found: error
           retention-days: 90
+
+  elliptic-cap-confined-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify point and continuum elliptic cap returns
+        run: node --test tests/soil3d/elliptic-cap.test.mjs
+      - name: Export actual elliptic cap point and Tet10 fields
+        run: node scripts/run-elliptic-cap.mjs
+      - name: Package elliptic-cap numerical evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeoFlow-Elliptic-Cap-v1.8
+          path: |
+            dist/GeoFlow-Elliptic-Cap-v1.8.json
+            dist/GeoFlow-Elliptic-Cap-v1.8-*.csv
+          if-no-files-found: error
+          retention-days: 90
