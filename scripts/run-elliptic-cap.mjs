@@ -1,0 +1,15 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {buildEllipticCapStudy} from '../web/soil3d/elliptic-cap-study.mjs';
+const result=buildEllipticCapStudy();
+await mkdir('dist',{recursive:true});
+await writeFile('dist/GeoFlow-Elliptic-Cap-v1.8.json',JSON.stringify(result,null,2));
+const header=['kind','mesh_elements','gauss_points','phase','p_expected_kPa','q_expected_kPa','max_stress_error_kPa','max_displacement_error_m','max_shear_history_error','max_cap_volumetric_history_error','max_cap_deviatoric_history_error','force_relative_residual','moment_relative_balance'];
+const rows=result.femCases.flatMap(c=>['loaded','unloaded'].map(phase=>{
+ const e=phase==='loaded'?c.expected:c.unloaded.expected,a=phase==='loaded'?c.error:c.unloaded.error,v=c[phase];
+ return [c.kind,c.sizes.elements,c.sizes.gaussPoints,phase,e.p,e.q,a.stressError,a.displacementError,a.shearHistoryError,a.capHistoryError,a.capDeviatoricHistoryError,v.audit.relativeResidual,v.audit.momentBalance].join(',');
+}));
+await writeFile('dist/GeoFlow-Elliptic-Cap-v1.8-FEM.csv',[header.join(','),...rows].join('\n')+'\n');
+const pointHeader=['kind','branch','p_kPa','q_kPa','pc_kPa','shear_history','cap_history','cap_deviatoric_history','max_stress_error_kPa','stress_reconstruction_residual_kPa','shear_yield_kPa','cap_yield_kPa','endpoint_plastic_work_kPa'];
+await writeFile('dist/GeoFlow-Elliptic-Cap-v1.8-Point.csv',[pointHeader.join(','),...result.pointCases.map(c=>[c.kind,c.diagnostics.branch,c.diagnostics.p,c.diagnostics.q,c.actual.capPressure,c.actual.shearHistory,c.actual.capHistory,c.actual.capDeviatoricHistory,c.error.stress,c.diagnostics.stressResidual,c.diagnostics.shearYield,c.diagnostics.capYield,c.actual.endpointPlasticWork].join(','))].join('\n')+'\n');
+console.log(JSON.stringify({version:result.version,points:result.pointCases.map(c=>({kind:c.kind,expected:{p:c.expected.p,q:c.expected.q,pc:c.expected.capPressure,shear:c.expected.shearHistory,cap:c.expected.capHistory,capDev:c.expected.capDeviatoricHistory},branch:c.diagnostics.branch,actual:{p:c.diagnostics.p,q:c.diagnostics.q,pc:c.actual.capPressure,shear:c.actual.shearHistory,cap:c.actual.capHistory,capDev:c.actual.capDeviatoricHistory},error:c.error,tangent:c.tangent.available?{available:true,relativeAsymmetry:c.tangent.relativeAsymmetry,refinementError:c.tangent.refinementError}:c.tangent})),refinement:result.refinement,fem:result.femCases.map(c=>({kind:c.kind,N:c.N,sizes:c.sizes,error:c.error,unloadError:c.unloaded.error,forceResidual:c.loaded.audit.relativeResidual,momentBalance:c.loaded.audit.momentBalance,branches:c.loaded.diagnostics.branches,iterations:c.loaded.diagnostics.iterations})),certifiedFS:null}));
+if(result.pointCases.some(c=>c.error.stress>=2e-7||c.diagnostics.maxYieldViolation>=1e-7)||result.femCases.some(c=>!c.loaded.audit.accepted||!c.unloaded.audit.accepted||c.error.stressError>=2e-5||c.unloaded.error.stressError>=2e-5||c.error.displacementError>=1e-8||c.unloaded.error.displacementError>=1e-8))process.exitCode=2;
