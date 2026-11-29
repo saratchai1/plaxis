@@ -64,6 +64,7 @@ export function createDoubleHardeningPoint(input,{initialStress,capRatio=1}={}){
   check(v6(initialStress)&&finite(capRatio)&&capRatio>=1&&capRatio<=20,'Invalid initial stress/cap ratio');
   const {p:p0,q:q0}=stressInvariants(initialStress),pc0=p0*capRatio;
   moduli(a,p0);
+  check(finite(pc0),'Invalid initial cap pressure');
   check(q0<=shearStrength(a,p0,0)+1e-10*Math.max(1,p0),'Initial stress lies outside initial shear surface');
   const key=JSON.stringify([DOUBLE_HARDENING_VERSION,a,Array.from(initialStress),capRatio]),zero=Array(6).fill(0);
   const initial=stateFreeze({key,stress:initialStress,strain:zero,plasticStrain:zero,shearHistory:0,capHistory:0,capPressure:pc0,endpointPlasticWork:0});
@@ -126,13 +127,14 @@ export function createDoubleHardeningPoint(input,{initialStress,capRatio=1}={}){
     validate(s);check(v6(de)&&Number.isInteger(substeps)&&substeps>=1&&substeps<=4096,'Invalid strain increment/substeps');
     const part=Array.from(de,v=>v/substeps),branches={elastic:0,shear:0,cap:0,'shear+cap':0};
     let next=s,maxStressResidual=0,maxYieldViolation=0,maxIterations=0,last;
+    const branchSequence=[];
     for(let j=0;j<substeps;j++){
-      const r=substep(next,part);next=r.state;last=r.diagnostics;branches[last.branch]++;
+      const r=substep(next,part);next=r.state;last=r.diagnostics;branches[last.branch]++;branchSequence.push(last.branch);
       maxStressResidual=Math.max(maxStressResidual,last.stressResidual);
       maxYieldViolation=Math.max(maxYieldViolation,last.shearYield,last.capYield);
       maxIterations=Math.max(maxIterations,last.iterations);
     }
-    return {state:next,diagnostics:{...last,substeps,branches,maxStressResidual,maxYieldViolation,maxIterations}};
+    return {state:next,diagnostics:{...last,substeps,branches,branchSequence,maxStressResidual,maxYieldViolation,maxIterations}};
   }
   /** Centered derivative of the finite substep update. A branch-sequence
    * change or finite difference instability is reported, not hidden.
@@ -140,7 +142,7 @@ export function createDoubleHardeningPoint(input,{initialStress,capRatio=1}={}){
    */
   function numericalTangent(s,de,{perturbation=1e-7,substeps=1}={}){
     check(finite(perturbation)&&perturbation>=1e-10&&perturbation<=1e-4,'Invalid tangent perturbation');
-    const center=step(s,de,{substeps}),signature=r=>JSON.stringify(r.diagnostics.branches)+'/'+r.diagnostics.branch,
+    const center=step(s,de,{substeps}),signature=r=>r.diagnostics.branchSequence.join(','),
       branch=signature(center);
     function columns(h){
       const C=Array.from({length:6},()=>Array(6).fill(0));
@@ -152,7 +154,8 @@ export function createDoubleHardeningPoint(input,{initialStress,capRatio=1}={}){
       }
       return C;
     }
-    const coarse=columns(perturbation),fine=columns(perturbation/2);
+    let coarse,fine;
+    try{coarse=columns(perturbation);fine=columns(perturbation/2);}catch(e){return {available:false,reason:'perturbation-outside-domain',detail:e.message,branch:center.diagnostics.branch};}
     if(!coarse||!fine)return {available:false,reason:'active-branch-change',branch:center.diagnostics.branch};
     let diff=0,mag=0,asymmetry=0;
     for(let i=0;i<6;i++)for(let j=0;j<6;j++){
