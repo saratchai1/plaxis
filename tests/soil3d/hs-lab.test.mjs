@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {HS_LAB_TRIAL,normalizeHSLabMaterial,hsLabModuli,triaxialParameters,createTriaxialPath,createOedometerPath,integratedComplianceFactor,buildHSLabStudy} from '../../web/soil3d/hs-lab.mjs';
+import {renderHSLabHtml} from '../../web/soil3d/hs-lab-viewer.mjs';
 const near=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<=t,a+' != '+b+' tol '+t);
 const m=HS_LAB_TRIAL;
 test('stress-dependent moduli match reference, power scaling and constant m=0',()=>{
@@ -63,4 +64,13 @@ test('stress path splitting is invariant at common states and irreversible work 
   near(f.triaxial[i].rows.at(-1).axialStrain,g.triaxial[i].rows.at(-1).axialStrain);
   near(f.oedometer[i].rows.at(-1).verticalStrain,g.oedometer[i].rows.at(-1).verticalStrain);
  }
+});
+
+test('offline report embeds computed curves and labels its restricted research scope',()=>{
+ const study=buildHSLabStudy(),html=renderHSLabHtml(study);
+ assert.ok(html.startsWith('<!doctype html>'));assert.equal((html.match(/<polyline /g)||[]).length,6);
+ assert.ok(html.includes('372.859'));assert.ok(html.includes('Not a full 3D Hardening Soil'));
+ assert.ok(html.includes('Public Bentley 3D benchmark'));assert.ok(!html.includes('<script'));
+ const altered=renderHSLabHtml(buildHSLabStudy({...m,c:2}));
+ assert.ok(altered.includes('Current strength inputs differ'));
 });

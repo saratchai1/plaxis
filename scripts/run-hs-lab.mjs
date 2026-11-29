@@ -1,0 +1,16 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { HS_LAB_TRIAL, buildHSLabStudy } from '../web/soil3d/hs-lab.mjs';
+import { renderHSLabHtml } from '../web/soil3d/hs-lab-viewer.mjs';
+const args=process.argv.slice(2);
+for(const a of args)if(!/^--(input|substeps)=.+$/.test(a))throw Error('Usage: node scripts/run-hs-lab.mjs [--input=material.json] [--substeps=40]');
+const arg=(k,d)=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3)??d;
+const source=arg('input',null),material=source?JSON.parse(await readFile(source,'utf8')):HS_LAB_TRIAL;
+const study=buildHSLabStudy(material,{substeps:Number(arg('substeps','40'))});
+await mkdir('dist',{recursive:true});
+await writeFile('dist/GeoFlow-HS-Lab.json',JSON.stringify(study,null,2));
+const tri=['confining_kPa,step,branch,q_kPa,axial_effective_kPa,qmax_kPa,axial_strain,irreversible_strain,loading_tangent_kPa,at_strength,work_lower_kPa,work_upper_kPa',...study.triaxial.flatMap(s=>s.rows.map((r,i)=>[s.confiningStress,i,r.branch,r.q,s.confiningStress+r.q,r.qMax,r.axialStrain,r.irreversibleStrain,r.loadingTangent??'',r.atStrength,r.workLower,r.workUpper].join(',')))].join('\n');
+const oed=['initial_OCR,step,branch,vertical_effective_kPa,preconsolidation_kPa,current_OCR,vertical_strain,irreversible_strain,loading_tangent_kPa,unloading_tangent_kPa,work_lower_kPa,work_upper_kPa',...study.oedometer.flatMap(s=>s.rows.map((r,i)=>[s.initialOCR,i,r.branch,r.stress,r.preconsolidation,r.OCR,r.verticalStrain,r.irreversibleStrain,r.loadingTangent??'',r.unloadingTangent??'',r.workLower,r.workUpper].join(',')))].join('\n');
+await writeFile('dist/GeoFlow-HS-Lab-Triaxial.csv',tri+'\n');
+await writeFile('dist/GeoFlow-HS-Lab-Oedometer.csv',oed+'\n');
+await writeFile('dist/GeoFlow-HS-Lab.html',renderHSLabHtml(study));
+console.log(JSON.stringify({version:study.version,substeps:study.substeps,triaxial:study.triaxial.map(s=>({confinement:s.confiningStress,E50:s.parameters.E50,Eur:s.parameters.Eur,qf:s.parameters.qf,axialFailure:s.parameters.failureAxialStress,failureStrain:s.rows.at(-1).axialStrain})),oedometer:study.oedometer.map(s=>({OCR:s.initialOCR,peakStrain:Math.max(...s.rows.map(r=>r.verticalStrain)),residualStrain:s.rows.at(-1).verticalStrain,Pc:s.rows.at(-1).preconsolidation})),certifiedFS:null}));

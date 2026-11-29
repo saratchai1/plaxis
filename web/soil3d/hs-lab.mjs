@@ -63,7 +63,7 @@ export function createTriaxialPath(input,confiningStress){
   const qMax=Math.max(s.qMax,target),ep=irreversible(qMax,p),delta=ep-s.irreversibleStrain;
   return Object.freeze({key,q:target,qMax,axialStrain:target/p.Eur+ep,irreversibleStrain:ep,
    ...advanceWork(s,delta,s.qMax,qMax),branch:memoryBranch(s.q,target,s.qMax),atStrength:atFailure(target),
-   loadingTangent:target<qMax?p.Eur:p.Ei*(1-target/p.qa)**2});
+   loadingTangent:atFailure(target)?null:target<qMax?p.Eur:p.Ei*(1-target/p.qa)**2});
  }
  function strainStep(s,target){
   validate(s);check(finite(target)&&target>=s.irreversibleStrain,'Strain target would require unsupported stress reversal');
@@ -143,6 +143,6 @@ export function buildHSLabStudy(material=HS_LAB_TRIAL,{substeps=40}={}){
   return {initialStress:100,initialOCR:OCR,rows:runLabPath(p,targets)};
  });
  return {version:HS_LAB_VERSION,material:a,substeps,triaxial,oedometer,
-  basis:{strengthBenchmark:'Bentley PLAXIS 2026.1 verification case, constant effective confining pressure 100 kPa, c=1, phi=35; published compression failure axial stress 372.85 kPa (3D). Compare analytical strength only.',RfAndNuUr:'explicit research assumptions',oedometer:'vertical stress dependent scalar constrained reload; not full HS cap',source:'https://docs.bentley.com/LiveContent/web/PLAXIS%20Verification%20Cases-v2026/Help/en/5_VerificationCases/topics/Soil-Elastoplastic/Triaxial-test-Hardening-Soil.html'},
+  basis:{strengthBenchmark:{confiningStress:100,c:1,phi:35,publishedAxialFailure3D:372.85,analyticalAxialFailure:triaxialParameters(HS_LAB_TRIAL,100).failureAxialStress,matchingStrengthInputs:a.c===1&&a.phi===35,note:'Bentley public verification case; strength only, not a native strain-curve comparison'},RfAndNuUr:'explicit research assumptions in the default study; custom input values retained',oedometer:'vertical stress dependent scalar constrained reload; not full HS cap',source:'https://docs.bentley.com/LiveContent/web/PLAXIS%20Verification%20Cases-v2026/Help/en/5_VerificationCases/topics/Soil-Elastoplastic/Triaxial-test-Hardening-Soil.html'},
   applicability:'Restricted drained effective-stress paths only; no general 3D double-hardening, plastic flow/dilatancy, undrained response, post-failure, FE integration, calibrated site model or certified FS.'};
 }
