@@ -124,3 +124,34 @@ jobs:
             dist/S6006-Biot-SeepageFace-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  unsaturated-biot-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: preview
+            args: ""
+          - name: half-dt
+            args: "--half-dt --one-day"
+          - name: coarse
+            args: "--coarse --one-day"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run coupled variably saturated elastic research diagnostic
+        run: node scripts/run-unsaturated-biot.mjs ${{ matrix.args }}
+      - name: Package unsaturated Biot results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Unsaturated-Biot-${{ matrix.name }}
+          path: |
+            dist/S6006-Unsaturated-Biot-*.json
+            dist/S6006-Unsaturated-Biot-*.csv
+          if-no-files-found: error
+          retention-days: 90
