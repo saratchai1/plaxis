@@ -10,6 +10,7 @@ import {solveSparseSystem} from './fem.mjs';
 import {solveTangentKrylov} from './tangent-krylov.mjs';
 import {createDoubleHardeningPoint,doubleHardeningModuli,doubleHardeningYield} from './double-hardening-point.mjs';
 import {createEllipticCapPoint} from './elliptic-cap-point.mjs';
+import {createNoTensionPoint} from './no-tension-point.mjs';
 
 export const DOUBLE_HARDENING_FEM_VERSION='1.7-confined-double-hardening-fem-research';
 const finite=Number.isFinite;
@@ -50,17 +51,18 @@ function audit(model,u,points,forces,tolerance){
    forceScale+=norm(ext)+norm(r);momentScale+=norm(cross(x,ext))+norm(cross(x,r));
    for(let j=0;j<3;j++){total[j]+=f[j];moment[j]+=m[j];}
  }
- let maxYieldViolation=0,maxStrainMismatch=0,minMeanStress=Infinity,k=0;
+ let maxYieldViolation=0,maxStrainMismatch=0,minMeanStress=Infinity,meanDomainAccepted=true,k=0;
  for(const t of system.tetrahedra)for(const q of t.quadrature){
    const s=points[k],actual=strainAt(t,q,u),y=laws[k].auditYield?laws[k].auditYield(s):laws[k].yieldAt?laws[k].yieldAt(s.stress,s.shearHistory,s.capPressure):doubleHardeningYield(laws[k].material,s.stress,s.shearHistory,s.capPressure);
-   maxYieldViolation=Math.max(maxYieldViolation,y.shear,y.cap);
+   maxYieldViolation=Math.max(maxYieldViolation,y.shear,y.cap,y.tension??0);
+   meanDomainAccepted=meanDomainAccepted&&(laws[k].allowZeroMean?y.p>=-1e-8:y.p>0);
    minMeanStress=Math.min(minMeanStress,y.p);
    maxStrainMismatch=Math.max(maxStrainMismatch,...actual.map((v,i)=>Math.abs(v-s.strain[i])));
    k++;
  }
  const reactionBalance=norm(total)/Math.max(1,forceScale),momentBalance=norm(moment)/Math.max(1,momentScale);
  return {relativeResidual,reactionBalance,momentBalance,maxYieldViolation,maxStrainMismatch,minMeanStress,
-   accepted:relativeResidual<=tolerance&&reactionBalance<=tolerance&&momentBalance<=tolerance&&maxYieldViolation<=1e-5&&maxStrainMismatch<=1e-10&&minMeanStress>0,
+   accepted:relativeResidual<=tolerance&&reactionBalance<=tolerance&&momentBalance<=tolerance&&maxYieldViolation<=1e-5&&maxStrainMismatch<=1e-10&&meanDomainAccepted,
    residual,reactions};
 }
 const publicAudit=a=>{const {residual,reactions,...rest}=a;return {...rest,reactions:freeze(reactions)};};
@@ -74,10 +76,10 @@ export function createDoubleHardeningFEM(mesh,records,{fixedDofs}={}){
  check(Array.isArray(mesh?.elements)&&mesh.elements.length&&mesh.elements.every(e=>e.length===10)&&Array.isArray(records)&&records.length===mesh.elements.length&&Array.isArray(fixedDofs)&&fixedDofs.length>0,'Invalid confined Tet10 input');
  const elementLaws=records.map(r=>{
   const kind=r.kind??'flat-cap';
-  check(['flat-cap','elliptic-cap'].includes(kind),'Unknown confined material kind');
-  return (kind==='elliptic-cap'?createEllipticCapPoint:createDoubleHardeningPoint)(r.material,{initialStress:r.initialStress,capRatio:r.capRatio});
+  check(['flat-cap','elliptic-cap','no-tension-elliptic-cap'].includes(kind),'Unknown confined material kind');
+  return (kind==='no-tension-elliptic-cap'?createNoTensionPoint:kind==='elliptic-cap'?createEllipticCapPoint:createDoubleHardeningPoint)(r.material,{initialStress:r.initialStress,capRatio:r.capRatio,initialCapPressure:r.initialCapPressure});
  });
- const preconditioner=elementLaws.map(l=>{const p=l.initial.stress.slice(0,3).reduce((s,v)=>s+v,0)/3;return {E:doubleHardeningModuli(l.material,p).E,nu:l.material.nuUr};});
+ const preconditioner=elementLaws.map(l=>{const p=l.initial.stress.slice(0,3).reduce((s,v)=>s+v,0)/3;return {E:(l.moduliAt?l.moduliAt(p):doubleHardeningModuli(l.material,p)).E,nu:l.material.nuUr};});
  const system=createTet10System(mesh,preconditioner,{fixedDofs}),n=mesh.nodes.length*3;
  const laws=elementLaws.flatMap(l=>Array(4).fill(l)),lengthScale=Math.max(...[0,1,2].map(k=>{
    const x=mesh.nodes.map(p=>p[k]);return Math.max(...x)-Math.min(...x);
@@ -99,7 +101,7 @@ export function createDoubleHardeningFEM(mesh,records,{fixedDofs}={}){
    let k=0,stressResidual=0,maxYieldViolation=0;
    for(const t of system.tetrahedra)for(const q of t.quadrature){
      const r=laws[k].step(previous.points[k],strainAt(t,q,du),{substeps});
-     points.push(r.state);branches[r.diagnostics.branch]++;
+     points.push(r.state);branches[r.diagnostics.branch]=(branches[r.diagnostics.branch]??0)+1;
      stressResidual=Math.max(stressResidual,r.diagnostics.maxStressResidual);
      maxYieldViolation=Math.max(maxYieldViolation,r.diagnostics.maxYieldViolation);k++;
    }
@@ -125,7 +127,7 @@ export function createDoubleHardeningFEM(mesh,records,{fixedDofs}={}){
        // then integrate an independent full-vector force/strain audit.
        const final=ev(now.u),a=audit(model,final.u,final.points,forces,tolerance);
        check(a.accepted&&final.maxYieldViolation<=1e-5,'Confined FEM final equilibrium/yield/strain audit failed');
-       for(let i=0;i<final.points.length;i++)check(final.points[i].shearHistory>=previous.points[i].shearHistory&&final.points[i].capHistory>=previous.points[i].capHistory&&(final.points[i].capDeviatoricHistory??0)>=(previous.points[i].capDeviatoricHistory??0)&&(final.points[i].scaledShearHistory??0)>=(previous.points[i].scaledShearHistory??0)&&(final.points[i].scaledCapHistory??0)>=(previous.points[i].scaledCapHistory??0)&&final.points[i].endpointPlasticWork+1e-12>=previous.points[i].endpointPlasticWork,'Committed material history reversed');
+       for(let i=0;i<final.points.length;i++)check(final.points[i].shearHistory>=previous.points[i].shearHistory&&final.points[i].capHistory>=previous.points[i].capHistory&&(final.points[i].capDeviatoricHistory??0)>=(previous.points[i].capDeviatoricHistory??0)&&(final.points[i].scaledShearHistory??0)>=(previous.points[i].scaledShearHistory??0)&&(final.points[i].scaledCapHistory??0)>=(previous.points[i].scaledCapHistory??0)&&(final.points[i].tensionHistory??0)>=(previous.points[i].tensionHistory??0)&&final.points[i].endpointPlasticWork+1e-12>=previous.points[i].endpointPlasticWork,'Committed material history reversed');
        return commit(final.u,final.points,forces,a,{iterations:iteration,krylovSteps,elasticSteps,materialSubsteps,branches:final.branches,maxLocalStressResidual:final.stressResidual,trace});
      }
      if(iteration===maxIterations)break;
@@ -167,7 +169,7 @@ export function createDoubleHardeningFEM(mesh,records,{fixedDofs}={}){
  function fields(state){
    check(owned.has(state),'Unrecognized committed double-hardening FEM state');
    return {displacement:[...state.u],gauss:system.tetrahedra.flatMap((t,e)=>t.quadrature.map((q,j)=>{
-     const s=state.points[4*e+j];return {element:e,gauss:j,xyz:q.point,compressionStress:s.stress,compressionEngineeringStrain:s.strain,compressionPlasticEngineeringStrain:s.plasticStrain,shearHistory:s.shearHistory,capHistory:s.capHistory,...(s.capDeviatoricHistory===undefined?{}:{capDeviatoricHistory:s.capDeviatoricHistory}),...(s.scaledShearHistory===undefined?{}:{scaledShearHistory:s.scaledShearHistory,scaledCapHistory:s.scaledCapHistory}),capPressure:s.capPressure,endpointPlasticWork:s.endpointPlasticWork};
+     const s=state.points[4*e+j];return {element:e,gauss:j,xyz:q.point,compressionStress:s.stress,compressionEngineeringStrain:s.strain,compressionPlasticEngineeringStrain:s.plasticStrain,shearHistory:s.shearHistory,capHistory:s.capHistory,...(s.capDeviatoricHistory===undefined?{}:{capDeviatoricHistory:s.capDeviatoricHistory}),...(s.scaledShearHistory===undefined?{}:{scaledShearHistory:s.scaledShearHistory,scaledCapHistory:s.scaledCapHistory}),...(s.tensionHistory===undefined?{}:{tensionHistory:s.tensionHistory}),capPressure:s.capPressure,endpointPlasticWork:s.endpointPlasticWork};
    }))};
  }
  return Object.freeze({version:DOUBLE_HARDENING_FEM_VERSION,model,initialize,step,advance,fields,applicability:'Confined effective-stress DP with explicit flat-cap or elliptic-cap pilot only. Not HS, not saturated/unsaturated Biot or bank solver; no design FS.'});
