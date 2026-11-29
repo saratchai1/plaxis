@@ -44,7 +44,7 @@ export function createNoTensionPoint(input,{initialStress,initialCapPressure,cap
  const key=JSON.stringify([NO_TENSION_VERSION,a,origin,pc0]),zero=Array(6).fill(0);
  function auditYield(s){
   const {p,q}=stressInvariants(s.stress),minPrincipal=Math.min(...eigenSymmetric(s.stress).values),h=scaled?s.scaledShearHistory:s.shearHistory;
-  return {p,q,minPrincipal,tension:-minPrincipal,shear:q-ratio(a,h)*(a.M*p+a.cohesion),cap:Math.hypot(p,q/a.capAspect)-s.capPressure};
+  return {p,q,minPrincipal,tension:minPrincipal===0?0:-minPrincipal,shear:q-ratio(a,h)*(a.M*p+a.cohesion),cap:Math.hypot(p,q/a.capAspect)-s.capPressure};
  }
  const initial=freeze({key,stress:origin,strain:zero,plasticStrain:zero,shearHistory:0,capHistory:0,capDeviatoricHistory:0,scaledShearHistory:0,scaledCapHistory:0,tensionHistory:0,capPressure:pc0,endpointPlasticWork:0});
  function validate(s){
