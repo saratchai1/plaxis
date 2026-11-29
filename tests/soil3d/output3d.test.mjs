@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildOutput3D, renderOutput3D, slicePolygon} from '../../web/soil3d/output3d.mjs';
+const nodes=[[0,0,0],[1,0,0],[0,1,0],[0,0,1]],mesh={nodes,elements:[[0,1,2,3]],surface:[{nodes:[0,1,2],element:0}],elementMaterialIds:['test']};
+const phase=(id,parentId,shift)=>({id,label:id,parentId,riverLevel:1,rockFactor:0,surchargeFactor:0,displacements:nodes.map(()=>[shift,0,0]),phaseDisplacements:nodes.map(()=>[shift,0,0]),effectiveStress:[[-10,-20,-30,0,0,0]],nodalPorePressure:[0,1,2,3],solver:{converged:true,relativeResidual:1e-10}});
+const phases={analysisType:'layered-linear-elasticity',mesh,reference:{solver:{converged:true}},cases:[phase('initial',null,0),phase('service','initial',.002)]};
+test('3D cut on reference tetrahedron: three intersections with affine weights',()=>{const p=slicePolygon(nodes,[0,0,1],.25);assert.equal(p.length,3);for(const x of p){assert.ok(Math.abs(x.p[2]-.25)<1e-12);assert.ok(Math.abs(x.w.reduce((s,[,w])=>s+w,0)-1)<1e-12);}assert.equal(slicePolygon(nodes,[1,0,0],2).length,0);});
+test('arbitrary oblique plane produces a 4-vertex section',()=>{const p=slicePolygon(nodes,[1,1,0],.5);assert.equal(p.length,4);for(const x of p)assert.ok(Math.abs(x.p[0]+x.p[1]-.5)<1e-12);});
+test('accepted staged displacement, stress sign and no fabricated plastic field',()=>{const d=buildOutput3D({phases}).datasets[0];assert.equal(d.states.length,2);assert.equal(d.states[1].max,2);assert.equal(d.states[1].fields.vertical.values[0],20);assert.equal(d.states[1].fields.mean.values[0],20);assert.equal(d.states[1].fields.deviator.values[0],Math.sqrt(300));assert.equal(d.states[1].fields.plastic,undefined);});
+test('reject failed phase and corrupt connectivity',()=>{const d=structuredClone(phases);d.cases[1].solver.converged=false;assert.throws(()=>buildOutput3D({phases:d}),/unaccepted/);const q=structuredClone(phases);q.mesh.elements[0][0]=99;assert.throws(()=>buildOutput3D({phases:q}),/Invalid mesh/);});
+test('HTML embeds real result data and script-escapes review',()=>{const h=renderOutput3D(buildOutput3D({phases}),'<script>alert(1)</script>');assert.ok(h.includes('GeoFlow v3.1'));assert.ok(h.includes('\\u003cscript>alert(1)\\u003c/script>'));assert.ok(!h.includes('<script>alert(1)</script>'));});
