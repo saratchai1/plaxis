@@ -229,3 +229,73 @@ jobs:
             dist/S6006-Coupled-Safety-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  coupled-safety-localization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: day1-frozen-extended
+            run_args: '--one-day'
+            source: 'dist/S6006-Coupled-Plastic-one-day.json'
+            mode: frozen-pressure
+            max_multiplier: '3'
+            increment: '.1'
+          - name: day1-sealed-extended
+            run_args: '--one-day'
+            source: 'dist/S6006-Coupled-Plastic-one-day.json'
+            mode: sealed-fluid
+            max_multiplier: '3'
+            increment: '.1'
+          - name: day30-frozen-extended
+            run_args: ''
+            source: 'dist/S6006-Coupled-Plastic-preview.json'
+            mode: frozen-pressure
+            max_multiplier: '3'
+            increment: '.1'
+          - name: day30-sealed-extended
+            run_args: ''
+            source: 'dist/S6006-Coupled-Plastic-preview.json'
+            mode: sealed-fluid
+            max_multiplier: '3'
+            increment: '.1'
+          - name: day1-coarse-frozen
+            run_args: '--coarse --one-day'
+            source: 'dist/S6006-Coupled-Plastic-coarse.json'
+            mode: frozen-pressure
+            max_multiplier: '1.5'
+            increment: '.1'
+          - name: day1-coarse-sealed
+            run_args: '--coarse --one-day'
+            source: 'dist/S6006-Coupled-Plastic-coarse.json'
+            mode: sealed-fluid
+            max_multiplier: '1.5'
+            increment: '.1'
+          - name: day1-half-increment-frozen
+            run_args: '--one-day'
+            source: 'dist/S6006-Coupled-Plastic-one-day.json'
+            mode: frozen-pressure
+            max_multiplier: '2'
+            increment: '.05'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build accepted coupled baseline (including spatial refinement)
+        run: node scripts/run-coupled-plastic.mjs ${{ matrix.run_args }}
+      - name: Audit and extend strength continuation with strain localization diagnostics
+        run: node scripts/run-coupled-safety.mjs '${{ matrix.source }}' --mode=${{ matrix.mode }} --max=${{ matrix.max_multiplier }} --increment=${{ matrix.increment }} --attempts=60
+      - name: Package accepted numerical states and localization threshold sensitivity
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Coupled-Localization-${{ matrix.name }}
+          path: |
+            dist/S6006-Coupled-Safety-*.json
+            dist/S6006-Coupled-Safety-*.csv
+            dist/S6006-Coupled-Plastic-*.csv
+          if-no-files-found: error
+          retention-days: 90

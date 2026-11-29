@@ -10,8 +10,9 @@ import { attachUnsaturatedLaw, unsaturatedTerms, contentTerms } from './unsatura
 import { coupledPlasticLaws, stepCoupledPlastic, COUPLED_PLASTIC_VERSION } from './coupled-plastic.mjs';
 import { elasticIncrement, eigenSymmetric, prepareMC, reduceStrength } from './plastic-material.mjs';
 import { sha256Text } from './advanced-project.mjs';
+import { buildLocalizationTopology, safetyLocalization, shearHistoryDifference } from './safety-localization.mjs';
 
-export const COUPLED_SAFETY_VERSION='1.1-safety-continuation-research';
+export const COUPLED_SAFETY_VERSION='1.2-safety-localization-research';
 const sum=a=>a.reduce((s,v)=>s+v,0);
 const norm=a=>Math.sqrt(sum(Array.from(a,v=>v*v)));
 const maxAbs=a=>a.reduce((s,v)=>Math.max(s,Math.abs(v)),0);
@@ -117,7 +118,7 @@ export function restoreBankSafety(result){
   const checkpointHash=sha256Text(JSON.stringify({inputHash:result.inputHash,mesh:result.mesh,checkpoint:c}));
   return {model,state,source:{inputHash:result.inputHash,checkpointHash,time:c.time,river:level,probe:result.probe,audit,previousTimeStepAudit:'logged acceptance; previous full fluid state not present in checkpoint'}};
 }
-function metrics(model,state,baseline,previous){
+function metrics(model,state,baseline,previous,topology){
   const ng=model.tets.length*4;let plasticPoints=0,maxPlastic=0,plasticVolume=0,active=0;
   for(let i=0;i<ng;i++){
     const h=state.history[i]-baseline.history[i];
@@ -129,7 +130,7 @@ function metrics(model,state,baseline,previous){
   return {maxDisplacementMm:maxDelta(state.u,baseline.u)*1000,maxStepDisplacementMm:maxDelta(state.u,previous.u)*1000,
     maxPressureChangeKPa:maxAbs(dp),minPressureKPa:Math.min(...state.p),maxPressureKPa:Math.max(...state.p),
     plasticPoints,maxPlastic,activePoints:active,integratedPlasticVolumetricStrain:plasticVolume,
-    netFluidContentChange:sum(dc),maxNodalFluidContentChange:maxAbs(dc),fluidContentChangeL1:sum(Array.from(dc,Math.abs))};
+    netFluidContentChange:sum(dc),maxNodalFluidContentChange:maxAbs(dc),fluidContentChangeL1:sum(Array.from(dc,Math.abs)),localization:safetyLocalization(topology,state,baseline,previous)};
 }
 /** Strength continuation under explicitly selected zero-duration hydraulics.
  * Fixed pressure is not a drained-time simulation; sealed fluid locks the
@@ -142,35 +143,39 @@ export function continueCoupledSafety(model,base,{mode='frozen-pressure',maxMult
      !Number.isInteger(maxAttempts)||maxAttempts<1||maxAttempts>100)throw Error('Invalid coupled safety controls');
   if(base.multiplier!==1)throw Error('Safety continuation requires an unreduced accepted baseline');
   const baselineAudit=auditSafetyState(model,base,safetyLaws(model,1),{forceTolerance:mechanicalTolerance});
-  let state=base,M=1,step=increment,unresolved=null,attempts=[];
+  const topology=buildLocalizationTopology(model);
+  let state=base,lastPrevious=base,M=1,step=increment,unresolved=null,attempts=[];
   const fixed=mode==='frozen-pressure'?new Float64Array(base.p):new Float64Array(model.n).fill(NaN),force=new Float64Array(base.fSat);
   const round=v=>Math.round(v*1e12)/1e12;
-  const accepted=[{multiplier:1,...metrics(model,base,base,base),audit:baselineAudit}];
+  const accepted=[{multiplier:1,...metrics(model,base,base,base,topology),audit:baselineAudit}];
   while(M<maxMultiplier-1e-10&&attempts.length<maxAttempts){
     const next=Math.min(maxMultiplier,round(M+step));
     if(next<=M)break;
     try{
       const laws=safetyLaws(model,next),r=stepCoupledPlastic(model,state,force,fixed,laws,{dt:0,mechanicalTolerance,fluidTolerance,verifyTolerance,maxIterations,krylovLimit,krylovTarget,fdStep});
       const candidate={...r.state,multiplier:next};
-      const audit=auditSafetyState(model,candidate,laws,{forceTolerance:mechanicalTolerance}),m=metrics(model,candidate,base,state);
+      const audit=auditSafetyState(model,candidate,laws,{forceTolerance:mechanicalTolerance}),m=metrics(model,candidate,base,state,topology);
       if(!same(candidate.fSat,base.fSat,1e-10))throw Error('Strength reduction changed external loads');
       if(candidate.history.some((v,i)=>v+1e-12<state.history[i]))throw Error('Strength reduction lost committed plastic history');
       if(mode==='frozen-pressure'&&!same(candidate.p,base.p))throw Error('Frozen pressure changed');
       if(mode==='sealed-fluid'&&(Math.abs(r.diagnostics.boundaryInflow)>1e-12||m.fluidContentChangeL1>1e-5))throw Error('Sealed fluid content not conserved from baseline');
       const {trace,...diag}=r.diagnostics,row={multiplier:next,accepted:true,...diag,...m,audit};
-      accepted.push(row);attempts.push(row);state=candidate;M=next;unresolved=null;onStep(row);
+      accepted.push(row);attempts.push(row);lastPrevious=state;state=candidate;M=next;unresolved=null;onStep(row);
     }catch(e){
       const row={multiplier:next,accepted:false,reason:e.message};attempts.push(row);unresolved=next;onStep(row);step=round(step/2);
       if(step<minIncrement-1e-12)break;
     }
   }
+  const shearSinceBase=shearHistoryDifference(state,base,topology.pointCount),shearLast=shearHistoryDifference(state,lastPrevious,topology.pointCount);
   const fields=model.system.tetrahedra.flatMap((t,e)=>t.quadrature.map((q,j)=>{
     const i=4*e+j,a=6*i;return {element:e,gauss:j,xyz:q.point,pressure:sum(q.bary.map((v,k)=>v*state.p[t.cornerIds[k]])),
-      effectiveStress:stride(state.stress,a,a+6),plasticTensor:stride(state.plastic,a,a+6),plasticSinceBase:state.history[i]-base.history[i],active:Boolean(state.active?.[i])};
+      effectiveStress:stride(state.stress,a,a+6),plasticTensor:stride(state.plastic,a,a+6),plasticSinceBase:state.history[i]-base.history[i],equivalentPlasticShearSinceBase:shearSinceBase[i],equivalentPlasticShearLastIncrement:shearLast[i],active:Boolean(state.active?.[i])};
   }));
   return {version:COUPLED_SAFETY_VERSION,mode,elapsedTimeDays:0,requestedCeiling:maxMultiplier,lastConverged:M,firstUnresolved:unresolved,
     termination:M>=maxMultiplier-1e-10?'requested ceiling reached':attempts.length>=maxAttempts?'attempt cap':'numerical stopping interval',
-    certifiedFS:null,attempts,accepted,baselineAudit,
+    certifiedFS:null,certifiedFailureMechanism:false,attempts,accepted,baselineAudit,
+    controls:{increment,minIncrement,maxAttempts,mechanicalTolerance,fluidTolerance,verifyTolerance,maxIterations,krylovLimit,krylovTarget,fdStep},
+    topology:{domainVolume:topology.domainVolume,pressureElements:topology.tets.length,gaussPoints:topology.pointCount,exteriorFaces:topology.exteriorFaces,unlabelledExteriorFaces:topology.unlabelledExteriorFaces},
     output:{pressure:Array.from(state.p),deltaDisplacement:Array.from(difference(state.u,base.u)),gauss:fields},
     applicability:mode==='frozen-pressure'?'All nodal pressures fixed; fluid content exchange needed to maintain them is a diagnostic, not physical seepage. No elapsed time or verified collapse.':'All fluid DOFs sealed, dt=0; hypothetical instantaneous content-conserving strength reduction, not the operating reservoir boundary. No verified collapse.'};
 }
