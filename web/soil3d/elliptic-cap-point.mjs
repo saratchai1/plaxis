@@ -22,8 +22,24 @@ function freezeState(s){return Object.freeze({...s,stress:freeze6(s.stress),stra
 export function normalizeEllipticCap(input){
  const a=normalizeDoubleHardening(input),A=input?.capAspect;
  check(finite(A)&&A>=.1&&A<=10,'Invalid elliptic cap aspect ratio');
- return Object.freeze({...a,capAspect:A});
+ const hardeningScaling=input?.hardeningScaling??'constant';
+ check(['constant','mean-pressure'].includes(hardeningScaling),'Invalid hardening scaling mode');
+ return Object.freeze({...a,capAspect:A,...(hardeningScaling==='constant'?{}:{hardeningScaling})});
 }
+// Frozen old-state weights. Physical strain history is not reinterpreted
+// when pressure changes. The cap weight is the same factor as Eur;
+// the shear strain scale is stress / stiffness scaling.
+function weights(a,p){
+ check(finite(p)&&p>0,'Invalid pressure for hardening weights');
+ if(a.hardeningScaling!=='mean-pressure')return {shearScale:1,capScale:1};
+ const w=(a.c*a.cos+p*a.sin)/(a.c*a.cos+a.pref*a.sin),
+  shearScale=w**(1-a.m),capScale=w**a.m;
+ check(finite(shearScale)&&finite(capScale)&&shearScale>0&&capScale>0,'Invalid pressure hardening weights');
+ return {shearScale,capScale};
+}
+export function ellipticHardeningWeights(input,p){return weights(normalizeEllipticCap(input),p);}
+/** shearHistory argument means the yield-driving history (weighted when
+ * pressure scaling is enabled); use point.auditYield(state) for raw state. */
 export function ellipticCapYield(input,stress,shearHistory,capPressure){
  const a=normalizeEllipticCap(input),{p,q}=stressInvariants(stress);
  check(finite(shearHistory)&&shearHistory>=0&&finite(capPressure)&&capPressure>0,'Invalid elliptic-cap history');
@@ -33,22 +49,28 @@ export function ellipticCapYield(input,stress,shearHistory,capPressure){
  * must already satisfy the complete elliptical surface.
  */
 export function createEllipticCapPoint(input,{initialStress,capRatio=1}={}){
- const a=normalizeEllipticCap(input),A=a.capAspect,A2=A*A;
+ const a=normalizeEllipticCap(input),A=a.capAspect,A2=A*A,scaled=a.hardeningScaling==='mean-pressure';
  check(v6(initialStress)&&finite(capRatio)&&capRatio>=1&&capRatio<=20,'Invalid elliptic-cap initial state');
  const {p:p0,q:q0}=stressInvariants(initialStress),pc0=p0*capRatio;
  doubleHardeningModuli(a,p0);
  check(finite(pc0)&&q0<=strength(a,p0,0)+1e-10*Math.max(1,p0)&&radius(a,p0,q0)<=pc0+1e-10*Math.max(1,pc0),'Initial stress outside elliptic-cap or shear surface');
  const key=JSON.stringify([ELLIPTIC_CAP_VERSION,a,Array.from(initialStress),capRatio]),zero=Array(6).fill(0);
- const initial=freezeState({key,stress:initialStress,strain:zero,plasticStrain:zero,shearHistory:0,capHistory:0,capDeviatoricHistory:0,capPressure:pc0,endpointPlasticWork:0});
+ const initial=freezeState({key,stress:initialStress,strain:zero,plasticStrain:zero,shearHistory:0,capHistory:0,capDeviatoricHistory:0,capPressure:pc0,endpointPlasticWork:0,...(scaled?{scaledShearHistory:0,scaledCapHistory:0}:{})});
  const yieldAt=(stress,h,pc)=>ellipticCapYield(a,stress,h,pc);
+ const auditYield=s=>yieldAt(s.stress,scaled?s.scaledShearHistory:s.shearHistory,s.capPressure);
  function validate(s){
   check(s?.key===key&&v6(s.stress)&&v6(s.strain)&&v6(s.plasticStrain)&&[s.shearHistory,s.capHistory,s.capDeviatoricHistory,s.capPressure,s.endpointPlasticWork].every(finite)&&
    s.shearHistory>=0&&s.capHistory>=0&&s.capDeviatoricHistory>=0&&s.endpointPlasticWork>=0,'Invalid committed elliptic-cap history');
-  check(Math.abs(s.capPressure-(pc0+a.capHardening*s.capHistory))<=1e-9*Math.max(1,s.capPressure),'Elliptic-cap pressure reconstruction failed');
+  if(scaled){
+   check([s.scaledShearHistory,s.scaledCapHistory].every(finite)&&s.scaledShearHistory>=0&&s.scaledCapHistory>=0&&
+    (s.shearHistory===0?s.scaledShearHistory===0:s.scaledShearHistory>0)&&(s.capHistory===0?s.scaledCapHistory===0:s.scaledCapHistory>0),
+    'Invalid pressure-weighted hardening history');
+  }
+  check(Math.abs(s.capPressure-(pc0+a.capHardening*(scaled?s.scaledCapHistory:s.capHistory)))<=1e-9*Math.max(1,s.capPressure),'Elliptic-cap pressure reconstruction failed');
   const vol=trace(s.plasticStrain),dev=s.plasticStrain.map((v,i)=>i<3?v-vol/3:v);
   check(Math.abs(vol-(s.capHistory-a.dilationRatio*s.shearHistory))<=1e-10*Math.max(1,s.capHistory,s.shearHistory)&&
     Math.sqrt(2/3)*strainNorm(dev)<=s.shearHistory+s.capDeviatoricHistory+1e-10*Math.max(1,s.shearHistory+s.capDeviatoricHistory),'Elliptic-cap plastic history reconstruction failed');
-  const y=yieldAt(s.stress,s.shearHistory,s.capPressure);
+  const y=auditYield(s);
   check(y.p>0&&Math.max(y.shear,y.cap)<=1e-8*Math.max(1,y.p,y.q,s.capPressure),'Committed stress violates elliptic-cap domain');
  }
  /** At fixed shear multiplier ls, t=lc/R (1/kPa) scales the associated
@@ -62,10 +84,10 @@ export function createEllipticCapPoint(input,{initialStress,capRatio=1}={}){
   const {p:oldP}=stressInvariants(old.stress),{E,K,G}=doubleHardeningModuli(a,oldP);
   const ds=elastic(de,K,G),trial=old.stress.map((v,i)=>v+ds[i]),{p:pt,q:qt,s:dev}=stressInvariants(trial);
   check(pt>0,'Nonpositive trial mean compression; elliptic-cap tension domain unsupported');
-  const H=a.capHardening,d=a.dilationRatio,scale=Math.max(1,pt,qt,old.capPressure,a.cohesion),tol=1e-11*scale;
+  const {shearScale,capScale}=weights(a,oldP),H=a.capHardening*capScale,d=a.dilationRatio,scale=Math.max(1,pt,qt,old.capPressure,a.cohesion),tol=1e-11*scale;
   let capEvaluations=0,capRootIterations=0;
   function capAt(ls){
-   const pn=pt+K*d*ls,qn=Math.max(0,qt-3*G*ls),h=old.shearHistory+ls;
+   const pn=pt+K*d*ls,qn=Math.max(0,qt-3*G*ls),h=(scaled?old.scaledShearHistory:old.shearHistory)+ls/shearScale;
    const at=x=>{
     capEvaluations++;
     const p=pn/(1+x),q=qn/(1+(3*G/(K*A2))*x),t=x/K,hc=t*p,hd=t*q/A2,pc=old.capPressure+H*hc;
@@ -102,11 +124,13 @@ export function createEllipticCapPoint(input,{initialStress,capRatio=1}={}){
    expectedWork=(r.q-d*r.p)*r.ls+r.t*(r.p*r.p+r.q*r.q/A2);
   check(stressResidual<=1e-9*scale&&work>=-1e-12*scale&&Math.abs(work-expectedWork)<=1e-10*scale,'Elliptic-cap stress reconstruction or work audit failed');
   const next=freezeState({key,stress:returned,strain:old.strain.map((v,i)=>v+de[i]),plasticStrain:old.plasticStrain.map((v,i)=>v+dp[i]),
-   shearHistory:r.h,capHistory:old.capHistory+r.hc,capDeviatoricHistory:old.capDeviatoricHistory+r.hd,capPressure:r.pc,
+   shearHistory:old.shearHistory+r.ls,capHistory:old.capHistory+r.hc,capDeviatoricHistory:old.capDeviatoricHistory+r.hd,capPressure:r.pc,
+   ...(scaled?{scaledShearHistory:r.h,scaledCapHistory:old.scaledCapHistory+capScale*r.hc}:{}),
    endpointPlasticWork:old.endpointPlasticWork+Math.max(0,work)});
   validate(next);
   return {state:next,diagnostics:{branch,E,K,G,p:r.p,q:r.q,capPressure:r.pc,shearYield:r.fs,capYield:r.fc,stressResidual,
    deltaShear:r.ls,deltaCap:r.hc,deltaCapDeviatoric:r.hd,capMultiplier:r.t*radius(a,r.p,r.q),
+   ...(scaled?{oldMeanPressure:oldP,shearScale,capScale,localCapHardening:H,deltaScaledShear:r.ls/shearScale,deltaScaledCap:capScale*r.hc}:{}),
    endpointPlasticWork:work,shearIterations,capRootIterations,capEvaluations}};
  }
  function step(old,de,{substeps=1}={}){
@@ -141,6 +165,6 @@ export function createEllipticCapPoint(input,{initialStress,capRatio=1}={}){
   if(refinementError>1e-3)return {available:false,reason:'finite-difference-refinement-failed',refinementError};
   return {available:true,kind:'guarded numerical algorithmic tangent',branch:center.diagnostics.branch,matrix:D,refinementError,relativeAsymmetry:asym/mag};
  }
- return Object.freeze({version:ELLIPTIC_CAP_VERSION,material:a,initial,initialCapPressure:pc0,capRatio,yieldAt,step,numericalTangent});
+ return Object.freeze({version:ELLIPTIC_CAP_VERSION,material:a,initial,initialCapPressure:pc0,capRatio,yieldAt,auditYield,step,numericalTangent});
 }
 export const ELLIPTIC_CAP_TRIAL=Object.freeze({Eurref:60000,nuUr:.2,pref:100,m:.5,c:1,phi:35,initialShearRatio:.35,shearStrainScale:.003,capHardening:10000,dilationRatio:.12,capAspect:1.5});

@@ -468,3 +468,25 @@ jobs:
             dist/GeoFlow-HS-Target-Calibration-v1.9-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  pressure-hardening-holdout-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pressure-weighted histories and independent held-out traction paths
+        run: node --test tests/soil3d/hs-pressure-hardening.test.mjs
+      - name: Export single-reference calibration and held-out evidence
+        run: node scripts/run-hs-pressure-hardening.mjs
+      - name: Package pressure hardening numerical evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeoFlow-Pressure-Hardening-v2.0
+          path: |
+            dist/GeoFlow-Pressure-Hardening-v2.0.json
+            dist/GeoFlow-Pressure-Hardening-v2.0-*.csv
+          if-no-files-found: error
+          retention-days: 90
