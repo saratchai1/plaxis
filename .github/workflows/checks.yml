@@ -359,3 +359,25 @@ jobs:
             dist/S6006-Coupled-Safety-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  hardening-soil-path-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify restricted constitutive laboratory paths
+        run: node --test tests/soil3d/hs-lab.test.mjs
+      - name: Export actual laboratory curves and offline viewer
+        run: node scripts/run-hs-lab.mjs
+      - name: Package HS laboratory evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeoFlow-HS-Lab
+          path: |
+            dist/GeoFlow-HS-Lab.html
+            dist/GeoFlow-HS-Lab.json
+            dist/GeoFlow-HS-Lab-*.csv
+          if-no-files-found: error
+          retention-days: 90
