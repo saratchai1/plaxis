@@ -43,6 +43,7 @@ function capTangent(a,v,K0,H){
   tangent:Cax-Cn*Cn/(nCn+H*nv)};
 }
 export function calibrateReferenceTargets(input=HS_LAB_TRIAL,options={}){
+ check(options&&typeof options==='object'&&!Array.isArray(options)&&Object.keys(options).every(k=>Object.hasOwn(CALIBRATION_CONTROLS,k)),'Unknown calibration control');
  const target=normalizeHSLabMaterial(input),controls={...CALIBRATION_CONTROLS,...options};
  const {initialShearRatio,dilationRatio,capAspect,oedometerK0,triaxialCapRatio}=controls;
  check(finite(oedometerK0)&&oedometerK0>0&&oedometerK0<=1&&finite(triaxialCapRatio)&&triaxialCapRatio>=1&&triaxialCapRatio<=20,'Invalid calibration path controls');
@@ -58,7 +59,7 @@ export function calibrateReferenceTargets(input=HS_LAB_TRIAL,options={}){
  const material=normalizeEllipticCap({...base,shearStrainScale:shear.shearStrainScale,capHardening:H});
  const fitted=capTangent(material,target.pref,oedometerK0,H);
  return {version:HS_TARGET_VERSION,target,controls,material,reference:{
-  E50:{...shear,requested:target.E50ref,predicted:target.E50ref},
+  E50:{...shear,requested:target.E50ref,predicted:shear.q/(shear.elasticStrain+(1-material.dilationRatio/3)*material.shearStrainScale*(shear.ratio-material.initialShearRatio)/(1-shear.ratio))},
   Eoed:{...fitted,requested:target.Eoedref,predicted:fitted.tangent},
   Eur:{meanPressure:target.pref,requested:target.Eurref,predicted:doubleHardeningModuli(material,target.pref).E}},
   assumptions:['E50: fixed reference confinement; inactive elliptical cap','Eoed: infinitesimal constrained compression from specified stress ratio on active cap, inactive shear','Eur: mean effective reference pressure, not a fixed-confinement unload modulus across the entire path','Rf is retained only in the scalar HS laboratory comparator; not mapped to the rational 3D shear hardening law','No fitted field data; initial yield ratio, dilation, aspect and lateral stress ratio are user-selectable trial controls']};
@@ -73,7 +74,7 @@ function checkCalibration(c){
  */
 export function replayTriaxial(calibration,conf,{substeps=128,segments=[.5,.25,.5,.75]}={}){
  checkCalibration(calibration);
- check(finite(conf)&&conf>0&&Number.isInteger(substeps)&&substeps>=4&&substeps<=4096&&Array.isArray(segments)&&segments.length&&segments.every(v=>finite(v)&&v>=0&&v<1),'Invalid triaxial replay schedule');
+ check(finite(conf)&&conf>0&&Number.isInteger(substeps)&&substeps>=4&&substeps<=4096&&Array.isArray(segments)&&segments.length&&segments.length<=32&&segments.every(v=>finite(v)&&v>=0&&v<1),'Invalid triaxial replay schedule');
  const {material:a,target,controls}=calibration,{qf}=triaxialParameters(target,conf),law=createEllipticCapPoint(a,{initialStress:iso(conf),capRatio:controls.triaxialCapRatio});
  const history=q=>{
   const r=stiffnessRatio(a,conf+q/3,q);
@@ -138,7 +139,7 @@ export function probeOedometer(calibration,verticalStress,{strainIncrement=1e-7,
   note:'Finite compression and unload/reload response not fitted; K0 is an explicit reference stress ratio, not calibrated site initial stress.'};
 }
 export function probeEur(c,{dq=1e-3}={}){
- checkCalibration(c);const p=c.target.pref,{K,G}=doubleHardeningModuli(c.material,p),law=createEllipticCapPoint(c.material,{initialStress:iso(p),capRatio:c.controls.triaxialCapRatio});
+ checkCalibration(c);check(finite(dq)&&dq>0,'Invalid Eur probe increment');const p=c.target.pref,{K,G}=doubleHardeningModuli(c.material,p),law=createEllipticCapPoint(c.material,{initialStress:iso(p),capRatio:c.controls.triaxialCapRatio});
  const de=axial(dq/(3*K),dq/(3*G)),r=law.step(law.initial,de),u=law.step(r.state,de.map(v=>-v));
  check(r.diagnostics.branch==='elastic'&&u.diagnostics.branch==='elastic','Eur probe left elastic range');
  return {target:c.target.Eurref,measured:(r.state.stress[0]-p)/r.state.strain[0],unloadMeasured:(r.state.stress[0]-u.state.stress[0])/(r.state.strain[0]-u.state.strain[0]),
