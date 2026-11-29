@@ -94,6 +94,7 @@ function buildPreconditioner(model,now,dt,freeP){
 function validatePrevious(model,s){
   const n=model.system.tetrahedra.length*4;
   if(!valid(s?.u,model.d)||!valid(s?.p,model.n)||!valid(s?.referenceU,model.d)||!valid(s?.stress,6*n)||!valid(s?.plastic,6*n)||!valid(s?.history,n)||!valid(s?.shearHistory,n)||!valid(s?.fSat,model.d)||!valid(s?.content,model.n))throw Error('Invalid committed coupled plastic state');
+  if(s.stressOrigin!==undefined&&!valid(s.stressOrigin,6*n))throw Error('Invalid committed stress origin');
   if(model.system.fixed.some((v,i)=>v&&Math.abs(s.u[i])>1e-12))throw Error('Committed displacement violates zero support');
 }
 /** No nested partial mechanical commit. Each trial uses the same previous
@@ -123,7 +124,7 @@ export function stepCoupledPlastic(model,previous,fSat,bc,laws,{dt,fluidInput=nu
       const storageChange=sum(now.content)-sum(old.content),balance=storageChange-sum(source)-boundaryInflow;
       if(Math.abs(balance)>Math.max(1e-9,verifyTolerance*now.fluidScale))throw Error('Coupled water balance audit failed');
       const {solid,mechanical,terms}=now;
-      return {state:{...solid,forces:now.force,p:new Float64Array(p),fSat:new Float64Array(fSat),referenceU:previous.referenceU,content:now.content,multiplier:previous.multiplier??1},boundaryVolume:now.fluid,
+      return {state:{...solid,...(previous.stressOrigin===undefined?{}:{stressOrigin:previous.stressOrigin}),forces:now.force,p:new Float64Array(p),fSat:new Float64Array(fSat),referenceU:previous.referenceU,content:now.content,multiplier:previous.multiplier??1},boundaryVolume:now.fluid,
         diagnostics:{dt,iterations:k,krylovSteps,blockSteps,mechanicalResidual:mechanical.relative,reactionBalance:mechanical.reactionBalance,supportReaction:mechanical.supportReaction,fluidRelative:now.fluidRelative,freeFluidL1:L1(now.freeFluid),storageChange,sourceVolume:sum(source),boundaryInflow,balance,
           retentionChange:sum(terms.retention)-sum(old.retention),compressionChange:sum(terms.compression)-sum(old.compression),strainStorageChange:sum(now.strainContent)-sum(old.strainContent),
           activePoints:sum(solid.active),tensionPoints:sum(solid.tension),maxYield:solid.maxYield,maxPlasticIncrement:Math.max(...solid.stepPlastic),trace}};

@@ -7,6 +7,7 @@ import { atmosphericBoundary, seepageFaceAudit } from './biot-seepage-face.mjs';
 import { attachUnsaturatedLaw, unsaturatedTerms } from './unsaturated-biot.mjs';
 import { coupledPlasticLaws, zeroCoupledPlastic, rebaseCoupledPlastic, stepCoupledPlastic, stepAtmosphericCoupledPlastic, COUPLED_PLASTIC_VERSION } from './coupled-plastic.mjs';
 import { sha256Text } from './advanced-project.mjs';
+import { buildBankK0Seed, seedK0State } from './geostatic-k0.mjs';
 
 export function trialCoupledPlasticBank(){
   return {...trialUnsaturatedBank(),mechanicalTolerance:1e-6,fluidTolerance:1e-7,maxIterations:60,krylovLimit:32,krylovTarget:.12,fdStep:1e-5,initialLoadSteps:4,minDt:1e-3,maxAttempts:200};
@@ -38,13 +39,15 @@ export function runCoupledPlasticBank(input=trialCoupledPlasticBank(),{onStep=()
   if(sum(Array.from(t0.flux,Math.abs))>1e-9)throw Error('Initial hydrostatic flux audit failed');
   const options={pressureTolerance:input.pressureTolerance,exchangeTolerance:input.exchangeTolerance,maxActiveIterations:input.maxActiveIterations,mechanicalTolerance:input.mechanicalTolerance,fluidTolerance:input.fluidTolerance,verifyTolerance:input.verifyTolerance,maxIterations:input.maxIterations,krylovLimit:input.krylovLimit,krylovTarget:input.krylovTarget,fdStep:input.fdStep};
   const targetForce=forces(river(0)),zero=zeroCoupledPlastic(model,initialP);
+  const seed=input.initialStress===undefined?null:buildBankK0Seed(model,p,cfg.initialRiver,input.initialStress);
+  const geostatic=seed?seedK0State(model,seed,targetForce):null;
   // Ramp the combined high-water equilibrium load at prescribed hydrostatic
   // pressure. The artificial compensating force at fraction 0 cancels
   // the fixed pore/weight correction; no hydraulic time or water budget
   // is attributed to this initialization. It is NOT a construction history.
-  let state={...zero,fSat:Float64Array.from(t0.rhs,v=>-v)},loadFraction=0,loadStep=1/input.initialLoadSteps,initLog=[],steps=[],snapshots=[],status='complete',reason=null;
+  let state=geostatic?.state??{...zero,fSat:Float64Array.from(t0.rhs,v=>-v)},loadFraction=0,loadStep=1/input.initialLoadSteps,initLog=[],steps=[],snapshots=[],status='complete',reason=null;
   while(loadFraction<1-1e-10){
-    const next=Math.min(1,loadFraction+loadStep),f=Float64Array.from(targetForce,(v,i)=>next*v+(next-1)*t0.rhs[i]);
+    const next=Math.min(1,loadFraction+loadStep),f=geostatic?Float64Array.from(targetForce,(v,i)=>v*next+geostatic.fStart[i]*(1-next)):Float64Array.from(targetForce,(v,i)=>next*v+(next-1)*t0.rhs[i]);
     try{
       const r=stepCoupledPlastic(model,state,f,initialP,laws,{...options,dt:0});
       const row={phase:'initialization',fraction:next,accepted:true,...r.diagnostics};initLog.push(row);onStep(row);
@@ -94,12 +97,13 @@ export function runCoupledPlasticBank(input=trialCoupledPlasticBank(),{onStep=()
   // Checkpoint is only the most recent *accepted* state and has explicit
   // time and initialization fraction. No automatic resume/FS implementation.
   const checkpoint=base?{time,pressure:Array.from(state.p),absoluteDisplacement:Array.from(state.u),referenceU:Array.from(state.referenceU),stress:Array.from(state.stress),
-    plastic:Array.from(state.plastic),history:Array.from(state.history),shearHistory:Array.from(state.shearHistory),fSat:Array.from(state.fSat),content:Array.from(state.content),activeFace:Array.from(active)}:null;
+    ...(state.stressOrigin===undefined?{}:{stressOrigin:Array.from(state.stressOrigin)}),plastic:Array.from(state.plastic),history:Array.from(state.history),shearHistory:Array.from(state.shearHistory),fSat:Array.from(state.fSat),content:Array.from(state.content),activeFace:Array.from(active)}:null;
   return {version:COUPLED_PLASTIC_VERSION,status,reason,inputHash:sha256Text(JSON.stringify(input)),inputs:input,
     materialRecords:[...new Map(model.materials.map(m=>[m.id,m])).values()].map(m=>({id:m.id,E:m.E,nu:m.nu,c:m.c,phi:m.phi,psi:m.psi,ft:m.ft,gammaDry:m.gammaDry,gammaSat:m.gammaSat,biot:m.biot,intrinsicStorage:m.intrinsicStorage,mobility:m.mobility,hydraulic:model.hydraulics.find(h=>h.id===m.id)})),
     mesh:{nodes:mesh.nodes,elements:mesh.elements,pressureNodes:mesh.nodes.slice(0,model.n),pressureElements:mesh.cornerElements,surface:mesh.surface,materialIds:mesh.elementMaterialIds},
     sizes:{nodes:mesh.nodes.length,pressureNodes:model.n,elements:mesh.elements.length,freeMechanicalDofs:model.k,elasticNnz:model.elasticNnz,couplingNnz:model.couplingNnz},
     initialAudit:{...initialAudit,waterFluxL1:sum(Array.from(t0.flux,Math.abs)),initialLoadFraction:loadFraction},initLog,
+    ...(seed?{initialStress:{schema:seed.schema,method:'k0-overburden-relaxation',records:seed.records,seedMaxYield:seed.maxYield,seedVerticalRange:[seed.minVertical,seed.maxVertical],seedMaxHorizontal:seed.maxHorizontal,initialForceMismatch:geostatic.initialForceMismatch,seedGauss:seed.gauss,relaxationStatus:loadFraction===1?'accepted':'unresolved'}}:{}),
     lastTime:time,probe:{node:probe,xyz:mesh.nodes[probe]},steps,snapshots,checkpoint,cumulativeBalance:cumBalance,certifiedFS:null,
-    applicability:'Experimental small-strain unsaturated two-way perfect Mohr-Coulomb plasticity; proportional fixed-pressure initialization, trial strengths and hydraulic law; no calibrated soil, native PLAXIS parity, collapse mechanism or certified FS.'};
+    applicability:'Experimental small-strain unsaturated two-way perfect Mohr-Coulomb plasticity; fixed-pressure initialization (proportional stress-free or K0 seed relaxation), trial strengths and hydraulic law; no calibrated soil, native PLAXIS parity, collapse mechanism or certified FS.'};
 }
