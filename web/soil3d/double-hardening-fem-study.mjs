@@ -1,7 +1,7 @@
 /** Independent continuum traction patches, no production B^T stress
  * used to create their external loads or analytical expected response.
  */
-import {elevateTet10Mesh,TET10_EDGES} from './tet10.mjs';
+import {elevateTet10Mesh} from './tet10.mjs';
 import {createDoubleHardeningFEM} from './double-hardening-fem.mjs';
 import {DOUBLE_HARDENING_TRIAL} from './double-hardening-point.mjs';
 const norm=a=>Math.hypot(...a);
@@ -84,9 +84,11 @@ export function runConfinedPatch(N=1,kind='mixed'){
  const p=152,lc=(p-120)/material.capHardening,ev=(p-100)/K+lc;
  const expected=kind==='hydrostatic'?{p,q:0,stress:I(p),strain:[ev/3,ev/3,ev/3,0,0,0],shearHistory:0,capHistory:lc}:exactMixedTarget(material);
  const target=cubeTraction(mesh,expected.stress),state=fem.step(base,target),error=checkAffine(fem,state,expected);
- // A small isotropic unloading is elastic: unchanged shear and cap history.
- const dp=2,unloadStress=expected.stress.map((v,i)=>v-(i<3?dp:0));
- const unloadExpected={...expected,p:expected.p-dp,stress:unloadStress,strain:expected.strain.map((v,i)=>v-(i<3?dp/(3*K):0))};
+ // Reduce both mean and deviatoric stress to enter both yield surfaces.
+ // Reducing p at fixed q would instead activate shear plasticity.
+ const dp=2,dq=kind==='hydrostatic'?0:5,dStress=[dp+2*dq/3,dp-dq/3,dp-dq/3,0,0,0],
+  unloadStress=expected.stress.map((v,i)=>v-dStress[i]),de=[dp/(3*K)+dq/(3*G),dp/(3*K)-dq/(6*G),dp/(3*K)-dq/(6*G),0,0,0];
+ const unloadExpected={...expected,p:expected.p-dp,q:expected.q-dq,stress:unloadStress,strain:expected.strain.map((v,i)=>v-de[i])};
  const unload=fem.step(state,cubeTraction(mesh,unloadStress)),unloadError=checkAffine(fem,unload,unloadExpected);
  return {kind,N,mesh:{nodes:mesh.nodes,elements:mesh.elements},sizes:{nodes:mesh.nodes.length,elements:mesh.elements.length,gaussPoints:state.points.length,freeDofs:fem.model.system.freeDofs.length},expected,error,
   initialAudit:base.audit,loaded:{audit:state.audit,diagnostics:state.diagnostics,fields:fem.fields(state)},

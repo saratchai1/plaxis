@@ -402,3 +402,25 @@ jobs:
             dist/GeoFlow-3D-Double-Hardening.csv
           if-no-files-found: error
           retention-days: 90
+
+  double-hardening-confined-fem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify confined Tet10 double-hardening continuum patches
+        run: node --test tests/soil3d/double-hardening-fem.test.mjs
+      - name: Export actual confined Tet10 results
+        run: node scripts/run-double-hardening-fem.mjs
+      - name: Package continuum benchmark evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeoFlow-Double-Hardening-Tet10
+          path: |
+            dist/GeoFlow-Double-Hardening-Tet10.json
+            dist/GeoFlow-Double-Hardening-Tet10.csv
+          if-no-files-found: error
+          retention-days: 90
