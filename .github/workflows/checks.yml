@@ -186,3 +186,46 @@ jobs:
             dist/S6006-Coupled-Plastic-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  coupled-safety-continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: day1-frozen
+            run_args: '--one-day'
+            source: 'dist/S6006-Coupled-Plastic-one-day.json'
+            mode: frozen-pressure
+          - name: day1-sealed
+            run_args: '--one-day'
+            source: 'dist/S6006-Coupled-Plastic-one-day.json'
+            mode: sealed-fluid
+          - name: day30-frozen
+            run_args: ''
+            source: 'dist/S6006-Coupled-Plastic-preview.json'
+            mode: frozen-pressure
+          - name: day30-sealed
+            run_args: ''
+            source: 'dist/S6006-Coupled-Plastic-preview.json'
+            mode: sealed-fluid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild accepted coupled checkpoint
+        run: node scripts/run-coupled-plastic.mjs ${{ matrix.run_args }}
+      - name: Audit checkpoint and run first strength continuation gate
+        run: node scripts/run-coupled-safety.mjs '${{ matrix.source }}' --mode=${{ matrix.mode }} --max=1.2 --increment=.05
+      - name: Package audited numerical continuation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Coupled-Safety-${{ matrix.name }}
+          path: |
+            dist/S6006-Coupled-Safety-*.json
+            dist/S6006-Coupled-Safety-*.csv
+          if-no-files-found: error
+          retention-days: 90
