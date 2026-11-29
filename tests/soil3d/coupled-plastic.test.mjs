@@ -66,6 +66,10 @@ test('independent heterogeneous yielded 3D manufactured solution with dilation a
  }
  near(r.diagnostics.strainStorageChange,expectedStrain,1e-7);assert.ok(r.diagnostics.activePoints>0);assert.ok(r.diagnostics.krylovSteps>0);
  assert.ok(previous.history.every(v=>v===0));assert.ok(previous.stress.every(v=>v===0));near(r.diagnostics.balance,0,1e-7);
+ // The same accepted state with no additional load or time must not count
+ // the initial plastic deformation twice. All pressure nodes prescribed.
+ const again=stepCoupledPlastic(model,r.state,f,r.state.p,laws,{dt:0,mechanicalTolerance:1e-8,fluidTolerance:1e-8});
+ again.state.history.forEach((v,i)=>near(v,r.state.history[i],1e-10));
 });
 test('hydrostatic, compensated load and zero change do not accumulate plastic history; no atmospheric injection',()=>{
  const {model,mesh,laws}=cube(),p=Float64Array.from(mesh.nodes.slice(0,model.n),v=>gamma*(.5-v[1])),f=Float64Array.from(unsaturatedTerms(model,p).rhs,v=>-v);
