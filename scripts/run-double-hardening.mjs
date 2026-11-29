@@ -1,0 +1,12 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {buildDoubleHardeningStudy} from '../web/soil3d/double-hardening-study.mjs';
+const args=process.argv.slice(2);
+if(args.some(a=>!/^--substeps=\d+$/.test(a))||args.length>1)throw Error('Usage: node scripts/run-double-hardening.mjs [--substeps=40]');
+const study=buildDoubleHardeningStudy(undefined,{substeps:args.length?Number(args[0].split('=')[1]):40});
+await mkdir('dist',{recursive:true});
+await writeFile('dist/GeoFlow-3D-Double-Hardening.json',JSON.stringify(study,null,2));
+const header=['path','segment','step','p_kPa','q_kPa','cap_pressure_kPa','shear_ratio','shear_history','cap_history','volumetric_strain','plastic_volumetric_strain','branch','shear_yield_kPa','cap_yield_kPa','stress_residual_kPa','endpoint_plastic_work_kPa'];
+const rows=study.paths.flatMap(path=>path.rows.map(r=>[path.name,r.segment,r.step,r.p,r.q,r.capPressure,r.shearRatio,r.shearHistory,r.capHistory,r.strain.slice(0,3).reduce((a,b)=>a+b,0),r.plasticStrain.slice(0,3).reduce((a,b)=>a+b,0),r.branch,r.shearYield,r.capYield,r.stressResidual,r.endpointPlasticWork].join(',')));
+await writeFile('dist/GeoFlow-3D-Double-Hardening.csv',[header.join(','),...rows].join('\n')+'\n');
+const compact=study.paths.map(p=>({name:p.name,p:p.summary.last.p,q:p.summary.last.q,capPressure:p.summary.last.capPressure,shearHistory:p.summary.last.shearHistory,capHistory:p.summary.last.capHistory,maxYieldViolation:p.summary.maxYieldViolation,maxStressResidual:p.summary.maxStressResidual,branches:p.summary.branches}));
+console.log(JSON.stringify({version:study.version,substeps:study.substeps,paths:compact,refinement:study.refinement,simultaneous:study.simultaneous,certifiedFS:null}));

@@ -94,6 +94,10 @@ export function createDoubleHardeningPoint(input,{initialStress,capRatio=1}={}){
         p=trialCap-K*lc,q=Math.max(0,qt-3*G*ls),h=s.shearHistory+ls,pc=s.capPressure+H*lc;
       return {ls,lc,p,q,h,pc,fs:q-shearStrength(a,p,h),fc:p-pc};
     }
+    // The largest possible dilation correction is bounded by consuming
+    // the complete trial deviator. If even that cannot restore positive
+    // mean pressure there is no supported compressive return.
+    check(candidate(qt/(3*G)).p>0,'No return in positive mean compression; outside this model');
     let r=candidate(0),iterations=0;
     if(r.fs>tol){
       let lo=0,hi=qt/(3*G);

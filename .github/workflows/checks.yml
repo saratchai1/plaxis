@@ -381,3 +381,24 @@ jobs:
             dist/GeoFlow-HS-Lab-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  double-hardening-material-point:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify simultaneous return and 3D material-point invariants
+        run: node --test tests/soil3d/double-hardening-point.test.mjs
+      - name: Run independent double-hardening study
+        run: node scripts/run-double-hardening.mjs
+      - name: Package double-hardening numerical evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeoFlow-3D-Double-Hardening
+          path: |
+            dist/GeoFlow-3D-Double-Hardening.json
+            dist/GeoFlow-3D-Double-Hardening.csv
+          if-no-files-found: error
+          retention-days: 90
