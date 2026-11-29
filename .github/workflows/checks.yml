@@ -490,3 +490,25 @@ jobs:
             dist/GeoFlow-Pressure-Hardening-v2.0-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  no-tension-low-compression-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify simultaneous Rankine return and stress-free gravity
+        run: node --test tests/soil3d/no-tension.test.mjs
+      - name: Export actual no-tension point and free-surface fields
+        run: node scripts/run-no-tension.mjs
+      - name: Package low-compression numerical evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeoFlow-No-Tension-v2.1
+          path: |
+            dist/GeoFlow-No-Tension-v2.1.json
+            dist/GeoFlow-No-Tension-v2.1-*.csv
+          if-no-files-found: error
+          retention-days: 90
