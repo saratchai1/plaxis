@@ -4,8 +4,12 @@ const input=trialCoupledPlasticBank(),flags=process.argv.slice(2);
 if(flags.includes('--coarse'))input.flow.mechanical.resolution='coarse';
 if(flags.includes('--half-dt')){input.maxDt/=2;input.drawdownDt/=2;}
 if(flags.includes('--mild'))input.flow.finalRiver=input.flow.initialRiver-2.2; // explicit 2.2 m comparison only
+if(flags.includes('--k0')||flags.includes('--k0-ocr2')){
+ const used=new Set(input.flow.mechanical.project.layers.map(l=>l.materialId));
+ input.initialStress={method:'k0-overburden',materials:input.flow.mechanical.materials.filter(m=>used.has(m.id)).map(m=>({id:m.id,OCR:flags.includes('--k0-ocr2')?2:1}))};
+}
 if(flags.includes('--one-day')){input.flow.durationDays=1;input.outputDays=[0,.25,1];}
-const suffix=flags.includes('--coarse')?'coarse':flags.includes('--half-dt')?'half-dt':flags.includes('--mild')?'mild':flags.includes('--one-day')?'one-day':'preview';
+const suffix=flags.includes('--k0-ocr2')?'k0-ocr2':flags.includes('--k0')?'k0-nc':flags.includes('--coarse')?'coarse':flags.includes('--half-dt')?'half-dt':flags.includes('--mild')?'mild':flags.includes('--one-day')?'one-day':'preview';
 const result=runCoupledPlasticBank(input,{onStep:v=>{const {activeSetTrace,trace,...summary}=v;console.log(JSON.stringify(summary));}});
 await mkdir('dist',{recursive:true});
 const name='dist/S6006-Coupled-Plastic-'+suffix;

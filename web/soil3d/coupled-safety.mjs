@@ -12,6 +12,7 @@ import { elasticIncrement, eigenSymmetric, prepareMC, reduceStrength } from './p
 import { sha256Text } from './advanced-project.mjs';
 import { buildLocalizationTopology, safetyLocalization, shearHistoryDifference } from './safety-localization.mjs';
 import { inspectKinematics, summarizeKinematics, kinematicControls } from './safety-kinematics.mjs';
+import { buildBankK0Seed } from './geostatic-k0.mjs';
 
 export const COUPLED_SAFETY_VERSION='1.3-safety-applicability-research';
 const sum=a=>a.reduce((s,v)=>s+v,0);
@@ -41,6 +42,7 @@ export function safetyLaws(model,M){
 export function auditSafetyState(model,s,laws,{forceTolerance=1e-6}={}){
   const ng=model.tets.length*4;
   if(!valid(s?.u,model.d)||!valid(s?.referenceU,model.d)||!valid(s?.p,model.n)||!valid(s?.fSat,model.d)||!valid(s?.content,model.n)||!valid(s?.stress,6*ng)||!valid(s?.plastic,6*ng)||!valid(s?.history,ng)||!valid(s?.shearHistory,ng)||!Array.isArray(laws)||laws.length!==model.tets.length||!finite(forceTolerance)||forceTolerance<1e-8||forceTolerance>1e-4)throw Error('Invalid safety checkpoint arrays or audit tolerance');
+  if(s.stressOrigin!==undefined&&!valid(s.stressOrigin,6*ng))throw Error('Invalid safety stress origin');
   if(model.system.fixed.some((v,i)=>v&&(Math.abs(s.u[i])>1e-12||Math.abs(s.referenceU[i])>1e-12)))throw Error('Safety checkpoint violates mechanical supports');
   const terms=unsaturatedTerms(model,s.p),c=contentTerms(model,terms,s.u,s.referenceU),f=Float64Array.from(s.fSat,(v,i)=>v+terms.rhs[i]),internal=new Float64Array(model.d);
   let stressError=0,maxStress=1,maxYield=-Infinity,historyError=0,k=0;
@@ -51,7 +53,7 @@ export function auditSafetyState(model,s,laws,{forceTolerance=1e-6}={}){
       const g=Array.from({length:3},()=>[0,0,0]),a=6*k;
       for(let i=0;i<10;i++)for(let j=0;j<3;j++)for(let b=0;b<3;b++)g[j][b]+=s.u[3*t.ids[i]+j]*q.gradients[i][b];
       const strain=[g[0][0],g[1][1],g[2][2],g[0][1]+g[1][0],g[1][2]+g[2][1],g[2][0]+g[0][2]],plastic=stride(s.plastic,a,a+6),stress=stride(s.stress,a,a+6);
-      const expected=elasticIncrement(strain.map((v,i)=>v-plastic[i]*(i<3?1:2)),l.E,l.nu);
+      const expected=elasticIncrement(strain.map((v,i)=>v-plastic[i]*(i<3?1:2)),l.E,l.nu).map((v,i)=>v+(s.stressOrigin?.[a+i]??0));
       stressError=Math.max(stressError,maxAbs(difference(stress,expected)));maxStress=Math.max(maxStress,maxAbs(stress));
       historyError=Math.max(historyError,tensorNorm(plastic)-s.history[k],-s.history[k],-s.shearHistory[k],s.shearHistory[k]-Math.sqrt(2/3)*s.history[k]);
       const principal=eigenSymmetric(stress.map(v=>-v)).values;
@@ -103,6 +105,11 @@ export function restoreBankSafety(result){
   const ng=model.tets.length*4,arrays={u:[c.absoluteDisplacement,model.d],referenceU:[c.referenceU,model.d],p:[c.pressure,model.n],fSat:[c.fSat,model.d],content:[c.content,model.n],stress:[c.stress,ng*6],plastic:[c.plastic,ng*6],history:[c.history,ng],shearHistory:[c.shearHistory,ng]};
   const state={multiplier:1};
   for(const [k,[v,n]] of Object.entries(arrays)){if(!valid(v,n))throw Error('Safety source invalid '+k);state[k]=Float64Array.from(v);}
+  if(input.initialStress!==undefined){
+    const seed=buildBankK0Seed(model,bank.p,input.flow.initialRiver,input.initialStress);
+    if(!same(c.stressOrigin,seed.stress,1e-10)||result.initialStress?.relaxationStatus!=='accepted'||JSON.stringify(result.initialStress.records)!==JSON.stringify(seed.records))throw Error('Safety source K0 stress origin mismatch');
+    state.stressOrigin=seed.stress;
+  }else if(c.stressOrigin!==undefined||result.initialStress!==undefined)throw Error('Unexpected initial stress origin in stress-free result');
   if(!same(snapshot.pressure,state.p,1e-10)||!same(snapshot.displacement,difference(state.u,state.referenceU),1e-10)||
      !same(c.activeFace,snapshot.active)||c.activeFace.length!==model.n||c.activeFace.some(v=>v!==0&&v!==1)||snapshot.fields?.gauss?.length!==ng)throw Error('Safety checkpoint differs from last snapshot');
   const boundary=atmosphericBoundary(bank.boundary(level));

@@ -313,3 +313,49 @@ jobs:
             dist/S6006-Coupled-Plastic-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  geostatic-k0-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: nc-day1
+            args: '--k0 --one-day'
+            source: 'dist/S6006-Coupled-Plastic-k0-nc.json'
+            safety: true
+          - name: ocr2-day1
+            args: '--k0-ocr2 --one-day'
+            source: 'dist/S6006-Coupled-Plastic-k0-ocr2.json'
+            safety: false
+          - name: nc-day30
+            args: '--k0'
+            source: 'dist/S6006-Coupled-Plastic-k0-nc.json'
+            safety: false
+          - name: ocr2-day30
+            args: '--k0-ocr2'
+            source: 'dist/S6006-Coupled-Plastic-k0-ocr2.json'
+            safety: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Equilibrate geostatic seed and solve original 11.7 m drawdown
+        run: node scripts/run-coupled-plastic.mjs ${{ matrix.args }}
+      - name: Verify restored K0 stress origin and bounded strength continuation
+        if: matrix.safety
+        run: node scripts/run-coupled-safety.mjs '${{ matrix.source }}' --mode=frozen-pressure --max=1.2 --increment=.05
+      - name: Package K0 initialization and accepted drawdown evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Geostatic-${{ matrix.name }}
+          path: |
+            dist/S6006-Coupled-Plastic-*.json
+            dist/S6006-Coupled-Plastic-*.csv
+            dist/S6006-Coupled-Safety-*.json
+            dist/S6006-Coupled-Safety-*.csv
+          if-no-files-found: error
+          retention-days: 90
