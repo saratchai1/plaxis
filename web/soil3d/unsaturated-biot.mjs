@@ -106,7 +106,7 @@ export function unsaturatedTerms(model,p){
   const compression=model.mass(Float64Array.from(p,v=>Math.max(0,v)));
   return {rhs,retention,compression,flux,local};
 }
-function contentTerms(model,terms,u,reference){
+export function contentTerms(model,terms,u,reference){
   const delta=Float64Array.from(u,(v,i)=>v-reference[i]),strainContent=new Float64Array(model.n),localStrain=[];
   model.tets.forEach((t,e)=>{
     const d=Float64Array.from(t.dofs,i=>delta[i]),q=t.Q.map(row=>dot(row,d));

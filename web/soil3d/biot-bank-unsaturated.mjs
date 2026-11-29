@@ -13,7 +13,7 @@ export function trialUnsaturatedBank(){
 }
 const sum=a=>a.reduce((s,v)=>s+v,0);
 function deltaNorm(a,b){let m=0;for(let i=0;i<a.length;i+=3)m=Math.max(m,Math.hypot(a[i]-b[i],a[i+1]-b[i+1],a[i+2]-b[i+2]));return m;}
-function fields(model,p){
+export function unsaturatedFields(model,p){
   const terms=unsaturatedTerms(model,p),gauss=[],elements=[];
   let minSe=1,maxSe=0,minKr=1,unsat=0,negative=0;
   for(let e=0;e<model.tets.length;e++){
@@ -51,7 +51,7 @@ export function runUnsaturatedBank(input=trialUnsaturatedBank(),{onStep=()=>{}}=
   for(let i=1;i<model.n;i++)if(Math.hypot(...mesh.nodes[i].map((v,j)=>v-target[j]))<Math.hypot(...mesh.nodes[probe].map((v,j)=>v-target[j])))probe=i;
   function capture(t,stress){
     snapshots.push({time:t,river:river(t),probePressure:state.p[probe],pressure:Array.from(state.p),displacement:Array.from(state.u,(v,i)=>v-base.u[i]),effectiveStress:stress,
-      maxDisplacement:deltaNorm(state.u,base.u),fields:fields(model,state.p),active:Array.from(active),faceAudit:lastAudit,
+      maxDisplacement:deltaNorm(state.u,base.u),fields:unsaturatedFields(model,state.p),active:Array.from(active),faceAudit:lastAudit,
       netBoundaryInflow:cum,cumulativeWaterBalance:cumBalance,exposedDrainInflow:cumIn,exposedDrainOutflow:cumOut,riverNetInflow:cumRiver,inlandNetInflow:cumInland,
       strainStorageChange:cumStrain,retentionChange:cumRetention,compressionChange:cumCompression});
   }
