@@ -534,3 +534,32 @@ jobs:
             dist/GeoFlow-Cohesionless-v2.2-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  s6006-engineering-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify all four engineering screening modules
+        run: node --test tests/soil3d/riverbank-design-review.test.mjs
+      - name: Rebuild accepted NC geostatic day-one drawdown
+        run: |
+          node scripts/run-coupled-plastic.mjs --k0 --one-day
+          cp dist/S6006-Coupled-Plastic-k0-nc.json dist/S6006-Review-Day1.json
+      - name: Rebuild accepted NC geostatic thirty-day drawdown
+        run: node scripts/run-coupled-plastic.mjs --k0
+      - name: Export independent stability, gradients, filter and structural review
+        run: node scripts/run-riverbank-review.mjs --source=dist/S6006-Review-Day1.json --source=dist/S6006-Coupled-Plastic-k0-nc.json
+      - name: Package S6006 offline engineering evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: S6006-Engineering-Review-v3.0
+          path: |
+            dist/S6006-Engineering-Review-v3.0.html
+            dist/S6006-Engineering-Review-v3.0.json
+            dist/S6006-Engineering-Review-v3.0-*.csv
+          if-no-files-found: error
+          retention-days: 90

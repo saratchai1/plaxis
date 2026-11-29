@@ -103,3 +103,24 @@ test('pile axial capacity arithmetic requires independent geotechnical resistanc
  assert.equal(pileAxialScreen({...x,segments:null}).status,'blocked');
  assert.throws(()=>pileAxialScreen({...x,phiShaft:1.1}),/Invalid pile/);
 });
+
+test('combined S6006 gates retain missing real inputs and separate trial BF1 from actual demand',async()=>{
+ const {screenSiteInputs}=await import('../../web/soil3d/riverbank-design-review.mjs');
+ const r=screenSiteInputs();
+ for(const v of [...Object.values(r.hydraulic),...Object.values(r.filter),r.structural.actualSection,r.structural.demand,r.structural.pile])assert.equal(v.status,'blocked');
+ assert.equal(r.structural.trialBF1.status,'trial-only');
+ near(r.structural.trialBF1.beam.maxPositiveMoment,4.633642125);near(r.structural.trialBF1.beam.maxAbsShear,6.1781895);
+ assert.equal(r.structural.trialBF1.section.usablePhiMn,null);
+ const model={nodes:[0,3],EI:1000,distributedLoads:[4],supports:[pin(0),pin(1)]};
+ const s=screenSiteInputs({beamCases:[{name:'fixture',kind:'factored',basis:'independent uniform load fixture',model}]});
+ near(s.structural.demand.envelope.maxPositiveMoment,4.5);assert.equal(s.structural.actualSection.status,'blocked');
+ assert.throws(()=>screenSiteInputs({unknown:1}),/Unknown design review/);
+});
+test('offline report is actual computed evidence, with explicit approval blockers and no fake hydraulic values',async()=>{
+ const {buildRiverbankReview}=await import('../../web/soil3d/riverbank-design-review.mjs');
+ const {renderRiverbankReview}=await import('../../web/soil3d/riverbank-design-viewer.mjs');
+ const r=buildRiverbankReview({sliceCount:16});assert.equal(r.readiness.readyForDesign,false);
+ assert.equal(r.stability.certifiedFS,null);assert.equal(r.seepage.certifiedPipingSafety,null);
+ assert.ok(r.stability.cases.every(c=>c.best&&c.refined?.ok));assert.equal(r.hydraulic.current.status,'blocked');
+ const html=renderRiverbankReview(r);assert.ok(html.startsWith('<!doctype html>')&&html.includes('Spencer')&&html.includes('รอข้อมูล')&&html.includes('ยังไม่ใช่รายการคำนวณรับรองก่อสร้าง')&&!html.includes('<script'));
+});

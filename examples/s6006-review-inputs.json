@@ -1,0 +1,79 @@
+{
+  "current": {
+    "relativeSubmergedDensity": null,
+    "ucr": null,
+    "phiOverPsi": null,
+    "KT": null,
+    "Kh": null,
+    "Ks": null,
+    "gravity": null
+  },
+  "wave": {
+    "relativeSubmergedDensity": null,
+    "significantWaveHeight": null,
+    "phi": null,
+    "zetaZ": null,
+    "slopeAngleDegrees": null
+  },
+  "toe": {
+    "surveyBedElevation": null,
+    "designScouredBedElevation": null,
+    "toeBottomElevation": null,
+    "requiredResidualEmbedment": null
+  },
+  "heave": {
+    "gammaSat": null,
+    "gammaW": null,
+    "upperHead": null,
+    "lowerHead": null,
+    "verticalLength": null,
+    "targetRatio": null,
+    "saturated": null
+  },
+  "granular": {
+    "finerD15": null,
+    "finerD85": null,
+    "coarserD15": null,
+    "coarserD85": null,
+    "coarserPercentPassing075mm": null
+  },
+  "geotextile": {
+    "AOSmm": null,
+    "maxAOSmm": null,
+    "permittivityPerS": null,
+    "minPermittivityPerS": null,
+    "punctureN": null,
+    "minPunctureN": null,
+    "gradientRatio": null,
+    "maxGradientRatio": null,
+    "criteriaBasis": null,
+    "testBasis": null
+  },
+  "section": {
+    "b": null,
+    "h": null,
+    "cover": null,
+    "barDiameter": null,
+    "barCount": null,
+    "stirrupDiameter": null,
+    "stirrupLegs": null,
+    "spacing": null,
+    "fc": null,
+    "fy": null,
+    "fyv": null,
+    "Es": null,
+    "phiM": null,
+    "phiV": null
+  },
+  "beamCases": [],
+  "pileAxial": {
+    "segments": null,
+    "tipArea": null,
+    "unitTipResistance": null,
+    "phiShaft": null,
+    "phiTip": null,
+    "factoredCompressionDemand": null,
+    "factoredDowndrag": null,
+    "basis": null
+  }
+}
