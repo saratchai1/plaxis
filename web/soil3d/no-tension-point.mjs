@@ -1,12 +1,14 @@
 /** Experimental, opt-in low-compression DP/elliptic cap with Rankine
  * zero tensile strength. Compression-positive stress/engineering strain.
  * Solve principal stress and all active plastic multipliers together.
- * Cohesive materials only; no general uniqueness or native HS claim.
+ * Cohesionless cone apex uses a checked subgradient return. No general
+ * uniqueness or native HS claim.
  */
 import {normalizeEllipticCap,ellipticHardeningWeights} from './elliptic-cap-point.mjs';
 import {doubleHardeningModuli,stressInvariants} from './double-hardening-point.mjs';
 import {eigenSymmetric,spectralTensor,elasticIncrement} from './plastic-material.mjs';
 export const NO_TENSION_VERSION='2.1-rankine-elliptic-research';
+export const COHESIONLESS_VERSION='2.2-cohesionless-rankine-elliptic-research';
 const finite=Number.isFinite,check=(v,m)=>{if(!v)throw Error(m);};
 const sum=v=>v.reduce((a,b)=>a+b,0),norm=v=>Math.hypot(...v),maxAbs=v=>Math.max(0,...v.map(Math.abs));
 const v6=v=>v&&v.length===6&&Array.from(v).every(finite);
@@ -23,9 +25,67 @@ function solveLinear(A,b){
  }
  return M.map(r=>r[n]);
 }
+/** At zero stress (c=0), q is nondifferentiable. The shear potential's
+ * deviatoric subgradient n satisfies sum(n)=0, ||n||<=sqrt(3/2).
+ * b is the dimensionless elastic-compliance trial strain. Require
+ * b = y - L*d/3 - lambda_R, y=L*n, lambda_R>=0.
+ * For a fixed L, the minimum-norm y under the lower bounds is a
+ * three-dimensional water-fill projection. Feasibility is convex in L.
+ * Choose the smallest admissible L (up to numerical tolerance), preferring
+ * Rankine-only when possible. This selection is explicit; apex histories
+ * are not necessarily unique for a nonassociated multi-surface law.
+ */
+function apexReturn(b,d,tol){
+ const B=sum(b),size=Math.max(1,...b.map(Math.abs)),eps=1e-14*size;
+ if(B>eps||b.every(v=>v<=0))return null;
+ function minimumY(L){
+  const lower=b.map(v=>v+d*L/3);
+  if(sum(lower)>eps)return null;
+  for(let k=0;k<=2;k++){
+   const tau=-sum(lower.slice(0,k))/(3-k);
+   if((k===0||lower[k-1]>=tau-eps)&&lower[k]<=tau+eps){
+    const y=lower.map((v,i)=>i<k?v:tau);
+    return {y,g:norm(y)-Math.sqrt(1.5)*L};
+   }
+  }
+  return null;
+ }
+ let L,r;
+ if(d===0){
+  r=minimumY(0);if(!r)return null;
+  L=norm(r.y)/Math.sqrt(1.5);r=minimumY(L);
+ }else{
+  const upper=Math.max(0,-B/d);
+  if(!finite(upper)||upper===0)return null;
+  // g(L) is convex: distance from zero to the lower-bounded
+  // zero-sum plane minus a linear function of L. Locate its
+  // minimum on the feasible volume interval, then the left root.
+  let lo=0,hi=upper;
+  const g=x=>minimumY(x)?.g??Infinity;
+  for(let i=0;i<90;i++){
+   const x=lo+(hi-lo)/3,y=hi-(hi-lo)/3;
+   if(g(x)<=g(y))hi=y;else lo=x;
+  }
+  let right=(lo+hi)/2;
+  if(g(upper)<g(right))right=upper;
+  if(g(right)>eps)return null;
+  let left=0;
+  for(let i=0;i<100;i++){
+   const mid=(left+right)/2;
+   if(g(mid)<=eps)right=mid;else left=mid;
+  }
+  L=right;r=minimumY(L);
+ }
+ if(!r||!(L>0)||!finite(L))return null;
+ const ns=r.y.map(v=>v/L-d/3),station=ns.map((v,i)=>L*v-b[i]),devSub=r.y.map(v=>v/L);
+ if(station.some(v=>v< -tol)||Math.abs(sum(devSub))>1e-10||norm(devSub)>Math.sqrt(1.5)+1e-10)return null;
+ return {L,ns,station,subgradientNorm:norm(devSub)};
+}
+
 export function normalizeNoTension(input){
  const a=normalizeEllipticCap(input),pFloor=input?.pFloor;
- check(a.c>0,'No-tension pilot requires positive effective cohesion; cohesionless apex not implemented');
+ // normalizeEllipticCap already requires c>0 or phi>0; the latter
+ // includes cohesionless sand without inserting fictitious cohesion.
  check(finite(pFloor)&&pFloor>0&&pFloor<=a.pref,'Invalid explicit stiffness pressure floor');
  return Object.freeze({...a,pFloor});
 }
@@ -41,7 +101,7 @@ export function createNoTensionPoint(input,{initialStress,initialCapPressure,cap
  check(initialCapPressure===undefined||capRatio===undefined,'Specify cap pressure or cap ratio, not both');
  const pc0=initialCapPressure??(p0*(capRatio??1));
  check(finite(pc0)&&pc0>0&&(capRatio===undefined||(finite(capRatio)&&capRatio>=1&&capRatio<=20)),'Explicit positive initial cap pressure required at zero mean stress');
- const key=JSON.stringify([NO_TENSION_VERSION,a,origin,pc0]),zero=Array(6).fill(0);
+ const version=a.c===0?COHESIONLESS_VERSION:NO_TENSION_VERSION,key=JSON.stringify([version,a,origin,pc0]),zero=Array(6).fill(0);
  function auditYield(s){
   const {p,q}=stressInvariants(s.stress),minPrincipal=Math.min(...eigenSymmetric(s.stress).values),h=scaled?s.scaledShearHistory:s.shearHistory;
   return {p,q,minPrincipal,tension:minPrincipal===0?0:-minPrincipal,shear:q-ratio(a,h)*(a.M*p+a.cohesion),cap:Math.hypot(p,q/a.capAspect)-s.capPressure};
@@ -97,6 +157,17 @@ export function createNoTensionPoint(input,{initialStress,initialCapPressure,cap
    }
   }
   let found=passes(projection)?projection:null,iterations=0,attempts=0;
+  // At c=0, the stress-free cone apex is admissible for appropriate
+  // increments. Solve the subgradient equations, not q/0 or clipping.
+  // Rankine-only projection takes priority; a feasible minimum-shear
+  // apex takes priority over the smooth nonassociated candidate sets.
+  if(!found&&a.c===0){
+   const ar=apexReturn(b,d,tol);
+   if(ar){
+    const r=calc(0,false,false,[]),ls=ar.L*scale/E;
+    found={...r,...ar,ls,h:h0+ls/S,sa:true,apex:true};
+   }
+  }
   // Try closest Rankine set first, then other sets. Every accepted
   // result must independently satisfy ALL inactive and active surfaces.
   const ns=[3,2,1].sort((a,b)=>Math.abs(a-bestN)-Math.abs(b-bestN));
@@ -134,7 +205,7 @@ export function createNoTensionPoint(input,{initialStress,initialCapPressure,cap
     r=next;
    }
   }
-  check(found,'No admissible simultaneous Rankine/shear/cap return found');
+  check(found&&passes(found),'No admissible simultaneous Rankine/shear/cap return found');
   const r=found,lambda=r.station.map((v,i)=>i<r.n?0:Math.max(0,v)*scale/E),tension=sum(lambda),
    dPrincipal=r.ns.map((v,i)=>r.ls*v+r.T*scale/E*r.nc[i]-lambda[i]),
    stress=spectralTensor(r.x.map(v=>v*scale),vectors),dp=spectralTensor(dPrincipal,vectors).map((v,i)=>i<3?v:2*v),
@@ -148,7 +219,7 @@ export function createNoTensionPoint(input,{initialStress,initialCapPressure,cap
    capPressure:r.newPc*scale,endpointPlasticWork:old.endpointPlasticWork+Math.max(0,work)});
   validate(state);const y=auditYield(state),branch=[r.sa?'shear':'',r.ca?'cap':'',tension>1e-13?'tension':''].filter(Boolean).join('+')||'elastic';
   return {state,diagnostics:{branch,p,q,stressResidual,maxStressResidual:stressResidual,maxYieldViolation:Math.max(0,y.shear,y.cap,y.tension),
-   minPrincipal:y.minPrincipal,deltaShear:r.ls,deltaCap:r.hc,deltaCapDeviatoric:r.hd,deltaTension:tension,principalTensionMultipliers:lambda,
+   minPrincipal:y.minPrincipal,apex:Boolean(r.apex),...(r.apex?{apexSubgradientNorm:r.subgradientNorm,apexSelection:'minimum-shear-multiplier'}:{}),deltaShear:r.ls,deltaCap:r.hc,deltaCapDeviatoric:r.hd,deltaTension:tension,principalTensionMultipliers:lambda,
    shearYield:y.shear,capYield:y.cap,tensionYield:y.tension,E,K,G,stiffnessPressure:effectivePressure,iterations,attempts,endpointPlasticWork:work}};
  }
  function step(old,de,{substeps=1}={}){
@@ -161,6 +232,6 @@ export function createNoTensionPoint(input,{initialStress,initialCapPressure,cap
   }
   return {state,diagnostics:{...last,substeps,branches,branchSequence,maxStressResidual,maxYieldViolation}};
  }
- return Object.freeze({version:NO_TENSION_VERSION,material:a,initial,initialCapPressure:pc0,auditYield,moduliAt:p=>noTensionModuli(a,p),allowZeroMean:true,step});
+ return Object.freeze({version,material:a,initial,initialCapPressure:pc0,auditYield,moduliAt:p=>noTensionModuli(a,p),allowZeroMean:true,step});
 }
 export const NO_TENSION_TRIAL=Object.freeze({Eurref:60000,nuUr:.2,pref:100,m:.5,c:15,phi:35,initialShearRatio:.35,shearStrainScale:.00484789284137909,capHardening:3621.755885133197,dilationRatio:.12,capAspect:1.5,hardeningScaling:'mean-pressure',pFloor:1});

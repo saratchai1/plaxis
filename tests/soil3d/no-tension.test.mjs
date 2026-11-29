@@ -44,10 +44,10 @@ test('compression-only result agrees with the established elliptic-cap law above
  b.state.stress.forEach((v,i)=>near(v,r.state.stress[i],1e-6));b.state.plasticStrain.forEach((v,i)=>near(v,r.state.plasticStrain[i],1e-10));
  for(const k of ['scaledShearHistory','scaledCapHistory','capDeviatoricHistory'])near(b.state[k],r.state[k],1e-10);
 });
-test('invalid stress-free origin, cohesive-domain limits and state tamper fail closed',()=>{
+test('invalid stress-free origin, zero-strength material and state tamper fail closed',()=>{
  const a=NO_TENSION_TRIAL;
  assert.throws(()=>createNoTensionPoint(a,{initialStress:iso(0)}),/positive initial cap/);
- assert.throws(()=>createNoTensionPoint({...a,c:0},{initialStress:iso(0),initialCapPressure:100}),/positive effective cohesion/);
+ assert.throws(()=>createNoTensionPoint({...a,c:0,phi:0},{initialStress:iso(0),initialCapPressure:100}),/Positive stress scale and shear strength/);
  assert.throws(()=>createNoTensionPoint({...a,pFloor:0},{initialStress:iso(0),initialCapPressure:100}),/stiffness pressure floor/);
  assert.throws(()=>createNoTensionPoint(a,{initialStress:[10,10,-1,0,0,0],initialCapPressure:100}),/yield\/domain/);
  const f=noTensionFixture(),law=createNoTensionPoint(a,f),s=law.step(law.initial,f.de).state;
