@@ -7,7 +7,8 @@
 import {normalizeEllipticCap,ellipticHardeningWeights} from './elliptic-cap-point.mjs';
 import {doubleHardeningModuli,stressInvariants} from './double-hardening-point.mjs';
 import {eigenSymmetric,spectralTensor,elasticIncrement} from './plastic-material.mjs';
-export const NO_TENSION_VERSION='2.2-cohesionless-rankine-elliptic-research';
+export const NO_TENSION_VERSION='2.1-rankine-elliptic-research';
+export const COHESIONLESS_VERSION='2.2-cohesionless-rankine-elliptic-research';
 const finite=Number.isFinite,check=(v,m)=>{if(!v)throw Error(m);};
 const sum=v=>v.reduce((a,b)=>a+b,0),norm=v=>Math.hypot(...v),maxAbs=v=>Math.max(0,...v.map(Math.abs));
 const v6=v=>v&&v.length===6&&Array.from(v).every(finite);
@@ -100,7 +101,7 @@ export function createNoTensionPoint(input,{initialStress,initialCapPressure,cap
  check(initialCapPressure===undefined||capRatio===undefined,'Specify cap pressure or cap ratio, not both');
  const pc0=initialCapPressure??(p0*(capRatio??1));
  check(finite(pc0)&&pc0>0&&(capRatio===undefined||(finite(capRatio)&&capRatio>=1&&capRatio<=20)),'Explicit positive initial cap pressure required at zero mean stress');
- const key=JSON.stringify([NO_TENSION_VERSION,a,origin,pc0]),zero=Array(6).fill(0);
+ const version=a.c===0?COHESIONLESS_VERSION:NO_TENSION_VERSION,key=JSON.stringify([version,a,origin,pc0]),zero=Array(6).fill(0);
  function auditYield(s){
   const {p,q}=stressInvariants(s.stress),minPrincipal=Math.min(...eigenSymmetric(s.stress).values),h=scaled?s.scaledShearHistory:s.shearHistory;
   return {p,q,minPrincipal,tension:minPrincipal===0?0:-minPrincipal,shear:q-ratio(a,h)*(a.M*p+a.cohesion),cap:Math.hypot(p,q/a.capAspect)-s.capPressure};
@@ -231,6 +232,6 @@ export function createNoTensionPoint(input,{initialStress,initialCapPressure,cap
   }
   return {state,diagnostics:{...last,substeps,branches,branchSequence,maxStressResidual,maxYieldViolation}};
  }
- return Object.freeze({version:NO_TENSION_VERSION,material:a,initial,initialCapPressure:pc0,auditYield,moduliAt:p=>noTensionModuli(a,p),allowZeroMean:true,step});
+ return Object.freeze({version,material:a,initial,initialCapPressure:pc0,auditYield,moduliAt:p=>noTensionModuli(a,p),allowZeroMean:true,step});
 }
 export const NO_TENSION_TRIAL=Object.freeze({Eurref:60000,nuUr:.2,pref:100,m:.5,c:15,phi:35,initialShearRatio:.35,shearStrainScale:.00484789284137909,capHardening:3621.755885133197,dilationRatio:.12,capAspect:1.5,hardeningScaling:'mean-pressure',pFloor:1});
