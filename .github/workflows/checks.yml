@@ -512,3 +512,25 @@ jobs:
             dist/GeoFlow-No-Tension-v2.1-*.csv
           if-no-files-found: error
           retention-days: 90
+
+  cohesionless-apex-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify cohesionless material apex and independent Tet10 benchmarks
+        run: node --test tests/soil3d/cohesionless.test.mjs tests/soil3d/no-tension.test.mjs
+      - name: Export zero-confinement and cohesionless FEM fields
+        run: node scripts/run-cohesionless.mjs
+      - name: Package cohesionless numerical evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeoFlow-Cohesionless-v2.2
+          path: |
+            dist/GeoFlow-Cohesionless-v2.2.json
+            dist/GeoFlow-Cohesionless-v2.2-*.csv
+          if-no-files-found: error
+          retention-days: 90
