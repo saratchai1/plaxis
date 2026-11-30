@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sampleTimeline} from '../../web/soil3d/output3d-timeline.mjs';
+const F=(values,basis='node',unit='mm')=>({values,basis,unit});
+const s=(time,x,y,p)=>({id:'d'+time,time,label:'Day '+time,u:[x,y,0],water:99-time,fields:{u:F([Math.hypot(x,y)*1000]),uy:F([y*1000]),p:F([p],'node','kPa'),plastic:F([time],'element','strain')},plastic:[[0,[0,0,0],time,true]],max:Math.hypot(x,y)*1000,residual:1e-10});
+const states=[s(1,.001,0,10),s(3,0,.003,30),s(30,0,.010,50)];
+test('exact checkpoints preserve source identity, including endpoints',()=>{for(const d of states){const r=sampleTimeline(states,d.time);assert.equal(r.state,d);assert.equal(r.preview,false);}});
+test('smooth frames are labelled previews and derive vector magnitudes',()=>{const r=sampleTimeline(states,2);assert.equal(r.preview,true);assert.deepEqual(r.state.between,[1,3]);assert.equal(r.state.fields.p.values[0],20);assert.equal(r.state.max,Math.hypot(.0005,.0015)*1000);assert.equal(r.state.plastic,null);assert.equal(r.state.residual,undefined);assert.equal(r.state.fields.plastic.values[0],1);assert.equal(states[0].u[0],.001);});
+test('accepted mode selects prior checkpoint without interpolation',()=>{assert.equal(sampleTimeline(states,2,'accepted').state,states[0]);assert.equal(sampleTimeline(states,29,'accepted').state,states[1]);});
+test('reject malformed timelines and extrapolation',()=>{for(const d of [0,31,NaN])assert.throws(()=>sampleTimeline(states,d),/outside/);assert.throws(()=>sampleTimeline([states[1],states[0]],2),/Invalid/);});
+import {dailyOutputDays} from '../../scripts/daily-output-days.mjs';
+test('daily solver output schedule retains existing targets and requests all 30 integer days',()=>{const d=dailyOutputDays([0,.25,1,3,7,15,30],30);assert.equal(d.length,32);assert.ok(d.includes(.25));for(let day=0;day<=30;day++)assert.ok(d.includes(day));assert.throws(()=>dailyOutputDays([0,.25,1],1),/30-day/);});
