@@ -18,44 +18,98 @@ export function sampleTimeline(states, day, mode='smooth') {
 }
 
 export function installTimeline({getDataset,getIndex,onFrame,canSmooth}) {
-  const $=id=>document.getElementById(id), slider=$('timeSlider'), mode=$('timeMode'), play=$('timePlay'), label=$('timeLabel'), speed=$('timeSpeed'), loop=$('timeLoop');
-  let frame=null, timer=null, cursor=1, indices=[], start=1,end=30,last=0,accum=0;
-  function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='▶ Play';play.setAttribute('aria-pressed','false');}
-  function clear(){stop();frame=null;indices=[];}
-  function show(day){
+  const $=id=>document.getElementById(id), slider=$('timeSlider'), play=$('timePlay'), label=$('timeLabel'), speed=$('timeSpeed'), loop=$('timeLoop');
+  let frame=null, timer=null, cursor=1, indices=[], start=1, end=30, last=0, endpointElapsed=0, phase='ready';
+
+  function controls(){
+    const blocked=!indices.length||!canSmooth();
+    play.disabled=slider.disabled=$('timeReset').disabled=blocked;
+    $('timePrev').disabled=blocked||cursor<=start;
+    $('timeNext').disabled=blocked||cursor>=end;
+    play.textContent=timer!==null?'❚❚ Pause':phase==='paused'?'▶ Resume':phase==='complete'?'↻ Replay 1 → 30':'▶ Play 1 → 30';
+    play.setAttribute('aria-pressed',String(timer!==null));
+  }
+  function stop(nextPhase='ready'){
+    if(timer!==null)clearInterval(timer);
+    timer=null;phase=nextPhase;controls();
+  }
+  function clear(){stop();frame=null;indices=[];controls();}
+  function describe(s){
+    slider.value=String(Math.max(start,Math.min(end,cursor)));
+    label.textContent='Day '+(Number.isInteger(cursor)?cursor:cursor.toFixed(1))+' / '+end;
+    const detail=$('timeFrameLabel');
+    if(detail){
+      detail.textContent=s.preview?'Visual interpolation · between saved FEM days '+s.between.join(' → '):'Saved FEM result · day '+s.time+(s.time<start||s.time>end?' (outside animation range)':'');
+      detail.className=s.preview?'small preview-label':'small';
+    }
+    controls();
+  }
+  function show(day,acceptedOnly=false){
     if(!indices.length)return;
     day=Math.min(end,Math.max(start,day));
-    const states=getDataset().states, result=sampleTimeline(states,day,mode.value);
+    const result=sampleTimeline(getDataset().states,day,acceptedOnly?'accepted':'smooth');
     cursor=result.preview?day:result.state.time;frame=result.preview?result.state:null;
-    slider.value=String(cursor);label.textContent=result.preview?'Day '+cursor.toFixed(1)+' / '+end+' · VISUAL INTERPOLATION ('+frame.between.join(' → ')+')':'Day '+cursor+' / '+end+' · ACCEPTED FEM CHECKPOINT';
-    label.className=result.preview?'warn':'small';onFrame(result.index);
+    describe(result.state);onFrame(result.index);
   }
   function reset(){
-    clear();const d=getDataset(), s=d.states;
+    clear();const d=getDataset(),s=d.states;
     if(d.kind==='coupled'&&s.every((x,i)=>Number.isFinite(x.time)&&(!i||x.time>s[i-1].time)))indices=s.map((x,i)=>i).filter(i=>s[i].time>=1&&s[i].time<=30);
-    $('timeline').hidden=indices.length<2;
-    if(indices.length<2){indices=[];return;}
-    start=s[indices[0]].time;end=s[indices.at(-1)].time;slider.min=String(start);slider.max=String(end);
-    $('timeTicks').textContent='Accepted FEM days: '+indices.map(i=>s[i].time).join(' · ');
-    selectStage(getIndex());enforce();
+    // This player promises a complete day 1–30 sequence, never extrapolated time.
+    if(indices.length<2||s[indices[0]].time!==1||s[indices.at(-1)].time!==30)indices=[];
+    $('timeline').hidden=!indices.length;
+    if(!indices.length){controls();return;}
+    start=1;end=30;slider.min=String(start);slider.max=String(end);
+    $('timeTicks').textContent='1 → 2 → 3 → … → 30 days · saved FEM results: '+indices.map(i=>s[i].time).join(', ');
+    show(start);enforce();
   }
   function selectStage(i){
     stop();frame=null;if(!indices.length)return;
-    let t=getDataset().states[i].time;cursor=Math.max(start,Math.min(end,t));slider.value=String(cursor);
-    label.textContent='Day '+t+' · ACCEPTED FEM CHECKPOINT'+(t<start||t>end?' (outside playback range)':'');label.className='small';
+    const s=getDataset().states[i];cursor=s.time;describe(s);
   }
-  function enforce(){if(indices.length&&mode.value==='smooth'&&!canSmooth()){stop();mode.value='accepted';if(frame)show(cursor);$('timeNote').textContent='Plastic points / localization require accepted FEM checkpoints. Smooth preview is unavailable for this field or view.';}else if(indices.length){$('timeNote').textContent=mode.value==='smooth'?'Smooth preview interpolates visual fields only. Intermediate days are NOT new FEM solutions; export disabled on preview frames.':'Only accepted FEM checkpoints. Speed scales checkpoint playback; no interpolated numerical values.';}}
-  function seek(day){stop();enforce();show(day);}
-  function step(dir){stop();enforce();const s=getDataset().states, next=dir>0?indices.find(i=>s[i].time>cursor+1e-9):[...indices].reverse().find(i=>s[i].time<cursor-1e-9);if(next!==undefined)show(s[next].time);}
+  function enforce(){
+    if(!indices.length)return;
+    if(!canSmooth()){
+      stop();if(frame)show(cursor,true);
+      $('timeNote').textContent='Day-by-day animation is paused for plastic history or localization. Select displacement, pressure or another continuous field, turn off plastic points and leave volume view to enable Play. Saved FEM states remain available in the stage selector.';
+    }else{
+      $('timeNote').textContent='Play starts at day 1 and runs continuously to day 30. Pause / Resume continues from the same time. 1× = 1 day per second. Between saved results the moving image is visual interpolation, not a new FEM solution; probe and export are disabled for those frames.';
+    }
+    controls();
+  }
+  function seek(day){
+    stop();enforce();if(!indices.length||!canSmooth())return;
+    show(day);phase=cursor>=end?'complete':'ready';controls();
+  }
+  function step(dir){
+    seek(dir>0?Math.floor(cursor+1e-9)+1:Math.ceil(cursor-1e-9)-1);
+  }
   function tick(){
-    let now=performance.now(), dt=Math.min(.25,(now-last)/1000);last=now;
-    const rate=Number(speed.value);
-    if(mode.value==='smooth')show(Math.min(end,cursor+dt*2*rate));
-    else{accum+=dt*rate;if(accum<.8)return;accum=0;const s=getDataset().states, next=indices.find(i=>s[i].time>cursor+1e-9);if(next!==undefined)show(s[next].time);}
-    if(cursor>=end-1e-9){if(loop.checked)show(start);else stop();}
+    if(!canSmooth()){enforce();return;}
+    const now=performance.now(),dt=Math.max(0,Math.min(.25,(now-last)/1000));last=now;
+    const rate=Number(speed.value)||1;
+    if(cursor>=end){
+      if(!loop.checked){stop('complete');return;}
+      endpointElapsed+=dt*rate;
+      // Paint the final frame before looping; do not overwrite day 30 in the same tick.
+      if(endpointElapsed>=.6){show(start);endpointElapsed=0;}
+      return;
+    }
+    // Render every integer day, even after a slow frame or at 4× playback speed.
+    const nextDay=Math.floor(cursor+1e-9)+1;
+    let next=Math.min(end,nextDay,cursor+dt*rate);
+    if(Math.abs(next-Math.round(next))<1e-9)next=Math.round(next);
+    show(next);
+    if(cursor===end){endpointElapsed=0;if(!loop.checked)stop('complete');}
   }
-  play.onclick=()=>{if(timer!==null){stop();return;}if(!indices.length)return;enforce();if(cursor>=end-1e-9||getDataset().states[getIndex()].time<start)show(start);last=performance.now();accum=0;timer=setInterval(tick,100);play.textContent='❚❚ Pause';play.setAttribute('aria-pressed','true');};
-  slider.oninput=()=>seek(Number(slider.value));mode.onchange=()=>{stop();enforce();if(indices.length)show(cursor);};
+  play.onclick=()=>{
+    if(timer!==null){stop('paused');return;}
+    enforce();if(!indices.length||!canSmooth())return;
+    // A fresh Play always means the full sequence; only Resume keeps a paused time.
+    if(phase!=='paused'||cursor>=end)show(start);
+    phase='playing';last=performance.now();endpointElapsed=0;
+    timer=setInterval(tick,50);controls();
+  };
+  slider.oninput=()=>seek(Number(slider.value));
   $('timeReset').onclick=()=>seek(start);$('timePrev').onclick=()=>step(-1);$('timeNext').onclick=()=>step(1);
   return {get frame(){return frame},get playing(){return timer!==null},get day(){return cursor},clear,reset,selectStage,enforce,stop};
 }

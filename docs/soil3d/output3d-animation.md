@@ -1,9 +1,11 @@
-# GeoFlow v3.2 · 30-day animation
+# GeoFlow v3.2.1 · Play day 1 through day 30
 
-The coupled drawdown viewer now has play/pause, timeline scrubbing, 0.5×–4× speed, previous/next accepted checkpoint, reset and loop. It is independent of camera orientation, section plane and selected continuous field. The existing result datasets and engineering review are retained.
+The coupled drawdown viewer opens at **day 1**. Press **Play 1 → 30** once to animate the model continuously through every day and stop on day 30. The day counter, timeline, deformation and contour use the same frame. At 1×, one simulated day takes about one second; 0.5×, 2× and 4× are also available. Slow rendering may extend the duration so that no integer day is skipped.
 
-- Smooth visual preview (default): between stored accepted FEM snapshots, linearly blend displacement vectors and displayed continuous scalar fields for animation only. Recalculate displacement magnitude from the blended vector. The preview is **not a solved state**, no equilibrium verification is claimed, and no numeric probe or export is allowed. Plastic localization and Gauss point overlays require accepted frames, not interpolated plastic histories. Fixed contour range is enabled by default.
-- Accepted FEM only: play or select the original solved snapshots. A seek between snapshots selects the preceding accepted state. On the provided data, the saved days within the animation range are 1, 3, 7, 15 and 30. The earlier 0 and 0.25 day snapshots remain available through the stage selector.
+- **Pause / Resume** freezes and continues from the same time. A fresh Play after scrubbing or selecting a saved state always starts at day 1. **Replay** restarts after the final day. Reset returns to day 1; previous/next move one calendar day, including days without a saved FEM snapshot. Loop keeps day 30 visible briefly before restarting.
+- Animation is independent of camera orientation, section plane and selected continuous field. Between stored accepted FEM snapshots, it linearly blends displacement vectors and continuous scalar fields for visual motion only. Displacement magnitude is recalculated from the blended vector. These frames are labelled **visual interpolation**, are **not solved states**, make no equilibrium verification claim and disable numeric probe/export. Fixed contour range is enabled by default.
+- The stage selector still provides the original saved FEM states: days 0, 0.25, 1, 3, 7, 15 and 30 in the supplied data. During animation it also shows the current preview time, rather than leaving the preceding saved day selected. The main Play button no longer switches into checkpoint-only playback.
+- Plastic history, Gauss point overlays and localization volume require saved FEM states. Selecting those pauses and disables the continuous player with an explanation; selecting a continuous field and view enables it again. It never silently changes animation into jumps between sparse checkpoints.
 - Non-time datasets (construction phases, strength multipliers) do not display the time player. No safety factor or failure mechanism is inferred.
 
 ## Reproduce
