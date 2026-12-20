@@ -181,6 +181,9 @@ def attempt(args, task, root):
             return dict(row, status={3: "UNSUPPORTED", 4: "UNCONVERGED"}.get(row["exit_code"], "FAILED"))
         stage = "INVALID"
         answer, evidence = submission(output, task)
+        if (evidence.get("task") != slug or evidence.get("software") != answer["software"] or
+                any(type(evidence.get(k)) is not int or evidence[k] < 1 for k in ("elements", "dofs"))):
+            raise ValueError("Missing solver provenance or mesh dimensions")
         for key in ("elements", "dofs", "converged"):
             row[key] = evidence.get(key)
         if row["converged"] is not True:

@@ -9,3 +9,7 @@ Base f559b170b0eefdb722f5b243e6daddc2c6837bfa from open PR #60. All fetched bran
 ## Round 02 · PARTIAL
 
 Pinned MIT upstream a67ea121, discovered 54 public tasks, 8 runner checks passed plus baseline suite. Archived pre-adapter results are ungraded. Docker isolation requires separate verification. See docs/BENCHMARK_SETUP.md.
+
+## Round 03 · PARTIAL
+
+54 task mappings and solver gap backlog. First strict model profile for SI confined Biot column. Two schema tests, eight harness tests and baseline suite passed. General geometry translation pending.

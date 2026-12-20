@@ -16,7 +16,8 @@
     },
     {
       "round": 3,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "54 task mappings and solver gap backlog. First strict model profile for SI confined Biot column. Two schema tests, eight harness tests and baseline suite passed. General geometry translation pending."
     },
     {
       "round": 4,
@@ -55,6 +56,6 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:47:54.014840+00:00",
-  "nextRound": 3
+  "updated": "2026-12-20T10:49:09.097867+00:00",
+  "nextRound": 4
 }
