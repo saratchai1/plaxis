@@ -31,7 +31,8 @@
     },
     {
       "round": 6,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "45/45 graded with full numeric credit in Tier A development run. 25 independent Python tests including capacity checks. Regression 319 Node + 26 Python. Some methods use symmetry reductions. Full sensitivity and blind-agent verification pending."
     },
     {
       "round": 7,
@@ -58,6 +59,6 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:52:35.757784+00:00",
-  "nextRound": 6
+  "updated": "2026-12-20T10:53:50.584184+00:00",
+  "nextRound": 7
 }

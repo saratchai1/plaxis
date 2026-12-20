@@ -117,13 +117,16 @@ def safe_read(path):
 
 
 def submission(folder, task):
-    answer = json.loads(safe_read(folder / "answer.json"))
-    evidence = json.loads(safe_read(folder / "evidence.json"))
+    def invalid(_):
+        raise ValueError("Non-finite JSON number")
+
+    answer = json.loads(safe_read(folder / "answer.json"), parse_constant=invalid)
+    evidence = json.loads(safe_read(folder / "evidence.json"), parse_constant=invalid)
     report = safe_read(folder / "report.md").decode()
     if not all(isinstance(o, dict) for o in [answer, evidence]):
         raise ValueError("Missing object")
     q = answer.get("quantities")
-    if (not report.strip() or answer.get("task") != task["id"] or not answer.get("software")
+    if (not report.strip() or answer.get("task") != task["id"] or not isinstance(answer.get("software"), str) or not answer["software"].strip()
             or not isinstance(q, dict) or not q or not q.keys() <= task["quantities"].keys()
             or any(type(v) not in (float, int) or not math.isfinite(v) for v in q.values())):
         raise ValueError("Bad answer or report")
@@ -174,14 +177,21 @@ def attempt(args, task, root):
         else:
             return dict(row, status="UNAVAILABLE", reason="No FE adapter installed")
         stage = "SOLVER"
-        row.update(execute(cmd, output, args.timeout, args.memory, name))
+        statement = (public / 'instruction.md').read_text()
+        budget = re.search(r"^You have ([0-9]+) minutes for this task", statement, re.M)
+        if not budget:
+            raise ValueError("Missing official time limit")
+        row["timeout_s"] = min(args.timeout, int(budget[1])*60)
+        row.update(execute(cmd, output, row["timeout_s"], args.memory, name))
         if row["timeout"]:
             return dict(row, status="TIMEOUT")
+        if name and row["exit_code"] in (125, 126, 127):
+            return dict(row, status="FAILED", reason="Container startup failed")
         if row["exit_code"]:
             return dict(row, status={3: "UNSUPPORTED", 4: "UNCONVERGED"}.get(row["exit_code"], "FAILED"))
         stage = "INVALID"
         answer, evidence = submission(output, task)
-        if (evidence.get("task") != slug or evidence.get("software") != answer["software"] or
+        if (type(evidence.get("converged")) is not bool or evidence.get("task") != slug or evidence.get("software") != answer["software"] or
                 any(type(evidence.get(k)) is not int or evidence[k] < 1 for k in ("elements", "dofs"))):
             raise ValueError("Missing solver provenance or mesh dimensions")
         for key in ("elements", "dofs", "converged"):
@@ -191,7 +201,7 @@ def attempt(args, task, root):
         row["submission_sha256"] = hashlib.sha256(safe_read(output / "answer.json")).hexdigest()
         stage = "GRADER"
         row.update(grade(args.repo, slug, answer))
-    except (OSError, ValueError, TypeError, KeyError, OverflowError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, OverflowError, RecursionError, subprocess.SubprocessError) as exc:
         row.update(status="INVALID" if stage == "INVALID" else "FAILED", reason=f"{stage} {type(exc).__name__}")
     return row
 
@@ -227,14 +237,14 @@ def main():
     ap.add_argument("--repo", type=Path, default=Path(os.environ.get("GEOFEM_BENCH", REPO)))
     ap.add_argument("--solver", type=Path, default=ROOT / "numerical/solve.py")
     ap.add_argument("--blind-image", help="Immutable Docker image ID containing agent or solver entrypoint")
-    ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("--timeout", type=int, default=14400)
     ap.add_argument("--memory", type=int, default=2048, help="MiB")
     ap.add_argument("--task", help="Restrict development run to one task")
     ap.add_argument("--report-file", type=Path)
     args = ap.parse_args()
     args.repo, args.solver = args.repo.resolve(), args.solver.resolve()
-    if not 1 <= args.timeout <= 3600 or args.memory < 64:
-        ap.error("Expected 1..3600 s timeout and at least 64 MiB")
+    if not 1 <= args.timeout <= 14400 or args.memory < 64:
+        ap.error("Expected 1..14400 s timeout and at least 64 MiB")
     if args.command == "report":
         report = json.loads((args.report_file or BASE).read_text())
         path = ROOT / "runs/benchmark.html"
@@ -266,6 +276,11 @@ def main():
                   timeout_s=args.timeout, image=args.blind_image))
     if not args.blind_image and args.solver.is_file():
         report["adapter_sha256"] = hashlib.sha256(args.solver.read_bytes()).hexdigest()
+        if args.solver == ROOT / "numerical/solve.py":
+            files = list(args.solver.parent.glob("*.py")) + [args.solver.parent / "inputs.json",
+                                                             args.solver.parent / "requirements.txt"]
+            report["source_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                                       for p in sorted(files) if p.is_file() and not p.name.startswith("test")}
     for t in selected:
         row = attempt(args, t, root)
         print(row["tier"], row["id"], row["status"], row["runtime_s"] if "runtime_s" in row else "", flush=True)

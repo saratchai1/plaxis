@@ -21,3 +21,7 @@ SDK stdio tests passed for 71 tools, 36 operational and 35 unsupported. HTTP dis
 ## Round 05 · PARTIAL
 
 Five bilingual parsing, model and persisted job tests passed, plus six competition contracts and regression suite. Restricted column profile. Provider intake adapters only, no autonomous provider trials.
+
+## Round 06 · PARTIAL
+
+45/45 graded with full numeric credit in Tier A development run. 25 independent Python tests including capacity checks. Regression 319 Node + 26 Python. Some methods use symmetry reductions. Full sensitivity and blind-agent verification pending.
