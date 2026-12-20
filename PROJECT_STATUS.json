@@ -116,10 +116,15 @@
       "round": 23,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Ten contact tests passed including independent assembly. Four successive platen reactions 0, 144, 48 and 0 kN. Limited to supported small-strain elastic soil. See docs/V7_CONTACT.md."
+    },
+    {
+      "round": 24,
+      "status": "PARTIAL",
+      "evidence": "12 monitoring tests passed. Verified equivalent live and CSV inputs, channel matching and calibration exclusion. S6006 trial refused pending reconciled datum. Synthetic evidence only. See docs/V7_MONITORING.md."
     }
   ],
-  "updated": "2026-12-20T18:01:16.481842+00:00",
-  "nextRound": 24,
+  "updated": "2026-12-20T18:02:01.526096+00:00",
+  "nextRound": 25,
   "version": "6.0.0-rc.1",
   "release": "PARTIAL",
   "next": "docs/V7_ENGINEERING.md",

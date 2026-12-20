@@ -97,3 +97,7 @@ Reproduced 590 v6 checks, mixed-column comparison and 54-deck preflight. Unified
 ## Round 23 · 6.3.0 · COMPLETE_VERIFIED
 
 Ten contact tests passed including independent assembly. Four successive platen reactions 0, 144, 48 and 0 kN. Limited to supported small-strain elastic soil. See docs/V7_CONTACT.md.
+
+## Round 24 · 6.4.0 · PARTIAL
+
+12 monitoring tests passed. Verified equivalent live and CSV inputs, channel matching and calibration exclusion. S6006 trial refused pending reconciled datum. Synthetic evidence only. See docs/V7_MONITORING.md.

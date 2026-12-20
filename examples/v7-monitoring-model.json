@@ -1,0 +1,22 @@
+{
+  "site": "DEMO-01", "datum": "SYNTHETIC-LOCAL-01",
+  "epoch": "2030-01-01T00:00:00+07:00",
+  "instruments": [
+    {"instrument": "SP-01", "quantity": "settlement"},
+    {"instrument": "P-01", "quantity": "excess_pressure"}
+  ],
+  "model": {
+    "units": "SI", "analysis": "consolidation", "mode": "plane_strain",
+    "geometry": {"size": [4,2], "cells": [4,12]},
+    "materials": [{"E": 20000000, "nu": 0.3, "alpha": 1, "k": 1e-8, "storage": 2e-8}],
+    "constraints": [
+      {"face": "bottom", "axis": "y"},
+      {"face": "left", "axis": "x"},
+      {"face": "right", "axis": "x"},
+      {"face": "top", "axis": "p"}
+    ],
+    "loads": [{"face": "top", "traction": [0,-50000]}],
+    "stages": [{"duration": 345600, "steps": 4}],
+    "observations": [[2,2],[2,0]]
+  }
+}

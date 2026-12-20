@@ -17,3 +17,7 @@ The remaining engineering constraints in [v6](V6_KNOWN_LIMITATIONS.md) still app
 ## 23 · Frictionless contact
 
 [Independent active set enumeration](V7_CONTACT.md) checks nonuniform contact against scikit-fem. A rigid platen closes and reopens in the patch example. Force-controlled or frictional soil–structure interfaces require other formulations. Midstrip reaction still changed by 1.71% on the last refinement.
+
+## 24 · Instrument records
+
+[The monitoring workflow](V7_MONITORING.md) checks UTC alignment, units, datum identity and calibration chronology. The demonstration uses synthetic data with three validation times per channel. Its RMSE is 0.0663 mm for settlement and 1.335 kPa for excess pressure. Relative errors may be large near zero. No measurements are authenticated here. The S6006 conflict is a hard rejection.
