@@ -13,3 +13,7 @@ The remaining engineering constraints in [v6](V6_KNOWN_LIMITATIONS.md) still app
 ## 22 · Staged confined soil profiles
 
 [Reproduce the staged example](V7_SITE.md). Horizontal strata, a drained top and a sealed base reduce the confined problem to an independent 1D check. Both Q4 and H8 are assembled in full. In the 40-day example the base pressure changes by 8.47% on time refinement. Near-zero equilibrium residual alone cannot establish the temporal accuracy.
+
+## 23 · Frictionless contact
+
+[Independent active set enumeration](V7_CONTACT.md) checks nonuniform contact against scikit-fem. A rigid platen closes and reopens in the patch example. Force-controlled or frictional soil–structure interfaces require other formulations. Midstrip reaction still changed by 1.71% on the last refinement.

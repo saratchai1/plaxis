@@ -93,3 +93,7 @@ Reproduced 590 v6 checks, mixed-column comparison and 54-deck preflight. Unified
 ## Round 22 · 6.2.0 · COMPLETE_VERIFIED
 
 12 focused site tests passed. Synthetic day 40 settlement 24.854 mm and base excess 6.434 kPa. Nodal integration checked drainage and global forces. See docs/V7_SITE.md.
+
+## Round 23 · 6.3.0 · COMPLETE_VERIFIED
+
+Ten contact tests passed including independent assembly. Four successive platen reactions 0, 144, 48 and 0 kN. Limited to supported small-strain elastic soil. See docs/V7_CONTACT.md.

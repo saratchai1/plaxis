@@ -31,3 +31,7 @@ Static `elastic` models may add a top-level `"ties":[{"axis":"y","nodes":[20,21,
 ## Confined soil profiles
 
 The [site model](../docs/V7_SITE.md) uses `analysis: "site"`, layers in bottom-up order, staged absolute surcharge and zero initial excess pressure. It returns a compact centre history. Settlement here is positive downward and stage numbers start at 1. Expand the model with `general.site.build` for full nodal fields.
+
+## Unilateral contact
+
+The [contact model](../docs/V7_CONTACT.md) adds a prescribed rigid coordinate plane and absolute advances to a supported elastic body. Contact compression is a nodal force in N. A plane-strain model has unit thickness. Only frictionless, small-strain contact is supported.

@@ -111,10 +111,15 @@
       "round": 22,
       "status": "COMPLETE_VERIFIED",
       "evidence": "12 focused site tests passed. Synthetic day 40 settlement 24.854 mm and base excess 6.434 kPa. Nodal integration checked drainage and global forces. See docs/V7_SITE.md."
+    },
+    {
+      "round": 23,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Ten contact tests passed including independent assembly. Four successive platen reactions 0, 144, 48 and 0 kN. Limited to supported small-strain elastic soil. See docs/V7_CONTACT.md."
     }
   ],
-  "updated": "2026-12-20T18:01:16.404230+00:00",
-  "nextRound": 23,
+  "updated": "2026-12-20T18:01:16.481842+00:00",
+  "nextRound": 24,
   "version": "6.0.0-rc.1",
   "release": "PARTIAL",
   "next": "docs/V7_ENGINEERING.md",
