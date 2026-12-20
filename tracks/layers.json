@@ -1,0 +1,122 @@
+{
+  "infinite-slope-dry": {
+    "model": {
+      "analysis": "layer",
+      "mode": "slope",
+      "units": "SI",
+      "inclination": 0.4363323129985824,
+      "layers": [
+        {
+          "length": 4,
+          "cells": 320,
+          "E": 20000000.0,
+          "nu": 0.3,
+          "cohesion": 5000,
+          "friction": 0.5235987755982988,
+          "unitWeight": 19000,
+          "waterWeight": 0
+        }
+      ]
+    },
+    "extract": {
+      "factor_of_safety": [
+        [
+          "factor"
+        ],
+        1
+      ]
+    },
+    "elements": 320,
+    "dofs": 642
+  },
+  "infinite-slope-seepage": {
+    "model": {
+      "analysis": "layer",
+      "mode": "slope",
+      "units": "SI",
+      "inclination": 0.3490658503988659,
+      "layers": [
+        {
+          "length": 3,
+          "cells": 320,
+          "E": 20000000.0,
+          "nu": 0.3,
+          "cohesion": 10000,
+          "friction": 0.5585053606381855,
+          "unitWeight": 20000,
+          "waterWeight": 9810
+        }
+      ]
+    },
+    "extract": {
+      "factor_of_safety": [
+        [
+          "factor"
+        ],
+        1
+      ]
+    },
+    "elements": 320,
+    "dofs": 642
+  },
+  "mandel-consolidation": {
+    "model": {
+      "analysis": "layer",
+      "mode": "plate",
+      "units": "SI",
+      "height": 2,
+      "waterWeight": 9810,
+      "layers": [
+        {
+          "length": 1,
+          "cells": 160,
+          "E": 10000000.0,
+          "nu": 0.2,
+          "k": 1e-08
+        }
+      ],
+      "stages": [
+        {
+          "load": 100000.0,
+          "seconds": 3600,
+          "steps": 120
+        },
+        {
+          "load": 100000.0,
+          "seconds": 82800,
+          "steps": 920
+        }
+      ]
+    },
+    "extract": {
+      "p_centre_1h": [
+        [
+          "states",
+          0,
+          "pressure",
+          0
+        ],
+        0.001
+      ],
+      "p_centre_24h": [
+        [
+          "states",
+          1,
+          "pressure",
+          0
+        ],
+        0.001
+      ],
+      "vertical_strain_24h": [
+        [
+          "states",
+          1,
+          "strain"
+        ],
+        1
+      ]
+    },
+    "elements": 160,
+    "dofs": 483
+  }
+}

@@ -1,0 +1,1840 @@
+{
+  "version": "0.2.1",
+  "commit": "a67ea121d383f185dde19c24694849da604b08f8",
+  "mode": "B · general model decks, public development",
+  "timestamp": "2026-12-20T11:48:33.339897+00:00",
+  "tasks": [
+    {
+      "id": "terzaghi-consolidation",
+      "tier": "A",
+      "title": "One-dimensional consolidation of a clay layer (Terzaghi)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.4881,
+      "peak_rss_kib": 48648,
+      "elements": 180,
+      "dofs": 181,
+      "converged": true,
+      "submission_sha256": "6c6a42a78737596ca5be10566d79543430c9f7b54d33bc4c2befff10cba1d1b5",
+      "errors": {
+        "settlement_0p5yr": {
+          "absolute": 4.3149302462033856e-05,
+          "relative": 0.000426413784925948,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "settlement_2yr": {
+          "absolute": 8.152243218370603e-05,
+          "relative": 0.0004028326239991734,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "settlement_10yr": {
+          "absolute": 0.00014706651863560793,
+          "relative": 0.00035255708974488967,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "excess_pore_pressure_base_2yr": {
+          "absolute": 0.013470011371353507,
+          "relative": 0.00014923482550968187,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "line",
+      "extractionVerified": true,
+      "fields_sha256": "57527b5ddc859b1dd57283eaeafca3afd5ca96ae7d6acdd08d554db85a986832",
+      "input_sha256": "006d9bf1d29874019efe91e7e87adb2b7036de196cb8304a07b8db95e2cec852"
+    },
+    {
+      "id": "prandtl-strip-footing",
+      "tier": "A",
+      "title": "Undrained bearing capacity of a strip footing (Prandtl)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 1.4983,
+      "peak_rss_kib": 93160,
+      "elements": 6912,
+      "dofs": 20736,
+      "converged": true,
+      "submission_sha256": "e653da8645c3b4c7c918d63e576c94e2cc1ff0390fa13208f2ac50c1cda2807d",
+      "errors": {
+        "ultimate_bearing_pressure": {
+          "absolute": 4.7063306830531815,
+          "relative": 0.018306898271170054,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "limit",
+      "extractionVerified": true,
+      "fields_sha256": "28245b7605a5a174b0c6bca6d61300dfa1eaf2fdd0f8037d76dbda2abfacf825",
+      "input_sha256": "7b6bbdbd14c6af596261a26e7432b42290b8272d0e3ef2681aadb20804f42474"
+    },
+    {
+      "id": "soil-column-amplification",
+      "tier": "A",
+      "title": "Steady-state amplification of a soil column on rigid rock",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.7489,
+      "peak_rss_kib": 49164,
+      "elements": 80,
+      "dofs": 81,
+      "converged": true,
+      "submission_sha256": "be845ebf8a1fc9e4c1306b217a6d9dfb47acdcb3d659f729346b6f91448b379e",
+      "errors": {
+        "amplification_1p0Hz": {
+          "absolute": 7.033348553586727e-05,
+          "relative": 5.696305369889985e-05,
+          "score": 1.0,
+          "unit": "-"
+        },
+        "amplification_2p5Hz": {
+          "absolute": 8.373179722642732e-05,
+          "relative": 1.0887139643334959e-05,
+          "score": 1.0,
+          "unit": "-"
+        },
+        "amplification_4p0Hz": {
+          "absolute": 0.00019594170536518796,
+          "relative": 0.0001638695362035661,
+          "score": 1.0,
+          "unit": "-"
+        }
+      },
+      "analysis": "shear_motion",
+      "extractionVerified": true,
+      "fields_sha256": "e56153b5e0bff0b2c2abe4ca6ffbd33ccc402499e16261d29eb3b12b47c8975b",
+      "input_sha256": "8257ba616b118e266a7a302f9d65d788f01b2843410f3adcdb50fb876996e988"
+    },
+    {
+      "id": "slope-griffiths-lane",
+      "tier": "B",
+      "title": "Factor of safety of a homogeneous slope (Griffiths and Lane 1999, Example 1)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 5400,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 6.8964,
+      "peak_rss_kib": 69772,
+      "elements": 1280,
+      "dofs": 5346,
+      "converged": true,
+      "submission_sha256": "cea219391f55b78d86a581b7cea5350a463ddf8de910f6445235b7efbc55d641",
+      "errors": {
+        "factor_of_safety": {
+          "absolute": 0.0499999999999996,
+          "relative": 0.03571428571428543,
+          "score": 1.0,
+          "unit": "-"
+        }
+      },
+      "analysis": "slope",
+      "extractionVerified": true,
+      "fields_sha256": "9371bc29765b89ca594f743d6a867a417000fa68f03f5e0d16447562de37577b",
+      "input_sha256": "f99948ac87f6cfc077b17ec742d4b261395f6f23b51235c06c582278e01b37d8"
+    },
+    {
+      "id": "gvda-site-response",
+      "tier": "B",
+      "title": "Site response of the Garner Valley Downhole Array to the 2016 Borrego Springs earthquake",
+      "status": "GRADED",
+      "score": 0.9621,
+      "timeout_s": 7200,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 1.6993,
+      "peak_rss_kib": 52700,
+      "elements": 202,
+      "dofs": 203,
+      "converged": true,
+      "submission_sha256": "a69fdc0996dd672e0e4ee6d8db3444e5e54637500e948e58aedf4889a9d3d993",
+      "errors": {
+        "pga_E": {
+          "absolute": 0.007116443928921537,
+          "relative": 0.08663333182284147,
+          "score": 1.0,
+          "unit": "g"
+        },
+        "pga_N": {
+          "absolute": 0.010998411701720341,
+          "relative": 0.3227631441447194,
+          "score": 0.9241228528509353,
+          "unit": "g"
+        }
+      },
+      "analysis": "shear_motion",
+      "extractionVerified": true,
+      "fields_sha256": "c89112bca860aa1233ab35a9d3535afe70ad968a3ab4f06bf00f8a195013790e",
+      "input_sha256": "ac252194956e13d2256c6ac29e274048f42e3f8442f283a4b7ce573511329723"
+    },
+    {
+      "id": "excavation-sukhumvit",
+      "tier": "C",
+      "title": "Top-down excavation of the Sukhumvit MRT station, Bangkok",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 14400,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3718,
+      "peak_rss_kib": 48988,
+      "elements": 112,
+      "dofs": 226,
+      "converged": true,
+      "submission_sha256": "c104fda452121aaf895e6fbf463cbbea957d76c82d5b1a7554426259b3c036c3",
+      "errors": {
+        "wall_max_deflection_final": {
+          "absolute": 3.937836628212395,
+          "relative": 0.10938435078367764,
+          "score": 1.0,
+          "unit": "mm"
+        },
+        "depth_of_max_deflection_final": {
+          "absolute": 2.5,
+          "relative": 0.1282051282051282,
+          "score": 1.0,
+          "unit": "m"
+        }
+      },
+      "analysis": "excavation",
+      "extractionVerified": true,
+      "fields_sha256": "b5edd268fd5b3d455634972ffaeabfaf9609915d44e8758aece32efc6365ae45",
+      "input_sha256": "a286bcfe12fbc5ae6777b6ec9d7f6ba08786ed28ec788275abdc0a9d67b400ef"
+    },
+    {
+      "id": "embankment-muar",
+      "tier": "C",
+      "title": "Muar trial embankment built to failure on soft clay, Malaysia",
+      "status": "GRADED",
+      "score": 0.8307,
+      "timeout_s": 14400,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 2.0785,
+      "peak_rss_kib": 167488,
+      "elements": 4545,
+      "dofs": 14076,
+      "converged": true,
+      "submission_sha256": "694eb38258a630906223ad85ed27f58f604715b0a7d1d01db7e116a5e76ad863",
+      "errors": {
+        "failure_height": {
+          "absolute": 0.5,
+          "relative": 0.09090909090909091,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "centre_settlement_H4m": {
+          "absolute": 0.1764144245419301,
+          "relative": 0.45234467831264125,
+          "score": 0.49218440562452914,
+          "unit": "m"
+        }
+      },
+      "analysis": "fill",
+      "extractionVerified": true,
+      "fields_sha256": "bbe9473a3e2f4f5e6026011ce9c650ecf039309630c8c17fc848ee3c45e1cfe8",
+      "input_sha256": "b9c9d989e9ee2f48326110eed200006b3d6ad7b8fbef98d387e77ddfca4461c2"
+    },
+    {
+      "id": "vacuum-pvd-sbia",
+      "tier": "C",
+      "title": "Vacuum-PVD preloading, test embankment TV2, Suvarnabhumi airport",
+      "status": "GRADED",
+      "score": 0.4842,
+      "timeout_s": 14400,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.408,
+      "peak_rss_kib": 49104,
+      "elements": 72,
+      "dofs": 73,
+      "converged": true,
+      "submission_sha256": "0e20749633a7708fdb553bb9134f79fc3e7f501e797d583c4904a67486bdffca",
+      "errors": {
+        "settlement_surface_145d": {
+          "absolute": 0.3539756292934908,
+          "relative": 0.36492332916854725,
+          "score": 0.1753833541572638,
+          "unit": "m"
+        },
+        "settlement_3m_145d": {
+          "absolute": 0.1607501163288776,
+          "relative": 0.22640861454771494,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "settlement_6m_145d": {
+          "absolute": 0.12371031311150882,
+          "relative": 0.35345803746145377,
+          "score": 0.5861678501541849,
+          "unit": "m"
+        }
+      },
+      "analysis": "vacuum_column",
+      "extractionVerified": true,
+      "fields_sha256": "f123d5964b21ca5f250e9517b3a9fb8033153bb62a47846d23ad35fccb1ae98b",
+      "input_sha256": "964d38e98af8233db3b5335ae3f33996fd153f2568f4929f9c1b5ea33b1be612"
+    },
+    {
+      "id": "strip-load-stress",
+      "tier": "A",
+      "title": "Vertical stress under a flexible strip load on an elastic half-space",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.6332,
+      "peak_rss_kib": 181868,
+      "elements": 9202,
+      "dofs": 18792,
+      "converged": true,
+      "submission_sha256": "abbaaa3d60f1f387dddc311b5e2d428573d083e7b99566cb99df4eb938f7ee29",
+      "errors": {
+        "sigma_z_1m": {
+          "absolute": 0.03925635937362415,
+          "relative": 0.000479724857739373,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "sigma_z_2m": {
+          "absolute": 0.03946211242199382,
+          "relative": 0.0007177341845680638,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "sigma_z_4m": {
+          "absolute": 0.023457317246389664,
+          "relative": 0.0007672029155538622,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "elastic",
+      "extractionVerified": true,
+      "fields_sha256": "6fc1063116d9b4ff9641e38d5a1093e74df9a4fd62ba44f8db92990c7952fdeb",
+      "input_sha256": "bafbe865b21b4a457cd7afdeab6b19a76792d9027c8752985c979580904b8c26"
+    },
+    {
+      "id": "circular-load-stress",
+      "tier": "A",
+      "title": "Vertical stress under a uniformly loaded circular area",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.7671,
+      "peak_rss_kib": 180300,
+      "elements": 9202,
+      "dofs": 18792,
+      "converged": true,
+      "submission_sha256": "0148b41fcacbb9fb7a178e001383ea1ff1adb7d63791f987966bcdf43a1fe39f",
+      "errors": {
+        "sigma_z_1m": {
+          "absolute": 0.039786689409325504,
+          "relative": 0.0006154675240054175,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "sigma_z_2m": {
+          "absolute": 0.033759910807543037,
+          "relative": 0.0011868142737938893,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "elastic",
+      "extractionVerified": true,
+      "fields_sha256": "bb92e2a604cd1cd9c17e1e529ac6ad90e1e1dc6e933924c4830a8cbca7563dce",
+      "input_sha256": "5641725bce90c1ee7e1184908e0518ace18f015f2ad02643f80ad4fbc7d31a25"
+    },
+    {
+      "id": "circular-load-settlement",
+      "tier": "A",
+      "title": "Surface settlement of a flexible circular load on an elastic half-space",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.6884,
+      "peak_rss_kib": 155172,
+      "elements": 7396,
+      "dofs": 15138,
+      "converged": true,
+      "submission_sha256": "ba2752a81169a0b735d6f5a43bd5e1494841d4189b297efcc6afdc46d3076c50",
+      "errors": {
+        "settlement_centre": {
+          "absolute": 0.03673090026015835,
+          "relative": 0.0040363626659514675,
+          "score": 1.0,
+          "unit": "mm"
+        },
+        "settlement_edge": {
+          "absolute": 0.043096242497882464,
+          "relative": 0.007439057078498451,
+          "score": 1.0,
+          "unit": "mm"
+        }
+      },
+      "analysis": "elastic",
+      "extractionVerified": true,
+      "fields_sha256": "5fa5732627bd1aa0581fc224399da8e51d568a98cde41e07610bb0ee033c88c7",
+      "input_sha256": "014267fd8cad6e6d613783184ed66636bc50668aaedbf495d8849fa2dae12f02"
+    },
+    {
+      "id": "rigid-circular-footing-settlement",
+      "tier": "A",
+      "title": "Settlement of a rigid smooth circular footing on an elastic half-space",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.9179,
+      "peak_rss_kib": 163292,
+      "elements": 7396,
+      "dofs": 15138,
+      "converged": true,
+      "submission_sha256": "abc0386e4dc055e50bff167d4d5e0509380605667d277a3a28cc3392d5a0678d",
+      "errors": {
+        "footing_settlement": {
+          "absolute": 0.09058409691589464,
+          "relative": 0.012674203771147202,
+          "score": 1.0,
+          "unit": "mm"
+        }
+      },
+      "analysis": "elastic",
+      "extractionVerified": true,
+      "fields_sha256": "94bf70166e89aa836077004d71e50f4c27e24423158c067c9ec6670e32b87b98",
+      "input_sha256": "8aec2b4a9db680a9f69869fd0ca1586010e9b75c2809793696699aaecc327707"
+    },
+    {
+      "id": "rectangular-load-stress",
+      "tier": "A",
+      "title": "Vertical stress under the centre of a uniformly loaded square area (3D)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 1.7877,
+      "peak_rss_kib": 351564,
+      "elements": 2873,
+      "dofs": 10584,
+      "converged": true,
+      "submission_sha256": "9a8c5db7e2d1cb88a05399e2bff3f6fdcc90d11ea956027c6fa0cc4c7bed4ce9",
+      "errors": {
+        "sigma_z_1m": {
+          "absolute": 1.1342292304165227,
+          "relative": 0.016182793539049514,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "sigma_z_2m": {
+          "absolute": 0.6600664577049287,
+          "relative": 0.019638547168225284,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "elastic",
+      "extractionVerified": true,
+      "fields_sha256": "bf17037f948c305ed1d48cfbd5a43e9e4808511a562922ecf0e995214635603b",
+      "input_sha256": "3d6277682f61bb2fa4c701ed9f769c6ae4258a2b53bdea92a6278008b09ae7f5"
+    },
+    {
+      "id": "kirsch-tunnel-elastic",
+      "tier": "A",
+      "title": "Stress concentration around an unlined circular tunnel in elastic ground (Kirsch)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3064,
+      "peak_rss_kib": 48552,
+      "elements": 650,
+      "dofs": 1953,
+      "converged": true,
+      "submission_sha256": "e21f90a60471c441d49afac58ad4bfb8fdc22ee957d45a857187103c2c852b60",
+      "errors": {
+        "hoop_stress_springline": {
+          "absolute": 3.9749252701485602,
+          "relative": 0.000794985054029712,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "hoop_stress_crown": {
+          "absolute": 1.7894333233896305,
+          "relative": 0.0017894333233896304,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "cavity",
+      "extractionVerified": true,
+      "fields_sha256": "9062b93a394eae78ee6b132626023123477ebb307db492ffa141e8b0745eb668",
+      "input_sha256": "5869f15d86b0cb008b077933fd439876b53cbe94b40e2c6020a2f9ff6f0bffd2"
+    },
+    {
+      "id": "lame-thick-cylinder",
+      "tier": "A",
+      "title": "Thick-walled cylinder under internal pressure (Lame)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3149,
+      "peak_rss_kib": 49972,
+      "elements": 600,
+      "dofs": 2404,
+      "converged": true,
+      "submission_sha256": "f26f369c70e657ec3661c4e00c347f4e03baf28fc10de47b6fb2be1b4b66f76e",
+      "errors": {
+        "u_inner": {
+          "absolute": 1.3165380186919151e-05,
+          "relative": 1.723781366536059e-06,
+          "score": 1.0,
+          "unit": "mm"
+        },
+        "hoop_stress_inner": {
+          "absolute": 0.37388694613902373,
+          "relative": 0.0029910955691121897,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "elastic",
+      "extractionVerified": true,
+      "fields_sha256": "7860621a9313505a7f80ed3af85fa5a787a7749097bcb26da0085e8df5180f0b",
+      "input_sha256": "b559bff00765de5be428c761e8885f0767dd927e46125d2861cda3be418df361"
+    },
+    {
+      "id": "spherical-cavity-elastic",
+      "tier": "A",
+      "title": "Spherical cavity under internal pressure in an infinite elastic medium",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3351,
+      "peak_rss_kib": 48400,
+      "elements": 650,
+      "dofs": 651,
+      "converged": true,
+      "submission_sha256": "eb8529215edf88a97575a4bc8685b50cce08822ce593b1978d5084c326c6443e",
+      "errors": {
+        "u_wall": {
+          "absolute": 1.868034342367153e-05,
+          "relative": 5.747797976514317e-06,
+          "score": 1.0,
+          "unit": "mm"
+        }
+      },
+      "analysis": "cavity",
+      "extractionVerified": true,
+      "fields_sha256": "03c6c401517cecc2d1950947fd35c4caeac9692b87e686ae69cfd84520d90d42",
+      "input_sha256": "e0fc8d31a05571974e4dad50210a0a6e08f931e831622aacfab1a53202c9cb0a"
+    },
+    {
+      "id": "gravity-column",
+      "tier": "A",
+      "title": "Settlement and stresses of a soil column under its own weight",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.2442,
+      "peak_rss_kib": 49492,
+      "elements": 202,
+      "dofs": 612,
+      "converged": true,
+      "submission_sha256": "8a23d5df7b21ee2fb796f0a73d004278549cbd226d7c1346be1c87d22cce0ba7",
+      "errors": {
+        "top_settlement": {
+          "absolute": 2.8255175976710234e-14,
+          "relative": 1.0565503837445065e-13,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "sigma_h_10m": {
+          "absolute": 1.3884005056752358e-11,
+          "relative": 1.7997784332827127e-13,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "elastic",
+      "extractionVerified": true,
+      "fields_sha256": "acc1c9e072d6784ba66449e6dad2307d59cbac87da18aa8d694083666417e489",
+      "input_sha256": "fcce409e913eee2e989adff38697f059849f0769adbff801e82e4c85de0ac6d6"
+    },
+    {
+      "id": "winkler-beam-point-load",
+      "tier": "A",
+      "title": "Long beam on a Winkler foundation under a point load (Hetenyi)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.2749,
+      "peak_rss_kib": 48852,
+      "elements": 360,
+      "dofs": 722,
+      "converged": true,
+      "submission_sha256": "49c35820cb3be7b35ac8244a6e2b43e3c31eead66f9f136f89d4805d24f4f1a0",
+      "errors": {
+        "deflection_max": {
+          "absolute": 2.0410725376507344e-07,
+          "relative": 1.726537158327676e-08,
+          "score": 1.0,
+          "unit": "mm"
+        },
+        "moment_max": {
+          "absolute": 0.12166851188618466,
+          "relative": 0.00046026789678504926,
+          "score": 1.0,
+          "unit": "kN m/m"
+        }
+      },
+      "analysis": "member",
+      "extractionVerified": true,
+      "fields_sha256": "620bbcc91b86b718b6e0182a99c72ca086989b6599f107f1cb67c384f20ee8f2",
+      "input_sha256": "4e23dcfa8b169d98df5a9dfe9560ba39d469008553931e9e159f4e1827bfa5f8"
+    },
+    {
+      "id": "winkler-lateral-pile",
+      "tier": "A",
+      "title": "Long pile under lateral load on Winkler springs",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.4238,
+      "peak_rss_kib": 48700,
+      "elements": 360,
+      "dofs": 722,
+      "converged": true,
+      "submission_sha256": "a86693b75af59d5c3d17a9ca8947d302e3696a18da9831b8a5809a9857bfaf83",
+      "errors": {
+        "head_deflection": {
+          "absolute": 0.0014547298755727134,
+          "relative": 0.00036584519534072537,
+          "score": 1.0,
+          "unit": "mm"
+        },
+        "moment_max": {
+          "absolute": 0.037508649577233655,
+          "relative": 0.00046262118530669385,
+          "score": 1.0,
+          "unit": "kN m"
+        }
+      },
+      "analysis": "member",
+      "extractionVerified": true,
+      "fields_sha256": "07825f52d696f0f5518331fabf77ddf703e8b91843e26e6f47f3ec63b757c9f0",
+      "input_sha256": "a70bc9a31fccbb4fbf00b48cefc4fcb2f41106fd0a098f4550616da53941cf38"
+    },
+    {
+      "id": "winkler-axial-pile",
+      "tier": "A",
+      "title": "Axially loaded pile on linear shaft and base springs (load transfer)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.2442,
+      "peak_rss_kib": 48856,
+      "elements": 200,
+      "dofs": 201,
+      "converged": true,
+      "submission_sha256": "021c4c3f39d64780a363afac9fe4a8a4b040370503735f4e47757d63a0edd32f",
+      "errors": {
+        "head_settlement": {
+          "absolute": 3.4490669245101913e-06,
+          "relative": 1.9301738426227894e-06,
+          "score": 1.0,
+          "unit": "mm"
+        },
+        "base_load": {
+          "absolute": 0.0001795762675271817,
+          "relative": 8.698128846782102e-07,
+          "score": 1.0,
+          "unit": "kN"
+        }
+      },
+      "analysis": "member",
+      "extractionVerified": true,
+      "fields_sha256": "b65fe6b5b4a15a26a0d831f924a1ec22e0dc077369b00a6154998fd6ef987de0",
+      "input_sha256": "c8074021bf4be53749cd5153b209c187bd01644c72d7fbee9cd65a869dd0ed7f"
+    },
+    {
+      "id": "circular-footing-undrained",
+      "tier": "B",
+      "title": "Undrained bearing capacity of smooth and rough circular footings",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 5.1283,
+      "peak_rss_kib": 208988,
+      "elements": 12288,
+      "dofs": 49152,
+      "converged": true,
+      "submission_sha256": "b18157bfcb3911753b2820fd42d8182973d2513070d196fac67b859a00d1765d",
+      "errors": {
+        "q_ult_smooth": {
+          "absolute": 3.325166732705469,
+          "relative": 0.014609695662150566,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "q_ult_rough": {
+          "absolute": 4.358263378175224,
+          "relative": 0.018009352802376956,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "limit",
+      "extractionVerified": true,
+      "fields_sha256": "3c641f37fa416cb1db1b0877b0d13c024a6d101f935c2815781b80758e356845",
+      "input_sha256": "7545af794d5e0bc63ec01df812109331b0238fc35cc785e5e4582b633a8b208f"
+    },
+    {
+      "id": "strip-footing-surcharge-undrained",
+      "tier": "A",
+      "title": "Undrained bearing capacity of a strip footing with a side surcharge",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.7803,
+      "peak_rss_kib": 93164,
+      "elements": 6912,
+      "dofs": 20736,
+      "converged": true,
+      "submission_sha256": "621904dd1507694eeac11c8f60671a9d369956ed4989785ca0cb38cd3f585cb8",
+      "errors": {
+        "q_ult": {
+          "absolute": 2.8237983468395385,
+          "relative": 0.016205648951149423,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "limit",
+      "extractionVerified": true,
+      "fields_sha256": "d1ad652ae60eb83ab01adccd91816886c0c053a46972be2d1ff772a38b7fc979",
+      "input_sha256": "a36e2a02c1bbe9feb08877fa5d4459cabba93f4e3b5bf13c0ae231d5501f0e79"
+    },
+    {
+      "id": "cphi-strip-footing",
+      "tier": "A",
+      "title": "Strip footing on weightless c-phi soil with surcharge (Prandtl-Reissner)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 1.0623,
+      "peak_rss_kib": 111860,
+      "elements": 9408,
+      "dofs": 28224,
+      "converged": true,
+      "submission_sha256": "522ffacc022d59b0924adb72354a3a8ef3d60eb808200ea2d427d4fa5e87b009",
+      "errors": {
+        "q_ult": {
+          "absolute": 4.718381395163306,
+          "relative": 0.022220768564154506,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "limit",
+      "extractionVerified": true,
+      "fields_sha256": "112dd3c8a17a7fd3528e5d431b6737d0078f40f30a40bf1e7b36dbfd4de80f83",
+      "input_sha256": "243cd9299ba39369ff9034b6c2d84c4a4d9ab3c35dedf404ee730361c51d9e40"
+    },
+    {
+      "id": "strip-footing-ngamma-rough",
+      "tier": "B",
+      "title": "Rough strip footing on cohesionless sand: the N_gamma problem (phi = 30 deg)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 7200,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 8.105,
+      "peak_rss_kib": 388940,
+      "elements": 49152,
+      "dofs": 147456,
+      "converged": true,
+      "submission_sha256": "32e46c834d4ee63dfc1f002936e9e568c74358cde55bf47fac2c32530dd13422",
+      "errors": {
+        "q_ult": {
+          "absolute": 15.945273587154247,
+          "relative": 0.06004002444166652,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "limit",
+      "extractionVerified": true,
+      "fields_sha256": "ba6aff536ffbd07274c295b4ec6388494dbb604e7d0d13f2c0379206581d88a0",
+      "input_sha256": "310c3927c7b6bd588946b14334e9710457dd7d25b249fb9bd1603db89ba5fe1d"
+    },
+    {
+      "id": "strip-footing-ngamma-smooth",
+      "tier": "B",
+      "title": "Smooth strip footing on cohesionless sand: the N_gamma problem (phi = 35 deg)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 7200,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 9.2052,
+      "peak_rss_kib": 389252,
+      "elements": 49152,
+      "dofs": 147456,
+      "converged": true,
+      "submission_sha256": "5198f5de24c8279164266e6389a5fcf93f5f0f7a3bb639ef64bf0774c4e15eb4",
+      "errors": {
+        "q_ult": {
+          "absolute": 14.443244283085392,
+          "relative": 0.04565044632911064,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "limit",
+      "extractionVerified": true,
+      "fields_sha256": "98547f38815fd4a34c505f202eeb618c98371e2d626ad87ddabbd0bbf5304db9",
+      "input_sha256": "c46b241fbdaadc649714beed8ba40c26160329309e78e42e4392eea58fdce73a"
+    },
+    {
+      "id": "strip-footing-inclined-undrained",
+      "tier": "B",
+      "title": "Rough strip footing on clay under combined vertical and horizontal load (Green)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 7200,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 1.6349,
+      "peak_rss_kib": 139784,
+      "elements": 13824,
+      "dofs": 41472,
+      "converged": true,
+      "submission_sha256": "0719f7fba4db447286dc1fdfc1bba183b30d94f843c1cdaf304c8a6f9d3e452e",
+      "errors": {
+        "V_ult": {
+          "absolute": 22.64389893578152,
+          "relative": 0.050499111428470966,
+          "score": 1.0,
+          "unit": "kN/m"
+        }
+      },
+      "analysis": "limit",
+      "extractionVerified": true,
+      "fields_sha256": "41b7adc3f6b30d95f2badb62b80a5dd2091c669c430a40701506c4676c493675",
+      "input_sha256": "53fd85a49edfaf13b87cafeb6371de884a520bec5c7de93984282dcd169d2ddb"
+    },
+    {
+      "id": "thick-cylinder-tresca",
+      "tier": "A",
+      "title": "Collapse of a thick-walled cylinder of clay under internal pressure",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.6739,
+      "peak_rss_kib": 49628,
+      "elements": 500,
+      "dofs": 501,
+      "converged": true,
+      "submission_sha256": "dab1bda7b9af5e5b102b20831b163a19b2426a3a0ed735b9b7f203308399b4c4",
+      "errors": {
+        "p_first_yield": {
+          "absolute": 0.05202208918260709,
+          "relative": 0.0013872557115361891,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "p_collapse": {
+          "absolute": 2.2201852658554344e-05,
+          "relative": 3.20305027290438e-07,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "cavity",
+      "extractionVerified": true,
+      "fields_sha256": "1f84c248bf4ed4858e78ea85132f530735bfbbf1cf5c60cec98d3a5c0e4e2ddb",
+      "input_sha256": "d93915953878f94b64e961e6d85fd966c7ec6c4b789e4a628962721aeb435fe5"
+    },
+    {
+      "id": "thick-sphere-tresca",
+      "tier": "A",
+      "title": "Collapse of a thick-walled spherical shell under internal pressure",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.5711,
+      "peak_rss_kib": 48996,
+      "elements": 500,
+      "dofs": 501,
+      "converged": true,
+      "submission_sha256": "e888c089a771b57c672966ab09bdf0dde3a53735df21f70a38148917db2bc61d",
+      "errors": {
+        "p_collapse": {
+          "absolute": 0.0001536477968500094,
+          "relative": 1.1083345727951173e-06,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "cavity",
+      "extractionVerified": true,
+      "fields_sha256": "7ec1733dfc8d9f4051a9cfec261fe024db20ea138f8b8f0b838fea8cf3c53021",
+      "input_sha256": "27f5926ce9a6c836d9720d8977e952be1021ab6d37f32adf5c9a0511db6d1afc"
+    },
+    {
+      "id": "cylindrical-cavity-expansion",
+      "tier": "A",
+      "title": "Undrained expansion of a cylindrical cavity (pressuremeter limit pressure)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 7200,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3938,
+      "peak_rss_kib": 49636,
+      "elements": 1500,
+      "dofs": 3001,
+      "converged": true,
+      "submission_sha256": "61f7abb401ed57004ddf5bacc6afd6d7a51b72e7b5dd454dc74ee79bf4694782",
+      "errors": {
+        "p_limit": {
+          "absolute": 0.4950332233059953,
+          "relative": 0.0010307640858423183,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "cavity",
+      "extractionVerified": true,
+      "fields_sha256": "a951a2fb0e3f0532b4684e03aa15325c00b616009a56e5e6cee43531e5128bf5",
+      "input_sha256": "20bd93a64178cf70b153db175b4c16e9dcf91a4911e0d560e9b7461c1344fb93"
+    },
+    {
+      "id": "spherical-cavity-expansion",
+      "tier": "A",
+      "title": "Undrained expansion of a spherical cavity (limit pressure)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 7200,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3684,
+      "peak_rss_kib": 49616,
+      "elements": 1500,
+      "dofs": 3001,
+      "converged": true,
+      "submission_sha256": "f137167aac889a71ec6c7128521323a176dffd7130b6cb15de1f801c165f360d",
+      "errors": {
+        "p_limit": {
+          "absolute": 0.14920115431993963,
+          "relative": 0.0002600782165172383,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "cavity",
+      "extractionVerified": true,
+      "fields_sha256": "3781e0cd5f59a7714d2bc562a35d8be559fc4a4773ebeaf25c163e39015bce8f",
+      "input_sha256": "eb20a2a2d39bb4f6da2008897b8fbe502ebf477ea76b08a1c01d205db665a66c"
+    },
+    {
+      "id": "tunnel-mohr-coulomb",
+      "tier": "A",
+      "title": "Circular tunnel in Mohr-Coulomb ground: plastic zone and wall convergence (Salencon)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.7339,
+      "peak_rss_kib": 49396,
+      "elements": 1000,
+      "dofs": 1001,
+      "converged": true,
+      "submission_sha256": "e6b1f7f93e72791473bb610a236696e7e6cdf9c79cb689a25558eba33e938b0a",
+      "errors": {
+        "plastic_radius": {
+          "absolute": 0.00845131994638404,
+          "relative": 0.0012784728275778566,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "wall_convergence": {
+          "absolute": 0.48430615623196616,
+          "relative": 0.004202670822886459,
+          "score": 1.0,
+          "unit": "mm"
+        }
+      },
+      "analysis": "cavity",
+      "extractionVerified": true,
+      "fields_sha256": "7a04d21ff6132de8d82670bfb0eba3ea5bacec14542a7ee2b1f46af48453cdfd",
+      "input_sha256": "0e93bcca35d2821c8567d9861c5410d7382e3f28a02a0ec655b574adc2f8e1d7"
+    },
+    {
+      "id": "tunnel-undrained-tresca",
+      "tier": "A",
+      "title": "Circular tunnel in undrained clay: plastic zone and wall convergence",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.5308,
+      "peak_rss_kib": 49884,
+      "elements": 1000,
+      "dofs": 1001,
+      "converged": true,
+      "submission_sha256": "308f980650aa0ea46492ea5a1085880941b589b4cf13106a754ec3e3d7fa0dd7",
+      "errors": {
+        "plastic_radius": {
+          "absolute": 0.004275612360917336,
+          "relative": 0.000673218757261131,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "wall_convergence": {
+          "absolute": 0.642101786678154,
+          "relative": 0.009551484966205961,
+          "score": 1.0,
+          "unit": "mm"
+        }
+      },
+      "analysis": "cavity",
+      "extractionVerified": true,
+      "fields_sha256": "c0161247837e1e2212650bd6da8c48faa78fcb685338711ba44d020183bfeded",
+      "input_sha256": "5f1c67df86ab382c07efec8b0e72e4cce124939c359cb887b84e89eef1d4ada0"
+    },
+    {
+      "id": "rankine-wall",
+      "tier": "A",
+      "title": "Active and passive thrust on a smooth translating wall (Rankine)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3589,
+      "peak_rss_kib": 58848,
+      "elements": 1600,
+      "dofs": 4800,
+      "converged": true,
+      "submission_sha256": "c71be198343818653030208e37b2ead491b5d2a0a7a4dec1232b7e4f556e2bec",
+      "errors": {
+        "thrust_active": {
+          "absolute": 5.063732676546806e-05,
+          "relative": 6.751643568729075e-07,
+          "score": 1.0,
+          "unit": "kN/m"
+        },
+        "thrust_passive": {
+          "absolute": 0.0006747772970356891,
+          "relative": 9.996700696825024e-07,
+          "score": 1.0,
+          "unit": "kN/m"
+        }
+      },
+      "analysis": "limit",
+      "extractionVerified": true,
+      "fields_sha256": "97ec668b167e451b5a1d2a1c5d2a2efa540633c717fffbfff6e8fc0d2b8ff5f5",
+      "input_sha256": "3de3ac026fb156584d348a18a8f3930bffba4237e85f2fa0f10f919b84833151"
+    },
+    {
+      "id": "infinite-slope-dry",
+      "tier": "A",
+      "title": "Factor of safety of an infinite slope by strength reduction",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.2778,
+      "peak_rss_kib": 48864,
+      "elements": 320,
+      "dofs": 642,
+      "converged": true,
+      "submission_sha256": "605c78f0791e0f96ff074db5fa52e9176b91353755cf8aa33cdc4c903ae648cc",
+      "errors": {
+        "factor_of_safety": {
+          "absolute": 0.00029463235873006255,
+          "relative": 0.00022906072732997964,
+          "score": 1.0,
+          "unit": "-"
+        }
+      },
+      "analysis": "layer",
+      "extractionVerified": true,
+      "fields_sha256": "0d095d1d5b56ff45a2bc2ee73c13c2abdc1f85159b2a9a1a7ad2d253214609cf",
+      "input_sha256": "86e6fd2463f755483699a59780446b50e4423060c59167a9d5f538d84bb5f78c"
+    },
+    {
+      "id": "infinite-slope-seepage",
+      "tier": "A",
+      "title": "Infinite slope with slope-parallel seepage",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3066,
+      "peak_rss_kib": 47928,
+      "elements": 320,
+      "dofs": 642,
+      "converged": true,
+      "submission_sha256": "ab8cd99490ae5528f6b45a508eb73ce8b19e443f1ca9c5ba1a5fa47eee0dd21f",
+      "errors": {
+        "factor_of_safety": {
+          "absolute": 0.0009079098420652354,
+          "relative": 0.0007290626898827765,
+          "score": 1.0,
+          "unit": "-"
+        }
+      },
+      "analysis": "layer",
+      "extractionVerified": true,
+      "fields_sha256": "ab75c43947a6f89b4b81bc43dfb0464ee6f9be8456298aa0372579695e06ff90",
+      "input_sha256": "111c9f3aa23f7536b3d50e5e5973ee76ae7fad7fbed166c1973fca78771cbd91"
+    },
+    {
+      "id": "triaxial-mohr-coulomb",
+      "tier": "A",
+      "title": "Drained triaxial compression of a Mohr-Coulomb sample",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.5602,
+      "peak_rss_kib": 58524,
+      "elements": 1,
+      "dofs": 2,
+      "converged": true,
+      "submission_sha256": "067be713913685a765920d493e21eb9e9949e01500455b0ef179048e47be56ef",
+      "errors": {
+        "q_failure": {
+          "absolute": 0.0,
+          "relative": 0.0,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "material_point",
+      "extractionVerified": true,
+      "fields_sha256": "aea09e7c324d2951c81ff0c1747819157c2e33ccf966ff39961b8de0eb105d66",
+      "input_sha256": "a5c3b2e441fe1776ec32b8730fd3f4eb298e1eb70e844fac2034ebf3fc1566a2"
+    },
+    {
+      "id": "triaxial-mcc-undrained",
+      "tier": "A",
+      "title": "Undrained triaxial compression of normally consolidated Modified Cam-Clay",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.5509,
+      "peak_rss_kib": 59360,
+      "elements": 1,
+      "dofs": 2,
+      "converged": true,
+      "submission_sha256": "35d0421945ce4df69219ccf777b296e37354a9ab75a2ba857567027d6f90baf7",
+      "errors": {
+        "q_failure": {
+          "absolute": 2.842170943040401e-14,
+          "relative": 2.474253515447697e-16,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "excess_pore_pressure_failure": {
+          "absolute": 4.263256414560601e-14,
+          "relative": 3.454263998037262e-16,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "material_point",
+      "extractionVerified": true,
+      "fields_sha256": "e35ac96e028420ee291763bd0e77192753cdd0786be7ef65ca6e733ad0f9378d",
+      "input_sha256": "9b4a199ef6d7f1341989ed898095e72217b391785e14c4fd8d26fda6b0c2fce9"
+    },
+    {
+      "id": "triaxial-mcc-drained",
+      "tier": "A",
+      "title": "Drained triaxial compression of normally consolidated Modified Cam-Clay",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 1.395,
+      "peak_rss_kib": 59476,
+      "elements": 1,
+      "dofs": 2,
+      "converged": true,
+      "submission_sha256": "b817b59b4cc55159185e02081f2c8e585a027d20adb92d2072cded1f88500149",
+      "errors": {
+        "q_failure": {
+          "absolute": 0.0007422798553307075,
+          "relative": 2.4742661844356916e-06,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "volumetric_strain_failure": {
+          "absolute": 2.1443654144026603e-07,
+          "relative": 2.2337538724706548e-06,
+          "score": 1.0,
+          "unit": "-"
+        }
+      },
+      "analysis": "material_point",
+      "extractionVerified": true,
+      "fields_sha256": "9c8f97327ef6ed145d84395914c919f1e7251bf91927123a982052f17ea8bf33",
+      "input_sha256": "2732ead85c4d4028b5c70ced8a6ef2feaeeb2f0efb478fca859eb6fab22264a3"
+    },
+    {
+      "id": "oedometer-soft-soil",
+      "tier": "A",
+      "title": "One-dimensional compression of a normally consolidated clay",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.263,
+      "peak_rss_kib": 47872,
+      "elements": 20,
+      "dofs": 21,
+      "converged": true,
+      "submission_sha256": "459904cfec2a5145a41f30308483533cdc51568e0fe9631f9d01504dd4a80fdb",
+      "errors": {
+        "compression": {
+          "absolute": 2.1046275833214168e-11,
+          "relative": 1.5181678886879658e-11,
+          "score": 1.0,
+          "unit": "mm"
+        }
+      },
+      "analysis": "soft_column",
+      "extractionVerified": true,
+      "fields_sha256": "5eb852bf59d8df1b78fd83fbb4a1bb6f64efa2e448e22f377f95f9466168e14d",
+      "input_sha256": "b1e4d70829054b98c0f8a9868ccfcd262d46d556c0ea8ed762d100fb2c5fb167"
+    },
+    {
+      "id": "terzaghi-double-drainage",
+      "tier": "A",
+      "title": "One-dimensional consolidation of a clay layer drained at both faces",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3592,
+      "peak_rss_kib": 48288,
+      "elements": 180,
+      "dofs": 181,
+      "converged": true,
+      "submission_sha256": "84c06dde793a5a997bf8d42797eb638e2cf78be76c93fc0965a7dbb614f703fe",
+      "errors": {
+        "settlement_0p25yr": {
+          "absolute": 7.470176334312129e-05,
+          "relative": 0.0004556860907933349,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "settlement_1yr": {
+          "absolute": 4.70706379692154e-05,
+          "relative": 0.0001841219736572436,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "excess_pore_pressure_mid_0p25yr": {
+          "absolute": 0.04399830005430516,
+          "relative": 0.0007278996243169841,
+          "score": 1.0,
+          "unit": "kPa"
+        }
+      },
+      "analysis": "line",
+      "extractionVerified": true,
+      "fields_sha256": "5c41e9e2355fa6cae5dcd6aa0659644b439d15216680f4dd6e0fe8c827a0e443",
+      "input_sha256": "108a155949664517bc8974930bd1edb9f34eefe3e2502cd12cf03b89bb3931f4"
+    },
+    {
+      "id": "terzaghi-ramp-loading",
+      "tier": "A",
+      "title": "Consolidation under a ramp load (Olson)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3738,
+      "peak_rss_kib": 48268,
+      "elements": 180,
+      "dofs": 181,
+      "converged": true,
+      "submission_sha256": "c666aca362be3c7cd6775c74bf7adf9bf20cd035eee75f29aead2a99ff57dc70",
+      "errors": {
+        "settlement_0p5yr": {
+          "absolute": 1.0067517589376629e-06,
+          "relative": 2.984702316600277e-05,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "settlement_1yr": {
+          "absolute": 1.4900321838096087e-05,
+          "relative": 0.00015618140911087148,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "settlement_3yr": {
+          "absolute": 8.365269355795069e-05,
+          "relative": 0.0003704507769206287,
+          "score": 1.0,
+          "unit": "m"
+        }
+      },
+      "analysis": "line",
+      "extractionVerified": true,
+      "fields_sha256": "3ef9f3a2d85dd9d78af4aae9e66dccfd81400218a23332659fac8e9c7f60cc39",
+      "input_sha256": "ed87899291217c6e3272ad04857a233b422f6ecf2ba77a0101189747701818e6"
+    },
+    {
+      "id": "mandel-consolidation",
+      "tier": "A",
+      "title": "Mandel's problem: the Mandel-Cryer effect",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.2944,
+      "peak_rss_kib": 48728,
+      "elements": 160,
+      "dofs": 483,
+      "converged": true,
+      "submission_sha256": "a303106fba989026a688ca91945dabdf2b4e4c69867b88686de2bed49cb54a30",
+      "errors": {
+        "p_centre_1h": {
+          "absolute": 0.010257486000242011,
+          "relative": 0.0001881120355251071,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "p_centre_24h": {
+          "absolute": 0.017778037077341935,
+          "relative": 0.0013257717644661582,
+          "score": 1.0,
+          "unit": "kPa"
+        },
+        "vertical_strain_24h": {
+          "absolute": 8.228425524819255e-07,
+          "relative": 9.167924789308285e-05,
+          "score": 1.0,
+          "unit": "-"
+        }
+      },
+      "analysis": "layer",
+      "extractionVerified": true,
+      "fields_sha256": "740a176b59f662cf7ba5a334c7eae1b196ae774b83cbee2698f3d01a5e01a558",
+      "input_sha256": "561e353dbcc13caee775f93d53d44698ef7f1ce324f675a8b6db8624f6fb128a"
+    },
+    {
+      "id": "radial-consolidation-ideal-drain",
+      "tier": "A",
+      "title": "Radial consolidation of a vertical drain unit cell, ideal drain (Barron)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.2544,
+      "peak_rss_kib": 47636,
+      "elements": 128,
+      "dofs": 130,
+      "converged": true,
+      "submission_sha256": "db892db585aa5b3cc3d7c5300388624f8fdabcb2dd31d49115fb95c1f0fd3c0c",
+      "errors": {
+        "settlement_10d": {
+          "absolute": 5.0058280499823415e-05,
+          "relative": 0.0009529564862413353,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "settlement_40d": {
+          "absolute": 9.871610987721713e-05,
+          "relative": 0.0006465434720367989,
+          "score": 1.0,
+          "unit": "m"
+        }
+      },
+      "analysis": "radial_consolidation",
+      "extractionVerified": true,
+      "fields_sha256": "ad0840e023b2a79a4f750c69098ff6cc9c0bc50cb3df19c9c568d6c28a792f74",
+      "input_sha256": "9c39303306901d165d8dbe857366763ac4542bb2f80d7af9173e31c7a23bc34d"
+    },
+    {
+      "id": "radial-consolidation-smear",
+      "tier": "A",
+      "title": "Radial consolidation with a smear zone around the drain (Hansbo)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 7200,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.6634,
+      "peak_rss_kib": 48756,
+      "elements": 128,
+      "dofs": 130,
+      "converged": true,
+      "submission_sha256": "7873ad6a7d1a80c1da7bb221db10bca0a0d134eb044eb8364832f7fc5ebd8c09",
+      "errors": {
+        "U_5d": {
+          "absolute": 5.011714527408673e-06,
+          "relative": 2.842135995267812e-05,
+          "score": 1.0,
+          "unit": "-"
+        },
+        "U_20d": {
+          "absolute": 1.1201915568137544e-05,
+          "relative": 2.0754146001673057e-05,
+          "score": 1.0,
+          "unit": "-"
+        }
+      },
+      "analysis": "radial_consolidation",
+      "extractionVerified": true,
+      "fields_sha256": "f250b26e545d0d53195a188752091e89d7d53700fe412e4d8bb5f0880f1639ff",
+      "input_sha256": "0c84d4d49820943f4316e280e9e6efbada3d83a3343b3943022766f533a46897"
+    },
+    {
+      "id": "thiem-well",
+      "tier": "A",
+      "title": "Steady drawdown around a pumped well in a confined aquifer (Thiem)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3779,
+      "peak_rss_kib": 48264,
+      "elements": 400,
+      "dofs": 401,
+      "converged": true,
+      "submission_sha256": "44b22ad91c714e24954e9735d14164e733ecfaa2b2daca607d1103dbd33ce070",
+      "errors": {
+        "drawdown_well": {
+          "absolute": 0.0002560700099962787,
+          "relative": 3.7780881289377325e-05,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "drawdown_10m": {
+          "absolute": 8.159204318047841e-05,
+          "relative": 2.6209351334744374e-05,
+          "score": 1.0,
+          "unit": "m"
+        }
+      },
+      "analysis": "line",
+      "extractionVerified": true,
+      "fields_sha256": "915b02c63fe5d9e32629243963c6e96000f593b730bbbb1dcc12aa516a4dc084",
+      "input_sha256": "5acd1e4975866fe1f8561520ef8c4be0e0552811465d9d441bc457d179f9b0b2"
+    },
+    {
+      "id": "theis-well",
+      "tier": "A",
+      "title": "Transient drawdown around a pumped well in a confined aquifer (Theis)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.3604,
+      "peak_rss_kib": 48360,
+      "elements": 600,
+      "dofs": 601,
+      "converged": true,
+      "submission_sha256": "393fde273b006ad3d3c292b3ee5ddce9017647e8ab135011f431c905886732d0",
+      "errors": {
+        "drawdown_20m_1h": {
+          "absolute": 0.00030099479979384114,
+          "relative": 0.0001424191007952533,
+          "score": 1.0,
+          "unit": "m"
+        },
+        "drawdown_20m_1d": {
+          "absolute": 0.00034208041700489744,
+          "relative": 0.0001013003406664855,
+          "score": 1.0,
+          "unit": "m"
+        }
+      },
+      "analysis": "line",
+      "extractionVerified": true,
+      "fields_sha256": "4e36e5ceff83819b8b36b674f29cb4357245b1d37996087c24ad1e8132424a42",
+      "input_sha256": "6376bc97055ecf1c753d7cbb5fe63065460c38df61b8adebd25ee25a4ab0dbdf"
+    },
+    {
+      "id": "sheet-pile-seepage",
+      "tier": "A",
+      "title": "Seepage under a single sheet pile in a layer of finite depth",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.4217,
+      "peak_rss_kib": 89836,
+      "elements": 9216,
+      "dofs": 9409,
+      "converged": true,
+      "submission_sha256": "b236ad6cd108e1351cce18a7e653ac74f000dd08726ef432b51e5c70a0b0b99c",
+      "errors": {
+        "flow_rate": {
+          "absolute": 7.472306032627339e-09,
+          "relative": 0.0004319193371745434,
+          "score": 1.0,
+          "unit": "m3/s/m"
+        }
+      },
+      "analysis": "groundwater",
+      "extractionVerified": true,
+      "fields_sha256": "bbba699277f74a2674bf833d4b8cb10e8aab22f146d734e471c216c10f2ecb36",
+      "input_sha256": "7670a7a8119e1cf7dfbc55e404c904e5aab0a3ac7f46e60b27e8fd492cdf005f"
+    },
+    {
+      "id": "dam-free-surface-seepage",
+      "tier": "A",
+      "title": "Unconfined seepage through a rectangular dam (Dupuit-Charny discharge)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.2557,
+      "peak_rss_kib": 48576,
+      "elements": 80,
+      "dofs": 81,
+      "converged": true,
+      "submission_sha256": "2c4f09bf4a53c28f504e078abe2b816bbf972867f649f2e9ab8bfbb31161f569",
+      "errors": {
+        "discharge": {
+          "absolute": 3.8116482626443515e-21,
+          "relative": 1.2705494208814507e-15,
+          "score": 1.0,
+          "unit": "m3/s/m"
+        }
+      },
+      "analysis": "groundwater",
+      "extractionVerified": true,
+      "fields_sha256": "fe81a1b994a86a9c5a1bbce7a6600df91329252497e8945e460fa0b7a9677c77",
+      "input_sha256": "6115d77b430ea468a6303698037d78723b8f959881363500b8e4e79fb3782e94"
+    },
+    {
+      "id": "tunnel-inflow",
+      "tier": "A",
+      "title": "Steady groundwater inflow to a drained circular tunnel",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.5476,
+      "peak_rss_kib": 79712,
+      "elements": 6912,
+      "dofs": 7105,
+      "converged": true,
+      "submission_sha256": "5e293c0a2185bb671ebc76d8836ef7b7069812de41bc13bda1efe034d1924107",
+      "errors": {
+        "inflow": {
+          "absolute": 9.598067769583387e-09,
+          "relative": 0.0001974087038528134,
+          "score": 1.0,
+          "unit": "m3/s/m"
+        }
+      },
+      "analysis": "groundwater",
+      "extractionVerified": true,
+      "fields_sha256": "e55e3a1ff8e776e7d36a145eabc2c645267ae5a7a3b32e6bd461267405e54f8b",
+      "input_sha256": "ef134cd49bac181102a32bb2331993536aa38fc746c36f2e6c4b77425138172e"
+    },
+    {
+      "id": "two-layer-seepage-column",
+      "tier": "A",
+      "title": "Upward seepage through a two-layer soil column",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.2504,
+      "peak_rss_kib": 48852,
+      "elements": 50,
+      "dofs": 51,
+      "converged": true,
+      "submission_sha256": "e66ecbe2903b20f6f8752ebc4dbc54de07f27357d15eb49a878ad3f6c22c978a",
+      "errors": {
+        "specific_discharge": {
+          "absolute": 3.282252670610414e-21,
+          "relative": 1.98248061304869e-14,
+          "score": 1.0,
+          "unit": "m/s"
+        },
+        "head_loss_sand": {
+          "absolute": 1.3877787807814457e-16,
+          "relative": 4.191091917959967e-15,
+          "score": 1.0,
+          "unit": "m"
+        }
+      },
+      "analysis": "line",
+      "extractionVerified": true,
+      "fields_sha256": "885baa99652d88dee763f9a7e81b34946182a14097181b92b9e292752eef7e3f",
+      "input_sha256": "33707623dbfbb4d827d91f100f281bffb90e720d045e17e12fe4479f5cc8179b"
+    },
+    {
+      "id": "column-natural-frequencies",
+      "tier": "A",
+      "title": "Natural frequencies of a uniform soil column on rigid rock",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 1800,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.281,
+      "peak_rss_kib": 48424,
+      "elements": 400,
+      "dofs": 401,
+      "converged": true,
+      "submission_sha256": "cd915781b2a1468dc560c3fcd7715725fca25eb366b83ef1ecb7b667aa128544",
+      "errors": {
+        "f1": {
+          "absolute": 1.338654540994355e-06,
+          "relative": 6.425541796772904e-07,
+          "score": 1.0,
+          "unit": "Hz"
+        },
+        "f2": {
+          "absolute": 3.6143633997731683e-05,
+          "relative": 5.782981439637069e-06,
+          "score": 1.0,
+          "unit": "Hz"
+        },
+        "f3": {
+          "absolute": 0.00016733215333175622,
+          "relative": 1.6063886719848598e-05,
+          "score": 1.0,
+          "unit": "Hz"
+        }
+      },
+      "analysis": "line",
+      "extractionVerified": true,
+      "fields_sha256": "1ebf9c320c4c0166de328b4f146505680af5a7e71f2056e226551ffa4bd53370",
+      "input_sha256": "4141430f56da54e1df27c27d668a4153ff8cabc4e5c83788f21ba3fbc0459493"
+    },
+    {
+      "id": "layered-column-frequency",
+      "tier": "A",
+      "title": "Fundamental frequency of a two-layer soil column on rigid rock",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.272,
+      "peak_rss_kib": 48972,
+      "elements": 400,
+      "dofs": 401,
+      "converged": true,
+      "submission_sha256": "6cbae6a91e4f5f1608634556e1b68ffbdc7270de6e3b62be5905395aa95f466f",
+      "errors": {
+        "f1": {
+          "absolute": 3.8041162264690342e-06,
+          "relative": 1.35068452646441e-06,
+          "score": 1.0,
+          "unit": "Hz"
+        }
+      },
+      "analysis": "line",
+      "extractionVerified": true,
+      "fields_sha256": "87e704bcafd1aea229bea2c1e0dba790f390ad1ded28ccc23afdaa7e367c3e52",
+      "input_sha256": "b345e3208597901c5afba5ceccdba720fdad28295ddfd9bd21bf886ca00e6810"
+    },
+    {
+      "id": "elastic-bedrock-amplification",
+      "tier": "A",
+      "title": "Amplification of an undamped layer on elastic bedrock (radiation damping)",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 3600,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 0.6656,
+      "peak_rss_kib": 48552,
+      "elements": 80,
+      "dofs": 81,
+      "converged": true,
+      "submission_sha256": "62f8d7df0ef5cb807829594ccf9623847be48d82dcc2c29ef7a668ead0750cd6",
+      "errors": {
+        "amplification_1p25Hz": {
+          "absolute": 0.00036457891496599615,
+          "relative": 0.000261075162108415,
+          "score": 1.0,
+          "unit": "-"
+        },
+        "amplification_2p5Hz": {
+          "absolute": 0.0008999864700234284,
+          "relative": 0.00014399783520374854,
+          "score": 1.0,
+          "unit": "-"
+        }
+      },
+      "analysis": "shear_motion",
+      "extractionVerified": true,
+      "fields_sha256": "edcf7eeda10fb660e226febd19a98d9d95306413f78f94bc28bd37db4a6588ca",
+      "input_sha256": "22ec1fde6ddcb12dbcfca5b1f2ca11a45818f80345d3cd8c339abaa10899e52d"
+    },
+    {
+      "id": "rayleigh-wave-velocity",
+      "tier": "A",
+      "title": "Rayleigh wave velocity on an elastic half-space",
+      "status": "GRADED",
+      "score": 1.0,
+      "timeout_s": 7200,
+      "exit_code": 0,
+      "timeout": false,
+      "runtime_s": 1.5352,
+      "peak_rss_kib": 107792,
+      "elements": 44000,
+      "dofs": 88842,
+      "converged": true,
+      "submission_sha256": "bdef69195b964bee77ae8f81d93def6bc107bb41718093b78326e5880a8bbeb5",
+      "errors": {
+        "rayleigh_velocity": {
+          "absolute": 2.316577014062375,
+          "relative": 0.01259828564281359,
+          "score": 1.0,
+          "unit": "m/s"
+        }
+      },
+      "analysis": "rayleigh",
+      "extractionVerified": true,
+      "fields_sha256": "1aeda71ad46d938287ee69cf9aab22780c25921e8d5c84882972c1ddb23e095e",
+      "input_sha256": "cd56a5abcc8b2e9bac7b8e83d3877bc286d219797fe12e3106d6dd38351c98be"
+    }
+  ],
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "cpus": 5,
+    "memory_mib": 2048,
+    "timeout_s": 14400,
+    "image": null
+  },
+  "adapter_sha256": "eb10668dcdb46b62f394a8e02350ea72c783bec156269f0ffd12168b4d93cd7b",
+  "scores": {
+    "A": 1.0,
+    "B": 0.9936833333333333,
+    "C": 0.7716333333333334,
+    "overall": 0.9866111111111111
+  },
+  "source_sha256": {
+    "continuum/__init__.py": "e865453bda2a9b71f4430f008577dcc5bacb74f933168135840feea492226cc8",
+    "continuum/cavity.py": "83d12523843c5d3d816fdf5ba37b0c5b034711d08470fbae51f37ee6590d0edf",
+    "continuum/layers.py": "7f8b666006d3aada575c52872318a6a8fce9684570377dc176c0747afd7b56cc",
+    "continuum/motion.py": "e21eed427fe6a43f25188f0b0ae8ab50d349d97bf21d2fc25d327a627c90347f",
+    "continuum/seepage.py": "67ee8b370bfe2e87fbcb2d52c829378205422ff22b1fb42955ddd08521f5d7ab",
+    "continuum/stability.py": "3718875dacf22b55a2bcf6ba5e8d596b0d9d97bf3e8e953bfb94801190b9d9e1",
+    "general/__init__.py": "088f54567ed1477674dad83a515503a66c325abf38b5294a622821f9f96590e7",
+    "general/__main__.py": "2f97b3a42334f9d22cc1aef617586a14efd5c08af4bb06a2337741485064db8e",
+    "general/column.json": "b92e563a5a4f644323a5d5ae17a523ace875b1284615878e961e054c3cfa2889",
+    "general/mesh.py": "1ac924c0463513e6978fb177abb0d97e2958d1949fbfdbc5788d6ef6fe1d330c",
+    "general/nonlinear.py": "71fad734fb2c22ffe99eb5080f2948eda73c3705178f7374ba3e5730c53db60e",
+    "general/system.py": "7a68c3035883df8819ffdf810aee404b1d0e8a794a260f802c62bc35dc7b3d9f",
+    "general/ties.py": "9c6cc0008d47d39dfb461ab986378ab857f4c258949a1b2034f2a2168c3c6b25",
+    "mechanics/__init__.py": "aa83c194f6b68280ebb632aab61dbfe35d39ae4c059bbfca3182c0a066d3c0c8",
+    "mechanics/__main__.py": "551d65fb946e21b5453389d05bcdc2694309a858bf22636b4a680aadc72bf583",
+    "mechanics/checks.py": "95d4006ca001eb17cb80dc0509c2486f08668887e339401bac6ef8b4d5449d84",
+    "mechanics/column.py": "ea12f60d34457de41081675c23988e7dff09473070c6ed1070df6a2ddf72b314",
+    "mechanics/earthworks.py": "64c9d47af9dcaaf427a180109ac81129cff0c6306875b20e4a6730786746dee2",
+    "mechanics/evidence.py": "c4d78ce911befd6911ab74872559674ddbf03d73f7a75be33a440d313b082780",
+    "mechanics/fill.py": "08e4cecf7ff99a75a77ba604ff908cda3e1fe7e61d33bb7e2f14e1fa35766b83",
+    "mechanics/limit.py": "ff04023722bbd932af5c6d1d6a2ef06d9d791872532bfd557dac5481b472faf7",
+    "mechanics/member.py": "5fe776ce27a5d3a74acdc8fb54de3f81ceeafa6ee7cf280539008501c2dc6f9c",
+    "mechanics/point.py": "141439843f729058dba09d396a94c26e7a3b442496fd879055f6b1a3fc3e0dc8",
+    "mechanics/radial.py": "e971c465789fc54f226c93dec931ce6119196d5efad116a1edd0b299a697d8d9",
+    "mechanics/unsaturated.py": "32c1dd86947a92ffaa4f67ce970555f08c0c523f7f1b25e3202afe6899ecd006",
+    "tracks/agent.py": "ecacac5764b364532e0b972683c7033113c10e82ed65f6e398d6a524b9a56db5",
+    "tracks/cavity.json": "242c32ec8c38ffc84b54a1bfca60a5ce60e47c2d0fd14395f8c3ac33cbca4b4a",
+    "tracks/decks.py": "eb10668dcdb46b62f394a8e02350ea72c783bec156269f0ffd12168b4d93cd7b",
+    "tracks/drain.json": "fdd2bf02f8acae41b19f93aa2ea4166099a94fe21630b2be91cabd42a772d5fb",
+    "tracks/earthworks.json": "97e9c8dfefd2ab50c9ed8419da2e0ce68c27089ca94196b3184baf87fb2eae40",
+    "tracks/earthworks.py": "79888ba825d278c7e27affc0b29756c67cfeb3e95fa4e73856db3753d98d0243",
+    "tracks/fill.json": "4b106689bd65a09241e427e5d42e08dfdce6ba5e88a25fcdcecea61128d4bdcb",
+    "tracks/fill.py": "693ce05e29a01c5dfa5d92e91bb6ea7490911b55d2675e6b79a573650efc367a",
+    "tracks/flow.json": "c5ee05e28514cd80f308fb55703ca0bc57400fd99c112f6e562dc97fb91f35b0",
+    "tracks/freeze.py": "7d9066256007e4c134ee49cfe9511a171d50837ca6b67ee69739afc111480232",
+    "tracks/grader.py": "9d209e7a688376bf8c26007e6c1b04beb50fdf558bd53a061621f646a67d9011",
+    "tracks/layers.json": "d7c2015fe1319228c3d3c437f761f43526d5f21e42cea15562a469ed4cfa79b4",
+    "tracks/limits.json": "0bd0a1ab3200e698c828089f09660ae2a64b199f066fbeaa7a3369772a595a30",
+    "tracks/lines.json": "6c0d40dad0e9fdb44e0749cd2a8d9068ebbd03e574cf5868544b7728d7737191",
+    "tracks/lines.py": "4cce5279f125b3adf5041e996815cb9b99589ce1c9cc8acbb50037420991f469",
+    "tracks/loads.json": "ab36663faca02644edcc125edbf5a2558720995607520c4a176900a05445e781",
+    "tracks/loads.py": "3bc38fe132fb316ec859d7ff8e6965523bc97d815ae860584d70eb78e3454d49",
+    "tracks/members.json": "e99455b3dcef7a031f9eefbb9d3a115fa4bee63a1e0812146dbac9d96aee1fda",
+    "tracks/motion.json": "11e04d17785bcd8956d07d4c9089209d00497a3ab2823762c49e0d9c5aea5a61",
+    "tracks/provenance.py": "0e951dd1be90c6641f515c0d0aded9c689a07f13aa8d21e3aacc9d1e18978b0e",
+    "tracks/public-hashes.json": "34b866e6f19f1de491e4e1a977d63db67bad5baa0c8b12b618a8f0e87c4c6443",
+    "tracks/records.py": "b07e23379af820e7ce7647aa51f666b808332072c436056d648b282a55df19da",
+    "tracks/run.py": "4176872c8e2e48f8161d9014b4a1c5441e98f5efdcaaf48da84c87aceac10682",
+    "tracks/stability.json": "97a8087ba7731e86b5d945707ade55c58fde952ff15e203879571f235cf1b100",
+    "tracks/trials.py": "9e72ece8f93b49dd70b0b1ceaca84c59685158a8b5e040fe40d72b8022938082"
+  },
+  "scope": "Pre-authored SI inputs. Includes reduced mechanisms, homogeneous specimens and hybrid stability checks."
+}

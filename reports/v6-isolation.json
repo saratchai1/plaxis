@@ -1,0 +1,183 @@
+{
+  "mode": "synthetic protocol trial",
+  "freeze": "bad9f3254dd6bee94b175ac7bfca8009acd1d3e761b6986b13eb795225c94ee5",
+  "images": {
+    "solver": "sha256:8803102f921f6c0be0b4b99ef446d52a689b412447ad23e5fd0bf429bc9b7464",
+    "grader": "sha256:5c8662d70c67b03d359fcf9659b949e51633e57a37f5bb4450f89d37cf2e7003",
+    "agents": {
+      "rules": "sha256:5f0bddfcf8f5e7e5e59d02cf0f87b6f1fa072c8e68e8bb3f8fa6a03ab089b9c8"
+    },
+    "models": {
+      "rules": {
+        "id": "deterministic-protocol-fixture",
+        "version": "1",
+        "reasoning": "rules"
+      }
+    },
+    "coordinator": "9e72ece8f93b49dd70b0b1ceaca84c59685158a8b5e040fe40d72b8022938082",
+    "seconds": 45,
+    "calls": 4,
+    "memoryMiB": 768,
+    "cpus": 1,
+    "created": "2026-12-20T11:49:10.287389+00:00"
+  },
+  "rows": [
+    {
+      "calls": 1,
+      "solverFailures": 0,
+      "score": 1,
+      "status": "GRADED",
+      "inputDigest": "a3a93c7ac77a09b71534cd0e0b1d6981d2b75c67f12a824d465fb1786857327c",
+      "provenance": "FEM_INPUT_AND_EXTRACTION_CHECKED",
+      "runtime": 8.8382,
+      "relativeError": 1.2019535337246952e-15,
+      "absoluteError": 4.336808689942018e-18,
+      "agent": "rules",
+      "model": {
+        "id": "deterministic-protocol-fixture",
+        "version": "1",
+        "reasoning": "rules"
+      },
+      "tier": "holdout",
+      "family": "confined",
+      "repeat": 0,
+      "transcript": "fb02743cb9d9a3b6b4ae19bb13e4f782eeedf1ff3577a653110287270d212632"
+    },
+    {
+      "calls": 1,
+      "solverFailures": 0,
+      "score": 1,
+      "status": "GRADED",
+      "inputDigest": "d5fc3ce2318c62f2a2e4334c4e270cff15bc6805090a4e741a0a8541061ca51e",
+      "provenance": "FEM_INPUT_AND_EXTRACTION_CHECKED",
+      "runtime": 5.2868,
+      "relativeError": 2.5871221007364385e-14,
+      "absoluteError": 7.496241583200558e-20,
+      "agent": "rules",
+      "model": {
+        "id": "deterministic-protocol-fixture",
+        "version": "1",
+        "reasoning": "rules"
+      },
+      "tier": "holdout",
+      "family": "darcy",
+      "repeat": 0,
+      "transcript": "3bf753247683c4ac5ca505566d92fa4c19dfa9364e2ae92cef0206ce5d9d3434"
+    },
+    {
+      "calls": 1,
+      "solverFailures": 0,
+      "score": 1,
+      "status": "GRADED",
+      "inputDigest": "394c43e1fd3bcac281e035d62d177a97f4ae48ceb4fd659325c1ae183caa0bc2",
+      "provenance": "FEM_INPUT_AND_EXTRACTION_CHECKED",
+      "runtime": 9.8757,
+      "relativeError": 1.6503952188893417e-15,
+      "absoluteError": 3.122502256758253e-17,
+      "agent": "rules",
+      "model": {
+        "id": "deterministic-protocol-fixture",
+        "version": "1",
+        "reasoning": "rules"
+      },
+      "tier": "holdout",
+      "family": "confined",
+      "repeat": 0,
+      "transcript": "9fd24714d3d305fd3467fd1b4e9880454996d5a93a684b4e04bac52fcfe59c08"
+    },
+    {
+      "calls": 1,
+      "solverFailures": 0,
+      "score": 1,
+      "status": "GRADED",
+      "inputDigest": "d2b07b072a7aa9cdbdcab56c64401cf1865b6393f78c52d04a04eb1c895f1710",
+      "provenance": "FEM_INPUT_AND_EXTRACTION_CHECKED",
+      "runtime": 9.5367,
+      "relativeError": 1.38743119070609e-14,
+      "absoluteError": 9.063252535621014e-20,
+      "agent": "rules",
+      "model": {
+        "id": "deterministic-protocol-fixture",
+        "version": "1",
+        "reasoning": "rules"
+      },
+      "tier": "holdout",
+      "family": "darcy",
+      "repeat": 0,
+      "transcript": "6985093fafe8d22f6393fe2c4e96e69b1e1750a8a75350b8cf3fefc678471bb5"
+    },
+    {
+      "calls": 1,
+      "solverFailures": 0,
+      "score": 1,
+      "status": "GRADED",
+      "inputDigest": "c9cb78acb30d7b6e38f5dd4468e2f15ecb2c87eda9eb2ad9d3da8ef90589f0b8",
+      "provenance": "FEM_INPUT_AND_EXTRACTION_CHECKED",
+      "runtime": 6.1369,
+      "relativeError": 6.725925813078349e-16,
+      "absoluteError": 1.3877787807814457e-17,
+      "agent": "rules",
+      "model": {
+        "id": "deterministic-protocol-fixture",
+        "version": "1",
+        "reasoning": "rules"
+      },
+      "tier": "holdout",
+      "family": "confined",
+      "repeat": 0,
+      "transcript": "aff2f1d5e4e309748d2db29909c3b993379a404ad3c0427dd27a0ee81aa70fe7"
+    },
+    {
+      "calls": 1,
+      "solverFailures": 0,
+      "score": 1,
+      "status": "GRADED",
+      "inputDigest": "2f6d2a74d042d7b3f7d49da60a9a6b021635e9326f7513a692b0e966ef98d9f4",
+      "provenance": "FEM_INPUT_AND_EXTRACTION_CHECKED",
+      "runtime": 5.8969,
+      "relativeError": 2.1661448353653416e-14,
+      "absoluteError": 5.0954325733266505e-22,
+      "agent": "rules",
+      "model": {
+        "id": "deterministic-protocol-fixture",
+        "version": "1",
+        "reasoning": "rules"
+      },
+      "tier": "holdout",
+      "family": "darcy",
+      "repeat": 0,
+      "transcript": "34a6b307de9a6e1770c703b0113164df6db94f3244e9f5ac5c392d2ab502c1ee"
+    }
+  ],
+  "summary": {
+    "byAgent": {
+      "rules/overall": {
+        "bootstrap95": [
+          1,
+          1
+        ],
+        "n": 6,
+        "completion": 1.0,
+        "invalid": 0.0,
+        "score": 1.0,
+        "solverFailureRate": 0.0,
+        "toolCalls": 6,
+        "seconds": 45.5712
+      },
+      "rules/holdout": {
+        "bootstrap95": [
+          1,
+          1
+        ],
+        "n": 6,
+        "completion": 1.0,
+        "invalid": 0.0,
+        "score": 1.0,
+        "solverFailureRate": 0.0,
+        "toolCalls": 6,
+        "seconds": 45.5712
+      }
+    },
+    "paired": {}
+  }
+}

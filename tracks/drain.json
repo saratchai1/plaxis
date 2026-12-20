@@ -1,0 +1,39 @@
+{
+  "radial-consolidation-ideal-drain": {
+    "model": {
+      "analysis": "radial_consolidation", "units": "SI", "length": 10,
+      "waterWeight": 9810, "drainRadius": 0.025,
+      "rings": [
+        {"radius": 0.75, "segments": 128, "modulus": 2000000, "k": 1e-9}
+      ],
+      "stages": [
+        {"load": 50000, "seconds": 864000, "steps": 100},
+        {"load": 50000, "seconds": 2592000, "steps": 300}
+      ]
+    },
+    "elements": 128, "dofs": 130,
+    "extract": {
+      "settlement_10d": [["history",99,"settlement"],1],
+      "settlement_40d": [["history",399,"settlement"],1]
+    }
+  },
+  "radial-consolidation-smear": {
+    "model": {
+      "analysis": "radial_consolidation", "units": "SI", "length": 10,
+      "waterWeight": 9810, "drainRadius": 0.025,
+      "rings": [
+        {"radius": 0.05, "segments": 32, "modulus": 2000000, "k": 3.333333333333333e-10},
+        {"radius": 0.50, "segments": 96, "modulus": 2000000, "k": 1e-9}
+      ],
+      "stages": [
+        {"load": 50000, "seconds": 432000, "steps": 100},
+        {"load": 50000, "seconds": 1296000, "steps": 300}
+      ]
+    },
+    "elements": 128, "dofs": 130,
+    "extract": {
+      "U_5d": [["history",99,"degree"],1],
+      "U_20d": [["history",399,"degree"],1]
+    }
+  }
+}

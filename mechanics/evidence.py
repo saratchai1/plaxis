@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 from mechanics import solve
+from mechanics.test_unsaturated import diffusion_error
 from mechanics.test_models import derivative, POINT, CAM, pile_error, wave_error
 
 
@@ -20,6 +21,9 @@ def evidence():
             MohrCoulomb=derivative({**POINT, "psi": 5, "hardening": 2e5}, de),
             CamClay=derivative(CAM, de),
         ),
+        saturatedDiffusionMaxHeadErrorM={
+            n: float(diffusion_error(n, n * n // 5)) for n in [10, 20, 40]
+        },
         examples={},
     )
     for file in sorted(Path(__file__).with_name("examples").glob("*.json")):
@@ -37,6 +41,10 @@ def evidence():
             e["cumulativeWaterDefectM"] = e["headDisplacementM"] - sum(
                 i["radialDrainage"] + i["surfaceDrainage"] for i in rows
             )
+        if "stored" in rows[-1]:
+            e["netWaterStoredM"] = sum(i["stored"] for i in rows)
+            e["cumulativeWaterDefectM"] = sum(i["imbalance"] for i in rows)
+            e["rejectedSteps"] = len(r["rejected"])
         result["examples"][file.name] = e
     return result
 

@@ -1,0 +1,14 @@
+{
+  "dam-free-surface-seepage": {
+    "model": {"units":"SI", "analysis":"groundwater", "kind":"unconfined_strip", "geometry":{"length":10,"height":10}, "k":1e-6, "heads":[8,2], "divisions":80},
+    "extract":{"discharge":[["discharge"],1]}, "elements":80, "dofs":81
+  },
+  "sheet-pile-seepage": {
+    "model": {"units":"SI", "analysis":"groundwater", "kind":"vertical_cutoff", "geometry":{"thickness":10,"penetration":6,"extent":60}, "k":1e-5, "heads":[4,0], "divisions":48},
+    "extract":{"flow_rate":[["discharge"],1]}, "elements":9216, "dofs":9409
+  },
+  "tunnel-inflow": {
+    "model": {"units":"SI", "analysis":"groundwater", "kind":"buried_drain", "geometry":{"radius":3,"depth":20,"extent":300}, "k":1e-6, "heads":[20,0], "divisions":48},
+    "extract":{"inflow":[["discharge"],1]}, "elements":6912, "dofs":7105
+  }
+}

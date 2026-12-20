@@ -73,3 +73,7 @@ Added associated Drucker–Prager continuum, material return maps and reduced so
 ## Round 17 · 5.5.0 · PARTIAL
 
 Reproduced six drawdowns, 164 ramp and hold states plus 60 refill states, 28 sensitivity runs, Spencer/Bishop and strength screens. Spatial variation exceeds the duration spread. Five focused tests, regression and Chromium comparison passed. No safe-rate conclusion. See docs/V6_S6006_REPORT.md.
+
+## Round 18 · 5.6.0 · PARTIAL
+
+General SI decks graded 54/54, with all raw extractions replayed. Overall 0.986611, A 1, B 0.993683, C 0.771633. Six isolated rules-client tests passed after non-root image fix. No live AI score. Integrated suite passed. See docs/V6_BENCHMARK_REPORT.md and docs/V6_BLIND_AGENT_REPORT.md.

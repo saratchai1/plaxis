@@ -13,6 +13,8 @@ def solve(model):
         from .member import member as run
     elif key == "soft_column":
         from .column import column as run
+    elif key == "unsaturated_flow":
+        from .unsaturated import unsaturated as run
     elif key == "material_point":
         from .point import point as run
     else:

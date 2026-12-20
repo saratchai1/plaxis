@@ -69,6 +69,11 @@ def solve(model):
     K = assemble(b, -b)
     d = area * h * c / 6
     M = assemble(2 * d, d)
+    if radial:
+        # Integrate 2πr b N_i N_j exactly. Relative to using the midpoint
+        # radius the left/right diagonal shifts are opposite, off-diagonals unchanged.
+        shift = (2 * np.pi * model["thickness"] / 12) * c * h**2
+        M += diags(np.r_[0, shift] - np.r_[shift, 0], format="csc")
     obs = model.get("observations", [])
     require(
         isinstance(obs, list)

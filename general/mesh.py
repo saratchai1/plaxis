@@ -91,19 +91,41 @@ class Mesh:
         self.facets = defaultdict(list)
         self.faces = {}
         element_limit = 10000 if d == 2 else 3000
-        if "size" in spec:
-            keys(spec, "size cells origin top layerIds")
-            size = array(spec["size"], (d,))
-            low = array(spec.get("origin", [0] * d), (d,))
-            cells = indices(spec["cells"], 5001, (d,))
+        if "size" in spec or "axes" in spec:
+            if "axes" in spec:
+                keys(spec, "axes layerIds")
+                source = spec["axes"]
+                require(
+                    isinstance(source, list)
+                    and len(source) == d
+                    and all(
+                        isinstance(axis, list) and 2 <= len(axis) <= 5001
+                        for axis in source
+                    ),
+                    "Expected one coordinate vector per dimension",
+                )
+                axes = [array(axis, (len(axis),)) for axis in source]
+                spacing = [np.diff(axis) for axis in axes]
+                require(
+                    all(np.isfinite(ds).all() and ds.min() > 0 for ds in spacing),
+                    "Coordinate axes must increase strictly",
+                )
+                cells = np.array([len(ds) for ds in spacing])
+            else:
+                keys(spec, "size cells origin top layerIds")
+                size = array(spec["size"], (d,))
+                low = array(spec.get("origin", [0] * d), (d,))
+                cells = indices(spec["cells"], 5001, (d,))
+                require(size.min() > 0, "Check mesh dimensions")
+                axes = [
+                    np.linspace(a, a + s, n + 1) for a, s, n in zip(low, size, cells)
+                ]
             require(
                 cells.min() >= 1
                 and prod(map(int, cells)) <= element_limit
-                and prod(int(i) + 1 for i in cells) * d <= 40000
-                and size.min() > 0,
+                and prod(int(i) + 1 for i in cells) * d <= 40000,
                 "Check mesh dimensions",
             )
-            axes = [np.linspace(a, a + s, n + 1) for a, s, n in zip(low, size, cells)]
             x = np.array([idx[::-1] for idx in product(*axes[::-1])])
             idx = np.indices(tuple(cells[::-1] + 1))[::-1].reshape(d, -1).T
             if "top" in spec:

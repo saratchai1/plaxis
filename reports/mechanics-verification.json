@@ -26,6 +26,11 @@
     "MohrCoulomb": 1.4805308622750303e-10,
     "CamClay": 2.986406326935419e-10
   },
+  "saturatedDiffusionMaxHeadErrorM": {
+    "10": 0.005923470047209056,
+    "20": 0.001504598442727767,
+    "40": 0.0003776687764383002
+  },
   "examples": {
     "cell.json": {
       "hash": "97e805ce3fab956ad09fb0fc9fbcd2235c49bf7c6370a6268b95f4def6a4aa2d",
@@ -44,6 +49,14 @@
       "headDisplacementM": 1.452232830584292,
       "absoluteImbalanceMax": 4.929497125164689e-10,
       "cumulativeWaterDefectM": -7.127727297273623e-10
+    },
+    "soil_water.json": {
+      "hash": "110f251bcc67789814b507ea3b0e565f03df298ace5601a5190d70366a2ae78b",
+      "stepCount": 24,
+      "maximumResidual": 9.730674235757575e-09,
+      "netWaterStoredM": 0.004320000000000275,
+      "cumulativeWaterDefectM": 2.736729571260754e-16,
+      "rejectedSteps": 0
     },
     "wall.json": {
       "hash": "45cc90fde133831feb73213de49b4e1adea445f99f29582e3b2a38e71354f9b1",

@@ -30,6 +30,7 @@ export function audit(r,input) {
     -s.riverNetInflow-s.inlandNetInflow-s.exposedDrainInflow+s.exposedDrainOutflow;
   const maxClosure_m3=maximum(r.snapshots,s=>Math.abs(closure(s)));
   check(r.snapshots.every(s=>Math.abs(closure(s)-s.cumulativeWaterBalance)<1e-8),'Volume ledger mismatch');
+  check(maxClosure_m3<1e-6,'Absolute cumulative closure exceeded');
   const forceResidual=maximum(ok,s=>s.mechanicalResidual);
   const reactionError=maximum(ok,s=>s.reactionBalance);
   const fluidResidual=maximum(ok,s=>s.fluidRelative);

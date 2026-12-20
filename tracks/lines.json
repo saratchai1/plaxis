@@ -1,0 +1,611 @@
+{
+  "terzaghi-consolidation": {
+    "model": {
+      "units": "SI",
+      "analysis": "line",
+      "physics": "consolidation",
+      "layers": [
+        {
+          "length": 10,
+          "cells": 180,
+          "k": 1e-09,
+          "M": 2000000.0
+        }
+      ],
+      "constraints": {
+        "start": 0
+      },
+      "observations": [
+        10
+      ],
+      "stages": [
+        {
+          "surcharge": 100000.0,
+          "ramp": false,
+          "duration": 15768000.0,
+          "steps": 1200
+        },
+        {
+          "surcharge": 100000.0,
+          "ramp": false,
+          "duration": 47304000.0,
+          "steps": 1200
+        },
+        {
+          "surcharge": 100000.0,
+          "ramp": false,
+          "duration": 252288000,
+          "steps": 1200
+        }
+      ]
+    },
+    "extract": {
+      "settlement_0p5yr": [
+        [
+          "states",
+          0,
+          "settlement"
+        ],
+        1
+      ],
+      "settlement_2yr": [
+        [
+          "states",
+          1,
+          "settlement"
+        ],
+        1
+      ],
+      "settlement_10yr": [
+        [
+          "states",
+          2,
+          "settlement"
+        ],
+        1
+      ],
+      "excess_pore_pressure_base_2yr": [
+        [
+          "states",
+          1,
+          "observations",
+          0
+        ],
+        0.001
+      ]
+    },
+    "elements": 180,
+    "dofs": 181
+  },
+  "terzaghi-double-drainage": {
+    "model": {
+      "units": "SI",
+      "analysis": "line",
+      "physics": "consolidation",
+      "layers": [
+        {
+          "length": 8,
+          "cells": 180,
+          "k": 2e-09,
+          "M": 3000000.0
+        }
+      ],
+      "constraints": {
+        "start": 0,
+        "end": 0
+      },
+      "observations": [
+        4
+      ],
+      "stages": [
+        {
+          "surcharge": 100000.0,
+          "ramp": false,
+          "duration": 7884000.0,
+          "steps": 1200
+        },
+        {
+          "surcharge": 100000.0,
+          "ramp": false,
+          "duration": 23652000.0,
+          "steps": 1200
+        }
+      ]
+    },
+    "extract": {
+      "settlement_0p25yr": [
+        [
+          "states",
+          0,
+          "settlement"
+        ],
+        1
+      ],
+      "settlement_1yr": [
+        [
+          "states",
+          1,
+          "settlement"
+        ],
+        1
+      ],
+      "excess_pore_pressure_mid_0p25yr": [
+        [
+          "states",
+          0,
+          "observations",
+          0
+        ],
+        0.001
+      ]
+    },
+    "elements": 180,
+    "dofs": 181
+  },
+  "terzaghi-ramp-loading": {
+    "model": {
+      "units": "SI",
+      "analysis": "line",
+      "physics": "consolidation",
+      "layers": [
+        {
+          "length": 10,
+          "cells": 180,
+          "k": 1e-09,
+          "M": 2000000.0
+        }
+      ],
+      "constraints": {
+        "start": 0
+      },
+      "observations": [
+        10
+      ],
+      "stages": [
+        {
+          "surcharge": 50000.0,
+          "ramp": true,
+          "duration": 15768000.0,
+          "steps": 1200
+        },
+        {
+          "surcharge": 100000.0,
+          "ramp": true,
+          "duration": 15768000.0,
+          "steps": 1200
+        },
+        {
+          "surcharge": 100000.0,
+          "ramp": true,
+          "duration": 63072000,
+          "steps": 1200
+        }
+      ]
+    },
+    "extract": {
+      "settlement_0p5yr": [
+        [
+          "states",
+          0,
+          "settlement"
+        ],
+        1
+      ],
+      "settlement_1yr": [
+        [
+          "states",
+          1,
+          "settlement"
+        ],
+        1
+      ],
+      "settlement_3yr": [
+        [
+          "states",
+          2,
+          "settlement"
+        ],
+        1
+      ]
+    },
+    "elements": 180,
+    "dofs": 181
+  },
+  "two-layer-seepage-column": {
+    "model": {
+      "units": "SI",
+      "analysis": "line",
+      "physics": "flow",
+      "layers": [
+        {
+          "length": 3,
+          "cells": 30,
+          "k": 1e-07
+        },
+        {
+          "length": 2,
+          "cells": 20,
+          "k": 1e-05
+        }
+      ],
+      "constraints": {
+        "start": 5,
+        "end": 0
+      },
+      "observations": [
+        3
+      ],
+      "stages": [
+        {}
+      ]
+    },
+    "extract": {
+      "specific_discharge": [
+        [
+          "states",
+          0,
+          "discharge",
+          0
+        ],
+        1
+      ],
+      "head_loss_sand": [
+        [
+          "states",
+          0,
+          "observations",
+          0
+        ],
+        1
+      ]
+    },
+    "elements": 50,
+    "dofs": 51
+  },
+  "thiem-well": {
+    "model": {
+      "units": "SI",
+      "analysis": "line",
+      "physics": "flow",
+      "layers": [
+        {
+          "length": 499.9,
+          "cells": 400,
+          "k": 0.0001
+        }
+      ],
+      "constraints": {
+        "end": 0
+      },
+      "observations": [
+        0.1,
+        10
+      ],
+      "radius": 0.1,
+      "thickness": 10,
+      "stages": [
+        {
+          "inflow": -0.005
+        }
+      ]
+    },
+    "extract": {
+      "drawdown_well": [
+        [
+          "states",
+          0,
+          "observations",
+          0
+        ],
+        -1
+      ],
+      "drawdown_10m": [
+        [
+          "states",
+          0,
+          "observations",
+          1
+        ],
+        -1
+      ]
+    },
+    "elements": 400,
+    "dofs": 401
+  },
+  "theis-well": {
+    "model": {
+      "units": "SI",
+      "analysis": "line",
+      "physics": "flow",
+      "layers": [
+        {
+          "length": 9999.99,
+          "cells": 600,
+          "k": 0.0001,
+          "storage": 1e-05
+        }
+      ],
+      "constraints": {
+        "end": 0
+      },
+      "observations": [
+        20
+      ],
+      "radius": 0.01,
+      "thickness": 10,
+      "stages": [
+        {
+          "inflow": -0.005,
+          "duration": 3600,
+          "steps": 1000
+        },
+        {
+          "inflow": -0.005,
+          "duration": 82800,
+          "steps": 1000
+        }
+      ]
+    },
+    "extract": {
+      "drawdown_20m_1h": [
+        [
+          "states",
+          0,
+          "observations",
+          0
+        ],
+        -1
+      ],
+      "drawdown_20m_1d": [
+        [
+          "states",
+          1,
+          "observations",
+          0
+        ],
+        -1
+      ]
+    },
+    "elements": 600,
+    "dofs": 601
+  },
+  "column-natural-frequencies": {
+    "model": {
+      "units": "SI",
+      "analysis": "line",
+      "physics": "shear_modes",
+      "layers": [
+        {
+          "length": 30,
+          "cells": 400,
+          "rho": 1900,
+          "Vs": 250
+        }
+      ],
+      "constraints": {
+        "end": 0
+      },
+      "modes": 3
+    },
+    "extract": {
+      "f1": [
+        [
+          "frequencyHz",
+          0
+        ],
+        1
+      ],
+      "f2": [
+        [
+          "frequencyHz",
+          1
+        ],
+        1
+      ],
+      "f3": [
+        [
+          "frequencyHz",
+          2
+        ],
+        1
+      ]
+    },
+    "elements": 400,
+    "dofs": 401
+  },
+  "layered-column-frequency": {
+    "model": {
+      "units": "SI",
+      "analysis": "line",
+      "physics": "shear_modes",
+      "layers": [
+        {
+          "length": 10,
+          "cells": 200,
+          "rho": 1800,
+          "Vs": 150
+        },
+        {
+          "length": 20,
+          "cells": 200,
+          "rho": 2000,
+          "Vs": 400
+        }
+      ],
+      "constraints": {
+        "end": 0
+      },
+      "modes": 1
+    },
+    "extract": {
+      "f1": [
+        [
+          "frequencyHz",
+          0
+        ],
+        1
+      ]
+    },
+    "elements": 400,
+    "dofs": 401
+  },
+  "gravity-column": {
+    "model": {
+      "units": "SI",
+      "analysis": "elastic",
+      "mode": "plane_strain",
+      "geometry": {
+        "origin": [
+          0,
+          0
+        ],
+        "size": [
+          1,
+          20
+        ],
+        "cells": [
+          2,
+          101
+        ]
+      },
+      "materials": [
+        {
+          "E": 10000000.0,
+          "nu": 0.3,
+          "rho": 1834.8623853211009
+        }
+      ],
+      "constraints": [
+        {
+          "face": "left",
+          "axis": "x"
+        },
+        {
+          "face": "right",
+          "axis": "x"
+        },
+        {
+          "face": "bottom",
+          "axis": "y"
+        }
+      ],
+      "loads": [
+        {
+          "gravity": [
+            0,
+            -9.81
+          ]
+        }
+      ],
+      "observations": [
+        [
+          0.5,
+          10
+        ]
+      ]
+    },
+    "extract": {
+      "top_settlement": [
+        [
+          "states",
+          0,
+          "u",
+          -1,
+          1
+        ],
+        -1
+      ],
+      "sigma_h_10m": [
+        [
+          "states",
+          0,
+          "observations",
+          0,
+          "stress",
+          0
+        ],
+        -0.001
+      ]
+    },
+    "elements": 202,
+    "dofs": 612
+  },
+  "lame-thick-cylinder": {
+    "model": {
+      "units": "SI",
+      "analysis": "elastic",
+      "mode": "axisymmetric",
+      "geometry": {
+        "origin": [
+          1,
+          0
+        ],
+        "size": [
+          2,
+          1
+        ],
+        "cells": [
+          600,
+          1
+        ]
+      },
+      "materials": [
+        {
+          "E": 20000000.0,
+          "nu": 0.3
+        }
+      ],
+      "constraints": [
+        {
+          "face": "bottom",
+          "axis": "y"
+        },
+        {
+          "face": "top",
+          "axis": "y"
+        }
+      ],
+      "loads": [
+        {
+          "face": "left",
+          "traction": [
+            100000.0,
+            0
+          ]
+        }
+      ],
+      "observations": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "extract": {
+      "u_inner": [
+        [
+          "states",
+          0,
+          "observations",
+          0,
+          "u",
+          0
+        ],
+        1000
+      ],
+      "hoop_stress_inner": [
+        [
+          "states",
+          0,
+          "observations",
+          0,
+          "stress",
+          2
+        ],
+        0.001
+      ]
+    },
+    "elements": 600,
+    "dofs": 2404
+  }
+}

@@ -1,5 +1,6 @@
 """SI finite element model API."""
 
+from importlib import import_module
 import hashlib
 from datetime import datetime, timezone
 import json
@@ -9,19 +10,24 @@ from .mesh import Mesh, require, array, number, keys
 from .system import System, Reduced, residual
 
 
+# Only analysis families belong in the registry. No user-controlled import paths.
+MODULES = {
+    "cavity":"continuum.cavity", "radial_consolidation":"mechanics.radial",
+    "shear_motion":"continuum.motion", "layer":"continuum.layers",
+    "limit":"mechanics.limit", "groundwater":"continuum.seepage",
+    "rayleigh":"continuum.stability", "slope":"continuum.stability",
+    "excavation":"mechanics.earthworks","vacuum_column":"mechanics.earthworks",
+    "fill":"mechanics.fill", "line":"continuum",
+    **dict.fromkeys(("member","material_point","soft_column","unsaturated_flow"),"mechanics")
+}
+
 def solve(model):
     """Execute a public model. No benchmark name or path accepted."""
     with np.errstate(divide="raise", invalid="raise", over="raise"):
         require(model["units"] == "SI", "Use SI m N kg s Pa")
         a = model["analysis"]
-        if a == "line":
-            from continuum import solve as line
-
-            return line(model)
-        if a in ("member", "material_point", "soft_column"):
-            from mechanics import solve as member
-
-            return member(model)
+        if a in MODULES:
+            return import_module(MODULES[a]).solve(model)
         if a in ("plasticity", "strength_reduction"):
             from .nonlinear import run
 
@@ -29,7 +35,8 @@ def solve(model):
             return result(model, mesh, states)
         keys(
             model,
-            "units analysis mode geometry materials constraints loads observations stages initial damping",
+            "units analysis mode geometry materials constraints loads observations stages initial damping"
+            + (" ties" if a == "elastic" else ""),
         )
         require(
             a in ("elastic", "consolidation", "dynamic", "seepage"),
@@ -106,7 +113,12 @@ def solve(model):
                 A = s.H if dt == 0 else s.S + dt * s.H
             else:
                 A = bmat([[s.K, -s.Q.T], [s.Q, s.S + dt * s.H]], format="csr")
-            sol = Reduced(A, fixed)
+            if "ties" in model:
+                from .ties import Tied
+
+                sol = Tied(A, fixed, m, model["ties"])
+            else:
+                sol = Reduced(A, fixed)
             absA = abs(A)
             if a == "dynamic":
                 if index:
@@ -132,6 +144,8 @@ def solve(model):
                 norm = absA @ abs(x) + abs(rhs)
                 err = 0
                 diag = dict(stage=index, volume=s.totalVolume)
+                if "ties" in model:
+                    diag["tieForces"] = sol.forces
                 if s.mech:
                     if a == "dynamic":
                         acc = x

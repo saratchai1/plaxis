@@ -1,0 +1,260 @@
+{
+  "classification": "PUBLIC_DEVELOPMENT_ONLY",
+  "source": "Public task descriptions only, five flexible and rigid load models",
+  "command": "OPENBLAS_NUM_THREADS=1 python -m tracks.loads --study",
+  "solver": "GeoFlow SI, small-strain elastic, 6.0.0-rc.1",
+  "units": {
+    "stress": "kPa compression positive",
+    "settlement": "mm downward positive",
+    "forceBalance": "N, radial omitted for axisymmetry",
+    "length": "m"
+  },
+  "geometry": "Horizontal x (radial for disks), vertical y upward, z longitudinal. Weightless homogeneous linear elasticity, E = 20 MPa, nu = 0.3. Normal far-side rollers, vertical base restraint, normal symmetry. Grade away from loaded region. Remote extent 256 m in 2D, 13 m in 3D. Double extent also changes outer spacing.",
+  "extraction": "Top displacement interpolated at reporting nodes. Vertical stress taken in cells adjoining symmetry axis with centres aligned to target depths. H8 quarter model for square, Q4 half model for strip, Q4 axisymmetry for circular footprints. Rigid disk ties only vertical motion, checks contact force signs and resultant. DOFs before constraints.",
+  "limitations": "Finite boundary and centre sampling errors remain. No infinite elements. No official grading in this sensitivity study.",
+  "records": [
+    {
+      "study": "coarse",
+      "case": "rigid-circular-footing-settlement",
+      "quantities": {
+        "footing_settlement": 7.016940703153186
+      },
+      "hash": "3bac126d0729976f673957039fc06acc34dda71adaf7415a700b5ae0fa556175",
+      "elements": 4900,
+      "dofs": 10082,
+      "residual": 3.618133633916843e-16,
+      "forceBalance": [
+        null,
+        9.388895705342293e-08
+      ]
+    },
+    {
+      "study": "coarse",
+      "case": "rectangular-load-stress",
+      "quantities": {
+        "sigma_z_1m": 67.87487801603301,
+        "sigma_z_2m": 32.406182096716705
+      },
+      "hash": "7521e098e93c7458b7ef84bf6cc9629451699dc47fe12010900faa5f4ae83d9a",
+      "elements": 1573,
+      "dofs": 6048,
+      "residual": 4.2345994496742083e-16,
+      "forceBalance": [
+        1.9159074327035341e-10,
+        -1.6374315237044357e-09,
+        -2.1088908397359774e-11
+      ]
+    },
+    {
+      "study": "coarse",
+      "case": "strip-load-stress",
+      "quantities": {
+        "sigma_z_1m": 81.73054866747643,
+        "sigma_z_2m": 54.899736557939676,
+        "sigma_z_4m": 30.538394855748717
+      },
+      "hash": "4c982c6e5575cd9bb9ccd80be06818b1f2546991e5c2bb0e6172214d98a4ada4",
+      "elements": 5250,
+      "dofs": 10792,
+      "residual": 3.6630416384303687e-16,
+      "forceBalance": [
+        9.14610609470401e-10,
+        -1.3331828085938469e-07
+      ]
+    },
+    {
+      "study": "coarse",
+      "case": "circular-load-stress",
+      "quantities": {
+        "sigma_z_1m": 64.58197678589075,
+        "sigma_z_2m": 28.38858038328311
+      },
+      "hash": "b52127b00815644e9ecbe68b0de000df473393995dd596cf04e6168f8eaf429a",
+      "elements": 5250,
+      "dofs": 10792,
+      "residual": 3.573497263802781e-16,
+      "forceBalance": [
+        null,
+        2.1183041098993272e-07
+      ]
+    },
+    {
+      "study": "coarse",
+      "case": "circular-load-settlement",
+      "quantities": {
+        "settlement_centre": 9.065978643085451,
+        "settlement_edge": 5.746460849284281
+      },
+      "hash": "0954992f746d8aad63343cb4c0d98aa6f08a98ab7178c5f4f2a0da29fce353cb",
+      "elements": 4900,
+      "dofs": 10082,
+      "residual": 3.4171620636526535e-16,
+      "forceBalance": [
+        null,
+        -7.117523637134582e-08
+      ]
+    },
+    {
+      "study": "fine",
+      "case": "rigid-circular-footing-settlement",
+      "quantities": {
+        "footing_settlement": 7.056539190000885
+      },
+      "hash": "8aec2b4a9db680a9f69869fd0ca1586010e9b75c2809793696699aaecc327707",
+      "elements": 7396,
+      "dofs": 15138,
+      "residual": 2.990304019036306e-16,
+      "forceBalance": [
+        null,
+        -3.721565008163452e-06
+      ]
+    },
+    {
+      "study": "fine",
+      "case": "rectangular-load-stress",
+      "quantities": {
+        "sigma_z_1m": 68.95436379770295,
+        "sigma_z_2m": 32.950691611654754
+      },
+      "hash": "3d6277682f61bb2fa4c701ed9f769c6ae4258a2b53bdea92a6278008b09ae7f5",
+      "elements": 2873,
+      "dofs": 10584,
+      "residual": 3.3464821271808154e-16,
+      "forceBalance": [
+        -9.482903351454297e-10,
+        -3.1582203519064933e-10,
+        -2.9740476747974753e-10
+      ]
+    },
+    {
+      "study": "fine",
+      "case": "strip-load-stress",
+      "quantities": {
+        "sigma_z_1m": 81.79173225900544,
+        "sigma_z_2m": 54.94205231236792,
+        "sigma_z_4m": 30.551657519817624
+      },
+      "hash": "bafbe865b21b4a457cd7afdeab6b19a76792d9027c8752985c979580904b8c26",
+      "elements": 9202,
+      "dofs": 18792,
+      "residual": 2.805850529454924e-16,
+      "forceBalance": [
+        -7.666244528081734e-09,
+        -5.0364178605377674e-08
+      ]
+    },
+    {
+      "study": "fine",
+      "case": "circular-load-stress",
+      "quantities": {
+        "sigma_z_1m": 64.6048742512633,
+        "sigma_z_2m": 28.412064809199176
+      },
+      "hash": "5641725bce90c1ee7e1184908e0518ace18f015f2ad02643f80ad4fbc7d31a25",
+      "elements": 9202,
+      "dofs": 18792,
+      "residual": 3.3886990284971426e-16,
+      "forceBalance": [
+        null,
+        -2.006649083341472e-06
+      ]
+    },
+    {
+      "study": "fine",
+      "case": "circular-load-settlement",
+      "quantities": {
+        "settlement_centre": 9.063269099739841,
+        "settlement_edge": 5.750143686047108
+      },
+      "hash": "014267fd8cad6e6d613783184ed66636bc50668aaedbf495d8849fa2dae12f02",
+      "elements": 7396,
+      "dofs": 15138,
+      "residual": 3.6999076028950015e-16,
+      "forceBalance": [
+        null,
+        -3.3102096494985744e-06
+      ]
+    },
+    {
+      "study": "double_extent",
+      "case": "rigid-circular-footing-settlement",
+      "quantities": {
+        "footing_settlement": 7.065691860755913
+      },
+      "hash": "2ce913a58636402ef039937a41fb34971c4b27ec8173b7210ae322be86a0b7ed",
+      "elements": 7396,
+      "dofs": 15138,
+      "residual": 5.124858040000803e-16,
+      "forceBalance": [
+        null,
+        -2.349319402128458e-06
+      ]
+    },
+    {
+      "study": "double_extent",
+      "case": "rectangular-load-stress",
+      "quantities": {
+        "sigma_z_1m": 68.79495413963927,
+        "sigma_z_2m": 32.844689722891815
+      },
+      "hash": "0982bdcd7f980c7aa5586f5a10c7c49fdf75db036d9f298091c13b35db20c276",
+      "elements": 2873,
+      "dofs": 10584,
+      "residual": 4.589727717106445e-16,
+      "forceBalance": [
+        4.532125785772223e-10,
+        -1.104695002140943e-08,
+        8.227516445913352e-10
+      ]
+    },
+    {
+      "study": "double_extent",
+      "case": "strip-load-stress",
+      "quantities": {
+        "sigma_z_1m": 81.78802341652819,
+        "sigma_z_2m": 54.93691473194269,
+        "sigma_z_4m": 30.547551117242605
+      },
+      "hash": "d9fa93a4e012ef714e8599fcb09420aaff2ba5a812f2deb23bcf22bf101fcb09",
+      "elements": 9202,
+      "dofs": 18792,
+      "residual": 3.904595553879937e-16,
+      "forceBalance": [
+        -1.2917280400870368e-07,
+        -1.1363881640136242e-06
+      ]
+    },
+    {
+      "study": "double_extent",
+      "case": "circular-load-stress",
+      "quantities": {
+        "sigma_z_1m": 64.59831354921222,
+        "sigma_z_2m": 28.4066237701474
+      },
+      "hash": "a44ac9b21d65901b0d27b020b24e0925a7321af37fab82e450196dd61a214489",
+      "elements": 9202,
+      "dofs": 18792,
+      "residual": 2.5657568499576003e-16,
+      "forceBalance": [
+        null,
+        -5.371384759200737e-07
+      ]
+    },
+    {
+      "study": "double_extent",
+      "case": "circular-load-settlement",
+      "quantities": {
+        "settlement_centre": 9.07310599796927,
+        "settlement_edge": 5.759493306857857
+      },
+      "hash": "01997301792cbd1316e7797eb54d6d2df0c512deb8619d7346290f3536e17471",
+      "elements": 7396,
+      "dofs": 15138,
+      "residual": 5.714458399582835e-16,
+      "forceBalance": [
+        null,
+        7.426733645843342e-07
+      ]
+    }
+  ]
+}
