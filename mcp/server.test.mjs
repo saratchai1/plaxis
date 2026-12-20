@@ -42,8 +42,10 @@ test('stdio round trip through every advertised tool, real Tet4 and persistent i
   const {client,seen,call}=await connect(t,home);
   const {tools}=await client.listTools();
   for(const spec of tools) {
-    assert.ok((spec.inputSchema.properties.id||spec.inputSchema.properties.workflowId||spec.inputSchema.properties.instruction) && spec.outputSchema.properties.data);
-    if (spec.description.startsWith('Unsupported')) await call(spec.name,{},'UNSUPPORTED_CAPABILITY');
+    assert.ok((spec.inputSchema.properties.id||spec.inputSchema.properties.workflowId||spec.inputSchema.properties.instruction||spec.outputSchema.properties.solverVersion) && spec.outputSchema.properties.data);
+    const result=await client.callTool({name:spec.name,arguments:{invalidUnits:'ft'}});
+    assert.equal(result.isError,true,spec.name);
+    assert.equal(result.structuredContent?.error?.code,'INVALID_INPUT',spec.name);
   }
   await call('create_project',{id:'../../outside'},'INVALID_INPUT');
   await call('create_project');
@@ -167,5 +169,5 @@ test('workflow intake, cancellation, Biot history, separate refinements, integri
   await invoke('run_workflow_job',target);
   assert.equal((await invoke('cancel_workflow_job',target)).status,'CANCELLED');
   const {tools}=await client.listTools();
-  assert.deepEqual(tools.filter(t=>!t.inputSchema.properties.id&&!seen.has(t.name)).map(t=>t.name),[]);
+  assert.deepEqual(tools.filter(t=>(t.inputSchema.properties.instruction||t.inputSchema.properties.workflowId)&&!seen.has(t.name)).map(t=>t.name),[]);
 });

@@ -79,7 +79,8 @@
     },
     {
       "round": 16,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "78 MCP tools with positive and negative stdio coverage, including all 30 formerly unsupported names under narrow contracts. 15 focused workflow and MCP tests and baseline passed. Thai/English controlled grammar, CSV/XLSX import and JSON. No live provider or unrestricted natural language validation. See docs/V6_MCP_AUDIT.md."
     },
     {
       "round": 17,
@@ -98,8 +99,8 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T11:37:00.186563+00:00",
-  "nextRound": 16,
+  "updated": "2026-12-20T11:37:38.484225+00:00",
+  "nextRound": 17,
   "version": "5.0.0-rc.1",
   "release": "PARTIAL",
   "next": "PROGRESS.md",

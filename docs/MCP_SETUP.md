@@ -5,7 +5,9 @@
 Use Node 22 or newer in a trusted single-user directory. Run these commands at the repository root.
 
 ```sh
-npm ci --prefix mcp --ignore-scripts
+python -m venv .venv
+. .venv/bin/activate
+npm run setup
 node --test mcp/*.test.mjs
 node mcp/server.mjs
 ```
@@ -20,12 +22,22 @@ Add to the private user configuration at `~/.codex/config.toml`.
 [mcp_servers.geoflow]
 command = "node"
 args = ["/absolute/path/plaxis/mcp/server.mjs"]
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
+[mcp_servers.geoflow.env]
+GEOFLOW_PYTHON = "/absolute/path/plaxis/.venv/bin/python"
+GEOFLOW_MCP_HOME = "/absolute/private/path/geoflow-codex"
 ```
 
 ### Claude Code
 
 ```sh
-claude mcp add --transport stdio geoflow -- node /absolute/path/plaxis/mcp/server.mjs
+claude mcp add --transport stdio --scope local \
+  --env GEOFLOW_PYTHON=/absolute/path/plaxis/.venv/bin/python \
+  --env GEOFLOW_MCP_HOME=/absolute/private/path/geoflow-claude \
+  geoflow -- node /absolute/path/plaxis/mcp/server.mjs
+claude mcp get geoflow
 ```
 
 ### Generic client
@@ -35,11 +47,27 @@ claude mcp add --transport stdio geoflow -- node /absolute/path/plaxis/mcp/serve
   "mcpServers": {
     "geoflow": {
       "command": "node",
-      "args": ["/absolute/path/plaxis/mcp/server.mjs"]
+      "args": ["/absolute/path/plaxis/mcp/server.mjs"],
+      "env": {
+        "GEOFLOW_PYTHON": "/absolute/path/plaxis/.venv/bin/python",
+        "GEOFLOW_MCP_HOME": "/absolute/private/path/geoflow-generic"
+      }
     }
   }
 }
 ```
+
+On Windows use the absolute .venv/Scripts/python.exe executable or run from WSL2. The launcher checks GEOFLOW_PYTHON, then the checkout virtual environment, then python on PATH. Keep credentials in your MCP client. Configure a private storage location for each writer. Codex and Claude configuration examples are for workstation use. Live provider sessions require separate authorization and have not been exercised here.
+
+## General solver and bilingual analysis
+
+Call `solve_model` with a single argument `model` containing the entire JSON object from [the column example](../general/column.json). See [the general contract](../general/contract.md) and [the MCP audit and workflow manual](V6_MCP_AUDIT.md). A successful call returns the calculation in `structuredContent.data`. General models use SI, including Pa and N. The legacy project API below uses kPa and kN.
+
+```json
+{"problem":"วิเคราะห์ยืดหยุ่น กว้าง 4 เมตร หนา 2 เมตร E=20 MPa nu=.3 q=50 kPa"}
+```
+
+Send this object as arguments to `analyze_problem`. Check `status`, inspect assumptions and archive the full response. English equivalent input is `elastic W=4m H=2m E=20MPa nu=.3 q=50kPa`.
 
 ## Example analysis
 
@@ -95,7 +123,7 @@ The workflow worker uses a 192 MiB old-generation limit and shares the single-an
 
 ## Scope and storage
 
-- Of 75 advertised tools, 45 are executable. These include 37 static project tools and eight workflow tools. The remaining 30 return `UNSUPPORTED_CAPABILITY`.
+- The full server has 78 tools. The 37 static project operations and eight persisted workflow tools remain available. Thirty former placeholders now run scoped analyses. Three additions provide general model solving, controlled language analysis and tabular ingestion. Check the scope in [the audit](V6_MCP_AUDIT.md) before selecting an operation.
 - `create_project` accepts a complete `riverbank-geotechnical/1` object under `project`. Omitting it loads the S6006 trial assumptions. Supplied evidence claims are rebuilt by the canonical model normalizer. Material strength is a local diagnostic. Permeability, dilation and K0 remain inactive inventory. Static phases solve independently. No drawdown time integration or global stability factor is inferred.
 - Set the server process variable `GEOFLOW_MCP_HOME` to a dedicated, private writable directory. Default storage is `geoflow-runs/mcp/` under this checkout. Use a separate directory per user and concurrent session. Do not share it with untrusted writers. Saves replace the normalized input for the selected ID atomically. A fresh server uses `open_project` to load it. Export inputs before editing if you need past revisions. Results are volatile and invalidated on model changes or rerun.
 - One analysis can run at once per server, with at most two solved projects in memory. The worker's old-generation heap is limited to 1024 MiB. This excludes typed arrays, transferred results and process overhead. Use OS memory limits for untrusted workloads. Timeout range is 1 to 600 seconds. Input and result metadata are recorded locally in `audit.jsonl` with timestamps, parameter hashes, solver version and job identifiers. Archive the returned data with the project. The log alone cannot reproduce every edit.

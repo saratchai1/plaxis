@@ -65,3 +65,7 @@ Added the general SI solver, 2D/axisymmetric/3D continuum and layered-line modul
 ## Round 15 · 5.3.0 · PARTIAL
 
 Added associated Drucker–Prager continuum, material return maps and reduced soft-soil, member and interface laws. 55 joint numerical tests and regression passed. See docs/ADVANCED_MODELS.md and docs/FIELD_DIAGNOSIS.md for 18 controlled field perturbations. No unique physical error attribution or site calibration.
+
+## Round 16 · 5.4.0 · PARTIAL
+
+78 MCP tools with positive and negative stdio coverage, including all 30 formerly unsupported names under narrow contracts. 15 focused workflow and MCP tests and baseline passed. Thai/English controlled grammar, CSV/XLSX import and JSON. No live provider or unrestricted natural language validation. See docs/V6_MCP_AUDIT.md.

@@ -1,3 +1,5 @@
+import {engineeringTools} from './engineering.mjs';
+import {busy as generalBusy} from './bridge.mjs';
 import { registerWorkflow, workflowEngine, workflowUnits, workflowModel } from './workflow.mjs';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -54,7 +56,7 @@ function archive(id, project) {
 }
 function begin({id,timeoutSeconds=120}) {
   const entry = state(id);
-  if (active || workflows.busy()) fail('BUSY','One running analysis per server');
+  if (active || generalBusy() || workflows.busy()) fail('BUSY','One running analysis per server');
   if ([...projects.values()].filter(s=>s!==entry && s.result).length>=2)
     fail('LIMIT','Export results and restart after two distinct projects');
   const worker = new Worker(new URL('./solve.mjs',import.meta.url), {
@@ -259,25 +261,41 @@ tool('get_cross_section','Exact aligned nodal slice within 1e-8 m. No interpolat
     if(!total)fail('NOT_FOUND','No nodes on this coordinate plane');
     return {total,rows};
   });
-const workflows=registerWorkflow({tool,root,digest,fail,busy:()=>!!active,audit});
-const unavailable=`create_borehole create_embankment create_excavation create_tunnel create_surface create_volume
-set_phreatic_surface set_flow_boundary set_drainage_condition create_plate create_beam create_pile create_anchor
-create_interface create_geogrid set_displacement_boundary set_stress_boundary apply_point_load apply_line_load
-apply_gravity activate_element deactivate_element change_material set_phase_duration set_water_level_history
-initialize_stress get_groundwater_flow get_factor_of_safety check_boundary_sensitivity export_visualization`.split(/\s+/);
-for (const name of unavailable) {
-  tool(name,'Unsupported in this MCP engine.',{},{},()=>fail('UNSUPPORTED_CAPABILITY',name));
+const workflows=registerWorkflow({tool,root,digest,fail,busy:()=>!!active||generalBusy(),audit});
+for (const entry of engineeringTools) {
+  const existing=tools.get(entry.spec.name);
+  if(!existing)tools.set(entry.spec.name,entry);
+  else {
+    if(entry.spec.name!=='set_permeability') throw Error('Duplicate tool '+entry.spec.name);
+    // Keep the legacy inventory operation and its exact input contract. General
+    // applications can instead supply a full model for a fresh hydraulic solve.
+    existing.general=entry;
+    existing.spec.description='With id: '+existing.spec.description+' With model: '+entry.spec.description;
+    for(const key of ['inputSchema','outputSchema']){
+      const old=existing.spec[key],si=entry.spec[key];
+      existing.spec[key]={type:'object',oneOf:[old,si]};
+      if(key==='inputSchema')existing.spec[key].properties={...old.properties,...si.properties};
+      else existing.spec[key].properties={data:{type:['object','null']}};
+    }
+  }
 }
 
-const server=new Server({name:'geoflow',version:'5.0.0-rc.1'},{capabilities:{tools:{}}});
+const server=new Server({name:'geoflow',version:'6.0.0-rc.1'},{capabilities:{tools:{}}});
 server.setRequestHandler(ListToolsRequestSchema,()=>({tools:Array.from(tools.values(),t=>t.spec)}));
-server.setRequestHandler(CallToolRequestSchema,({params})=>{
+server.setRequestHandler(CallToolRequestSchema,async({params},{signal})=>{
   const {name,arguments:args={}}=params;
-  const t=tools.get(name);
+  const entrypoint=tools.get(name);
+  const t=entrypoint?.general&&Object.hasOwn(args,'model')?entrypoint.general:entrypoint;
+  if(t?.invoke){
+    const result=await t.invoke(args,signal,!!active||workflows.busy());
+    const event=result.structuredContent;
+    audit({tool:name,engine:event.engine,parametersHash:event.parametersHash,projectHash:event.modelSha256,error:event.error?.code});
+    return result;
+  }
   const id=key.safeParse(args.id).data;
   let data=null, error=null;
   try {
-    if (!t || unavailable.includes(name)) fail('UNSUPPORTED_CAPABILITY',name);
+    if (!t) fail('UNSUPPORTED_CAPABILITY',name);
     data=t.run(t.validate.parse(args));
   } catch (e) {
     error={code:e.code??'INVALID_INPUT',message:e.message.slice(0,1024)};
