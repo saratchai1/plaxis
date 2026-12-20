@@ -93,6 +93,11 @@ class CompetitionTests(unittest.TestCase):
         tasks = [dict(id=s, tier=s[-1].upper(), title=s) for s in c["tasks"]]
         calls = []
 
+        def stage(repo, slug, public):
+            public.mkdir()
+            (public / "instruction.md").write_text("You have 30 minutes for this task.")
+            return {"instruction.md": "test"}
+
         def run(cmd, output, timeout, memory, name):
             self.assertIn("--network=none", cmd)
             self.assertIn("--cpus=1", cmd)
@@ -105,7 +110,7 @@ class CompetitionTests(unittest.TestCase):
 
         with (tempfile.TemporaryDirectory() as tmp,
               patch.object(ev.bench, "catalog", return_value=tasks),
-              patch.object(ev.bench, "prepare", return_value={"instruction.md": "test"}),
+              patch.object(ev.bench, "prepare", side_effect=stage),
               patch.object(ev.subprocess, "check_output", return_value=json.dumps(inspected)),
               patch("os.getuid", return_value=2000),
               patch.object(ev.bench, "execute", side_effect=run)):

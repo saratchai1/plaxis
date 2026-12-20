@@ -25,3 +25,7 @@ Five bilingual parsing, model and persisted job tests passed, plus six competiti
 ## Round 06 · PARTIAL
 
 45/45 graded with full numeric credit in Tier A development run. 25 independent Python tests including capacity checks. Regression 319 Node + 26 Python. Some methods use symmetry reductions. Full sensitivity and blind-agent verification pending.
+
+## Round 07 · PARTIAL
+
+Added T6 zero-dilation strength reduction with rejection history, shared-pressure axisymmetric elements, capacity refinement and residual gates at every Newmark step. 34 numerical tests passed across the working tree and regression passed. General interface, large strain and GPU work remains.

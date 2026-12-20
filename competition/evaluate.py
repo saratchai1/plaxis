@@ -34,7 +34,7 @@ def validate(config):
     check(isinstance(config, dict) and config.keys() == FIELDS, "Invalid competition keys")
     check(re.fullmatch("sha256:" + HASH, config["image"]), "Use an immutable local image ID")
     check(re.fullmatch(HASH, config["solver_sha256"]), "Supply solver SHA-256")
-    for k, lo, hi in [("timeout_s", 1, 3600), ("memory_mib", 64, 65536),
+    for k, lo, hi in [("timeout_s", 1, 14400), ("memory_mib", 64, 65536),
                       ("repetitions", 1, 100), ("seed", 0, 2**31 - 1)]:
         check(type(config[k]) is int and lo <= config[k] <= hi, f"Invalid {k}")
     for k, pattern in [("tasks", r"[a-z0-9-]+"), ("tools", r"[a-z_0-9]+")]:

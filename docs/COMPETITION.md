@@ -22,7 +22,7 @@ Fill a local configuration with real identifiers, available offline providers an
     {"name":"Local-A","model_id":"<actual model A>","model_version":"<revision>","reasoning":"<setting>"},
     {"name":"Local-B","model_id":"<actual model B>","model_version":"<revision>","reasoning":"<setting>"}
   ],
-  "timeout_s":3600, "memory_mib":4096, "repetitions":3, "seed":17
+  "timeout_s":14400, "memory_mib":4096, "repetitions":3, "seed":17
 }
 ```
 
@@ -32,7 +32,7 @@ python -m competition.evaluate run config.json
 python -m competition.evaluate report runs/competition/<run-id>/trials.json
 ```
 
-Each repetition shuffles the task order and agent order within a task. Each attempt runs on the same machine in a fresh, one-CPU container with identical memory and wall-time limits. Task manifests must match across agents and repetitions. The coordinator checkpoints `trials.json` after each attempt. Failure statuses and invalid submissions remain visible. A nonzero command exit indicates an incomplete or failed comparison, including any ungraded attempt. Do not pass confidential datasets to this workflow.
+The effective time budget is the smaller of the configured cap and the public per-task limit, which ranges from 30 to 240 minutes. Each repetition shuffles the task order and agent order within a task. Each attempt runs on the same machine in a fresh, one-CPU container with identical memory and wall-time limits. Task manifests must match across agents and repetitions. The coordinator checkpoints `trials.json` after each attempt. Failure statuses and invalid submissions remain visible. A nonzero command exit indicates an incomplete or failed comparison, including any ungraded attempt. Do not pass confidential datasets to this workflow.
 
 ## Statistics and interpretation
 

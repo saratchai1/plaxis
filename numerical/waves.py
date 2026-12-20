@@ -37,11 +37,11 @@ def newmark(K, M, C, vector, signal, dt, trace):
         u += dt**2 * 0.25 * a
         v += dt * 0.5 * a
         history.append(a[0])
-        if i % 50 == 0:
-            residual = max(residual, check(B @ a - rhs, rhs))
+        residual = max(residual, check(B @ a - rhs, rhs))
     trace.setdefault("loads", []).append(
         dict(dt=dt, steps=len(history) - 1, relativeResidual=residual)
     )
+    trace["relativeResidual"] = max(trace.get("relativeResidual", 0.0), residual)
     return np.asarray(history)
 
 

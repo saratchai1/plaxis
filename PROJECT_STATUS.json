@@ -36,7 +36,8 @@
     },
     {
       "round": 7,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Added T6 zero-dilation strength reduction with rejection history, shared-pressure axisymmetric elements, capacity refinement and residual gates at every Newmark step. 34 numerical tests passed across the working tree and regression passed. General interface, large strain and GPU work remains."
     },
     {
       "round": 8,
@@ -59,6 +60,6 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:53:50.584184+00:00",
-  "nextRound": 7
+  "updated": "2026-12-20T10:56:13.233907+00:00",
+  "nextRound": 8
 }

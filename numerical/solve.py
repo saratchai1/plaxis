@@ -72,6 +72,7 @@ def run(task, public, output):
             return 3
         if (
             not all(map(isfinite, values))
+            or not 0 <= trace.get("relativeResidual", float("inf")) <= 1e-5
             or trace["dofs"] <= 0
             or trace["elements"] <= 0
         ):

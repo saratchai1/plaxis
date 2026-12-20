@@ -31,7 +31,10 @@ def grid(x, y):
 def limit(level, c, phi, gamma, q, rough, H, axis=False, wall=0, extent=12):
     import clarabel as cb
 
-    n = 5 * level
+    if axis and phi != 0 or H and not rough:
+        raise ValueError("Unsupported combination of contact and flow law")
+    # Gravity-only frictional capacities are sensitive to the contact-edge fan.
+    n = (18 if gamma and not wall else 8 if axis else 5) * level
     if wall:
         x = np.linspace(0, 20, 4 * n + 1)
         y = np.linspace(0, 5, n + 1)
@@ -91,6 +94,12 @@ def limit(level, c, phi, gamma, q, rough, H, axis=False, wall=0, extent=12):
             free[contact - 1] = False
     A = eq[free]
     target = rhs[free]
+    if axis:
+        # Shared mean pressure mode across the four triangles.
+        I = sp.eye(ne * nd, format="csr")[::nd]
+        nc = ne // 4
+        A = sp.vstack((A, *(I[:nc] - I[i * nc : (i + 1) * nc] for i in [1, 2, 3])))
+        target = np.r_[target, np.zeros(3 * nc)]
     if H:  # rigid translation, resultant prescribed
         A = sp.vstack((A, sp.csr_matrix(eq[contact - 1].sum(axis=0))))
         target = np.r_[target, -H]
@@ -129,6 +138,8 @@ def limit(level, c, phi, gamma, q, rough, H, axis=False, wall=0, extent=12):
     ).solve()
     stress = np.array(sol.x)
     residual = max(
+        abs(sol.obj_val - sol.obj_val_dual) / max(1, abs(sol.obj_val)),
+        np.max(eq[contact] @ stress - rhs[contact]) / max(1, abs(sol.obj_val)),
         sol.r_prim,
         sol.r_dual,
         np.max(abs(A @ stress - target)) / max(1, np.max(abs(target))),
@@ -167,7 +178,8 @@ def analyse(task, level, trace):
         return None
     trace.update(results[-1][1])
     trace.update(
+        relativeResidual=max(m["relativeResidual"] for _, m in results),
         cases=[meta for _, meta in results],
-        formulation="Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Axisymmetric hoop at centroid for circular footing. Compression positive and depth down.",
+        formulation="Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
     )
     return [v for v, _ in results]
