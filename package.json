@@ -47,7 +47,9 @@
     "test:tracks": "python -m unittest tracks.test_tracks",
     "verify:external": "python -m crossv6.compare",
     "test:browser:v6": "python scripts/v6-browser.py",
-    "profile:fem": "python scripts/profile-fem.py --study"
+    "profile:fem": "python scripts/profile-fem.py --study",
+    "verify:site": "python -m crossv6.site_compare",
+    "verify:monitoring": "python -m validation.monitoring examples/v7-monitoring-observations.csv examples/v7-monitoring-model.json"
   },
   "engines": {
     "node": ">=22.14"

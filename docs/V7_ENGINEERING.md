@@ -27,3 +27,9 @@ The remaining engineering constraints in [v6](V6_KNOWN_LIMITATIONS.md) still app
 Each study preflights all three solver budgets before assembling a system. Matching uses elapsed seconds, chronological stage and absolute load. The result preserves absolute peak difference, time of peak difference, signed final change and peak-normalized error for both settlement and pressure. The pressure at the last step can differ much less than an earlier transient peak. See [the two new MCP tools](V7_MCP.md). The restricted evaluation service retains its one-tool boundary.
 
 There are 80 standard stdio tool definitions. Coverage tests include numerical calls and invalid inputs. This does not establish the engineering range or autonomous reasoning quality of an agent.
+
+## 26 · Independent temporal and spatial verification
+
+[Independent reference](V7_INDEPENDENT.md) · [solver evidence](../reports/v7-independent.json)
+
+A scikit-fem quadratic line discretization uses confined symmetry and its own banded solver. A separate modal exponential propagator removes backward-Euler bias from the reference in the time study. At 304 increments the peak-normalized base pressure difference of 0.59096% exceeded the 0.5% criterion. At 608 increments it was 0.29745%. The same Q4 history compared against a 1,216-step backward Euler calculation differed by only 0.14853%. The discrepancy illustrates why comparisons with matching integration methods can overstate accuracy.

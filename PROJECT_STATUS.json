@@ -126,10 +126,15 @@
       "round": 25,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Standard local MCP inventory now 80 with run_site_study and compare_monitoring. Four time-alignment tests and ten MCP suites passed. No paid provider trial. See docs/V7_MCP.md."
+    },
+    {
+      "round": 26,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Seven independent checks passed on the two-layer loading and unloading path. Finest matched-time spatial differences ≤0.01852%. At 608 steps, modal pressure difference 0.29745%. See docs/V7_INDEPENDENT.md."
     }
   ],
-  "updated": "2026-12-20T18:03:48.089549+00:00",
-  "nextRound": 26,
+  "updated": "2026-12-20T18:04:01.122041+00:00",
+  "nextRound": 27,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",
   "next": "docs/V7_ENGINEERING.md",

@@ -35,6 +35,8 @@ jobs:
         working-directory: plaxis
       - run: npm run verify:external
         working-directory: plaxis
+      - run: npm run verify:site
+        working-directory: plaxis
       - run: npm run benchmark:teamg
         working-directory: plaxis
       # Summary scores and counts stay in the job log. No field, archive or cache uploads.

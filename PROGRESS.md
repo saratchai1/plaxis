@@ -105,3 +105,7 @@ Ten contact tests passed including independent assembly. Four successive platen 
 ## Round 25 · 6.5.0 · COMPLETE_VERIFIED
 
 Standard local MCP inventory now 80 with run_site_study and compare_monitoring. Four time-alignment tests and ten MCP suites passed. No paid provider trial. See docs/V7_MCP.md.
+
+## Round 26 · 6.6.0 · COMPLETE_VERIFIED
+
+Seven independent checks passed on the two-layer loading and unloading path. Finest matched-time spatial differences ≤0.01852%. At 608 steps, modal pressure difference 0.29745%. See docs/V7_INDEPENDENT.md.
