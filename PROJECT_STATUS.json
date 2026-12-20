@@ -41,7 +41,8 @@
     },
     {
       "round": 8,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Six Tier B development tasks graded, mean 0.9936833 after mesh refinements, compared with 0.5598 in first run with missing slope. Historical CI checks passed. FE limit method gives capacities without full elastic load histories. Regenerate plots per docs/NUMERICS.md."
     },
     {
       "round": 9,
@@ -60,6 +61,6 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:56:13.233907+00:00",
-  "nextRound": 8
+  "updated": "2026-12-20T10:58:02.057748+00:00",
+  "nextRound": 9
 }

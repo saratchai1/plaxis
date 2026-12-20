@@ -29,3 +29,7 @@ Five bilingual parsing, model and persisted job tests passed, plus six competiti
 ## Round 07 · PARTIAL
 
 Added T6 zero-dilation strength reduction with rejection history, shared-pressure axisymmetric elements, capacity refinement and residual gates at every Newmark step. 34 numerical tests passed across the working tree and regression passed. General interface, large strain and GPU work remains.
+
+## Round 08 · PARTIAL
+
+Six Tier B development tasks graded, mean 0.9936833 after mesh refinements, compared with 0.5598 in first run with missing slope. Historical CI checks passed. FE limit method gives capacities without full elastic load histories. Regenerate plots per docs/NUMERICS.md.
