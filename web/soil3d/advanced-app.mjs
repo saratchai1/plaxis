@@ -2,8 +2,8 @@ import { createAdvancedProject, validateAdvancedProject, normalizeAdvancedProjec
 import { MATERIAL_FIELDS, getMaterialFieldProvenance, markMaterialFieldEdited, materialFieldUsage } from './material-library.mjs';
 import { buildAdvancedMesh } from './advanced-fem.mjs';
 import { createAdvancedController } from './advanced-controller.mjs';
-import { createAdvancedViewer, ADVANCED_FIELDS } from './advanced-viewer.mjs';
-import { buildAdvancedReport, advancedResultsCsv } from './advanced-report.mjs';
+import { createAdvancedViewer, ADVANCED_FIELDS, meshStations, sectionFaces } from './advanced-viewer.mjs';
+import { buildAdvancedReport, advancedResultsCsv, buildEnglishReport } from './advanced-report.mjs';
 import { runVerificationBenchmarks, PLAXIS_COMPARISON, VALIDATION_NOTE } from './advanced-validation.mjs';
 
 const $ = id => document.getElementById(id);
@@ -41,7 +41,21 @@ fillIcons();
 let project = createAdvancedProject(), result = null, mesh = null, meshKey = '', errors = [], mode = 'soil';
 let selectedLayer = project.layers[0].id, selectedMaterial = project.layers[0].materialId, selectedPhase = project.phases.find(p => p.id === 'service')?.id || project.phases[0].id;
 let selectedField = 'displacement', probe = null, running = false, generation = 0, elapsed = null, meshTimer = null, toastTimer = null;
-let deformationScale = 50, volumeWireframe = false;
+let deformationScale = 50, volumeWireframe = false, displacementBasis='reference', vectors=false;
+let phaseTimer=null, sectionMesh=null, syncTimer=null;
+function notify(event,detail,model=null) {
+  if (window.parent!==window && location.origin!=='null')
+    window.parent.postMessage({type:'geoflow',event,detail,project:model},location.origin);
+}
+function updateScale() {
+  const active = !!currentResult() && $('toggle-deform').checked;
+  $('amplification').textContent=(active ? displacementBasis+' ×'+deformationScale : 'Original ×0')+
+    (vectors && currentResult() ? ' · vectors '+displacementBasis+' ×'+deformationScale : '');
+}
+function stopPlayback() {
+  clearInterval(phaseTimer); phaseTimer=null;
+  if ($('phase-play')) $('phase-play').textContent='Play cases';
+}
 const sourceDefaults = createAdvancedProject();
 const modes = {
   soil: ['MODEL / SOIL', 'ชั้นดินและรูปทรงสามมิติ', 'SOIL'],
@@ -74,6 +88,7 @@ function elementLabel() { return project.analysis.elementType === 'tet10' ? 'Tet
 function layer() { return project.layers.find(l => l.id === selectedLayer) || project.layers[0]; }
 function setStatus(message) { $('status-message').textContent = message; }
 function clearResults(message = 'ข้อมูลเปลี่ยนแล้ว — กรุณาคำนวณใหม่') {
+  stopPlayback();
   generation++; controller.cancel(); running = false; result = null; probe = null; elapsed = null;
   $('hash-short').textContent = 'ยังไม่มีผลคำนวณ'; $('elapsed').textContent = '';
   $('progress-wrap').hidden = true; $('run-analysis').hidden = false; $('cancel-analysis').hidden = true;
@@ -103,6 +118,9 @@ function renderStatus() {
   $('validation-alert').innerHTML = errors.length ? `<b>แก้ข้อมูลก่อนคำนวณ</b><ul>${errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
   $('run-analysis').disabled = !!errors.length || running;
   $('save-project').disabled = !!errors.length;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>notify(null,null,project),250);
+  $('export-english').disabled = !!errors.length || running;
   $('export-report').disabled = !!errors.length || running;
   $('export-csv').disabled = !result || running;
   $('export-json').disabled = !result || running;
@@ -118,6 +136,7 @@ function renderTree() {
   $('add-phase').disabled = project.phases.length >= 12;
 }
 function setMode(next) {
+  if (next!=='output') stopPlayback();
   mode = next in modes ? next : 'soil';
   document.querySelectorAll('[data-mode]').forEach(button => { const active = button.dataset.mode === mode; button.classList.toggle('active', active); if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current'); });
   $('mode-eyebrow').textContent = mode === 'mesh' ? `DISCRETIZATION / ${elementLabel().toUpperCase()}` : modes[mode][0]; $('mode-title').textContent = modes[mode][1]; $('inspector-type').textContent = modes[mode][2];
@@ -130,7 +149,16 @@ function setMode(next) {
 }
 function renderViewer() {
   const p = phase(), data = currentResult();
-  viewer.setData({ project, mesh, result: data, scenario: p });
+  if (sectionMesh !== mesh) {
+    sectionMesh = mesh;
+    const stations = mesh ? meshStations(mesh) : [];
+    $('section-z').replaceChildren(...stations.map(z=>new Option('Z = '+fmt(z,2)+' m',z,false,z===stations.at(-1))));
+  }
+  $('save-section').disabled = !data || !mesh;
+  $('save-png').disabled = !mesh;
+  updateScale();
+  viewer.setData({ project, mesh, result: data, scenario: p, reference:result?.reference });
+  viewer.setOptions({sectionZ:Number($('section-z').value),basis:displacementBasis,vectors});
   viewer.setOptions({ field: mode === 'output' ? selectedField : 'material', mesh: $('toggle-mesh').checked, deform: $('toggle-deform').checked && !!data, water: $('toggle-water').checked, exaggeration: deformationScale, xray: volumeWireframe });
   $('scene-caption').textContent = mode === 'output' ? 'FINITE ELEMENT RESULTS' : mode === 'mesh' ? 'CONFORMING TETRAHEDRAL MESH' : 'LAYERED 3D DOMAIN';
   $('scene-subtitle').textContent = mode === 'output' ? ADVANCED_FIELDS.find(f => f.id === selectedField)?.label || 'ผลวิเคราะห์' : `${project.layers.length} ชั้นดิน · ระดับรอยต่อสมมติ`;
@@ -222,7 +250,12 @@ function renderInspector() {
     html += section('การจัดเฟส', '<div class="parameter-status">แต่ละเฟสแก้สมดุล elastic แยกกัน ไม่ใช่ staged plastic analysis; การเพิ่มหินคือการเพิ่มแรงผิว</div><div class="row-actions"><button class="button small" data-action="add-phase">เพิ่มเฟส</button><button class="button small" data-action="remove-phase">ลบเฟสนี้</button></div>');
   } else {
     const data = currentResult();
-    html += section('ชุดผลที่แสดง', phaseSelector() + selectField('Contour field', 'data-view-field', ADVANCED_FIELDS.map(f => [f.id, f.label]), selectedField) + `<label class="field"><span class="field-head">ขยายการเคลื่อนตัว <b id="deform-factor-label">×${deformationScale}</b></span><input id="deform-scale" type="range" min="0" max="200" value="${deformationScale}" step="5" aria-label="ตัวคูณรูปเคลื่อนตัว"></label><label class="checkbox-field"><input id="output-deform" type="checkbox" ${$('toggle-deform').checked ? 'checked' : ''}>แสดงรูปเคลื่อนตัว</label><p class="inspector-note">รูปขยายเพื่อมองเห็นการเปลี่ยนแปลง ตัวเลขผลไม่ถูกคูณตามภาพ</p>`);
+    html += section('ชุดผลที่แสดง', phaseSelector() + selectField('Contour field', 'data-view-field', ADVANCED_FIELDS.map(f => [f.id, f.label]), selectedField) + `<label class="field"><span class="field-head">ขยายการเคลื่อนตัว <b id="deform-factor-label">×${deformationScale}</b></span><input id="deform-scale" type="range" min="1" max="200" value="${deformationScale}" step="1" aria-label="ตัวคูณรูปเคลื่อนตัว"></label><label class="checkbox-field"><input id="output-deform" type="checkbox" ${$('toggle-deform').checked ? 'checked' : ''}>แสดงรูปเคลื่อนตัว</label><p class="inspector-note">รูปขยายเพื่อมองเห็นการเปลี่ยนแปลง ตัวเลขผลไม่ถูกคูณตามภาพ</p>
+        <label class="field">Deformation basis<select id="view-basis">${[['reference','Total vs reference'],['increment','Increment vs parent'],['absolute','Absolute vs stress-free']].map(([id,name])=>`<option value="${id}" ${id===displacementBasis?'selected':''}>${name}</option>`).join('')}</select></label>
+        <label class="checkbox-field"><input id="toggle-vectors" type="checkbox" ${vectors?'checked':''}>Surface vectors</label>
+        <button class="button small" data-action="actual">Actual ×1</button>
+        <button class="button small" id="phase-play" data-action="play" ${result?'':'disabled'}>${phaseTimer?'Pause':'Play cases'}</button>
+        <p class="field-note">Independent equilibrium cases. Contours and probes retain the indicated field basis. Absolute geometry includes the stress-free reference response.</p>`);
     html += section('Result probe', '<div id="probe-content"></div><button class="button full-width small" data-action="max-node" ' + (!data ? 'disabled' : '') + '>' + icon('point') + 'เลือกจุด |Δu| สูงสุด</button>');
     html += section('การลู่เข้าและขอบเขต', data ? `<div class="mini-kpis"><div><small>Iterations</small><strong>${data.solver.iterations}</strong></div><div><small>Residual</small><strong>${data.solver.relativeResidual.toExponential(2)}</strong></div></div><p class="inspector-note">แรงดึง ${data.summary.tensionElements.toLocaleString('en-US')} elements · excluded ${data.summary.excludedElements.toLocaleString('en-US')} elements<br>อัตรากำลังใช้ค่าสูงสุดที่จุด Gauss ใน element ยังไม่มี global FS</p><div class="hash-long">SHA256<br>${esc(result.projectHash)}</div>` : '<p class="inspector-note">ยังไม่มีผลตรงกับข้อมูลปัจจุบัน กดคำนวณทุกเฟสเพื่อเริ่ม</p>');
   }
@@ -246,6 +279,7 @@ async function runAnalysis() {
   try {
     const answer = await controller.run(snapshot);
     if (token !== generation || advancedProjectKey(project) !== key) return;
+    notify('Solved',answer.projectHash);
     result = answer; elapsed = (performance.now() - started) / 1000; running = false;
     if (!answer.cases.some(c => c.id === selectedPhase)) selectedPhase = answer.cases[0].id;
     mesh = answer.mesh || mesh; $('elapsed').textContent = `${elapsed.toFixed(2)} s · ${answer.cases.length} phases`;
@@ -253,6 +287,7 @@ async function runAnalysis() {
     setMode('output'); toast('คำนวณสำเร็จ เลือกเฟสและชนิดผลเพื่อสำรวจโมเดล');
   } catch (error) {
     if (token !== generation) return;
+    notify('Solver failed',error.message);
     result = null; running = false;
     setStatus(error.name === 'AbortError' ? 'ยกเลิกแล้ว — ไม่มีผลค้างจากการคำนวณนี้' : `คำนวณไม่สำเร็จ: ${error.message}`);
     if (error.name !== 'AbortError') toast(error.message);
@@ -261,6 +296,7 @@ async function runAnalysis() {
   }
 }
 function download(content, name, type = 'application/json') {
+  notify('Export',name);
   const url = URL.createObjectURL(new Blob([content], { type })), link = document.createElement('a'); link.href = url; link.download = name; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 function splitLayer() {
@@ -293,6 +329,9 @@ function removePhase() {
 function selectLayer(id) { selectedLayer = id; selectedMaterial = layer().materialId; if (!['soil', 'mesh'].includes(mode)) setMode('soil'); else { renderTree(); renderDock(); renderInspector(); } }
 function selectPhase(id) { selectedPhase = id; probe = null; if (!['output', 'loads', 'phases'].includes(mode)) setMode('phases'); else { renderTree(); renderStats(); renderDock(); renderInspector(); renderViewer(); } }
 function viewMode(which) {
+  if (which!=='3d') {
+    $('projection').value='ortho'; viewer.setOptions({perspective:false});
+  }
   document.querySelectorAll('.view-buttons .tool-button').forEach(b => b.classList.toggle('selected', b.id === `view-${which}`));
   if (which === 'section') viewer.crossSection(); else if (which === 'top') viewer.topView(); else viewer.reset();
 }
@@ -302,6 +341,19 @@ document.addEventListener('click', event => {
   const phaseButton = event.target.closest('[data-select-phase]'); if (phaseButton) { selectPhase(phaseButton.dataset.selectPhase); return; }
   const materialButton = event.target.closest('[data-select-material]'); if (materialButton) { selectedMaterial = materialButton.dataset.selectMaterial; setMode('materials'); return; }
   const action = event.target.closest('[data-action]')?.dataset.action;
+  if (action === 'actual') {
+    deformationScale=1; $('toggle-deform').checked=true; renderViewer(); renderInspector();
+  }
+  if (action === 'play' && result) {
+    if (phaseTimer) stopPlayback();
+    else {
+      phaseTimer=setInterval(()=>{
+        const i=result.cases.findIndex(c=>c.id===selectedPhase);
+        selectPhase(result.cases[(i+1)%result.cases.length].id);
+      },1250);
+      $('phase-play').textContent='Pause';
+    }
+  }
   if (action === 'run') runAnalysis();
   if (action === 'material') { selectedMaterial = layer().materialId; setMode('materials'); }
   if (action === 'split-layer') splitLayer();
@@ -338,7 +390,7 @@ function updateField(target) {
 document.addEventListener('input', event => {
   const target = event.target;
   if (target.type === 'number' || target.type === 'text') updateField(target);
-  if (target.id === 'deform-scale') { deformationScale = Number(target.value); viewer.setOptions({ exaggeration: deformationScale }); $('deform-factor-label').textContent = `×${target.value}`; }
+  if (target.id === 'deform-scale') { deformationScale = Number(target.value); viewer.setOptions({ exaggeration: deformationScale }); updateScale(); $('deform-factor-label').textContent = `×${target.value}`; }
 });
 document.addEventListener('change', event => {
   const target = event.target;
@@ -348,11 +400,34 @@ document.addEventListener('change', event => {
   if (target.hasAttribute('data-view-material')) { selectedMaterial = target.value; renderMaterialTable(); renderInspector(); }
   if (target.hasAttribute('data-view-field')) { selectedField = target.value; renderViewer(); }
   if (['toggle-mesh', 'toggle-water', 'toggle-deform'].includes(target.id)) { renderViewer(); if (mode === 'output') renderInspector(); }
-  if (target.id === 'output-deform') { $('toggle-deform').checked = target.checked; viewer.setOptions({ deform: target.checked }); }
+  if (target.id === 'view-basis') { displacementBasis=target.value; renderViewer(); }
+  if (target.id === 'toggle-vectors') { vectors=target.checked; renderViewer(); }
+  if (target.id === 'projection') { viewer.setOptions({perspective:target.value==='perspective'}); viewMode('3d'); }
+  if (target.id === 'section-z') { viewer.setOptions({sectionZ:Number(target.value)}); viewMode('section'); }
+  if (target.id === 'output-deform') { $('toggle-deform').checked = target.checked; viewer.setOptions({ deform: target.checked }); updateScale(); }
   if (target.id === 'volume-wireframe') { volumeWireframe = target.checked; viewer.setOptions({ xray: target.checked, mesh: true }); }
 });
+$('save-png').onclick=()=>{
+  const link=document.createElement('a');
+  link.download='GeoFlow-view.png'; link.href=viewer.snapshot(); link.click(); notify('Export',link.download);
+};
+$('save-section').onclick=()=>{
+  const data=currentResult();
+  if (!data || !mesh) return;
+  const z=Number($('section-z').value);
+  const rows=['node_1based,element_1based,x_m,y_m,z_m,reference_dx_m,reference_dy_m,reference_dz_m,increment_dx_m,increment_dy_m,increment_dz_m,element_u_kPa,element_effective_yy_tension_kPa,project_sha256,phase'];
+  for (const f of sectionFaces(mesh,z)) for (const i of f.quadraticNodes||f.nodes)
+    rows.push([i+1,f.element+1,...mesh.nodes[i],...data.displacements[i],...data.phaseDisplacements[i],data.porePressure[f.element],data.effectiveStress[f.element][1],result.projectHash,data.id].join(','));
+  download(rows.join('\r\n'),'GeoFlow-Z'+z+'.csv','text/csv');
+};
+$('export-english').onclick=()=>{
+  try {
+    const html=buildEnglishReport({project,result,verification:runVerificationBenchmarks()});
+    download(html,'GeoFlow-calculation-EN.html','text/html;charset=utf-8');
+  } catch(error) {toast(error.message);}
+};
 $('run-analysis').addEventListener('click', runAnalysis);
-$('cancel-analysis').addEventListener('click', () => { clearResults('ยกเลิกแล้ว — ไม่มีผลจากการคำนวณที่ยกเลิก'); renderStatus(); renderTree(); renderStats(); renderDock(); renderViewer(); renderInspector(); });
+$('cancel-analysis').addEventListener('click', () => { notify('Cancelled','Studio'); clearResults('ยกเลิกแล้ว — ไม่มีผลจากการคำนวณที่ยกเลิก'); renderStatus(); renderTree(); renderStats(); renderDock(); renderViewer(); renderInspector(); });
 $('view-3d').addEventListener('click', () => viewMode('3d')); $('view-section').addEventListener('click', () => viewMode('section')); $('view-top').addEventListener('click', () => viewMode('top')); $('fit-view').addEventListener('click', () => viewMode('3d'));
 $('add-layer').addEventListener('click', splitLayer); $('add-phase').addEventListener('click', addPhase);
 $('save-project').addEventListener('click', () => { try { const p = normalizeAdvancedProject(project); download(JSON.stringify({ format: 'riverbank-geotechnical-project', createdAt: new Date().toISOString(), project: p }, null, 2), 'S6006-Geotechnical-Project.json'); toast('บันทึกพารามิเตอร์ ชั้นดิน และเฟสเป็น JSON แล้ว'); } catch (error) { toast(error.message); } });

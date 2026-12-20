@@ -50,8 +50,8 @@ test('browser and Python fingerprints agree for tiny decimals, large fractions a
   for (const value of [0.000001, 15000, 99999999999.12346, 123456.654321]) {
     const p = makeDefaultManifest(); p.cases[0].E_ref = value;
     assert.deepEqual(validateManifest(p).errors, []);
-    const command = 'import json,sys; from runner.geoflow_runner import manifest_hash; print(manifest_hash(json.load(sys.stdin)))';
-    const result = spawnSync('python', ['-c', command], { input: JSON.stringify(p), encoding: 'utf8', timeout: 15000 });
+    const command = 'import json,sys; from runner.geoflow_runner import manifest_hash; print(manifest_hash(json.loads(sys.argv[1])))';
+    const result = spawnSync('python', ['-c', command, JSON.stringify(p)], { encoding: 'utf8', timeout: 15000 });
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stdout.trim(), await manifestHash(p));
   }

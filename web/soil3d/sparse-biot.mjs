@@ -107,7 +107,8 @@ function outerCG(apply,precondition,b,{tol,maxIter}){
 export function stepSparseBiot(model,previous,f,bc,{dt,fluidInput=null,gravity=true,tolerance=1e-7,maxIterations=200,verifyTolerance=2e-6}={}){
   const {n,d}=model;
   if(!finiteVector(previous?.u,d)||!finiteVector(previous?.p,n)||!finiteVector(previous?.f,d)||!finiteVector(f,d)||!Number.isFinite(dt)||dt<0||(!Number.isFinite(tolerance)||tolerance<1e-10||tolerance>1e-4)||!Number.isInteger(maxIterations)||maxIterations<1||!Number.isFinite(verifyTolerance)||verifyTolerance<=0||verifyTolerance>1e-4)throw Error('Invalid Biot step inputs');
-  const source=fluidInput===null?new Float64Array(n):Float64Array.from(fluidInput);if(!finiteVector(source,n))throw Error('Invalid nodal fluid volume');
+  if(fluidInput!==null&&!finiteVector(fluidInput,n))throw Error('Invalid nodal fluid volume');
+  const source=fluidInput===null?new Float64Array(n):Float64Array.from(fluidInput);
   const free=pressureMask(bc,n),before={...model.stats},deltaF=Float64Array.from(f,(v,i)=>v-previous.f[i]),duLoad=model.solveK(deltaF);
   const apply=v=>{const a=model.mass(v),b=model.diffusion(v),q=model.q(model.solveK(model.qt(v)));return Float64Array.from(a,(x,i)=>x+dt*b[i]+q[i]);};
   const headOld=Float64Array.from(previous.p,(v,i)=>v+(gravity?model.gravity[i]:0)),datum=headOld[0];

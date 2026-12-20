@@ -150,3 +150,11 @@ test('unknown layer materials, invalid interfaces and phase ancestry are blocked
   p = project(); p.phases[0].enabled = false; assert.throws(() => solveAdvancedProject(p), /earlier enabled phase/);
   p = project(); p.materials[1].su = 0; assert.throws(() => solveAdvancedProject(p), /su > 0/);
 });
+
+test('direct mesh API never downgrades an unknown formulation to Tet4', () => {
+  for (const elementType of [null, 'tet100', '', 'Tet10']) {
+    const p = project();
+    p.analysis.elementType = elementType;
+    assert.throws(() => buildAdvancedMesh(p), /Unsupported element type/);
+  }
+});

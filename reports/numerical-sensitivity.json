@@ -1,0 +1,957 @@
+{
+  "study": "Deterministic development checks. Stated task units. Relative changes normalized by fine values.",
+  "newmarkPulse": {
+    "dt": 0.002,
+    "steps": 4000,
+    "relativeResidual": 5.44064793217558e-13,
+    "relativeEnergyError": 1.1596742553789349e-12,
+    "freeResponseDrift": 2.2617940714311088e-12
+  },
+  "pairs": [
+    {
+      "id": "terzaghi-consolidation",
+      "vary": "mesh",
+      "initial": {
+        "elements": 50,
+        "dofs": 152,
+        "steps": 300,
+        "relativeMassError": 2.864375403532904e-14,
+        "cumulativeOutflow_m": 0.4163718096769029,
+        "relativeResidual": 9.260902361491679e-15,
+        "settings": {
+          "level": 1,
+          "time_level": 2
+        },
+        "values": [
+          0.10105647482528601,
+          0.20215716836551645,
+          0.4163718096769172,
+          90.25319985289624
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 300,
+        "relativeMassError": 1.159627949220976e-13,
+        "cumulativeOutflow_m": 0.4163637096032432,
+        "relativeResidual": 3.2069516173248844e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.10103673052155815,
+          0.20214718260354303,
+          0.4163637096032857,
+          90.24689199118738
+        ]
+      },
+      "maximumRelativeChange": 0.00019541708867599954
+    },
+    {
+      "id": "terzaghi-consolidation",
+      "vary": "time step",
+      "initial": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 150,
+        "relativeMassError": 1.5543122344752192e-13,
+        "cumulativeOutflow_m": 0.4156778430349016,
+        "relativeResidual": 5.376596561615371e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 1
+        },
+        "values": [
+          0.10091055038600666,
+          0.20198748230877966,
+          0.4156778430349793,
+          90.2159733176563
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 300,
+        "relativeMassError": 1.159627949220976e-13,
+        "cumulativeOutflow_m": 0.4163637096032432,
+        "relativeResidual": 3.2069516173248844e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.10103673052155815,
+          0.20214718260354303,
+          0.4163637096032857,
+          90.24689199118738
+        ]
+      },
+      "maximumRelativeChange": 0.0016472774943808992
+    },
+    {
+      "id": "terzaghi-double-drainage",
+      "vary": "mesh",
+      "initial": {
+        "elements": 50,
+        "dofs": 152,
+        "steps": 200,
+        "relativeMassError": 1.6237011735142914e-14,
+        "cumulativeOutflow_m": 0.2553324354737666,
+        "relativeResidual": 4.115074016106819e-15,
+        "settings": {
+          "level": 1,
+          "time_level": 2
+        },
+        "values": [
+          0.16361554888812924,
+          0.25533243547377094,
+          60.63654317311836
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 200,
+        "relativeMassError": 2.8310687127941492e-14,
+        "cumulativeOutflow_m": 0.2553242626845315,
+        "relativeResidual": 1.3129359764716584e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.16359625853110368,
+          0.25532426268452396,
+          60.63186951027303
+        ]
+      },
+      "maximumRelativeChange": 0.0001179144144172807
+    },
+    {
+      "id": "terzaghi-double-drainage",
+      "vary": "time step",
+      "initial": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 100,
+        "relativeMassError": 5.370703881624195e-14,
+        "cumulativeOutflow_m": 0.25501916503281347,
+        "relativeResidual": 2.7224834878907194e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 1
+        },
+        "values": [
+          0.16330712460452723,
+          0.2550191650328221,
+          60.78329916661999
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 200,
+        "relativeMassError": 2.8310687127941492e-14,
+        "cumulativeOutflow_m": 0.2553242626845315,
+        "relativeResidual": 1.3129359764716584e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.16359625853110368,
+          0.25532426268452396,
+          60.63186951027303
+        ]
+      },
+      "maximumRelativeChange": 0.002497525766071021
+    },
+    {
+      "id": "terzaghi-ramp-loading",
+      "vary": "mesh",
+      "initial": {
+        "elements": 50,
+        "dofs": 152,
+        "steps": 300,
+        "relativeMassError": 1.3100631690576847e-14,
+        "cumulativeOutflow_m": 0.225656981305688,
+        "relativeResidual": 2.4829597493447363e-15,
+        "settings": {
+          "level": 1,
+          "time_level": 2
+        },
+        "values": [
+          0.03387128662017924,
+          0.09558702740537711,
+          0.22565698130568146
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 300,
+        "relativeMassError": 6.394884621840902e-14,
+        "cumulativeOutflow_m": 0.22564767975775502,
+        "relativeResidual": 9.130953570610556e-15,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.033851647470811014,
+          0.09555923380572695,
+          0.225647679757787
+        ]
+      },
+      "maximumRelativeChange": 0.0005801534293172012
+    },
+    {
+      "id": "terzaghi-ramp-loading",
+      "vary": "time step",
+      "initial": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 150,
+        "relativeMassError": 5.717648576819556e-14,
+        "cumulativeOutflow_m": 0.22555642289255834,
+        "relativeResidual": 1.7864053068626486e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 1
+        },
+        "values": [
+          0.03397753381984772,
+          0.09573765859180805,
+          0.22555642289258693
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 302,
+        "steps": 300,
+        "relativeMassError": 6.394884621840902e-14,
+        "cumulativeOutflow_m": 0.22564767975775502,
+        "relativeResidual": 9.130953570610556e-15,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.033851647470811014,
+          0.09555923380572695,
+          0.225647679757787
+        ]
+      },
+      "maximumRelativeChange": 0.003718765804389725
+    },
+    {
+      "id": "mandel-consolidation",
+      "vary": "mesh",
+      "initial": {
+        "elements": 50,
+        "dofs": 153,
+        "steps": 200,
+        "relativeResidual": 2.7130897331213528e-14,
+        "settings": {
+          "level": 1,
+          "time_level": 2
+        },
+        "values": [
+          54.518583924416454,
+          13.570413460645767,
+          0.008967795222159448
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 303,
+        "steps": 200,
+        "relativeResidual": 1.7365407533229884e-13,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          54.51663004338144,
+          13.570962324294523,
+          0.008967727293987026
+        ]
+      },
+      "maximumRelativeChange": 4.044397410003227e-05
+    },
+    {
+      "id": "mandel-consolidation",
+      "vary": "time step",
+      "initial": {
+        "elements": 100,
+        "dofs": 303,
+        "steps": 100,
+        "relativeResidual": 4.0649358758901463e-13,
+        "settings": {
+          "level": 2,
+          "time_level": 1
+        },
+        "values": [
+          54.5039241149536,
+          13.731162100372218,
+          0.00896026354893266
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 303,
+        "steps": 200,
+        "relativeResidual": 1.7365407533229884e-13,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          54.51663004338144,
+          13.570962324294523,
+          0.008967727293987026
+        ]
+      },
+      "maximumRelativeChange": 0.011804599574409536
+    },
+    {
+      "id": "radial-consolidation-ideal-drain",
+      "vary": "mesh",
+      "initial": {
+        "elements": 50,
+        "dofs": 52,
+        "steps": 200,
+        "relativeResidual": 3.2037093813005917e-15,
+        "settings": {
+          "level": 1,
+          "time_level": 2
+        },
+        "values": [
+          0.052512768703779966,
+          0.15248811110349225
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 102,
+        "steps": 200,
+        "relativeResidual": 1.3800749160887736e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.052484139178427563,
+          0.15243175286025623
+        ]
+      },
+      "maximumRelativeChange": 0.0005454890906197855
+    },
+    {
+      "id": "radial-consolidation-ideal-drain",
+      "vary": "time step",
+      "initial": {
+        "elements": 100,
+        "dofs": 102,
+        "steps": 100,
+        "relativeResidual": 2.604603491014944e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 1
+        },
+        "values": [
+          0.05242942301251721,
+          0.15216340528288586
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 102,
+        "steps": 200,
+        "relativeResidual": 1.3800749160887736e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.052484139178427563,
+          0.15243175286025623
+        ]
+      },
+      "maximumRelativeChange": 0.001760444082909595
+    },
+    {
+      "id": "radial-consolidation-smear",
+      "vary": "mesh",
+      "initial": {
+        "elements": 50,
+        "dofs": 52,
+        "steps": 200,
+        "relativeResidual": 4.2545736926165934e-15,
+        "settings": {
+          "level": 1,
+          "time_level": 2
+        },
+        "values": [
+          0.1764183826394733,
+          0.5394086078954166
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 102,
+        "steps": 200,
+        "relativeResidual": 2.388979527623159e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.17635217330891306,
+          0.5392609078362569
+        ]
+      },
+      "maximumRelativeChange": 0.0003754381322210975
+    },
+    {
+      "id": "radial-consolidation-smear",
+      "vary": "time step",
+      "initial": {
+        "elements": 100,
+        "dofs": 102,
+        "steps": 100,
+        "relativeResidual": 4.4920720015970725e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 1
+        },
+        "values": [
+          0.1761974452929611,
+          0.5384006487168431
+        ]
+      },
+      "final": {
+        "elements": 100,
+        "dofs": 102,
+        "steps": 200,
+        "relativeResidual": 2.388979527623159e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          0.17635217330891306,
+          0.5392609078362569
+        ]
+      },
+      "maximumRelativeChange": 0.001595255852803257
+    },
+    {
+      "id": "elastic-bedrock-amplification",
+      "vary": "mesh",
+      "initial": {
+        "elements": 40,
+        "dofs": 41,
+        "loads": [
+          {
+            "dt": 0.004,
+            "steps": 4400,
+            "relativeResidual": 6.236120113729043e-16
+          },
+          {
+            "dt": 0.002,
+            "steps": 4400,
+            "relativeResidual": 4.3243336798838255e-16
+          }
+        ],
+        "relativeResidual": 6.236120113729043e-16,
+        "settings": {
+          "level": 1,
+          "time_level": 2
+        },
+        "values": [
+          1.3966245656598746,
+          6.2508953881310445
+        ]
+      },
+      "final": {
+        "elements": 80,
+        "dofs": 81,
+        "loads": [
+          {
+            "dt": 0.004,
+            "steps": 4400,
+            "relativeResidual": 1.4127207698768478e-15
+          },
+          {
+            "dt": 0.002,
+            "steps": 4400,
+            "relativeResidual": 8.246658981598604e-16
+          }
+        ],
+        "relativeResidual": 1.4127207698768478e-15,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          1.396689354833799,
+          6.250592666999855
+        ]
+      },
+      "maximumRelativeChange": 4.8430788457568375e-05
+    },
+    {
+      "id": "elastic-bedrock-amplification",
+      "vary": "time step",
+      "initial": {
+        "elements": 80,
+        "dofs": 81,
+        "loads": [
+          {
+            "dt": 0.008,
+            "steps": 2200,
+            "relativeResidual": 1.448769328472377e-15
+          },
+          {
+            "dt": 0.004,
+            "steps": 2200,
+            "relativeResidual": 2.0578340272960237e-15
+          }
+        ],
+        "relativeResidual": 2.0578340272960237e-15,
+        "settings": {
+          "level": 2,
+          "time_level": 1
+        },
+        "values": [
+          1.3971993495887507,
+          6.252113369539125
+        ]
+      },
+      "final": {
+        "elements": 80,
+        "dofs": 81,
+        "loads": [
+          {
+            "dt": 0.004,
+            "steps": 4400,
+            "relativeResidual": 1.4127207698768478e-15
+          },
+          {
+            "dt": 0.002,
+            "steps": 4400,
+            "relativeResidual": 8.246658981598604e-16
+          }
+        ],
+        "relativeResidual": 1.4127207698768478e-15,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          1.396689354833799,
+          6.250592666999855
+        ]
+      },
+      "maximumRelativeChange": 0.00036514544425113223
+    },
+    {
+      "id": "soil-column-amplification",
+      "vary": "mesh",
+      "initial": {
+        "elements": 40,
+        "dofs": 41,
+        "loads": [
+          {
+            "dt": 0.005,
+            "steps": 4400,
+            "relativeResidual": 4.60297206462112e-15
+          },
+          {
+            "dt": 0.002,
+            "steps": 4400,
+            "relativeResidual": 1.8696575534828983e-15
+          },
+          {
+            "dt": 0.00125,
+            "steps": 4400,
+            "relativeResidual": 1.2213519242922944e-15
+          }
+        ],
+        "relativeResidual": 4.60297206462112e-15,
+        "settings": {
+          "level": 1,
+          "time_level": 2
+        },
+        "values": [
+          1.234761366494519,
+          7.691310463477432,
+          1.1953436271377271
+        ]
+      },
+      "final": {
+        "elements": 80,
+        "dofs": 81,
+        "loads": [
+          {
+            "dt": 0.005,
+            "steps": 4400,
+            "relativeResidual": 1.5647752926717254e-14
+          },
+          {
+            "dt": 0.002,
+            "steps": 4400,
+            "relativeResidual": 6.1202917883345635e-15
+          },
+          {
+            "dt": 0.00125,
+            "steps": 4400,
+            "relativeResidual": 3.5526439971188987e-15
+          }
+        ],
+        "relativeResidual": 1.5647752926717254e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          1.2347656468185413,
+          7.690756951529288,
+          1.1950489787882805
+        ]
+      },
+      "maximumRelativeChange": 0.000246557550925946
+    },
+    {
+      "id": "soil-column-amplification",
+      "vary": "time step",
+      "initial": {
+        "elements": 80,
+        "dofs": 81,
+        "loads": [
+          {
+            "dt": 0.01,
+            "steps": 2200,
+            "relativeResidual": 3.3968312087345734e-14
+          },
+          {
+            "dt": 0.004,
+            "steps": 2200,
+            "relativeResidual": 1.2376965871014957e-14
+          },
+          {
+            "dt": 0.0025,
+            "steps": 2200,
+            "relativeResidual": 6.6039251877193196e-15
+          }
+        ],
+        "relativeResidual": 3.3968312087345734e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 1
+        },
+        "values": [
+          1.2349033465583592,
+          7.68975475823996,
+          1.1944787088304614
+        ]
+      },
+      "final": {
+        "elements": 80,
+        "dofs": 81,
+        "loads": [
+          {
+            "dt": 0.005,
+            "steps": 4400,
+            "relativeResidual": 1.5647752926717254e-14
+          },
+          {
+            "dt": 0.002,
+            "steps": 4400,
+            "relativeResidual": 6.1202917883345635e-15
+          },
+          {
+            "dt": 0.00125,
+            "steps": 4400,
+            "relativeResidual": 3.5526439971188987e-15
+          }
+        ],
+        "relativeResidual": 1.5647752926717254e-14,
+        "settings": {
+          "level": 2,
+          "time_level": 2
+        },
+        "values": [
+          1.2347656468185413,
+          7.690756951529288,
+          1.1950489787882805
+        ]
+      },
+      "maximumRelativeChange": 0.0004771937953517139
+    },
+    {
+      "id": "circular-load-settlement",
+      "vary": "boundary",
+      "initial": {
+        "elements": 9216,
+        "extent": 150,
+        "dimension": 2,
+        "axisymmetric": true,
+        "dofs": 18818,
+        "relativeResidual": 2.960998402989429e-12,
+        "relativeForceError": 5.374829470383702e-12,
+        "settings": {
+          "level": 2,
+          "extent": 150
+        },
+        "values": [
+          9.053166466894528,
+          5.72264460985559
+        ]
+      },
+      "final": {
+        "elements": 9216,
+        "extent": 300,
+        "dimension": 2,
+        "axisymmetric": true,
+        "dofs": 18818,
+        "relativeResidual": 3.815132557697918e-12,
+        "relativeForceError": 1.052143261404126e-11,
+        "settings": {
+          "level": 2,
+          "extent": 300
+        },
+        "values": [
+          9.072691848037788,
+          5.735823077243709
+        ]
+      },
+      "maximumRelativeChange": 0.002297572154971699
+    },
+    {
+      "id": "circular-load-stress",
+      "vary": "boundary",
+      "initial": {
+        "elements": 9216,
+        "extent": 150,
+        "dimension": 2,
+        "axisymmetric": true,
+        "dofs": 18818,
+        "relativeResidual": 2.960998402989429e-12,
+        "relativeForceError": 5.374829470383702e-12,
+        "settings": {
+          "level": 2,
+          "extent": 150
+        },
+        "values": [
+          64.63611755342255,
+          28.530666425951683
+        ]
+      },
+      "final": {
+        "elements": 9216,
+        "extent": 300,
+        "dimension": 2,
+        "axisymmetric": true,
+        "dofs": 18818,
+        "relativeResidual": 3.815132557697918e-12,
+        "relativeForceError": 1.052143261404126e-11,
+        "settings": {
+          "level": 2,
+          "extent": 300
+        },
+        "values": [
+          64.62249039330325,
+          28.593125998315266
+        ]
+      },
+      "maximumRelativeChange": 0.00218442615778572
+    },
+    {
+      "id": "rigid-circular-footing-settlement",
+      "vary": "boundary",
+      "initial": {
+        "elements": 9216,
+        "extent": 150,
+        "dimension": 2,
+        "axisymmetric": true,
+        "dofs": 18818,
+        "relativeResidual": 2.8514283993191106e-13,
+        "relativeForceError": 6.514742604734761e-11,
+        "settings": {
+          "level": 2,
+          "extent": 150
+        },
+        "values": [
+          7.084328357818214
+        ]
+      },
+      "final": {
+        "elements": 9216,
+        "extent": 300,
+        "dimension": 2,
+        "axisymmetric": true,
+        "dofs": 18818,
+        "relativeResidual": 6.603307872107414e-13,
+        "relativeForceError": 4.850708389330555e-10,
+        "settings": {
+          "level": 2,
+          "extent": 300
+        },
+        "values": [
+          7.103873033891029
+        ]
+      },
+      "maximumRelativeChange": 0.0027512704660642186
+    },
+    {
+      "id": "strip-load-stress",
+      "vary": "boundary",
+      "initial": {
+        "elements": 9216,
+        "extent": 150,
+        "dimension": 2,
+        "axisymmetric": false,
+        "dofs": 18818,
+        "relativeResidual": 3.710738383233548e-12,
+        "relativeForceError": 6.216396286617965e-12,
+        "settings": {
+          "level": 2,
+          "extent": 150
+        },
+        "values": [
+          81.79790145900866,
+          55.00481082118408,
+          30.621676042302653
+        ]
+      },
+      "final": {
+        "elements": 9216,
+        "extent": 300,
+        "dimension": 2,
+        "axisymmetric": false,
+        "dofs": 18818,
+        "relativeResidual": 9.822542779147626e-12,
+        "relativeForceError": 1.408807293046266e-11,
+        "settings": {
+          "level": 2,
+          "extent": 300
+        },
+        "values": [
+          81.78969242094736,
+          55.03352958824562,
+          30.662376329261228
+        ]
+      },
+      "maximumRelativeChange": 0.0013273689723694005
+    },
+    {
+      "id": "rectangular-load-stress",
+      "vary": "boundary",
+      "initial": {
+        "elements": 32768,
+        "extent": 12,
+        "dimension": 3,
+        "axisymmetric": false,
+        "dofs": 107811,
+        "relativeResidual": 5.621366270247563e-09,
+        "relativeForceError": 2.278174804359878e-10,
+        "settings": {
+          "level": 2,
+          "extent": 12
+        },
+        "values": [
+          70.07041539719255,
+          33.89682922914025
+        ]
+      },
+      "final": {
+        "elements": 32768,
+        "extent": 24,
+        "dimension": 3,
+        "axisymmetric": false,
+        "dofs": 107811,
+        "relativeResidual": 4.775088661659604e-09,
+        "relativeForceError": 7.4093861712754e-10,
+        "settings": {
+          "level": 2,
+          "extent": 24
+        },
+        "values": [
+          70.00196363840902,
+          34.010124494029775
+        ]
+      },
+      "maximumRelativeChange": 0.003331221704566557
+    },
+    {
+      "id": "sheet-pile-seepage",
+      "vary": "boundary",
+      "initial": {
+        "elements": 25600,
+        "width": 40.0,
+        "dofs": 25921,
+        "relativeResidual": 8.920650786273146e-16,
+        "relativeMassError": 2.148229132565431e-12,
+        "settings": {
+          "level": 2,
+          "extent": 40
+        },
+        "values": [
+          1.7301602125250314e-05
+        ]
+      },
+      "final": {
+        "elements": 25600,
+        "width": 80.0,
+        "dofs": 25921,
+        "relativeResidual": 1.2008568366136928e-15,
+        "relativeMassError": 1.632002012687976e-12,
+        "settings": {
+          "level": 2,
+          "extent": 80
+        },
+        "values": [
+          1.730187224656809e-05
+        ]
+      },
+      "maximumRelativeChange": 1.5612259409094366e-05
+    },
+    {
+      "id": "tunnel-inflow",
+      "vary": "boundary",
+      "initial": {
+        "elements": 38560,
+        "extent": 200,
+        "dofs": 19602,
+        "relativeResidual": 5.930645023392336e-16,
+        "relativeMassError": 7.403398728907308e-14,
+        "settings": {
+          "level": 2,
+          "extent": 200
+        },
+        "values": [
+          4.832736017894087e-05
+        ]
+      },
+      "final": {
+        "elements": 38560,
+        "extent": 400,
+        "dofs": 19602,
+        "relativeResidual": 6.16275303828218e-16,
+        "relativeMassError": 1.778724885937082e-13,
+        "settings": {
+          "level": 2,
+          "extent": 400
+        },
+        "values": [
+          4.857263835628077e-05
+        ]
+      },
+      "maximumRelativeChange": 0.005049719052541018
+    }
+  ]
+}

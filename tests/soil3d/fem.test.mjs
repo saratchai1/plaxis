@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createDefaultProject } from '../../web/soil3d/project.mjs';
 import {
   buildMesh, tetraGeometry, tetraStiffness, elasticityMatrix, createElasticSystem,
-  solveElasticSystem, assembleForces, bankFixedDofs, clippedTetraIntegrals,
+  solveElasticSystem, solveSparseSystem, assembleForces, bankFixedDofs, clippedTetraIntegrals,
   principalStresses, mohrCoulombUtilization, solveProject,
 } from '../../web/soil3d/fem.mjs';
 
@@ -221,4 +221,16 @@ test('Large elastic strains remain a visible applicability diagnostic, never des
   assert.ok(result.warnings.some(message => message.includes('strain-tensor norm exceeds 1%')));
   assert.equal(result.solver.converged, true);
   assert.equal('designPassed' in result, false);
+});
+
+test('PCG checks initial vectors before accepting a zero residual', () => {
+  const system = { rowPtr: [0, 1], colIndex: [0], values: [1], diagonal: [1] };
+  for (const initial of [[1, NaN], [], [Infinity], ['1'], [null]]) {
+    assert.throws(() => solveSparseSystem(system, [1], { initial }), /initial displacement/);
+  }
+  assert.equal(solveSparseSystem(system, [1], { initial: [1] }).iterations, 0);
+  const mesh = cubeMesh(), bank = createElasticSystem(mesh, { E: 10000, nu: 0.3 });
+  const f = new Float64Array(3 * mesh.nodes.length), initial = f.slice();
+  initial[bank.fixed.indexOf(1)] = NaN;
+  assert.throws(() => solveElasticSystem(bank, f, { initial }), /initial displacement/);
 });

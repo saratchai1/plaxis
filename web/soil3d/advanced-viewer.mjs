@@ -40,8 +40,30 @@ export function advancedFieldData(result, field) {
   return { ...spec, values, min: valid ? min : 0, max: valid ? max : 0, valid, excluded: values.length - valid };
 }
 
+// A section lies on an actual extrusion station. At internal planes choose
+// the element on the -Z side, preserving discontinuous element averages.
+export function meshStations(mesh) {
+  return [...new Set(mesh.elements.flatMap(e => e.slice(0,4).map(i=>mesh.nodes[i][2])))].sort((a,b)=>a-b);
+}
+
+export function sectionFaces(mesh, z) {
+  const faces = [];
+  mesh.elements.forEach((e,element)=>{
+    const ids = [0,1,2,3].filter(i=>mesh.nodes[e[i]][2] === z);
+    if (ids.length !== 3) return;
+    const other = [0,1,2,3].find(i=>!ids.includes(i));
+    if (z !== mesh.bounds.min[2] && mesh.nodes[e[other]][2] > z) return;
+    const nodes = ids.map(i=>e[i]);
+    const edges = [[0,1],[1,2],[0,2],[0,3],[1,3],[2,3]];
+    const mids = ids.map((a,i)=>e[4+edges.findIndex(pair=>pair.includes(a) && pair.includes(ids[(i+1)%3]))]);
+    faces.push({element, nodes, quadraticNodes:e.length===10?[...nodes,...mids]:null});
+  });
+  return faces;
+}
+
 export function createAdvancedViewer(canvas, { onSelect = () => {}, onLegend = () => {} } = {}) {
   const ctx = canvas.getContext('2d');
+  let perspective = false, vectors = false, sectionZ = null, basis = 'reference', reference = null;
   let project = null, mesh = null, result = null, scenario = null;
   let field = 'material', showMesh = false, deform = false, exaggeration = 50, showWater = true, xray = false;
   let yaw = -.68, pitch = .42, zoom = 1, pan = [0, 0], mode = '3d';
@@ -69,7 +91,10 @@ export function createAdvancedViewer(canvas, { onSelect = () => {}, onLegend = (
   function projectPoint(point, center) {
     const [x, y, z] = point.map((v, i) => v - center[i]);
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    return [x * cy - z * sy, -x * sy * sp + y * cp - z * cy * sp, x * sy * cp + y * sp + z * cy * cp];
+    const depth = x * sy * cp + y * sp + z * cy * cp;
+    const distance = 3 * Math.hypot(...center.map((v,i)=>v-mesh.bounds.min[i]));
+    const scale = perspective && mode === '3d' ? distance / Math.max(.1*distance, distance-depth) : 1;
+    return [(x * cy - z * sy)*scale, (-x * sy * sp + y * cp - z * cy * sp)*scale, depth];
   }
   function camera(point, data) {
     const p = projectPoint(point, data.center);
@@ -81,13 +106,16 @@ export function createAdvancedViewer(canvas, { onSelect = () => {}, onLegend = (
     return n.map(v => v / len);
   }
   function path(points) { ctx.beginPath(); points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); }
+  function delta(i,k) {
+    if (basis === 'increment') return result.phaseDisplacements[i][k];
+    return result.displacements[i][k] + (basis === 'absolute' ? reference.displacements[i][k] : 0);
+  }
   function scenes(data) {
-    const contours = advancedFieldData(result, field), current = mesh.nodes.map((node, i) => node.map((v, k) => v + (deform && result ? (result.displacements[i]?.[k] || 0) * exaggeration : 0)));
+    const contours = advancedFieldData(result, field), current = mesh.nodes.map((node, i) => node.map((v, k) => v + (deform && result ? delta(i,k) * exaggeration : 0)));
     projected = current.map(p => camera(p, data));
     const materials = new Map(project.materials.map(m => [m.id, m]));
     const faces = [];
-    for (const face of mesh.surface) {
-      if (mode === 'section' && !face.nodes.every(n => Math.abs(mesh.nodes[n][2] - mesh.bounds.max[2]) < 1e-6)) continue;
+    for (const face of mode==='section' ? sectionFaces(mesh,sectionZ??mesh.bounds.max[2]) : mesh.surface) {
       const material = materials.get(mesh.elementMaterialIds?.[face.element]);
       // Quadratic six-node faces are tessellated through their actual midside
       // nodes, preserving the solved nodal contour and deformed geometry.
@@ -169,7 +197,7 @@ export function createAdvancedViewer(canvas, { onSelect = () => {}, onLegend = (
     }
     if (showMesh && mode === 'section') {
       ctx.fillStyle = '#7599ae';
-      for (let i = 0; i < mesh.nodes.length; i++) if (Math.abs(mesh.nodes[i][2] - g.segmentLength) < 1e-6 && Math.abs(mesh.nodes[i][1] - mesh.bounds.min[1]) < 1e-6) {
+      for (let i = 0; i < mesh.nodes.length; i++) if (mesh.nodes[i][2] === (sectionZ??g.segmentLength) && Math.abs(mesh.nodes[i][1] - mesh.bounds.min[1]) < 1e-6) {
         const p = projected[i]; ctx.beginPath(); ctx.moveTo(p.x, p.y + 1); ctx.lineTo(p.x - 4, p.y + 7); ctx.lineTo(p.x + 4, p.y + 7); ctx.closePath(); ctx.fill();
       }
     }
@@ -208,7 +236,25 @@ export function createAdvancedViewer(canvas, { onSelect = () => {}, onLegend = (
       }
       ctx.stroke();
     }
+    if (vectors && result) {
+      const ids = [...new Set(hitFaces.flatMap(f=>f.nodes))];
+      ctx.save();
+      ctx.strokeStyle = '#13264f'; ctx.lineWidth = 1.25;
+      for (let j=0;j<ids.length;j+=Math.ceil(ids.length/180)) {
+        const i=ids[j], p=mesh.nodes[i], a=camera(p,data), b=camera(p.map((v,k)=>v+delta(i,k)*exaggeration),data);
+        if (Math.hypot(a.x-b.x,a.y-b.y) < 2) continue;
+        const angle=Math.atan2(b.y-a.y,b.x-a.x);
+        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+        for (const t of [-.55,.55]) {ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-4*Math.cos(angle+t),b.y-4*Math.sin(angle+t));}
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
     annotations(data);
+    if (result) {
+      const note = (deform ? basis+' ×'+exaggeration : 'Original ×0') + (vectors ? ' · vectors '+basis+' ×'+exaggeration : '');
+      label(note, {x:width*.5,y:height-37},'#1a5a63');
+    }
   }
   function requestDraw() { if (!dirty) { dirty = true; requestAnimationFrame(draw); } }
   function resize() {
@@ -261,13 +307,33 @@ export function createAdvancedViewer(canvas, { onSelect = () => {}, onLegend = (
     requestDraw();
   });
   return {
-    setData(data) { project = data.project; mesh = data.mesh; result = data.result || null; scenario = data.scenario || null; selectedNode = selectedElement = -1; onSelect(null); requestDraw(); },
-    setOptions(options) { if (options.field) field = options.field; if (typeof options.mesh === 'boolean') showMesh = options.mesh; if (typeof options.deform === 'boolean') deform = options.deform; if (typeof options.water === 'boolean') showWater = options.water; if (typeof options.xray === 'boolean') xray = options.xray; if (Number.isFinite(options.exaggeration)) exaggeration = options.exaggeration; requestDraw(); },
+    setData(data) { reference = data.reference; project = data.project; mesh = data.mesh; result = data.result || null; scenario = data.scenario || null; selectedNode = selectedElement = -1; onSelect(null); requestDraw(); },
+    setOptions(options) {
+      if (options.basis) basis=options.basis;
+      if (typeof options.perspective==='boolean') perspective=options.perspective;
+      if (typeof options.vectors==='boolean') vectors=options.vectors;
+      if (Number.isFinite(options.sectionZ)) sectionZ=options.sectionZ;
+      if (options.field) field = options.field; if (typeof options.mesh === 'boolean') showMesh = options.mesh; if (typeof options.deform === 'boolean') deform = options.deform; if (typeof options.water === 'boolean') showWater = options.water; if (typeof options.xray === 'boolean') xray = options.xray; if (Number.isFinite(options.exaggeration)) exaggeration = options.exaggeration; requestDraw(); },
     reset() { yaw = -.68; pitch = .42; zoom = 1; pan = [0, 0]; mode = '3d'; requestDraw(); },
     crossSection() { mode = 'section'; yaw = 0; pitch = 0; zoom = 1; pan = [0, 0]; requestDraw(); },
     topView() { mode = 'top'; yaw = 0; pitch = Math.PI / 2; zoom = 1; pan = [0, 0]; requestDraw(); },
     selectNode(index) { if (mesh && Number.isInteger(index) && mesh.nodes[index]) { selectedNode = index; selectedElement = mesh.elements.findIndex(e => e.includes(index)); emitSelection(); requestDraw(); } },
-    snapshot() { draw(); return canvas.toDataURL('image/png'); },
+    snapshot() {
+      draw();
+      const spec = advancedFieldData(result,field);
+      ctx.save(); ctx.font='12px system-ui'; ctx.textAlign='left'; ctx.fillStyle='#123943';
+      const range = spec.valid ? '  '+spec.min.toPrecision(4)+' … '+spec.max.toPrecision(4)+' '+spec.unit : '';
+      ctx.fillText((scenario?.id??'')+' · '+spec.label+range,10,18,width-20);
+      const position = mode==='section' ? 'Z = '+sectionZ+' m' : mode==='top' ? 'Top' : perspective ? 'Perspective' : 'Orthographic';
+      ctx.fillText(position,10,38);
+      if (spec.valid) {
+        const gradient=ctx.createLinearGradient(110,0,220,0);
+        palette.forEach((c,i)=>gradient.addColorStop(i/(palette.length-1),rgb(c)));
+        ctx.fillStyle=gradient; ctx.fillRect(110,29,110,9);
+      }
+      ctx.restore();
+      const url=canvas.toDataURL('image/png'); requestDraw(); return url;
+    },
     destroy() { observer.disconnect(); },
   };
 }

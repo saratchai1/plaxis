@@ -1,0 +1,6 @@
+*
+!*.py
+!inputs.json
+!requirements.txt
+test*.py
+*_test.py

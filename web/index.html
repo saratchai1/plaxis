@@ -1,11 +1,115 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S6006 · Geotechnical Studio</title>
-  <meta http-equiv="refresh" content="0;url=./soil3d/advanced.html">
-  <style>body{font:18px/1.7 Tahoma,Arial,sans-serif;background:#eff5f7;color:#18384c;padding:8vh 10vw}a{color:#087b80}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoFlow AI · Engineering workbench</title>
+<link rel="stylesheet" href="./workbench.css">
 </head>
-<body><h1>S6006 · Geotechnical Studio</h1><p><a href="./soil3d/advanced.html">เปิดโมเดล 3D หลายชั้นและตัวคำนวณ Tet10</a></p><p><a href="./soil3d/review.html">เปิดพื้นที่นำเสนอและตรวจรายการคำนวณ S6006</a></p><p><a href="./soil3d/index.html">เปิดเครื่องมือ 3D รุ่นเดิม</a></p><p><a href="./automation.html">เปิดเครื่องมือ PLAXIS automation เดิม</a></p></body>
-</html>
+<body>
+<aside>
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path fill="#61dcc8" d="M1 10 18 2l17 8-17 8z"/><path fill="#31b3ae" d="m1 14 17 8 17-8v6l-17 8-17-8z"/><path fill="#23868b" d="m1 23 17 8 17-8v4l-17 8-17-8z"/></svg>GeoFlow <b>AI</b></div>
+  <nav aria-label="Workbench">
+    <a href="#project" data-icon="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z">Project</a>
+    <a href="#studio" data-icon="M12 2 2 7v10l10 5 10-5V7zM12 22V12L2 7m10 5 10-5">3D studio</a>
+    <a href="#site" data-icon="M5 3h14v18H5zM5 9h14M5 15h14M9 3v18">Site records</a>
+    <a href="#assistant" data-icon="M2 12h5l3-9 4 18 3-9h5">Assistant</a>
+    <a href="#drawdown" data-icon="M2 8q2-2 5 0t5 0 5 0 5 0M2 13q2-2 5 0t5 0 5 0 5 0M2 18q2-2 5 0t5 0 5 0 5 0">Drawdown</a>
+    <a href="#benchmarks" data-icon="M3 3v18h18M8 16V9m5 7V4m5 12v-5">Benchmarks</a>
+    <a href="#verification" data-icon="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6">Verification</a>
+    <a href="#records" data-icon="M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h3">Audit trail</a>
+  </nav>
+  <div class="version">GeoFlow AI &nbsp; 5.0.0-rc.1<br>Engineering preview</div>
+</aside>
+<main>
+  <header><strong>Engineering workbench</strong><span>/</span><span id="route"></span><small>Local session</small></header>
+  <section id="project">
+    <div class="row title"><div><div class="overline">Riverbank study</div><h1 id="project-name">S6006</h1></div><a class="primary" href="#studio">Open 3D studio &nbsp; →</a></div>
+    <div class="grid">
+      <article>
+        <div class="row bar"><h2>Model preview</h2><div class="tools"><button id="orbit" aria-pressed="true">3D</button><button id="cut">Section</button><label><input type="checkbox" id="mesh">Mesh</label></div></div>
+        <div class="view"><canvas tabindex="0" id="preview" aria-label="Interactive riverbank mesh"></canvas><small>Drag to rotate · Shift + drag to pan · Scroll to zoom</small></div>
+        <div class="row stats" id="stats"></div>
+      </article>
+      <article class="detail"><h2>Soil profile</h2><p id="basis"></p><div id="profile"></div><div class="row"><b>Load case</b><select id="phase" aria-label="Preview phase"></select></div><div id="levels"></div></article>
+    </div>
+    <h2 class="section-title">Analysis tools</h2>
+    <div class="labs">
+      <a href="#site" data-icon="M5 3h14v18H5zM5 9h14M5 15h14M9 3v18">Site records</a>
+    <a href="#assistant"><b>Consolidation →</b>Confined Biot column from Thai or English input</a>
+      <a href="./soil3d/drawdown.html" target="_blank" rel="noopener"><b>Transient seepage →</b>Groundwater modeling and flow history</a>
+      <a href="./soil3d/nonlinear.html" target="_blank" rel="noopener"><b>Plasticity →</b>Nonlinear Tet10 and strength reduction</a>
+      <a href="./soil3d/stability-lab.html" target="_blank" rel="noopener"><b>Stability lab →</b>Material response and slip surfaces</a>
+      <a href="./soil3d/review.html" target="_blank" rel="noopener"><b>Design review →</b>Source documents and calculation checks</a>
+      <a href="./automation.html" target="_blank" rel="noopener"><b>PLAXIS automation →</b>Local workstation setup and model exchange</a>
+    </div>
+    <p>Trial parameters require investigation. No design approval or safe drawdown rate is implied.</p>
+  </section>
+  <iframe title="3D geotechnical studio" hidden id="studio" src="./soil3d/advanced.html"></iframe>
+  <section id="site" hidden>
+    <div class="overline">Local input editor</div><h1>Site records</h1>
+    <article class="detail">
+      <div class="row"><h2>Borehole profiles</h2><input type="file" id="bore-file" aria-label="Import borelog CSV" accept=".csv,text/csv"></div>
+      <p>Edit CSV below or open the TEAMG borelogs template with data. Depth is positive downward from the collar. The header determines each length unit. Replace a suffix _m with _mm or _ft for millimetres or international feet. Keep each log continuous and include its source, coordinate system and vertical datum.</p>
+      <textarea rows="5" spellcheck="false" aria-label="Borehole CSV" id="bore-csv"></textarea>
+      <div class="tools"><button class="primary" id="bore-plot">Validate &amp; plot</button><button id="bore-example">Load synthetic example</button><button id="bore-save" disabled>Export log JSON</button></div>
+      <p id="bore-status" role="status"></p>
+      <div id="log-panel" hidden>
+        <div class="row"><label>Case / borehole &nbsp;<select id="hole"></select></label><span id="location"></span></div>
+        <div class="log-chart"><div id="strata"></div><div class="scroll" id="intervals"></div></div>
+        <h2>Trial horizontal layer model</h2>
+        <p>Export a separate project using the latest valid studio geometry, material library and phases. Assign materials above and confirm both models use the same vertical datum. No coordinate transformation or lateral interpolation is applied. Import the project in 3D studio to review and solve.</p>
+        <div class="tools"><label>Studio vertical datum <input type="text" id="datum" placeholder="Confirm exact datum" maxlength="90"></label>
+        <button id="bore-project">Export project JSON</button></div><p id="mapping-status" role="status"></p>
+      </div>
+    </article>
+    <article class="detail">
+      <div class="row"><h2>Structural member register</h2><input type="file" id="member-file" aria-label="Import member CSV" accept=".csv,text/csv"></div>
+      <p>Enter beam, strut or wall-strip with rectangular section, or pile with equal width and depth for a circular section. Coordinates are in model XYZ. Phases are inclusive in project order. This register calculates uncracked section properties only. No member is assembled into the soil solver and no capacity check is performed.</p>
+      <p id="phase-ids"></p>
+      <textarea rows="4" spellcheck="false" aria-label="Structural members CSV" id="member-csv"></textarea>
+      <div class="tools"><button class="primary" id="member-plot">Calculate properties</button><button id="member-example">Load synthetic example</button><button id="member-save" disabled>Export register JSON</button></div>
+      <p id="member-status" role="status"></p><div id="members"></div>
+    </article>
+  </section>
+  <section id="assistant" hidden>
+    <div class="overline">Deterministic assistant · EN / TH</div><h1>Consolidation analysis</h1>
+    <article class="detail">
+      <label for="prompt"><b>Describe a homogeneous, confined clay layer</b></label>
+      <textarea id="prompt" rows="3" maxlength="2000">Consolidation H=5 m E=10 MPa nu=0.3 k=1e-8 m/s q=50 kPa duration=30 d</textarea>
+      <p>Trial assumptions for this run include a 1 m² column, saturated linear Biot model, α = 0.9, intrinsic storage 2 × 10⁻⁵ kPa⁻¹ and γw = 9.81 kN/m³. A sudden surcharge acts on the drained top, with sealed sides and base. Use the command-line workflow for persisted jobs.</p>
+      <div id="parsed" role="status"></div>
+      <div class="tools"><button id="solve" class="primary" disabled>Run Tet10 / Tet4</button><button id="cancel" hidden>Cancel</button><button id="evidence" hidden>Export JSON</button><a href="#drawdown" id="to-drawdown" hidden>Review S6006 scenarios →</a></div>
+      <div id="answer" aria-live="polite"></div>
+    </article>
+  </section>
+  <section id="drawdown" hidden>
+    <div class="overline">S6006 · Experimental Biot model</div><h1>Rapid drawdown</h1>
+    <p id="playback"><code>npm run s6006:viewer</code> generates the local 3D plasticity and movement viewer for scenario E. Reload this page after calculation.</p>
+    <article class="detail"><div class="row"><h2>11.7 m river level reduction</h2><select id="scenario" aria-label="Scenario"></select></div><p>Daily solver snapshots for the supplied trial model. No interpolation or safety recommendation. Compare durations at equivalent stages of drawdown.</p><div id="history"></div></article>
+  </section>
+  <section id="benchmarks" hidden>
+    <div class="overline">Local results</div><h1>Benchmarks</h1>
+    <article class="detail">
+      <div class="row"><h2 id="bench-title">GeoFEM-Bench</h2><select id="tier" aria-label="Select tier"><option value="">All tiers</option><option>A</option><option>B</option><option>C</option><option value="TEAMG">TEAMG GeoBench</option></select></div>
+      <p id="bench-note"></p><div id="scores" class="row stats"></div><div id="tasks"></div>
+      <details><summary>Run environment &amp; history</summary><pre id="environment"></pre><div id="trends"></div></details>
+      <h2 class="section-title">Solver &amp; agent comparisons</h2>
+      <p>Open a GeoFlow solver comparison report or agent comparison.json locally. These are user-supplied records. No authenticity check or new grading is performed.</p>
+      <input type="file" id="comparison" aria-label="Import comparison" accept="application/json,.json">
+      <div id="compared" aria-live="polite"></div>
+    </article>
+  </section>
+  <section id="verification" hidden>
+    <div class="overline">Numerical checks</div><h1>Engineering verification</h1>
+    <article class="detail"><h2>Independent reference tests</h2><p>Run the local Tet10 verification suite. A pass applies only to these test conditions. Field validation and design approval remain separate.</p>
+      <button id="verify" class="primary">Run checks</button><div id="checks" role="status"></div>
+    </article>
+  </section>
+  <section id="records" hidden>
+    <div class="overline">Current browser session</div><h1>Audit trail</h1>
+    <article class="detail"><div class="row"><h2>Activity</h2><button id="save-trail">Export JSON</button></div><p>Session events are held in memory until reload. Save project inputs, numerical results and calculation reports from 3D studio before closing.</p><div id="trail"></div></article>
+  </section>
+</main>
+<script type="module" src="./workbench.mjs"></script>
+</body></html>

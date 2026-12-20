@@ -1,0 +1,454 @@
+{
+  "version": "0.2.1",
+  "commit": "a67ea121d383f185dde19c24694849da604b08f8",
+  "mode": "development",
+  "timestamp": "2026-12-20T10:44:46.836307+00:00",
+  "tasks": [
+    {
+      "id": "terzaghi-consolidation",
+      "tier": "A",
+      "title": "One-dimensional consolidation of a clay layer (Terzaghi)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "prandtl-strip-footing",
+      "tier": "A",
+      "title": "Undrained bearing capacity of a strip footing (Prandtl)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "soil-column-amplification",
+      "tier": "A",
+      "title": "Steady-state amplification of a soil column on rigid rock",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "slope-griffiths-lane",
+      "tier": "B",
+      "title": "Factor of safety of a homogeneous slope (Griffiths and Lane 1999, Example 1)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "gvda-site-response",
+      "tier": "B",
+      "title": "Site response of the Garner Valley Downhole Array to the 2016 Borrego Springs earthquake",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "excavation-sukhumvit",
+      "tier": "C",
+      "title": "Top-down excavation of the Sukhumvit MRT station, Bangkok",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "embankment-muar",
+      "tier": "C",
+      "title": "Muar trial embankment built to failure on soft clay, Malaysia",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "vacuum-pvd-sbia",
+      "tier": "C",
+      "title": "Vacuum-PVD preloading, test embankment TV2, Suvarnabhumi airport",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "strip-load-stress",
+      "tier": "A",
+      "title": "Vertical stress under a flexible strip load on an elastic half-space",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "circular-load-stress",
+      "tier": "A",
+      "title": "Vertical stress under a uniformly loaded circular area",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "circular-load-settlement",
+      "tier": "A",
+      "title": "Surface settlement of a flexible circular load on an elastic half-space",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "rigid-circular-footing-settlement",
+      "tier": "A",
+      "title": "Settlement of a rigid smooth circular footing on an elastic half-space",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "rectangular-load-stress",
+      "tier": "A",
+      "title": "Vertical stress under the centre of a uniformly loaded square area (3D)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "kirsch-tunnel-elastic",
+      "tier": "A",
+      "title": "Stress concentration around an unlined circular tunnel in elastic ground (Kirsch)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "lame-thick-cylinder",
+      "tier": "A",
+      "title": "Thick-walled cylinder under internal pressure (Lame)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "spherical-cavity-elastic",
+      "tier": "A",
+      "title": "Spherical cavity under internal pressure in an infinite elastic medium",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "gravity-column",
+      "tier": "A",
+      "title": "Settlement and stresses of a soil column under its own weight",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "winkler-beam-point-load",
+      "tier": "A",
+      "title": "Long beam on a Winkler foundation under a point load (Hetenyi)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "winkler-lateral-pile",
+      "tier": "A",
+      "title": "Long pile under lateral load on Winkler springs",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "winkler-axial-pile",
+      "tier": "A",
+      "title": "Axially loaded pile on linear shaft and base springs (load transfer)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "circular-footing-undrained",
+      "tier": "B",
+      "title": "Undrained bearing capacity of smooth and rough circular footings",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "strip-footing-surcharge-undrained",
+      "tier": "A",
+      "title": "Undrained bearing capacity of a strip footing with a side surcharge",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "cphi-strip-footing",
+      "tier": "A",
+      "title": "Strip footing on weightless c-phi soil with surcharge (Prandtl-Reissner)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "strip-footing-ngamma-rough",
+      "tier": "B",
+      "title": "Rough strip footing on cohesionless sand: the N_gamma problem (phi = 30 deg)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "strip-footing-ngamma-smooth",
+      "tier": "B",
+      "title": "Smooth strip footing on cohesionless sand: the N_gamma problem (phi = 35 deg)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "strip-footing-inclined-undrained",
+      "tier": "B",
+      "title": "Rough strip footing on clay under combined vertical and horizontal load (Green)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "thick-cylinder-tresca",
+      "tier": "A",
+      "title": "Collapse of a thick-walled cylinder of clay under internal pressure",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "thick-sphere-tresca",
+      "tier": "A",
+      "title": "Collapse of a thick-walled spherical shell under internal pressure",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "cylindrical-cavity-expansion",
+      "tier": "A",
+      "title": "Undrained expansion of a cylindrical cavity (pressuremeter limit pressure)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "spherical-cavity-expansion",
+      "tier": "A",
+      "title": "Undrained expansion of a spherical cavity (limit pressure)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "tunnel-mohr-coulomb",
+      "tier": "A",
+      "title": "Circular tunnel in Mohr-Coulomb ground: plastic zone and wall convergence (Salencon)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "tunnel-undrained-tresca",
+      "tier": "A",
+      "title": "Circular tunnel in undrained clay: plastic zone and wall convergence",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "rankine-wall",
+      "tier": "A",
+      "title": "Active and passive thrust on a smooth translating wall (Rankine)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "infinite-slope-dry",
+      "tier": "A",
+      "title": "Factor of safety of an infinite slope by strength reduction",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "infinite-slope-seepage",
+      "tier": "A",
+      "title": "Infinite slope with slope-parallel seepage",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "triaxial-mohr-coulomb",
+      "tier": "A",
+      "title": "Drained triaxial compression of a Mohr-Coulomb sample",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "triaxial-mcc-undrained",
+      "tier": "A",
+      "title": "Undrained triaxial compression of normally consolidated Modified Cam-Clay",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "triaxial-mcc-drained",
+      "tier": "A",
+      "title": "Drained triaxial compression of normally consolidated Modified Cam-Clay",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "oedometer-soft-soil",
+      "tier": "A",
+      "title": "One-dimensional compression of a normally consolidated clay",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "terzaghi-double-drainage",
+      "tier": "A",
+      "title": "One-dimensional consolidation of a clay layer drained at both faces",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "terzaghi-ramp-loading",
+      "tier": "A",
+      "title": "Consolidation under a ramp load (Olson)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "mandel-consolidation",
+      "tier": "A",
+      "title": "Mandel's problem: the Mandel-Cryer effect",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "radial-consolidation-ideal-drain",
+      "tier": "A",
+      "title": "Radial consolidation of a vertical drain unit cell, ideal drain (Barron)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "radial-consolidation-smear",
+      "tier": "A",
+      "title": "Radial consolidation with a smear zone around the drain (Hansbo)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "thiem-well",
+      "tier": "A",
+      "title": "Steady drawdown around a pumped well in a confined aquifer (Thiem)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "theis-well",
+      "tier": "A",
+      "title": "Transient drawdown around a pumped well in a confined aquifer (Theis)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "sheet-pile-seepage",
+      "tier": "A",
+      "title": "Seepage under a single sheet pile in a layer of finite depth",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "dam-free-surface-seepage",
+      "tier": "A",
+      "title": "Unconfined seepage through a rectangular dam (Dupuit-Charny discharge)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "tunnel-inflow",
+      "tier": "A",
+      "title": "Steady groundwater inflow to a drained circular tunnel",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "two-layer-seepage-column",
+      "tier": "A",
+      "title": "Upward seepage through a two-layer soil column",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "column-natural-frequencies",
+      "tier": "A",
+      "title": "Natural frequencies of a uniform soil column on rigid rock",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "layered-column-frequency",
+      "tier": "A",
+      "title": "Fundamental frequency of a two-layer soil column on rigid rock",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "elastic-bedrock-amplification",
+      "tier": "A",
+      "title": "Amplification of an undamped layer on elastic bedrock (radiation damping)",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    },
+    {
+      "id": "rayleigh-wave-velocity",
+      "tier": "A",
+      "title": "Rayleigh wave velocity on an elastic half-space",
+      "status": "UNAVAILABLE",
+      "score": null,
+      "reason": "No FE adapter installed"
+    }
+  ],
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "cpus": 5,
+    "memory_mib": 2048,
+    "timeout_s": 3600,
+    "image": null
+  },
+  "scores": {
+    "A": null,
+    "B": null,
+    "C": null,
+    "overall": null
+  }
+}

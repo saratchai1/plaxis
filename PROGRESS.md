@@ -1,0 +1,55 @@
+# Integration log
+
+Base f559b170b0eefdb722f5b243e6daddc2c6837bfa from open PR #60. All fetched branches were ancestors except codex/8-s6006-plaxis-result-comparison. main held only README. Local package previously read 0.4.0. No pre-existing integration branch, AGENTS, ROADMAP or PROGRESS found.
+
+## Round 01 · PARTIAL
+
+298 Node and 26 Python checks passed after solver guard, packaging and subprocess fixes. Independent reference checks passed. Full historical nonlinear CI matrix remains pending. See docs/BASELINE_RESULTS.md.
+
+## Round 02 · PARTIAL
+
+Pinned MIT upstream a67ea121, discovered 54 public tasks, 8 runner checks passed plus baseline suite. Archived pre-adapter results are ungraded. Docker isolation requires separate verification. See docs/BENCHMARK_SETUP.md.
+
+## Round 03 · PARTIAL
+
+54 task mappings and solver gap backlog. First strict model profile for SI confined Biot column. Two schema tests, eight harness tests and baseline suite passed. General geometry translation pending.
+
+## Round 04 · PARTIAL
+
+SDK stdio tests passed for 71 tools, 36 operational and 35 unsupported. HTTP disabled. Local CLI subprocess test required unrestricted pipes, 319 Node and 26 Python checks including restored comparison then passed.
+
+## Round 05 · PARTIAL
+
+Five bilingual parsing, model and persisted job tests passed, plus six competition contracts and regression suite. Restricted column profile. Provider intake adapters only, no autonomous provider trials.
+
+## Round 06 · PARTIAL
+
+45/45 graded with full numeric credit in Tier A development run. 25 independent Python tests including capacity checks. Regression 319 Node + 26 Python. Some methods use symmetry reductions. Full sensitivity and blind-agent verification pending.
+
+## Round 07 · PARTIAL
+
+Added T6 zero-dilation strength reduction with rejection history, shared-pressure axisymmetric elements, capacity refinement and residual gates at every Newmark step. 34 numerical tests passed across the working tree and regression passed. General interface, large strain and GPU work remains.
+
+## Round 08 · PARTIAL
+
+Six Tier B development tasks graded, mean 0.9936833 after mesh refinements, compared with 0.5598 in first run with missing slope. Historical CI checks passed. FE limit method gives capacities without full elastic load histories. Regenerate plots per docs/NUMERICS.md.
+
+## Round 09 · PARTIAL
+
+Reduced Tier C models graded 0.8674333 across three cases. 4 synthetic field checks, 2 metrics tests and regression passed. Instrument time series, calibration and measurement uncertainty unavailable. See docs/FIELD.md.
+
+## Round 10 · PARTIAL
+
+Recovered the isolated PR comparison code from 8df97e1 and extended it. 9 interoperability checks plus 21 comparison tests passed. Independent mixed FE settlement crosscheck included. Real licensed verification pending.
+
+## Round 11 · PARTIAL
+
+80 synthetic cases executed and ten import templates created. Six elastic and six plastic S6006 ramps completed with 122 observations per family, retaining failures before Krylov retry. 31 daily states verified against the local E record. Six TEAMG tests and regression passed. No site acceptance.
+
+## Round 12 · PARTIAL
+
+Integrated the workbench, borehole editor, staged section register, reports and linked playback. 424 automated tests passed, 0 failed, 0 skipped. Browser, packaging, clean setup and portable checks passed. General structural coupling, provider trials and production release remain pending.
+
+## Final replay and integration
+
+Round 02 is COMPLETE_VERIFIED for the pinned runner. Isolated and development grade paths returned identical scores and answer hashes for all 54. Round 04 now exposes 75 tools with 45 operational and 30 explicit capability errors. The latest test totals and numerical gaps are in docs/FINAL_VALIDATION_REPORT.md and docs/FINAL_BENCHMARK_REPORT.md. Work remains for the release gates in docs/NEXT_DEVELOPMENT_PHASE.md. No deployment or continuing automation.

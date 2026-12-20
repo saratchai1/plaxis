@@ -150,7 +150,7 @@ const python = [
   'import json,sys,zipfile,pathlib',
   'root=pathlib.Path(sys.argv[1])',
   'archive=root/"dist"/sys.argv[2]',
-  'files=json.load(sys.stdin)',
+  'files=json.loads(sys.argv[3])',
   'with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:',
   ' for f in files: z.write(root/f["source"],f["archive"])',
   'with zipfile.ZipFile(archive) as z:',
@@ -158,8 +158,8 @@ const python = [
   ' assert z.testzip() is None, "ZIP CRC verification failed"',
   'print(str(archive))',
 ].join('\n');
-const packed = spawnSync(process.env.GEOTECH_PYTHON || 'python', ['-c', python, root, names.archive], {
-  input: JSON.stringify(files), encoding: 'utf8', maxBuffer: 1024 * 1024,
+const packed = spawnSync(process.env.GEOTECH_PYTHON || 'python', ['-c', python, root, names.archive, JSON.stringify(files)], {
+  timeout: 60000, encoding: 'utf8', maxBuffer: 1024 * 1024,
 });
 if (packed.error || packed.status !== 0) throw new Error(packed.error?.message || packed.stderr || 'Could not package geotechnical kit.');
 console.log(JSON.stringify({

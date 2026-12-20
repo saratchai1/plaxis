@@ -1,19 +1,45 @@
 {
-  "name": "geoflow-riverbank-3d",
-  "version": "0.4.0",
+  "name": "geoflow-ai",
+  "version": "5.0.0-rc.1",
   "private": true,
   "type": "module",
-  "description": "S6006 quadratic Tet10 geotechnical workspace with layered materials, phase studies, numerical verification and source-linked design review.",
+  "description": "Geotechnical FEM research workbench, MCP tools and engineering verification",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/domain.test.mjs tests/soil3d/*.test.mjs && python -m unittest discover -s tests -p 'test_*.py'",
+    "test": "python scripts/check.py",
     "test:3d": "node --test tests/soil3d/*.test.mjs",
     "verify:portable": "node scripts/verify-portable.mjs",
     "package:review": "node scripts/package-review.mjs",
     "package:geotech": "node scripts/package-geotech.mjs",
     "verify:independent": "node scripts/verify-independent-fem.mjs",
-    "study:mesh": "node scripts/mesh-study.mjs"
+    "study:mesh": "node scripts/mesh-study.mjs",
+    "benchmark:list": "python bench/run.py list",
+    "benchmark:baseline": "python bench/run.py baseline",
+    "benchmark:tier-a": "python bench/run.py tier-a",
+    "benchmark:tier-b": "python bench/run.py tier-b",
+    "benchmark:tier-c": "python bench/run.py tier-c",
+    "benchmark:all": "python bench/run.py all",
+    "benchmark:report": "python bench/run.py report",
+    "test:bench": "python -m unittest discover -s bench -p 'test_*.py'",
+    "mcp": "node mcp/server.mjs",
+    "test:mcp": "node --test mcp/*.test.mjs",
+    "job": "node workflows/jobs.mjs",
+    "test:jobs": "node --test workflows/*.test.mjs",
+    "predev": "node scripts/workbench.mjs",
+    "prebuild": "node scripts/workbench.mjs",
+    "setup": "npm ci --prefix mcp --ignore-scripts && python -m pip install -r numerical/requirements.txt",
+    "test:legacy": "node --test tests/domain.test.mjs tests/soil3d/*.test.mjs && python -m unittest discover -s tests -p 'test_*.py'",
+    "test:browser": "python scripts/workbench-browser.py",
+    "test:full": "npm test && npm run build && npm run verify:portable && npm run verify:independent && npm run package:review && npm run package:geotech && npm run test:browser",
+    "s6006:viewer": "node teamg/viewer.mjs && node scripts/workbench.mjs",
+    "s6006:elastic": "node teamg/drawdown.mjs && node teamg/compare.mjs",
+    "benchmark:teamg": "node teamg/catalog.mjs --run",
+    "benchmark:figures": "python numerical/studies/figures.py",
+    "verify:sensitivity": "python numerical/studies/sensitivity.py",
+    "verify:cross": "python interchange/crosscheck.py"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=22.14"
+  }
 }

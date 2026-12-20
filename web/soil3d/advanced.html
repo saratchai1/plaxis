@@ -52,12 +52,19 @@
           <div class="view-toggles"><label><input id="toggle-mesh" type="checkbox"> เมช</label><label><input id="toggle-water" type="checkbox" checked> น้ำ</label><label><input id="toggle-deform" type="checkbox"> รูปเคลื่อนตัว</label></div>
           <button class="icon-button" id="fit-view" title="จัดภาพพอดี" aria-label="จัดภาพพอดี"><span data-icon="fit"></span></button>
         </div>
+        <div class="view-options">
+          <select id="projection" aria-label="Projection"><option value="ortho">Orthographic</option><option value="perspective">Perspective</option></select>
+          <select id="section-z" aria-label="Section at Z"></select>
+          <button class="button small" id="save-png">PNG</button>
+          <button class="button small" id="save-section" disabled>Section CSV</button>
+          <span id="amplification">Original ×0</span>
+        </div>
         <div class="canvas-wrap"><canvas id="model-canvas" tabindex="0" aria-label="โมเดลชั้นดินสามมิติ ลากเพื่อหมุน ใช้ลูกกลิ้งเพื่อซูม Shift และลากเพื่อเลื่อน คลิกเพื่ออ่านผล"></canvas><div class="scene-title"><span id="scene-caption">REPRESENTATIVE SECTION</span><strong id="scene-subtitle">ลาดเรียงหิน · ชั้นดินที่กำหนด</strong></div><div class="scene-phase" id="scene-phase"></div><div class="legend" id="legend"></div><div class="view-hint">ลาก: หมุน · Shift + ลาก: เลื่อน · เลื่อนล้อ: ซูม</div></div>
         <div class="viewport-footer"><span><i class="dot teal"></i><span id="mesh-info">กำลังเตรียมโมเดล</span></span><span id="coordinate-note">X หน้าตัด · Y ระดับ · Z ตามแนว</span></div>
       </div>
       <section class="material-panel content-panel" id="material-panel" hidden><div class="content-heading"><div><span class="eyebrow">MATERIAL DATABASE</span><h2>วัสดุและพารามิเตอร์</h2></div><span class="badge assumed">ตรวจสมมติฐานก่อนใช้ออกแบบ</span></div><div class="table-scroll"><table class="material-table"><thead><tr><th>วัสดุ</th><th>E<br><small>kPa</small></th><th>ν</th><th>γunsat / γsat<br><small>kN/m³</small></th><th>เกณฑ์กำลัง</th><th>ที่มา</th></tr></thead><tbody id="material-table"></tbody></table></div><p class="panel-note">เลือกวัสดุเพื่อแก้พารามิเตอร์ด้านขวา ค่า E, ν และ γ ใช้ในสมดุล FEM ส่วน c′/φ′ หรือ su ใช้ตรวจอัตราการใช้กำลังเฉพาะองค์ประกอบ</p></section>
       <div class="quick-stats" id="quick-stats"></div>
-      <section class="data-dock content-panel" id="data-dock"><div class="content-heading"><div><span class="eyebrow" id="dock-kicker">LAYER ASSIGNMENT</span><h2 id="dock-title">ลำดับชั้นดิน</h2></div><div class="dock-actions"><button class="button small" id="export-json" disabled><span data-icon="download"></span>JSON</button><button class="button small" id="export-csv" disabled><span data-icon="download"></span>CSV</button><button class="button small" id="export-report"><span data-icon="report"></span>รายงาน</button></div></div><div id="dock-content"></div></section>
+      <section class="data-dock content-panel" id="data-dock"><div class="content-heading"><div><span class="eyebrow" id="dock-kicker">LAYER ASSIGNMENT</span><h2 id="dock-title">ลำดับชั้นดิน</h2></div><div class="dock-actions"><button class="button small" id="export-json" disabled><span data-icon="download"></span>JSON</button><button class="button small" id="export-csv" disabled><span data-icon="download"></span>CSV</button><button class="button small" id="export-english">Report EN</button><button class="button small" id="export-report"><span data-icon="report"></span>รายงาน</button></div></div><div id="dock-content"></div></section>
       <p class="model-scope" id="model-scope">FEM ยืดหยุ่นเชิงเส้นหลายวัสดุ · Stress เฉลี่ยใน element / ดัชนีกำลังสูงสุดที่จุด Gauss · เฟสเป็นสมดุลอิสระ · ยังไม่มี global FS</p>
     </main>
     <aside class="inspector" aria-label="คุณสมบัติและค่าพารามิเตอร์"><div class="panel-heading"><h2 id="inspector-title">PROPERTIES</h2><span class="badge neutral" id="inspector-type">SOIL</span></div><div id="inspector-content"></div></aside>

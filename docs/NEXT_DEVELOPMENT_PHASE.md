@@ -1,0 +1,9 @@
+# Continuation
+
+Fetch feature/geoflow-ai-v5, check git status and PROJECT_STATUS.json, and inspect cumulative PR #61 before making changes. Preserve uncommitted user data. Refer to [installation](INSTALLATION.md) for setup. Run npm test, npm run verify:cross and npm run benchmark:all before changing numerical laws. Keep the pin fixed for regression. Use separate reports for any upstream upgrade and preserve failing trials. No external scheduler is needed to read this checkpoint.
+
+1. Prioritize field uncertainty. Reconstruct an independently checked effective-stress Soft Soil model for Muar with stage activation, localization and global fluid accounting. Verify the SBIA vacuum loss and smear conventions and the wall response to staged nonlinearity. Reserve held-out observations and do not tune to the benchmark.
+2. Verify pressure modes, contact and non-associated plasticity on broader meshes. Add independent boundary studies for every family and rigorous mechanical and hydraulic tolerances for large cases. Verify structural transfer and gap/contact behaviour before coupling the member register.
+3. Resolve S6006 datum conflicts and provenance. Require authorized monitoring, groundwater, survey, revetment and acceptance inputs before considering a drawdown recommendation. Run spatial refinements and licensed workstation checks with frozen model manifests.
+4. Expand the common SI schema and MCP coverage only with negative and conservation tests. Qualify multi-stage load paths, reliability under interruptions and resource isolation. Separate general-purpose model generation from task-specific benchmark code.
+5. Commission a fresh, genuinely blind agent trial with approved providers, matched hardware, budgets and records. Independently review the engineering reports. Qualify the release on target workstations before any merge or deployment.

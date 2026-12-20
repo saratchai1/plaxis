@@ -91,7 +91,7 @@ export function buildAdvancedReport({ project: input, result = null, screenshot 
   ${output ? `<h3>ข้อมูลสภาวะอ้างอิง</h3><p class="subtle">Hr ${number(output.reference.riverLevel)} m / Hi ${number(output.reference.groundwaterLevel)} m · residual ${output.reference.solver.relativeResidual.toExponential(4)} · ความเค้นจาก gravity elasticity ไม่ใช่ K₀ procedure</p><h3>ข้อสังเกตจากแต่ละกรณี</h3>${output.cases.map(item => `<h3>${escapeHTML(item.label)}</h3><ul class="warnings">${(item.warnings || []).map(w => `<li>${escapeHTML(w)}</li>`).join('') || '<li>ไม่มีข้อความเพิ่มเติมจาก solver สำหรับกรณีนี้</li>'}</ul>`).join('')}` : ''}
   <h2>4. ทะเบียนพารามิเตอร์ทุกวัสดุ</h2><p class="subtle">E′, ν′ และ γ ใช้ในสมดุล FEM; c′/φ′ และ su เป็นดัชนีกำลังแยกฐานหลังแก้สมการ; kx/ky/kz, K₀ และ ψ เป็นข้อมูลเตรียมโมเดลที่ยังไม่ใช้ใน solver</p>${materialsHTML(project)}
   <h2>5. หลักฐานต้นฉบับ</h2>${table(['เอกสาร', 'หน้าอ้างอิง', 'ลิงก์', 'SHA-256'], sourceRows)}<p class="notice">ระดับน้ำในรูปตัดรายการหน้า 16 กับแบบ ST-01/SD-02 ยังไม่ตรงกัน และผลต่างไม่เป็นค่าคงที่ การเลือกชุดระดับและ datum ต้องให้ผู้ออกแบบยืนยัน ค่า FS 3.378 / 2.588 / 2.164 เป็นผลที่เอกสารเดิมรายงาน ยังไม่ได้คำนวณยืนยันซ้ำด้วยโปรแกรมนี้</p>
-  <h2>6. สมมติฐานและข้อจำกัดที่ต้องทบทวน</h2><ul class="warnings">${warnings.map(w => `<li>${escapeHTML(w)}</li>`).join('')}</ul><footer class="footer">สร้างจาก S6006 Geotechnical Studio ${ADVANCED_VERSION} · รายงานเก็บข้อมูลและผลคำนวณเพื่อทบทวนร่วมกับวิศวกรผู้ออกแบบ · การลู่เข้าของสมการยังไม่ใช่การรับรองความมั่นคงของโครงการ</footer></main><script>document.getElementById('print-report').addEventListener('click',()=>window.print());</script></body></html>`;
+  <h2>6. สมมติฐานและข้อจำกัดที่ต้องทบทวน</h2><ul class="warnings">${warnings.map(w => `<li>${escapeHTML(w)}</li>`).join('')}</ul><h2>7. การตรวจสอบโดยวิศวกร</h2><p>ยังไม่ได้อนุมัติแบบ โปรดตรวจความไวต่อขนาดเมช เงื่อนไขขอบเขต และพารามิเตอร์ดิน เทียบผลกับข้อมูลตรวจวัดจริง</p><p>ผู้ตรวจ ____________________ วันที่ __________ ข้อสังเกต ____________________</p><footer class="footer">สร้างจาก S6006 Geotechnical Studio ${ADVANCED_VERSION} · รายงานเก็บข้อมูลและผลคำนวณเพื่อทบทวนร่วมกับวิศวกรผู้ออกแบบ · การลู่เข้าของสมการยังไม่ใช่การรับรองความมั่นคงของโครงการ</footer></main><script>document.getElementById('print-report').addEventListener('click',()=>window.print());</script></body></html>`;
 }
 
 function csvCell(value) {
@@ -109,4 +109,31 @@ export function advancedResultsCsv({ project: input, result = null } = {}) {
   const columns = ['phase_id', 'phase_label', 'parent_id', 'river_level_m', 'groundwater_level_m', 'surcharge_factor', 'rock_factor', 'max_delta_u_reference_mm', 'max_delta_u_parent_mm', 'max_effective_mc_ratio', 'max_su_diagnostic_ratio', 'tension_elements', 'excluded_elements', 'iterations', 'relative_residual', 'project_sha256', 'element_type', 'mesh_nodes', 'mesh_elements'];
   const rows = output.cases.map(item => [item.id, item.label, item.parentId || 'reference', item.riverLevel, item.groundwaterLevel, item.surchargeFactor, item.rockFactor, item.summary.maxDisplacementMm, item.summary.maxPhaseDisplacementMm, item.summary.maxUtilization, item.summary.maxUndrainedShearRatio, item.summary.tensionElements, item.summary.excludedElements, item.solver.iterations, item.solver.relativeResidual, hash, project.analysis.elementType || 'tet4', output.mesh.nodes.length, output.mesh.elements.length]);
   return '\uFEFF' + [columns, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+/** English review sheet. Preserve input names and source-language notes verbatim. */
+export function buildEnglishReport({project: input, result=null, verification=null}) {
+  const {project,result:output,hash} = prepare(input,result);
+  const encode = data=>escapeHTML(JSON.stringify(data,null,2));
+  const config = {...project, materials:undefined};
+  const cases = output ? [output.reference,...output.cases] : [];
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>GeoFlow · ${escapeHTML(project.name)}</title>
+  <style>body{max-width:1050px;margin:auto;padding:4%;font:15px/1.5 Arial;color:#173c46}h2{margin-top:28px}th,td{padding:7px;border-bottom:1px solid #cedee2;text-align:left}table{border-collapse:collapse;width:100%}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f5f6;padding:1em}tr,h2{break-inside:avoid}h2{break-after:avoid}@media print{button{display:none}body{padding:0;font-size:11px}}</style>
+  <button onclick="window.print()">Print / Save PDF</button>
+  <h1>${escapeHTML(project.name)}</h1><p>Engineering calculation · ${output?'Numerical review only':'Input review only. No solution attached.'}</p>
+  <p>Objective: compare equilibrium responses to river levels and loading. Layered isotropic linear elasticity with prescribed water heads. Three displacement DOFs per node. The bottom is fixed and lateral boundaries restrain normal displacement. Gravity, equivalent riprap weight, external hydrostatic pressure and crest surcharge enter the load vector. The stiffness integral ∫BᵀDB dV relates displacements to nodal loads. Independent PCG equilibrium solutions share an elastic reference configuration.</p>
+  <p>X across bank, Y upward, Z along bank. Coordinates in m, force in kN, stress and pressure in kPa. Tensile stress positive. Material strength parameters only support local diagnostics.</p>
+  <pre>${encode({application:'GeoFlow AI 5.0.0-rc.1',engine:output?.engineVersion,projectSHA256:hash,calculated:output?.createdAt,reported:new Date().toISOString(),sources:ADVANCED_SOURCES})}</pre>
+  <h2>Solver and results</h2>
+  ${output?`<p>${output.mesh.elements.length} ${escapeHTML(output.elementType)} elements · ${output.mesh.nodes.length} nodes. Maxima from nodal displacement norms. The reference row is absolute from an artificial stress-free configuration. Other rows use displacement relative to the reference and the stated parent.</p>
+  ${table(['Case','Parent','Max (mm)','Max increment (mm)','Iterations','Relative residual'],cases.map((c,i)=>[escapeHTML(c.id),i?escapeHTML(c.parentId||'reference'):'—',number(c.summary.maxDisplacementMm),i?number(c.summary.maxPhaseDisplacementMm):'—',number(c.solver.iterations),number(c.solver.relativeResidual)]))}
+  <h2>Assumptions, limitations and solver warnings</h2><ul>${[...output.assumptions,...cases.flatMap(c=>c.solver.warnings||[])].map(line=>'<li>'+escapeHTML(line)+'</li>').join('')}</ul>`:'Run analysis to obtain results.'}
+  <h2>Independent reference checks</h2>
+  <p>Separate Tet10 verification cases. These do not establish accuracy for this site. Mesh, boundary, material and groundwater sensitivity for this project remain pending.</p>
+  ${verification?table(['Test','FEM','Reference','Unit','Error','Status'],verification.checks.map(c=>[escapeHTML(c.title),number(c.actual),number(c.expected),escapeHTML(c.unit),number(c.error),c.passed?'Pass':'Fail'])):'Not run'}
+  <h2>Inputs, phases and solver settings</h2><pre>${encode(config)}</pre>
+  <h2>Material parameters and data sources</h2>
+  ${project.materials.map(m=>'<h3>'+escapeHTML(m.name)+'</h3>'+table(['Property','Value','Unit','Source'],MATERIAL_FIELDS.map(f=>[escapeHTML(f.key),number(m[f.key]),escapeHTML(f.unit),escapeHTML(getMaterialFieldProvenance(m,f.key).note)]))).join('')}
+  <h2>Review required</h2><p>No field validation or design approval. Engineer __________________ Date __________</p>
+  <p>Comments and disposition ________________________________________________________</p></html>`;
 }

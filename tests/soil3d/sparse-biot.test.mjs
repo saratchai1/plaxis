@@ -59,3 +59,13 @@ test('S6006 saturated bank retains original parameters, flags negative gauge pre
  assert.equal(r.snapshots[0].river,p.flow.initialRiver);assert.equal(r.snapshots.at(-1).river,p.flow.finalRiver);
 });
 test('invalid material and incomplete boundary are rejected',()=>{const {mesh,mat,fixed}=cube();assert.throws(()=>createSparseBiot(mesh,mat.map(m=>({...m,biot:0,intrinsicStorage:0})),{fixedDofs:fixed}),/Invalid saturated Biot material/);const m=createSparseBiot(mesh,mat,{fixedDofs:fixed});assert.throws(()=>steadyBiotPressure(m,new Float64Array(m.n).fill(NaN)),/prescribed pressure/);});
+
+test('nodal fluid input rejects non-numbers before typed array conversion', () => {
+ const {model,F}=column(),bc=new Float64Array(model.n);
+ const old=biotEquilibrium(model,new Float64Array(model.d),bc);
+ for(const x of [null,'0',false,Infinity]) {
+   const fluidInput=Array(model.n).fill(0);
+   fluidInput[0]=x;
+   assert.throws(()=>stepSparseBiot(model,old,F,bc,{dt:1,fluidInput}),/nodal fluid volume/);
+ }
+});

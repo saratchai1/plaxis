@@ -58,6 +58,9 @@ function layerAt(layers, elevation) {
  * layer band, then extruded using globally consistent prism diagonals.
  */
 export function buildAdvancedMesh(project, experimentalResolution = null) {
+  // Pre-Tet10 manifests omit the selector and use Tet4.
+  if (project.analysis?.elementType !== undefined && !['tet4','tet10'].includes(project.analysis.elementType))
+    throw new Error('Unsupported element type.');
   const g = project.geometry, layers = project.layers, materials = project.materials;
   if (!g || !Array.isArray(layers) || !layers.length || !Array.isArray(materials) || !materials.length) throw new Error('Geometry, soil layers and materials are required.');
   const levels = experimentalResolution || LEVELS[project.analysis?.mesh];

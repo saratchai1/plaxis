@@ -1,0 +1,102 @@
+{
+  "base": "f559b170b0eefdb722f5b243e6daddc2c6837bfa",
+  "branch": "feature/geoflow-ai-v5",
+  "target": "5.0.0-rc.1",
+  "designApproval": false,
+  "rounds": [
+    {
+      "round": 1,
+      "status": "PARTIAL",
+      "evidence": "298 Node and 26 Python checks passed after solver guard, packaging and subprocess fixes. Independent reference checks passed. Full historical nonlinear CI matrix remains pending. See docs/BASELINE_RESULTS.md."
+    },
+    {
+      "round": 2,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Pinned 54-task v0.2.1 runner. Eight contract tests. All 54 official numeric grades and answer hashes matched across development and offline Docker. No blind-agent qualification."
+    },
+    {
+      "round": 3,
+      "status": "PARTIAL",
+      "evidence": "54 task mappings and solver gap backlog. First strict model profile for SI confined Biot column. Two schema tests, eight harness tests and baseline suite passed. General geometry translation pending."
+    },
+    {
+      "round": 4,
+      "status": "PARTIAL",
+      "evidence": "Final SDK stdio tests exercised 75 tools across 3 integration tests, 45 operational and 30 unsupported. HTTP disabled."
+    },
+    {
+      "round": 5,
+      "status": "PARTIAL",
+      "evidence": "Five bilingual parsing, model and persisted job tests passed, plus six competition contracts and regression suite. Restricted column profile. Provider intake adapters only, no autonomous provider trials."
+    },
+    {
+      "round": 6,
+      "status": "PARTIAL",
+      "evidence": "45/45 graded with full numeric credit in Tier A development run. 25 independent Python tests including capacity checks. Regression 319 Node + 26 Python. Some methods use symmetry reductions. Full sensitivity and blind-agent verification pending."
+    },
+    {
+      "round": 7,
+      "status": "PARTIAL",
+      "evidence": "Added T6 zero-dilation strength reduction with rejection history, shared-pressure axisymmetric elements, capacity refinement and residual gates at every Newmark step. 34 numerical tests passed across the working tree and regression passed. General interface, large strain and GPU work remains."
+    },
+    {
+      "round": 8,
+      "status": "PARTIAL",
+      "evidence": "Six Tier B development tasks graded, mean 0.9936833 after mesh refinements, compared with 0.5598 in first run with missing slope. Historical CI checks passed. FE limit method gives capacities without full elastic load histories. Regenerate plots per docs/NUMERICS.md."
+    },
+    {
+      "round": 9,
+      "status": "PARTIAL",
+      "evidence": "Reduced Tier C models graded 0.8674333 across three cases. 4 synthetic field checks, 2 metrics tests and regression passed. Instrument time series, calibration and measurement uncertainty unavailable. See docs/FIELD.md."
+    },
+    {
+      "round": 10,
+      "status": "PARTIAL",
+      "evidence": "Recovered the isolated PR comparison code from 8df97e1 and extended it. 9 interoperability checks plus 21 comparison tests passed. Independent mixed FE settlement crosscheck included. Real licensed verification pending."
+    },
+    {
+      "round": 11,
+      "status": "PARTIAL",
+      "evidence": "80 synthetic cases executed and ten import templates created. Six elastic and six plastic S6006 ramps completed with 122 observations per family, retaining failures before Krylov retry. 31 daily states verified against the local E record. Six TEAMG tests and regression passed. No site acceptance."
+    },
+    {
+      "round": 12,
+      "status": "PARTIAL",
+      "evidence": "Integrated the workbench, borehole editor, staged section register, reports and linked playback. 424 automated tests passed, 0 failed, 0 skipped. Browser, packaging, clean setup and portable checks passed. General structural coupling, provider trials and production release remain pending."
+    }
+  ],
+  "updated": "2026-12-20T11:05:44.646317+00:00",
+  "nextRound": null,
+  "version": "5.0.0-rc.1",
+  "pullRequest": "https://github.com/saratchai1/plaxis/pull/61",
+  "baseBranch": "codex/60-s6006-time-animation",
+  "release": "PARTIAL",
+  "next": "docs/NEXT_DEVELOPMENT_PHASE.md",
+  "testCommand": "npm run test:full",
+  "tests": {
+    "passed": 424,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mcp": {
+    "executable": 45,
+    "unsupported": 30
+  },
+  "benchmark": {
+    "revision": "a67ea121d383f185dde19c24694849da604b08f8",
+    "scores": {
+      "A": 1.0,
+      "B": 0.9936833333333333,
+      "C": 0.8674333333333334,
+      "overall": 0.9919333333333333
+    },
+    "matchingIsolatedSubmissions": 54,
+    "blindAgent": false
+  },
+  "externalPending": [
+    "licensed solver execution",
+    "authorized monitoring and independent review",
+    "provider trials"
+  ],
+  "continuationScheduled": false
+}
