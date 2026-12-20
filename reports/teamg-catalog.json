@@ -1,0 +1,1140 @@
+{
+  "version": "TEAMG GeoBench/1",
+  "cases": [
+    {
+      "id": "TG-BSC-01",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 3000,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-02",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 3500,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-03",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 4000,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-04",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 4500,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-05",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 5000,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-06",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 5500,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-07",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 6000,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-08",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 6500,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-09",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 7000,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-BSC-10",
+      "classification": "SYNTHETIC",
+      "category": "Bangkok Soft Clay",
+      "solver": "column",
+      "scope": "Confined clay, top drainage, stiffness sweep",
+      "parameters": {
+        "height": 6,
+        "E": 7500,
+        "load": 20
+      }
+    },
+    {
+      "id": "TG-EXC-01",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 11,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-02",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 12,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-03",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 13,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-04",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 14,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-05",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 15,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-06",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 16,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-07",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 17,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-08",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 18,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-09",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 19,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EXC-10",
+      "classification": "SYNTHETIC",
+      "category": "Deep Excavation",
+      "solver": "beam",
+      "scope": "Wall strip, two ideal braces, lateral pressure and elastic toe springs",
+      "parameters": {
+        "EI": 1400000,
+        "spring": 9000,
+        "head": 0,
+        "lateral": 20,
+        "spacing": 1,
+        "braces": [
+          2,
+          7
+        ],
+        "embed": 12
+      }
+    },
+    {
+      "id": "TG-EMB-01",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 22.5
+      }
+    },
+    {
+      "id": "TG-EMB-02",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 27
+      }
+    },
+    {
+      "id": "TG-EMB-03",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 31.5
+      }
+    },
+    {
+      "id": "TG-EMB-04",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 36
+      }
+    },
+    {
+      "id": "TG-EMB-05",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 40.5
+      }
+    },
+    {
+      "id": "TG-EMB-06",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 45
+      }
+    },
+    {
+      "id": "TG-EMB-07",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 49.5
+      }
+    },
+    {
+      "id": "TG-EMB-08",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 54
+      }
+    },
+    {
+      "id": "TG-EMB-09",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 58.5
+      }
+    },
+    {
+      "id": "TG-EMB-10",
+      "classification": "SYNTHETIC",
+      "category": "Embankment on Soft Soil",
+      "solver": "column",
+      "scope": "Broad embankment centre, instantaneous uniform fill pressure",
+      "parameters": {
+        "height": 8,
+        "E": 6000,
+        "load": 63
+      }
+    },
+    {
+      "id": "TG-PVD-01",
+      "classification": "SYNTHETIC",
+      "category": "PVD and Vacuum Consolidation",
+      "solver": "drain",
+      "scope": "Ideal radial drainage, imposed vacuum pressure",
+      "parameters": {
+        "elements": 48,
+        "inner": 0.03,
+        "outer": 0.55,
+        "ch": 0.003,
+        "dt": 0.25,
+        "steps": 120,
+        "initialPressure": 30,
+        "drainPressure": -10
+      }
+    },
+    {
+      "id": "TG-PVD-02",
+      "classification": "SYNTHETIC",
+      "category": "PVD and Vacuum Consolidation",
+      "solver": "drain",
+      "scope": "Ideal radial drainage, imposed vacuum pressure",
+      "parameters": {
+        "elements": 48,
+        "inner": 0.03,
+        "outer": 0.55,
+        "ch": 0.003,
+        "dt": 0.25,
+        "steps": 120,
+        "initialPressure": 30,
+        "drainPressure": -20
+      }
+    },
+    {
+      "id": "TG-PVD-03",
+      "classification": "SYNTHETIC",
+      "category": "PVD and Vacuum Consolidation",
+      "solver": "drain",
+      "scope": "Ideal radial drainage, imposed vacuum pressure",
+      "parameters": {
+        "elements": 48,
+        "inner": 0.03,
+        "outer": 0.55,
+        "ch": 0.003,
+        "dt": 0.25,
+        "steps": 120,
+        "initialPressure": 30,
+        "drainPressure": -30
+      }
+    },
+    {
+      "id": "TG-PVD-04",
+      "classification": "SYNTHETIC",
+      "category": "PVD and Vacuum Consolidation",
+      "solver": "drain",
+      "scope": "Ideal radial drainage, imposed vacuum pressure",
+      "parameters": {
+        "elements": 48,
+        "inner": 0.03,
+        "outer": 0.55,
+        "ch": 0.003,
+        "dt": 0.25,
+        "steps": 120,
+        "initialPressure": 30,
+        "drainPressure": -40
+      }
+    },
+    {
+      "id": "TG-PVD-05",
+      "classification": "SYNTHETIC",
+      "category": "PVD and Vacuum Consolidation",
+      "solver": "drain",
+      "scope": "Ideal radial drainage, imposed vacuum pressure",
+      "parameters": {
+        "elements": 48,
+        "inner": 0.03,
+        "outer": 0.55,
+        "ch": 0.003,
+        "dt": 0.25,
+        "steps": 120,
+        "initialPressure": 30,
+        "drainPressure": -50
+      }
+    },
+    {
+      "id": "TG-RIV-01",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 1.7,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-02",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 1.9,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-03",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 2.1,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-04",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 2.3,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-05",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 2.5,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-06",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 2.7,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-07",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 2.9000000000000004,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-08",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 3.1,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-09",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 3.3,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RIV-10",
+      "classification": "SYNTHETIC",
+      "category": "Riverbank Stability",
+      "solver": "bishop",
+      "scope": "Circular search with prescribed water, limit equilibrium only",
+      "parameters": {
+        "ratio": 3.5,
+        "head": 96,
+        "river": 89
+      }
+    },
+    {
+      "id": "TG-RDD-01",
+      "classification": "SYNTHETIC",
+      "category": "Rapid Drawdown",
+      "solver": "flow",
+      "scope": "3D transient slope seepage with changing reservoir stage",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 7,
+        "finalRiver": 91
+      }
+    },
+    {
+      "id": "TG-RDD-02",
+      "classification": "SYNTHETIC",
+      "category": "Rapid Drawdown",
+      "solver": "flow",
+      "scope": "3D transient slope seepage with changing reservoir stage",
+      "parameters": {
+        "drawdownDays": 2,
+        "durationDays": 7,
+        "finalRiver": 91
+      }
+    },
+    {
+      "id": "TG-RDD-03",
+      "classification": "SYNTHETIC",
+      "category": "Rapid Drawdown",
+      "solver": "flow",
+      "scope": "3D transient slope seepage with changing reservoir stage",
+      "parameters": {
+        "drawdownDays": 3,
+        "durationDays": 7,
+        "finalRiver": 91
+      }
+    },
+    {
+      "id": "TG-RDD-04",
+      "classification": "SYNTHETIC",
+      "category": "Rapid Drawdown",
+      "solver": "flow",
+      "scope": "3D transient slope seepage with changing reservoir stage",
+      "parameters": {
+        "drawdownDays": 4,
+        "durationDays": 7,
+        "finalRiver": 91
+      }
+    },
+    {
+      "id": "TG-RDD-05",
+      "classification": "SYNTHETIC",
+      "category": "Rapid Drawdown",
+      "solver": "flow",
+      "scope": "3D transient slope seepage with changing reservoir stage",
+      "parameters": {
+        "drawdownDays": 5,
+        "durationDays": 7,
+        "finalRiver": 91
+      }
+    },
+    {
+      "id": "TG-PIL-01",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 2400,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-02",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 2800,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-03",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 3200,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-04",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 3600,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-05",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 4000,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-06",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 4400,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-07",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 4800,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-08",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 5200,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-09",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 5600,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-PIL-10",
+      "classification": "SYNTHETIC",
+      "category": "Pile Foundations",
+      "solver": "beam",
+      "scope": "Lateral head loading on a sprung pile",
+      "parameters": {
+        "EI": 500000,
+        "spring": 6000,
+        "head": 50,
+        "lateral": 0,
+        "spacing": 1,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-TUN-01",
+      "classification": "SYNTHETIC",
+      "category": "Tunnels and Underground Structures",
+      "solver": "ring",
+      "scope": "Annular lining under uniform external pressure",
+      "parameters": {
+        "elements": 32,
+        "inner": 3,
+        "outer": 3.3,
+        "E": 28000000,
+        "nu": 0.2,
+        "internalPressure": 0,
+        "externalPressure": 50
+      }
+    },
+    {
+      "id": "TG-TUN-02",
+      "classification": "SYNTHETIC",
+      "category": "Tunnels and Underground Structures",
+      "solver": "ring",
+      "scope": "Annular lining under uniform external pressure",
+      "parameters": {
+        "elements": 32,
+        "inner": 3,
+        "outer": 3.3,
+        "E": 28000000,
+        "nu": 0.2,
+        "internalPressure": 0,
+        "externalPressure": 100
+      }
+    },
+    {
+      "id": "TG-TUN-03",
+      "classification": "SYNTHETIC",
+      "category": "Tunnels and Underground Structures",
+      "solver": "ring",
+      "scope": "Annular lining under uniform external pressure",
+      "parameters": {
+        "elements": 32,
+        "inner": 3,
+        "outer": 3.3,
+        "E": 28000000,
+        "nu": 0.2,
+        "internalPressure": 0,
+        "externalPressure": 150
+      }
+    },
+    {
+      "id": "TG-TUN-04",
+      "classification": "SYNTHETIC",
+      "category": "Tunnels and Underground Structures",
+      "solver": "ring",
+      "scope": "Annular lining under uniform external pressure",
+      "parameters": {
+        "elements": 32,
+        "inner": 3,
+        "outer": 3.3,
+        "E": 28000000,
+        "nu": 0.2,
+        "internalPressure": 0,
+        "externalPressure": 200
+      }
+    },
+    {
+      "id": "TG-TUN-05",
+      "classification": "SYNTHETIC",
+      "category": "Tunnels and Underground Structures",
+      "solver": "ring",
+      "scope": "Annular lining under uniform external pressure",
+      "parameters": {
+        "elements": 32,
+        "inner": 3,
+        "outer": 3.3,
+        "E": 28000000,
+        "nu": 0.2,
+        "internalPressure": 0,
+        "externalPressure": 250
+      }
+    },
+    {
+      "id": "TG-DAM-01",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 98
+      }
+    },
+    {
+      "id": "TG-DAM-02",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 97.5
+      }
+    },
+    {
+      "id": "TG-DAM-03",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 97
+      }
+    },
+    {
+      "id": "TG-DAM-04",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 96.5
+      }
+    },
+    {
+      "id": "TG-DAM-05",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 96
+      }
+    },
+    {
+      "id": "TG-DAM-06",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 95.5
+      }
+    },
+    {
+      "id": "TG-DAM-07",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 95
+      }
+    },
+    {
+      "id": "TG-DAM-08",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 94.5
+      }
+    },
+    {
+      "id": "TG-DAM-09",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 94
+      }
+    },
+    {
+      "id": "TG-DAM-10",
+      "classification": "SYNTHETIC",
+      "category": "Earth Dams and Seepage",
+      "solver": "flow",
+      "scope": "Upstream half-section seepage, fixed internal head",
+      "parameters": {
+        "drawdownDays": 1,
+        "durationDays": 5,
+        "finalRiver": 93.5
+      }
+    },
+    {
+      "id": "TG-SSI-01",
+      "classification": "SYNTHETIC",
+      "category": "Soil-Structure Interaction",
+      "solver": "beam",
+      "scope": "Footing beam on independent elastic springs",
+      "parameters": {
+        "EI": 300000,
+        "spring": 2000,
+        "head": 0,
+        "lateral": 40,
+        "spacing": 0.5,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-SSI-02",
+      "classification": "SYNTHETIC",
+      "category": "Soil-Structure Interaction",
+      "solver": "beam",
+      "scope": "Footing beam on independent elastic springs",
+      "parameters": {
+        "EI": 300000,
+        "spring": 4000,
+        "head": 0,
+        "lateral": 40,
+        "spacing": 0.5,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-SSI-03",
+      "classification": "SYNTHETIC",
+      "category": "Soil-Structure Interaction",
+      "solver": "beam",
+      "scope": "Footing beam on independent elastic springs",
+      "parameters": {
+        "EI": 300000,
+        "spring": 6000,
+        "head": 0,
+        "lateral": 40,
+        "spacing": 0.5,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-SSI-04",
+      "classification": "SYNTHETIC",
+      "category": "Soil-Structure Interaction",
+      "solver": "beam",
+      "scope": "Footing beam on independent elastic springs",
+      "parameters": {
+        "EI": 300000,
+        "spring": 8000,
+        "head": 0,
+        "lateral": 40,
+        "spacing": 0.5,
+        "braces": [],
+        "embed": 0
+      }
+    },
+    {
+      "id": "TG-SSI-05",
+      "classification": "SYNTHETIC",
+      "category": "Soil-Structure Interaction",
+      "solver": "beam",
+      "scope": "Footing beam on independent elastic springs",
+      "parameters": {
+        "EI": 300000,
+        "spring": 10000,
+        "head": 0,
+        "lateral": 40,
+        "spacing": 0.5,
+        "braces": [],
+        "embed": 0
+      }
+    }
+  ]
+}

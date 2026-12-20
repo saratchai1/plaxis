@@ -56,13 +56,14 @@
     },
     {
       "round": 11,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "80 synthetic cases executed and ten import templates created. Six elastic and six plastic S6006 ramps completed with 122 observations per family, retaining failures before Krylov retry. 31 daily states verified against the local E record. Six TEAMG tests and regression passed. No site acceptance."
     },
     {
       "round": 12,
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:58:20.002836+00:00",
-  "nextRound": 11
+  "updated": "2026-12-20T10:59:43.166787+00:00",
+  "nextRound": 12
 }

@@ -41,3 +41,7 @@ Reduced Tier C models graded 0.8674333 across three cases. 4 synthetic field che
 ## Round 10 · PARTIAL
 
 Recovered the isolated PR comparison code from 8df97e1 and extended it. 9 interoperability checks plus 21 comparison tests passed. Independent mixed FE settlement crosscheck included. Real licensed verification pending.
+
+## Round 11 · PARTIAL
+
+80 synthetic cases executed and ten import templates created. Six elastic and six plastic S6006 ramps completed with 122 observations per family, retaining failures before Krylov retry. 31 daily states verified against the local E record. Six TEAMG tests and regression passed. No site acceptance.

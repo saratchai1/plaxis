@@ -1,0 +1,1649 @@
+{
+  "classification": "FIELD_DATA_PENDING",
+  "designApproval": false,
+  "scope": "Experimental coupled FE, S6006 geometry and uncalibrated parameters. No safe drawdown rate inferred.",
+  "scenarios": [
+    {
+      "id": "A",
+      "mode": "elastic",
+      "refinement": 1,
+      "days": 1,
+      "version": "0.9-unsaturated-elastic-experimental",
+      "calculatedAt": "2026-12-20T10:43:22.061Z",
+      "elapsedMs": 8319.297144,
+      "status": "complete",
+      "reason": null,
+      "steps": 4,
+      "inputHash": "0aabcf0d8739980c349d66a6f3bac3e5be23956e77217eee03e9180f14ef9056",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": [
+        {
+          "day": 0,
+          "river_m": 99.1,
+          "probePressure_kPa": 128.51099999999997,
+          "excessVsRiver_kPa": 2.842170943040401e-14,
+          "maxDisplacement_mm": 0,
+          "maxGradient": 2.3506450997576668e-15,
+          "maxArmorBaseMovement_mm": 0,
+          "maxVerticalCompression_kPa": 245.75249997464095,
+          "balance_m3": 0
+        },
+        {
+          "day": 1,
+          "river_m": 87.4,
+          "probePressure_kPa": 112.35961874370113,
+          "excessVsRiver_kPa": 98.62561874370108,
+          "maxDisplacement_mm": 9.2698648488296,
+          "maxGradient": 3.744519172524625,
+          "maxArmorBaseMovement_mm": 9.2698648488296,
+          "maxVerticalCompression_kPa": 243.9073898196961,
+          "balance_m3": 7.751224119501021e-8
+        }
+      ],
+      "rejectedSteps": 0,
+      "maxAbsStepBalance_m3": 2.188781561551778e-8,
+      "stability": {
+        "tested": 125,
+        "valid": 53,
+        "outsideMesh": 0,
+        "best": {
+          "x1": 6,
+          "x2": 34,
+          "sag": 6,
+          "spencer": 1.9244324650375497,
+          "bishop": 1.9212014227584742,
+          "forceResidual": 1.290549854910783e-13,
+          "momentResidual": 1.3446418516682488e-13,
+          "thrustOutside_m": 0,
+          "undefinedThrust": 0
+        },
+        "scope": "Trial endpoint LEM, limited circles, inspect thrust line before interpreting"
+      }
+    },
+    {
+      "id": "B",
+      "mode": "elastic",
+      "refinement": 1,
+      "days": 3,
+      "version": "0.9-unsaturated-elastic-experimental",
+      "calculatedAt": "2026-12-20T10:43:31.110Z",
+      "elapsedMs": 9032.866629,
+      "status": "complete",
+      "reason": null,
+      "steps": 6,
+      "inputHash": "cc31bef1ad2edc1a85feb8c548ba77a2421fadbe4e012fb1d4a5db2f4fc074ef",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": [
+        {
+          "day": 0,
+          "river_m": 99.1,
+          "probePressure_kPa": 128.51099999999997,
+          "excessVsRiver_kPa": 2.842170943040401e-14,
+          "maxDisplacement_mm": 0,
+          "maxGradient": 2.3506450997576668e-15,
+          "maxArmorBaseMovement_mm": 0,
+          "maxVerticalCompression_kPa": 245.75249997464095,
+          "balance_m3": 0
+        },
+        {
+          "day": 1,
+          "river_m": 95.2,
+          "probePressure_kPa": 116.78607261522467,
+          "excessVsRiver_kPa": 26.53407261522463,
+          "maxDisplacement_mm": 7.130959111491774,
+          "maxGradient": 1.29599650245786,
+          "maxArmorBaseMovement_mm": 7.130959111491774,
+          "maxVerticalCompression_kPa": 244.25201863672496,
+          "balance_m3": 3.900256825839499e-8
+        },
+        {
+          "day": 2,
+          "river_m": 91.3,
+          "probePressure_kPa": 113.06022268021823,
+          "excessVsRiver_kPa": 61.06722268021826,
+          "maxDisplacement_mm": 8.901952317612933,
+          "maxGradient": 2.566632988632918,
+          "maxArmorBaseMovement_mm": 8.901952317612933,
+          "maxVerticalCompression_kPa": 243.93027881787137,
+          "balance_m3": 6.945013687059687e-8
+        },
+        {
+          "day": 3,
+          "river_m": 87.4,
+          "probePressure_kPa": 112.09143692178901,
+          "excessVsRiver_kPa": 98.35743692178896,
+          "maxDisplacement_mm": 9.265114951702232,
+          "maxGradient": 3.57866282530342,
+          "maxArmorBaseMovement_mm": 9.265114951702232,
+          "maxVerticalCompression_kPa": 243.83506401520282,
+          "balance_m3": 8.777177067098574e-8
+        }
+      ],
+      "rejectedSteps": 0,
+      "maxAbsStepBalance_m3": 3.170974424704376e-8,
+      "stability": {
+        "tested": 125,
+        "valid": 57,
+        "outsideMesh": 0,
+        "best": {
+          "x1": 0,
+          "x2": 34,
+          "sag": 6,
+          "spencer": 1.624656136950979,
+          "bishop": null,
+          "forceResidual": 1.872939009491757e-17,
+          "momentResidual": 6.659338700415135e-17,
+          "thrustOutside_m": 0,
+          "undefinedThrust": 0
+        },
+        "scope": "Trial endpoint LEM, limited circles, inspect thrust line before interpreting"
+      }
+    },
+    {
+      "id": "C",
+      "mode": "elastic",
+      "refinement": 1,
+      "days": 7,
+      "version": "0.9-unsaturated-elastic-experimental",
+      "calculatedAt": "2026-12-20T10:43:38.071Z",
+      "elapsedMs": 6932.292861999998,
+      "status": "complete",
+      "reason": null,
+      "steps": 7,
+      "inputHash": "26b7800d33b13be48c04fbb6ee6eaac48ce9461fe6cbacb3d813e32de7b9e213",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": [
+        {
+          "day": 0,
+          "river_m": 99.1,
+          "probePressure_kPa": 128.51099999999997,
+          "excessVsRiver_kPa": 2.842170943040401e-14,
+          "maxDisplacement_mm": 0,
+          "maxGradient": 2.3506450997576668e-15,
+          "maxArmorBaseMovement_mm": 0,
+          "maxVerticalCompression_kPa": 245.75249997464095,
+          "balance_m3": 0
+        },
+        {
+          "day": 1,
+          "river_m": 97.42857142857143,
+          "probePressure_kPa": 122.3858810934308,
+          "excessVsRiver_kPa": 10.271595379145054,
+          "maxDisplacement_mm": 4.206543388458835,
+          "maxGradient": 0.5644629696005502,
+          "maxArmorBaseMovement_mm": 4.206543388458835,
+          "maxVerticalCompression_kPa": 244.72683315298633,
+          "balance_m3": 8.218296654316504e-9
+        },
+        {
+          "day": 2,
+          "river_m": 95.75714285714285,
+          "probePressure_kPa": 117.77449097536294,
+          "excessVsRiver_kPa": 22.056919546791548,
+          "maxDisplacement_mm": 6.674797656480014,
+          "maxGradient": 1.0813780864386544,
+          "maxArmorBaseMovement_mm": 6.674797656480014,
+          "maxVerticalCompression_kPa": 244.31537551732677,
+          "balance_m3": 2.3152329803322047e-8
+        },
+        {
+          "day": 3,
+          "river_m": 94.08571428571429,
+          "probePressure_kPa": 115.04597803586674,
+          "excessVsRiver_kPa": 35.72512089300956,
+          "maxDisplacement_mm": 7.951021322292607,
+          "maxGradient": 1.597727101038891,
+          "maxArmorBaseMovement_mm": 7.951021322292607,
+          "maxVerticalCompression_kPa": 244.07368421835307,
+          "balance_m3": 3.842507234619319e-8
+        },
+        {
+          "day": 4,
+          "river_m": 92.41428571428571,
+          "probePressure_kPa": 113.46300424132546,
+          "excessVsRiver_kPa": 50.53886138418264,
+          "maxDisplacement_mm": 8.605912997680685,
+          "maxGradient": 2.09842726874698,
+          "maxArmorBaseMovement_mm": 8.605912997680685,
+          "maxVerticalCompression_kPa": 243.925860747341,
+          "balance_m3": 5.37684771984015e-8
+        },
+        {
+          "day": 5,
+          "river_m": 90.74285714285715,
+          "probePressure_kPa": 112.51509276874562,
+          "excessVsRiver_kPa": 65.987664197317,
+          "maxDisplacement_mm": 8.996419244276101,
+          "maxGradient": 2.594025325818198,
+          "maxArmorBaseMovement_mm": 8.996419244276101,
+          "maxVerticalCompression_kPa": 243.82501876297437,
+          "balance_m3": 6.838529864605647e-8
+        },
+        {
+          "day": 6,
+          "river_m": 89.07142857142858,
+          "probePressure_kPa": 111.99196211974326,
+          "excessVsRiver_kPa": 81.86124783402886,
+          "maxDisplacement_mm": 9.19574650768471,
+          "maxGradient": 3.069299654526243,
+          "maxArmorBaseMovement_mm": 9.19574650768471,
+          "maxVerticalCompression_kPa": 243.7579310883067,
+          "balance_m3": 8.223287112363309e-8
+        },
+        {
+          "day": 7,
+          "river_m": 87.4,
+          "probePressure_kPa": 111.76659632963614,
+          "excessVsRiver_kPa": 98.03259632963609,
+          "maxDisplacement_mm": 9.267698002381676,
+          "maxGradient": 3.307911596796253,
+          "maxArmorBaseMovement_mm": 9.267698002381676,
+          "maxVerticalCompression_kPa": 243.71025996684023,
+          "balance_m3": 9.589456118064277e-8
+        }
+      ],
+      "rejectedSteps": 0,
+      "maxAbsStepBalance_m3": 1.534340485220831e-8,
+      "stability": {
+        "tested": 125,
+        "valid": 66,
+        "outsideMesh": 0,
+        "best": {
+          "x1": 0,
+          "x2": 34,
+          "sag": 6,
+          "spencer": 1.6304818518372808,
+          "bishop": null,
+          "forceResidual": 6.968617601363195e-18,
+          "momentResidual": 0,
+          "thrustOutside_m": 0,
+          "undefinedThrust": 0
+        },
+        "scope": "Trial endpoint LEM, limited circles, inspect thrust line before interpreting"
+      }
+    },
+    {
+      "id": "D",
+      "mode": "elastic",
+      "refinement": 1,
+      "days": 15,
+      "version": "0.9-unsaturated-elastic-experimental",
+      "calculatedAt": "2026-12-20T10:43:50.300Z",
+      "elapsedMs": 12169.058526000004,
+      "status": "complete",
+      "reason": null,
+      "steps": 15,
+      "inputHash": "250d37a2f1e1d8e3c8db9364fa82508e6872111307b31a0d0c88bae83ca43212",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": [
+        {
+          "day": 0,
+          "river_m": 99.1,
+          "probePressure_kPa": 128.51099999999997,
+          "excessVsRiver_kPa": 2.842170943040401e-14,
+          "maxDisplacement_mm": 0,
+          "maxGradient": 2.3506450997576668e-15,
+          "maxArmorBaseMovement_mm": 0,
+          "maxVerticalCompression_kPa": 245.75249997464095,
+          "balance_m3": 0
+        },
+        {
+          "day": 1,
+          "river_m": 98.32,
+          "probePressure_kPa": 125.4859506175617,
+          "excessVsRiver_kPa": 4.626750617561754,
+          "maxDisplacement_mm": 2.0983811727510244,
+          "maxGradient": 0.2554644703152691,
+          "maxArmorBaseMovement_mm": 2.0983811727510244,
+          "maxVerticalCompression_kPa": 245.1731358716827,
+          "balance_m3": 6.5484766498258296e-9
+        },
+        {
+          "day": 2,
+          "river_m": 97.53999999999999,
+          "probePressure_kPa": 122.71887869952565,
+          "excessVsRiver_kPa": 9.511478699525725,
+          "maxDisplacement_mm": 3.9766104081762212,
+          "maxGradient": 0.5129317408107142,
+          "maxArmorBaseMovement_mm": 3.9766104081762212,
+          "maxVerticalCompression_kPa": 244.75780147688332,
+          "balance_m3": 2.002765181474686e-8
+        },
+        {
+          "day": 3,
+          "river_m": 96.75999999999999,
+          "probePressure_kPa": 120.2636757289798,
+          "excessVsRiver_kPa": 14.708075728979892,
+          "maxDisplacement_mm": 5.466695879886146,
+          "maxGradient": 0.810636347419702,
+          "maxArmorBaseMovement_mm": 5.466695879886146,
+          "maxVerticalCompression_kPa": 244.51091604524532,
+          "balance_m3": 2.769624367349177e-8
+        },
+        {
+          "day": 4,
+          "river_m": 95.98,
+          "probePressure_kPa": 118.17289586355488,
+          "excessVsRiver_kPa": 20.26909586355484,
+          "maxDisplacement_mm": 6.440539298698832,
+          "maxGradient": 0.972294780736605,
+          "maxArmorBaseMovement_mm": 6.440539298698832,
+          "maxVerticalCompression_kPa": 244.32460420359632,
+          "balance_m3": 3.4966812903491906e-8
+        },
+        {
+          "day": 5,
+          "river_m": 95.2,
+          "probePressure_kPa": 116.50790656513153,
+          "excessVsRiver_kPa": 26.255906565131497,
+          "maxDisplacement_mm": 7.085475747377646,
+          "maxGradient": 1.1958168920292627,
+          "maxArmorBaseMovement_mm": 7.085475747377646,
+          "maxVerticalCompression_kPa": 244.17741697190706,
+          "balance_m3": 5.2101599701259715e-8
+        },
+        {
+          "day": 6,
+          "river_m": 94.42,
+          "probePressure_kPa": 115.25320570675264,
+          "excessVsRiver_kPa": 32.65300570675262,
+          "maxDisplacement_mm": 7.667539206880829,
+          "maxGradient": 1.4122327992083266,
+          "maxArmorBaseMovement_mm": 7.667539206880829,
+          "maxVerticalCompression_kPa": 244.05331913866686,
+          "balance_m3": 6.800481774926759e-8
+        },
+        {
+          "day": 7,
+          "river_m": 93.64,
+          "probePressure_kPa": 114.29326599462331,
+          "excessVsRiver_kPa": 39.344865994623305,
+          "maxDisplacement_mm": 8.140744378399148,
+          "maxGradient": 1.6212021499033225,
+          "maxArmorBaseMovement_mm": 8.140744378399148,
+          "maxVerticalCompression_kPa": 243.94979834489013,
+          "balance_m3": 8.315775393286096e-8
+        },
+        {
+          "day": 8,
+          "river_m": 92.86,
+          "probePressure_kPa": 113.52778474884279,
+          "excessVsRiver_kPa": 46.23118474884279,
+          "maxDisplacement_mm": 8.437673391972094,
+          "maxGradient": 1.8246585329902065,
+          "maxArmorBaseMovement_mm": 8.437673391972094,
+          "maxVerticalCompression_kPa": 243.86499786607445,
+          "balance_m3": 9.813732813890308e-8
+        },
+        {
+          "day": 9,
+          "river_m": 92.08,
+          "probePressure_kPa": 112.93928484499213,
+          "excessVsRiver_kPa": 53.29448484499214,
+          "maxDisplacement_mm": 8.680933450427492,
+          "maxGradient": 2.0245951644335984,
+          "maxArmorBaseMovement_mm": 8.680933450427492,
+          "maxVerticalCompression_kPa": 243.79091966506374,
+          "balance_m3": 1.1267628939604091e-7
+        },
+        {
+          "day": 10,
+          "river_m": 91.3,
+          "probePressure_kPa": 112.47936206551775,
+          "excessVsRiver_kPa": 60.486362065517774,
+          "maxDisplacement_mm": 8.875676536248106,
+          "maxGradient": 2.220389378983927,
+          "maxArmorBaseMovement_mm": 8.875676536248106,
+          "maxVerticalCompression_kPa": 243.72574931205224,
+          "balance_m3": 1.2752747517719154e-7
+        },
+        {
+          "day": 11,
+          "river_m": 90.52000000000001,
+          "probePressure_kPa": 112.1404620838997,
+          "excessVsRiver_kPa": 67.7992620838996,
+          "maxDisplacement_mm": 9.022507952908414,
+          "maxGradient": 2.410129958803936,
+          "maxArmorBaseMovement_mm": 9.022507952908414,
+          "maxVerticalCompression_kPa": 243.66973199379947,
+          "balance_m3": 1.4186642258162685e-7
+        },
+        {
+          "day": 12,
+          "river_m": 89.74000000000001,
+          "probePressure_kPa": 111.89538460014774,
+          "excessVsRiver_kPa": 75.20598460014764,
+          "maxDisplacement_mm": 9.129656611457792,
+          "maxGradient": 2.5927512741090046,
+          "maxArmorBaseMovement_mm": 9.129656611457792,
+          "maxVerticalCompression_kPa": 243.62097777437242,
+          "balance_m3": 1.5590719570912626e-7
+        },
+        {
+          "day": 13,
+          "river_m": 88.96000000000001,
+          "probePressure_kPa": 111.71582080677574,
+          "excessVsRiver_kPa": 82.67822080677566,
+          "maxDisplacement_mm": 9.208310987092219,
+          "maxGradient": 2.7658140891080345,
+          "maxArmorBaseMovement_mm": 9.208310987092219,
+          "maxVerticalCompression_kPa": 243.5771492244674,
+          "balance_m3": 1.693351617954031e-7
+        },
+        {
+          "day": 14,
+          "river_m": 88.18,
+          "probePressure_kPa": 111.58935994965546,
+          "excessVsRiver_kPa": 90.20355994965539,
+          "maxDisplacement_mm": 9.26580657896706,
+          "maxGradient": 2.925541647390093,
+          "maxArmorBaseMovement_mm": 9.26580657896706,
+          "maxVerticalCompression_kPa": 243.53697612686028,
+          "balance_m3": 1.8277464118587883e-7
+        },
+        {
+          "day": 15,
+          "river_m": 87.4,
+          "probePressure_kPa": 111.56631943106986,
+          "excessVsRiver_kPa": 97.8323194310698,
+          "maxDisplacement_mm": 9.283467368167074,
+          "maxGradient": 2.9155884493718247,
+          "maxArmorBaseMovement_mm": 9.283467368167074,
+          "maxVerticalCompression_kPa": 243.50299121968536,
+          "balance_m3": 1.4851538497617778e-7
+        }
+      ],
+      "rejectedSteps": 0,
+      "maxAbsStepBalance_m3": 3.425925620970105e-8,
+      "stability": {
+        "tested": 125,
+        "valid": 70,
+        "outsideMesh": 0,
+        "best": {
+          "x1": 0,
+          "x2": 34,
+          "sag": 6,
+          "spencer": 1.6439866156073004,
+          "bishop": null,
+          "forceResidual": 5.137533999431643e-17,
+          "momentResidual": 3.3465870327086533e-17,
+          "thrustOutside_m": 0,
+          "undefinedThrust": 0
+        },
+        "scope": "Trial endpoint LEM, limited circles, inspect thrust line before interpreting"
+      }
+    },
+    {
+      "id": "E",
+      "mode": "elastic",
+      "refinement": 1,
+      "days": 30,
+      "version": "0.9-unsaturated-elastic-experimental",
+      "calculatedAt": "2026-12-20T10:44:07.909Z",
+      "elapsedMs": 17528.768023000004,
+      "status": "complete",
+      "reason": null,
+      "steps": 30,
+      "inputHash": "e4cc68e0ed3a25ee637faef674140221025d9b0f3026336733957fcdab51ac52",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": [
+        {
+          "day": 0,
+          "river_m": 99.1,
+          "probePressure_kPa": 128.51099999999997,
+          "excessVsRiver_kPa": 2.842170943040401e-14,
+          "maxDisplacement_mm": 0,
+          "maxGradient": 2.3506450997576668e-15,
+          "maxArmorBaseMovement_mm": 0,
+          "maxVerticalCompression_kPa": 245.75249997464095,
+          "balance_m3": 0
+        },
+        {
+          "day": 1,
+          "river_m": 98.71,
+          "probePressure_kPa": 126.96279700192906,
+          "excessVsRiver_kPa": 2.2776970019291127,
+          "maxDisplacement_mm": 1.0604712086069732,
+          "maxGradient": 0.12759519238274852,
+          "maxArmorBaseMovement_mm": 1.0598575086922501,
+          "maxVerticalCompression_kPa": 245.4448971461525,
+          "balance_m3": 6.7656335533961e-9
+        },
+        {
+          "day": 2,
+          "river_m": 98.32,
+          "probePressure_kPa": 125.46908779853665,
+          "excessVsRiver_kPa": 4.609887798536704,
+          "maxDisplacement_mm": 2.0961614988219686,
+          "maxGradient": 0.25068062703807414,
+          "maxArmorBaseMovement_mm": 2.0961614988219686,
+          "maxVerticalCompression_kPa": 245.17069632598748,
+          "balance_m3": 2.0937161560041773e-8
+        },
+        {
+          "day": 3,
+          "river_m": 97.92999999999999,
+          "probePressure_kPa": 124.03348544469938,
+          "excessVsRiver_kPa": 7.00018544469944,
+          "maxDisplacement_mm": 3.089177475392442,
+          "maxGradient": 0.36948704494864804,
+          "maxArmorBaseMovement_mm": 3.089177475392442,
+          "maxVerticalCompression_kPa": 244.938231788376,
+          "balance_m3": 2.722029217305799e-8
+        },
+        {
+          "day": 4,
+          "river_m": 97.53999999999999,
+          "probePressure_kPa": 122.66420679805891,
+          "excessVsRiver_kPa": 9.456806798058992,
+          "maxDisplacement_mm": 3.9673405488440037,
+          "maxGradient": 0.49624225727825766,
+          "maxArmorBaseMovement_mm": 3.9673405488440037,
+          "maxVerticalCompression_kPa": 244.7431832880214,
+          "balance_m3": 3.554325023191751e-8
+        },
+        {
+          "day": 5,
+          "river_m": 97.14999999999999,
+          "probePressure_kPa": 121.37041502966466,
+          "excessVsRiver_kPa": 11.988915029664739,
+          "maxDisplacement_mm": 4.751545866544572,
+          "maxGradient": 0.6318496525815429,
+          "maxArmorBaseMovement_mm": 4.751545866544572,
+          "maxVerticalCompression_kPa": 244.60173685254244,
+          "balance_m3": 4.154271165957013e-8
+        },
+        {
+          "day": 6,
+          "river_m": 96.75999999999999,
+          "probePressure_kPa": 120.16188094586737,
+          "excessVsRiver_kPa": 14.606280945867454,
+          "maxDisplacement_mm": 5.434277252011684,
+          "maxGradient": 0.7825054283049965,
+          "maxArmorBaseMovement_mm": 5.434277252011684,
+          "maxVerticalCompression_kPa": 244.47738710917213,
+          "balance_m3": 2.8609803248702548e-8
+        },
+        {
+          "day": 7,
+          "river_m": 96.36999999999999,
+          "probePressure_kPa": 119.0452974782867,
+          "excessVsRiver_kPa": 17.31559747828679,
+          "maxDisplacement_mm": 5.95978145067356,
+          "maxGradient": 0.8830937815388812,
+          "maxArmorBaseMovement_mm": 5.95978145067356,
+          "maxVerticalCompression_kPa": 244.3664844535693,
+          "balance_m3": 3.6171173847798777e-8
+        },
+        {
+          "day": 8,
+          "river_m": 95.98,
+          "probePressure_kPa": 118.02914452243347,
+          "excessVsRiver_kPa": 20.125344522433423,
+          "maxDisplacement_mm": 6.396751182736306,
+          "maxGradient": 0.9061888441411754,
+          "maxArmorBaseMovement_mm": 6.396751182736306,
+          "maxVerticalCompression_kPa": 244.26913272701432,
+          "balance_m3": 4.446149619308226e-8
+        },
+        {
+          "day": 9,
+          "river_m": 95.59,
+          "probePressure_kPa": 117.1228302595082,
+          "excessVsRiver_kPa": 23.044930259508163,
+          "maxDisplacement_mm": 6.741888991426534,
+          "maxGradient": 1.0032749377168186,
+          "maxArmorBaseMovement_mm": 6.741888991426534,
+          "maxVerticalCompression_kPa": 244.18024795095772,
+          "balance_m3": 5.245951037458063e-8
+        },
+        {
+          "day": 10,
+          "river_m": 95.2,
+          "probePressure_kPa": 116.3260000878386,
+          "excessVsRiver_kPa": 26.074000087838556,
+          "maxDisplacement_mm": 7.043622166104123,
+          "maxGradient": 1.0973217017182768,
+          "maxArmorBaseMovement_mm": 7.043622166104123,
+          "maxVerticalCompression_kPa": 244.09814743222324,
+          "balance_m3": 5.977280015390107e-8
+        },
+        {
+          "day": 11,
+          "river_m": 94.81,
+          "probePressure_kPa": 115.63413589052972,
+          "excessVsRiver_kPa": 29.208035890529686,
+          "maxDisplacement_mm": 7.333889821310711,
+          "maxGradient": 1.1884762153696316,
+          "maxArmorBaseMovement_mm": 7.333889821310711,
+          "maxVerticalCompression_kPa": 244.02144009755267,
+          "balance_m3": 4.317535111375559e-8
+        },
+        {
+          "day": 12,
+          "river_m": 94.42,
+          "probePressure_kPa": 115.03916757000918,
+          "excessVsRiver_kPa": 32.43896757000917,
+          "maxDisplacement_mm": 7.628263379441977,
+          "maxGradient": 1.2768858832319743,
+          "maxArmorBaseMovement_mm": 7.628263379441977,
+          "maxVerticalCompression_kPa": 243.9490197230998,
+          "balance_m3": 5.3566441463037684e-8
+        },
+        {
+          "day": 13,
+          "river_m": 94.03,
+          "probePressure_kPa": 114.53004387476197,
+          "excessVsRiver_kPa": 35.75574387476196,
+          "maxDisplacement_mm": 7.925010817608024,
+          "maxGradient": 1.3626963717374188,
+          "maxArmorBaseMovement_mm": 7.925010817608024,
+          "maxVerticalCompression_kPa": 243.88005843466811,
+          "balance_m3": 7.674395335888207e-8
+        },
+        {
+          "day": 14,
+          "river_m": 93.64,
+          "probePressure_kPa": 114.05438110010608,
+          "excessVsRiver_kPa": 39.10598110010608,
+          "maxDisplacement_mm": 8.105005353073636,
+          "maxGradient": 1.445223614001971,
+          "maxArmorBaseMovement_mm": 8.105005353073636,
+          "maxVerticalCompression_kPa": 243.8196905250873,
+          "balance_m3": 1.1648278396003686e-7
+        },
+        {
+          "day": 15,
+          "river_m": 93.25,
+          "probePressure_kPa": 113.64855759675886,
+          "excessVsRiver_kPa": 42.52605759675886,
+          "maxDisplacement_mm": 8.263969521457874,
+          "maxGradient": 1.526059014896036,
+          "maxArmorBaseMovement_mm": 8.263969521457874,
+          "maxVerticalCompression_kPa": 243.76304803022097,
+          "balance_m3": 1.43390198312221e-7
+        },
+        {
+          "day": 16,
+          "river_m": 92.86,
+          "probePressure_kPa": 113.30367647765571,
+          "excessVsRiver_kPa": 46.007076477655716,
+          "maxDisplacement_mm": 8.410033933600063,
+          "maxGradient": 1.6053192677641026,
+          "maxArmorBaseMovement_mm": 8.410033933600063,
+          "maxVerticalCompression_kPa": 243.70947258464133,
+          "balance_m3": 1.662271369162749e-7
+        },
+        {
+          "day": 17,
+          "river_m": 92.47,
+          "probePressure_kPa": 113.0088696842702,
+          "excessVsRiver_kPa": 49.5381696842702,
+          "maxDisplacement_mm": 8.543046611128693,
+          "maxGradient": 1.6829499907160042,
+          "maxArmorBaseMovement_mm": 8.543046611128693,
+          "maxVerticalCompression_kPa": 243.65874213953475,
+          "balance_m3": 1.8775009798244202e-7
+        },
+        {
+          "day": 18,
+          "river_m": 92.08,
+          "probePressure_kPa": 112.75572906541575,
+          "excessVsRiver_kPa": 53.11092906541576,
+          "maxDisplacement_mm": 8.663329623628824,
+          "maxGradient": 1.758862792208281,
+          "maxArmorBaseMovement_mm": 8.663329623628824,
+          "maxVerticalCompression_kPa": 243.61064186014704,
+          "balance_m3": 2.089108362551828e-7
+        },
+        {
+          "day": 19,
+          "river_m": 91.69,
+          "probePressure_kPa": 112.53796565088093,
+          "excessVsRiver_kPa": 56.71906565088096,
+          "maxDisplacement_mm": 8.771657727534667,
+          "maxGradient": 1.8329507153449605,
+          "maxArmorBaseMovement_mm": 8.771657727534667,
+          "maxVerticalCompression_kPa": 243.56496657885884,
+          "balance_m3": 2.2879332141345632e-7
+        },
+        {
+          "day": 20,
+          "river_m": 91.3,
+          "probePressure_kPa": 112.35111539884483,
+          "excessVsRiver_kPa": 60.35811539884485,
+          "maxDisplacement_mm": 8.869254283401482,
+          "maxGradient": 1.9051006298299709,
+          "maxArmorBaseMovement_mm": 8.869254283401482,
+          "maxVerticalCompression_kPa": 243.52152311539396,
+          "balance_m3": 2.476927714184507e-7
+        },
+        {
+          "day": 21,
+          "river_m": 90.91,
+          "probePressure_kPa": 112.19513132110285,
+          "excessVsRiver_kPa": 64.02803132110287,
+          "maxDisplacement_mm": 8.955909403170127,
+          "maxGradient": 1.9750540783407864,
+          "maxArmorBaseMovement_mm": 8.955909403170127,
+          "maxVerticalCompression_kPa": 243.48047202681158,
+          "balance_m3": 2.6475850938012524e-7
+        },
+        {
+          "day": 22,
+          "river_m": 90.52000000000001,
+          "probePressure_kPa": 112.07317039272131,
+          "excessVsRiver_kPa": 67.73197039272121,
+          "maxDisplacement_mm": 9.02785160902384,
+          "maxGradient": 2.0424217552191575,
+          "maxArmorBaseMovement_mm": 9.02785160902384,
+          "maxVerticalCompression_kPa": 243.442466997162,
+          "balance_m3": 2.803781195825916e-7
+        },
+        {
+          "day": 23,
+          "river_m": 90.13,
+          "probePressure_kPa": 111.9706406277795,
+          "excessVsRiver_kPa": 71.45534062777955,
+          "maxDisplacement_mm": 9.091124403323597,
+          "maxGradient": 2.1080031179298975,
+          "maxArmorBaseMovement_mm": 9.091124403323597,
+          "maxVerticalCompression_kPa": 243.40633490817913,
+          "balance_m3": 2.978289255217703e-7
+        },
+        {
+          "day": 24,
+          "river_m": 89.74000000000001,
+          "probePressure_kPa": 111.88537388193943,
+          "excessVsRiver_kPa": 75.19597388193934,
+          "maxDisplacement_mm": 9.146375191533394,
+          "maxGradient": 2.171518608961433,
+          "maxArmorBaseMovement_mm": 9.146375191533394,
+          "maxVerticalCompression_kPa": 243.37190075263263,
+          "balance_m3": 3.145437768026227e-7
+        },
+        {
+          "day": 25,
+          "river_m": 89.35000000000001,
+          "probePressure_kPa": 111.8153046837855,
+          "excessVsRiver_kPa": 78.95180468378541,
+          "maxDisplacement_mm": 9.19439232626974,
+          "maxGradient": 2.2326397191558764,
+          "maxArmorBaseMovement_mm": 9.19439232626974,
+          "maxVerticalCompression_kPa": 243.33899121554256,
+          "balance_m3": 3.302522182530021e-7
+        },
+        {
+          "day": 26,
+          "river_m": 88.96000000000001,
+          "probePressure_kPa": 111.75853079187561,
+          "excessVsRiver_kPa": 82.72093079187553,
+          "maxDisplacement_mm": 9.23607879630802,
+          "maxGradient": 2.3182319260491915,
+          "maxArmorBaseMovement_mm": 9.23607879630802,
+          "maxVerticalCompression_kPa": 243.30743650381817,
+          "balance_m3": 3.4485828344366087e-7
+        },
+        {
+          "day": 27,
+          "river_m": 88.57000000000001,
+          "probePressure_kPa": 111.71337236205062,
+          "excessVsRiver_kPa": 86.50167236205054,
+          "maxDisplacement_mm": 9.272427248050127,
+          "maxGradient": 2.4165358223216047,
+          "maxArmorBaseMovement_mm": 9.272427248050127,
+          "maxVerticalCompression_kPa": 243.27707213713012,
+          "balance_m3": 3.58498800367979e-7
+        },
+        {
+          "day": 28,
+          "river_m": 88.18,
+          "probePressure_kPa": 111.6784279886995,
+          "excessVsRiver_kPa": 90.29262798869942,
+          "maxDisplacement_mm": 9.304496482179099,
+          "maxGradient": 2.524226860408188,
+          "maxArmorBaseMovement_mm": 9.304496482179099,
+          "maxVerticalCompression_kPa": 243.2477405815294,
+          "balance_m3": 3.713610300937198e-7
+        },
+        {
+          "day": 29,
+          "river_m": 87.79,
+          "probePressure_kPa": 111.67552848326626,
+          "excessVsRiver_kPa": 94.11562848326619,
+          "maxDisplacement_mm": 9.323122591721024,
+          "maxGradient": 2.5472971246537615,
+          "maxArmorBaseMovement_mm": 9.323122591721024,
+          "maxVerticalCompression_kPa": 243.2206769264207,
+          "balance_m3": 3.691655336979238e-7
+        },
+        {
+          "day": 30,
+          "river_m": 87.4,
+          "probePressure_kPa": 111.69312503565614,
+          "excessVsRiver_kPa": 97.95912503565609,
+          "maxDisplacement_mm": 9.33237010740418,
+          "maxGradient": 2.491242605066067,
+          "maxArmorBaseMovement_mm": 9.33237010740418,
+          "maxVerticalCompression_kPa": 243.1953738246468,
+          "balance_m3": 3.676464328666862e-7
+        }
+      ],
+      "rejectedSteps": 0,
+      "maxAbsStepBalance_m3": 3.9738830601154795e-8,
+      "stability": {
+        "tested": 125,
+        "valid": 70,
+        "outsideMesh": 0,
+        "best": {
+          "x1": 0,
+          "x2": 34,
+          "sag": 6,
+          "spencer": 1.6717612013040086,
+          "bishop": 1.6682320806092648,
+          "forceResidual": 1.1332351600316754e-13,
+          "momentResidual": 1.5430175006906818e-13,
+          "thrustOutside_m": 0,
+          "undefinedThrust": 0
+        },
+        "scope": "Trial endpoint LEM, limited circles, inspect thrust line before interpreting"
+      }
+    },
+    {
+      "id": "F",
+      "mode": "elastic",
+      "refinement": 1,
+      "days": 60,
+      "version": "0.9-unsaturated-elastic-experimental",
+      "calculatedAt": "2026-12-20T10:44:36.632Z",
+      "elapsedMs": 28582.195006999995,
+      "status": "complete",
+      "reason": null,
+      "steps": 60,
+      "inputHash": "df16efcd99fe96aad0221904a21c526e103e12dd4f94dd37abc0f3578bc23aa9",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": [
+        {
+          "day": 0,
+          "river_m": 99.1,
+          "probePressure_kPa": 128.51099999999997,
+          "excessVsRiver_kPa": 2.842170943040401e-14,
+          "maxDisplacement_mm": 0,
+          "maxGradient": 2.3506450997576668e-15,
+          "maxArmorBaseMovement_mm": 0,
+          "maxVerticalCompression_kPa": 245.75249997464095,
+          "balance_m3": 0
+        },
+        {
+          "day": 1,
+          "river_m": 98.905,
+          "probePressure_kPa": 127.72554269805156,
+          "excessVsRiver_kPa": 1.1274926980515403,
+          "maxDisplacement_mm": 0.5314354441431696,
+          "maxGradient": 0.06375172106039262,
+          "maxArmorBaseMovement_mm": 0.5218411622316866,
+          "maxVerticalCompression_kPa": 245.59520745577055,
+          "balance_m3": 5.601317770720371e-9
+        },
+        {
+          "day": 2,
+          "river_m": 98.71,
+          "probePressure_kPa": 126.9528125640057,
+          "excessVsRiver_kPa": 2.2677125640057483,
+          "maxDisplacement_mm": 1.059042258050661,
+          "maxGradient": 0.12519810448670254,
+          "maxArmorBaseMovement_mm": 1.0577584637942092,
+          "maxVerticalCompression_kPa": 245.4439777288521,
+          "balance_m3": 1.869315274793948e-8
+        },
+        {
+          "day": 3,
+          "river_m": 98.515,
+          "probePressure_kPa": 126.19059971353857,
+          "excessVsRiver_kPa": 3.418449713538564,
+          "maxDisplacement_mm": 1.5722114688638569,
+          "maxGradient": 0.1844443994552547,
+          "maxArmorBaseMovement_mm": 1.5722114688638569,
+          "maxVerticalCompression_kPa": 245.3005600136978,
+          "balance_m3": 2.38871458307921e-8
+        },
+        {
+          "day": 4,
+          "river_m": 98.32,
+          "probePressure_kPa": 125.4401616571333,
+          "excessVsRiver_kPa": 4.580961657133358,
+          "maxDisplacement_mm": 2.092339469580613,
+          "maxGradient": 0.24160032199228468,
+          "maxArmorBaseMovement_mm": 2.092339469580613,
+          "maxVerticalCompression_kPa": 245.16483733960072,
+          "balance_m3": 3.028025385987121e-8
+        },
+        {
+          "day": 5,
+          "river_m": 98.125,
+          "probePressure_kPa": 124.70288381898803,
+          "excessVsRiver_kPa": 5.756633818988021,
+          "maxDisplacement_mm": 2.597304009479429,
+          "maxGradient": 0.29676927968837447,
+          "maxArmorBaseMovement_mm": 2.597304009479429,
+          "maxVerticalCompression_kPa": 245.03629292598401,
+          "balance_m3": 9.673588832748159e-8
+        },
+        {
+          "day": 6,
+          "river_m": 97.92999999999999,
+          "probePressure_kPa": 123.98024764349222,
+          "excessVsRiver_kPa": 6.94694764349228,
+          "maxDisplacement_mm": 3.0799134160097155,
+          "maxGradient": 0.3500471115282193,
+          "maxArmorBaseMovement_mm": 3.0799134160097155,
+          "maxVerticalCompression_kPa": 244.92195348529253,
+          "balance_m3": 1.0116889505307203e-7
+        },
+        {
+          "day": 7,
+          "river_m": 97.735,
+          "probePressure_kPa": 123.27381336111841,
+          "excessVsRiver_kPa": 8.153463361118412,
+          "maxDisplacement_mm": 3.532851450315342,
+          "maxGradient": 0.40882044839014886,
+          "maxArmorBaseMovement_mm": 3.532851450315342,
+          "maxVerticalCompression_kPa": 244.81633744792373,
+          "balance_m3": 1.0011868631365495e-7
+        },
+        {
+          "day": 8,
+          "river_m": 97.53999999999999,
+          "probePressure_kPa": 122.5852010252024,
+          "excessVsRiver_kPa": 9.377801025202473,
+          "maxDisplacement_mm": 3.9494924032767553,
+          "maxGradient": 0.4684733369398015,
+          "maxArmorBaseMovement_mm": 3.9494924032767553,
+          "maxVerticalCompression_kPa": 244.71561932294014,
+          "balance_m3": 1.004106579688413e-7
+        },
+        {
+          "day": 9,
+          "river_m": 97.345,
+          "probePressure_kPa": 121.9160734071708,
+          "excessVsRiver_kPa": 10.621623407170802,
+          "maxDisplacement_mm": 4.324740273942603,
+          "maxGradient": 0.529263418568928,
+          "maxArmorBaseMovement_mm": 4.324740273942603,
+          "maxVerticalCompression_kPa": 244.63186432697648,
+          "balance_m3": 1.0644512297985909e-7
+        },
+        {
+          "day": 10,
+          "river_m": 97.14999999999999,
+          "probePressure_kPa": 121.2681230461859,
+          "excessVsRiver_kPa": 11.886623046185989,
+          "maxDisplacement_mm": 4.711424332534869,
+          "maxGradient": 0.5914087788581236,
+          "maxArmorBaseMovement_mm": 4.711424332534869,
+          "maxVerticalCompression_kPa": 244.55703017608988,
+          "balance_m3": 1.1646975048296149e-7
+        },
+        {
+          "day": 11,
+          "river_m": 96.955,
+          "probePressure_kPa": 120.64305574162762,
+          "excessVsRiver_kPa": 13.174505741627627,
+          "maxDisplacement_mm": 5.068285087186044,
+          "maxGradient": 0.6621079253144256,
+          "maxArmorBaseMovement_mm": 5.068285087186044,
+          "maxVerticalCompression_kPa": 244.48518883303356,
+          "balance_m3": 1.2899651827269487e-7
+        },
+        {
+          "day": 12,
+          "river_m": 96.75999999999999,
+          "probePressure_kPa": 120.04257774407654,
+          "excessVsRiver_kPa": 14.486977744076626,
+          "maxDisplacement_mm": 5.381547982564415,
+          "maxGradient": 0.737998050719151,
+          "maxArmorBaseMovement_mm": 5.381547982564415,
+          "maxVerticalCompression_kPa": 244.41606385939784,
+          "balance_m3": 1.4213493897130558e-7
+        },
+        {
+          "day": 13,
+          "river_m": 96.565,
+          "probePressure_kPa": 119.46838266251537,
+          "excessVsRiver_kPa": 15.825732662515378,
+          "maxDisplacement_mm": 5.646584781013491,
+          "maxGradient": 0.8156279928009155,
+          "maxArmorBaseMovement_mm": 5.646584781013491,
+          "maxVerticalCompression_kPa": 244.34940365813912,
+          "balance_m3": 1.546204820429553e-7
+        },
+        {
+          "day": 14,
+          "river_m": 96.36999999999999,
+          "probePressure_kPa": 118.91877815484249,
+          "excessVsRiver_kPa": 17.189078154842576,
+          "maxDisplacement_mm": 5.897022518098781,
+          "maxGradient": 0.8189839346322765,
+          "maxArmorBaseMovement_mm": 5.897022518098781,
+          "maxVerticalCompression_kPa": 244.286871268609,
+          "balance_m3": 1.502339881526149e-7
+        },
+        {
+          "day": 15,
+          "river_m": 96.175,
+          "probePressure_kPa": 118.39601615935729,
+          "excessVsRiver_kPa": 18.579266159357317,
+          "maxDisplacement_mm": 6.127859118661316,
+          "maxGradient": 0.7873838687337142,
+          "maxArmorBaseMovement_mm": 6.127859118661316,
+          "maxVerticalCompression_kPa": 244.22762416339197,
+          "balance_m3": 1.4216984126069754e-7
+        },
+        {
+          "day": 16,
+          "river_m": 95.98,
+          "probePressure_kPa": 117.90159373139936,
+          "excessVsRiver_kPa": 19.997793731399312,
+          "maxDisplacement_mm": 6.330663500946411,
+          "maxGradient": 0.7960269457164373,
+          "maxArmorBaseMovement_mm": 6.330663500946411,
+          "maxVerticalCompression_kPa": 244.17065289530242,
+          "balance_m3": 1.364453155738854e-7
+        },
+        {
+          "day": 17,
+          "river_m": 95.785,
+          "probePressure_kPa": 117.43580053545854,
+          "excessVsRiver_kPa": 21.444950535458574,
+          "maxDisplacement_mm": 6.512202447178042,
+          "maxGradient": 0.8334359287575391,
+          "maxArmorBaseMovement_mm": 6.512202447178042,
+          "maxVerticalCompression_kPa": 244.115740547512,
+          "balance_m3": 1.3286430791681347e-7
+        },
+        {
+          "day": 18,
+          "river_m": 95.59,
+          "probePressure_kPa": 116.9986252292331,
+          "excessVsRiver_kPa": 22.920725229233057,
+          "maxDisplacement_mm": 6.6786460128150305,
+          "maxGradient": 0.8697656169043533,
+          "maxArmorBaseMovement_mm": 6.6786460128150305,
+          "maxVerticalCompression_kPa": 244.06268413621956,
+          "balance_m3": 1.3045615551710021e-7
+        },
+        {
+          "day": 19,
+          "river_m": 95.395,
+          "probePressure_kPa": 116.5897823277641,
+          "excessVsRiver_kPa": 24.424832327764136,
+          "maxDisplacement_mm": 6.83520754396044,
+          "maxGradient": 0.9050611120455311,
+          "maxArmorBaseMovement_mm": 6.83520754396044,
+          "maxVerticalCompression_kPa": 244.01129548645713,
+          "balance_m3": 1.283885571051746e-7
+        },
+        {
+          "day": 20,
+          "river_m": 95.2,
+          "probePressure_kPa": 116.20873682756118,
+          "excessVsRiver_kPa": 25.956736827561144,
+          "maxDisplacement_mm": 6.9860156485066724,
+          "maxGradient": 0.9393664184640975,
+          "maxArmorBaseMovement_mm": 6.9860156485066724,
+          "maxVerticalCompression_kPa": 243.96140199370421,
+          "balance_m3": 1.2642332065937456e-7
+        },
+        {
+          "day": 21,
+          "river_m": 95.005,
+          "probePressure_kPa": 115.85472681053211,
+          "excessVsRiver_kPa": 27.515676810532156,
+          "maxDisplacement_mm": 7.134160623044844,
+          "maxGradient": 0.9727242111665502,
+          "maxArmorBaseMovement_mm": 7.134160623044844,
+          "maxVerticalCompression_kPa": 243.91284711125468,
+          "balance_m3": 1.3404064048982978e-7
+        },
+        {
+          "day": 22,
+          "river_m": 94.81,
+          "probePressure_kPa": 115.52678427058635,
+          "excessVsRiver_kPa": 29.100684270586314,
+          "maxDisplacement_mm": 7.281821080176219,
+          "maxGradient": 1.0051756576787882,
+          "maxArmorBaseMovement_mm": 7.281821080176219,
+          "maxVerticalCompression_kPa": 243.86549094581352,
+          "balance_m3": 1.441673389557252e-7
+        },
+        {
+          "day": 23,
+          "river_m": 94.615,
+          "probePressure_kPa": 115.22375412380718,
+          "excessVsRiver_kPa": 30.71060412380723,
+          "maxDisplacement_mm": 7.430361134790454,
+          "maxGradient": 1.0367602810234646,
+          "maxArmorBaseMovement_mm": 7.430361134790454,
+          "maxVerticalCompression_kPa": 243.81921032364522,
+          "balance_m3": 1.6303932649786024e-7
+        },
+        {
+          "day": 24,
+          "river_m": 94.42,
+          "probePressure_kPa": 114.94431171224767,
+          "excessVsRiver_kPa": 32.34411171224765,
+          "maxDisplacement_mm": 7.580308752027035,
+          "maxGradient": 1.067515869398989,
+          "maxArmorBaseMovement_mm": 7.580308752027035,
+          "maxVerticalCompression_kPa": 243.7738990497267,
+          "balance_m3": 1.8790813474667267e-7
+        },
+        {
+          "day": 25,
+          "river_m": 94.225,
+          "probePressure_kPa": 114.6869791807525,
+          "excessVsRiver_kPa": 33.99972918075255,
+          "maxDisplacement_mm": 7.731186316054891,
+          "maxGradient": 1.0974784240274462,
+          "maxArmorBaseMovement_mm": 7.731186316054891,
+          "maxVerticalCompression_kPa": 243.72946790468012,
+          "balance_m3": 2.1374885521285858e-7
+        },
+        {
+          "day": 26,
+          "river_m": 94.03,
+          "probePressure_kPa": 114.45014063055022,
+          "excessVsRiver_kPa": 35.67584063055021,
+          "maxDisplacement_mm": 7.881269234444642,
+          "maxGradient": 1.126682117267868,
+          "maxArmorBaseMovement_mm": 7.881269234444642,
+          "maxVerticalCompression_kPa": 243.68584465242748,
+          "balance_m3": 2.394310465170246e-7
+        },
+        {
+          "day": 27,
+          "river_m": 93.835,
+          "probePressure_kPa": 114.21443039434423,
+          "excessVsRiver_kPa": 37.35308039434429,
+          "maxDisplacement_mm": 7.98063580975692,
+          "maxGradient": 1.154744768355756,
+          "maxArmorBaseMovement_mm": 7.98063580975692,
+          "maxVerticalCompression_kPa": 243.64555301659092,
+          "balance_m3": 2.712914338454109e-7
+        },
+        {
+          "day": 28,
+          "river_m": 93.64,
+          "probePressure_kPa": 113.99925399880743,
+          "excessVsRiver_kPa": 39.050853998807426,
+          "maxDisplacement_mm": 8.068598338672281,
+          "maxGradient": 1.182278447819643,
+          "maxArmorBaseMovement_mm": 8.068598338672281,
+          "maxVerticalCompression_kPa": 243.60668776992543,
+          "balance_m3": 2.9802758974573074e-7
+        },
+        {
+          "day": 29,
+          "river_m": 93.445,
+          "probePressure_kPa": 113.80606960130861,
+          "excessVsRiver_kPa": 40.77061960130867,
+          "maxDisplacement_mm": 8.153693056941728,
+          "maxGradient": 1.2093859878882585,
+          "maxArmorBaseMovement_mm": 8.153693056941728,
+          "maxVerticalCompression_kPa": 243.56879312795246,
+          "balance_m3": 3.228314627984341e-7
+        },
+        {
+          "day": 30,
+          "river_m": 93.25,
+          "probePressure_kPa": 113.63195350377654,
+          "excessVsRiver_kPa": 42.50945350377654,
+          "maxDisplacement_mm": 8.23578196205441,
+          "maxGradient": 1.2360518173346882,
+          "maxArmorBaseMovement_mm": 8.23578196205441,
+          "maxVerticalCompression_kPa": 243.53184346837457,
+          "balance_m3": 3.4670811435710824e-7
+        },
+        {
+          "day": 31,
+          "river_m": 93.055,
+          "probePressure_kPa": 113.47437259991702,
+          "excessVsRiver_kPa": 44.264822599916954,
+          "maxDisplacement_mm": 8.314769967375863,
+          "maxGradient": 1.2622604888158224,
+          "maxArmorBaseMovement_mm": 8.314769967375863,
+          "maxVerticalCompression_kPa": 243.4958119863827,
+          "balance_m3": 3.697628731397229e-7
+        },
+        {
+          "day": 32,
+          "river_m": 92.86,
+          "probePressure_kPa": 113.33113858697479,
+          "excessVsRiver_kPa": 46.03453858697479,
+          "maxDisplacement_mm": 8.390600765925178,
+          "maxGradient": 1.2879971500559781,
+          "maxArmorBaseMovement_mm": 8.390600765925178,
+          "maxVerticalCompression_kPa": 243.46067112039972,
+          "balance_m3": 3.9238596256929714e-7
+        },
+        {
+          "day": 33,
+          "river_m": 92.665,
+          "probePressure_kPa": 113.20036770086692,
+          "excessVsRiver_kPa": 47.81671770086686,
+          "maxDisplacement_mm": 8.463253766209549,
+          "maxGradient": 1.3132479323391304,
+          "maxArmorBaseMovement_mm": 8.463253766209549,
+          "maxVerticalCompression_kPa": 243.42639291090939,
+          "balance_m3": 4.1519422366853576e-7
+        },
+        {
+          "day": 34,
+          "river_m": 92.47,
+          "probePressure_kPa": 113.08044542858953,
+          "excessVsRiver_kPa": 49.609745428589534,
+          "maxDisplacement_mm": 8.532741837919653,
+          "maxGradient": 1.3380002622216303,
+          "maxArmorBaseMovement_mm": 8.532741837919653,
+          "maxVerticalCompression_kPa": 243.3929492553495,
+          "balance_m3": 4.370778154683119e-7
+        },
+        {
+          "day": 35,
+          "river_m": 92.275,
+          "probePressure_kPa": 112.96999564299091,
+          "excessVsRiver_kPa": 51.412245642990854,
+          "maxDisplacement_mm": 8.599109769091994,
+          "maxGradient": 1.362243105350152,
+          "maxArmorBaseMovement_mm": 8.599109769091994,
+          "maxVerticalCompression_kPa": 243.3603121845724,
+          "balance_m3": 4.58541745240737e-7
+        },
+        {
+          "day": 36,
+          "river_m": 92.08,
+          "probePressure_kPa": 112.86785370000176,
+          "excessVsRiver_kPa": 53.22305370000177,
+          "maxDisplacement_mm": 8.662433251157477,
+          "maxGradient": 1.3905994398029373,
+          "maxArmorBaseMovement_mm": 8.662433251157477,
+          "maxVerticalCompression_kPa": 243.32845403461454,
+          "balance_m3": 4.795619950731522e-7
+        },
+        {
+          "day": 37,
+          "river_m": 91.885,
+          "probePressure_kPa": 112.77304299307094,
+          "excessVsRiver_kPa": 55.041192993070894,
+          "maxDisplacement_mm": 8.722818320149267,
+          "maxGradient": 1.418788981291839,
+          "maxArmorBaseMovement_mm": 8.722818320149267,
+          "maxVerticalCompression_kPa": 243.29734762540588,
+          "balance_m3": 5.001537697335579e-7
+        },
+        {
+          "day": 38,
+          "river_m": 91.69,
+          "probePressure_kPa": 112.68475458538823,
+          "excessVsRiver_kPa": 56.865854585388256,
+          "maxDisplacement_mm": 8.78040113948221,
+          "maxGradient": 1.4467780090593492,
+          "maxArmorBaseMovement_mm": 8.78040113948221,
+          "maxVerticalCompression_kPa": 243.26696640425388,
+          "balance_m3": 5.208661722766461e-7
+        },
+        {
+          "day": 39,
+          "river_m": 91.495,
+          "probePressure_kPa": 112.60232954904485,
+          "excessVsRiver_kPa": 58.696379549044806,
+          "maxDisplacement_mm": 8.83534803675927,
+          "maxGradient": 1.4746010359977213,
+          "maxArmorBaseMovement_mm": 8.83534803675927,
+          "maxVerticalCompression_kPa": 243.23728453680988,
+          "balance_m3": 5.405398054159072e-7
+        },
+        {
+          "day": 40,
+          "river_m": 91.3,
+          "probePressure_kPa": 112.52524365866451,
+          "excessVsRiver_kPa": 60.532243658664534,
+          "maxDisplacement_mm": 8.887855749815335,
+          "maxGradient": 1.5022956294193,
+          "maxArmorBaseMovement_mm": 8.887855749815335,
+          "maxVerticalCompression_kPa": 243.20827705418105,
+          "balance_m3": 5.597494359826927e-7
+        },
+        {
+          "day": 41,
+          "river_m": 91.105,
+          "probePressure_kPa": 112.45309419978456,
+          "excessVsRiver_kPa": 62.373044199784516,
+          "maxDisplacement_mm": 8.938151786543012,
+          "maxGradient": 1.5299025780515592,
+          "maxArmorBaseMovement_mm": 8.938151786543012,
+          "maxVerticalCompression_kPa": 243.17991990199783,
+          "balance_m3": 5.784803730340959e-7
+        },
+        {
+          "day": 42,
+          "river_m": 90.91,
+          "probePressure_kPa": 112.3884340008606,
+          "excessVsRiver_kPa": 64.22133400086062,
+          "maxDisplacement_mm": 8.984591651950048,
+          "maxGradient": 1.5576000699959074,
+          "maxArmorBaseMovement_mm": 8.984591651950048,
+          "maxVerticalCompression_kPa": 243.1525296499671,
+          "balance_m3": 5.968627717622965e-7
+        },
+        {
+          "day": 43,
+          "river_m": 90.715,
+          "probePressure_kPa": 112.330692687093,
+          "excessVsRiver_kPa": 66.07654268709297,
+          "maxDisplacement_mm": 9.026674174581807,
+          "maxGradient": 1.5855967366662813,
+          "maxArmorBaseMovement_mm": 9.026674174581807,
+          "maxVerticalCompression_kPa": 243.12617744332357,
+          "balance_m3": 6.143277854891993e-7
+        },
+        {
+          "day": 44,
+          "river_m": 90.52000000000001,
+          "probePressure_kPa": 112.27565417753756,
+          "excessVsRiver_kPa": 67.93445417753746,
+          "maxDisplacement_mm": 9.066455404393785,
+          "maxGradient": 1.6139519383033047,
+          "maxArmorBaseMovement_mm": 9.066455404393785,
+          "maxVerticalCompression_kPa": 243.1004890139477,
+          "balance_m3": 6.322653895302066e-7
+        },
+        {
+          "day": 45,
+          "river_m": 90.325,
+          "probePressure_kPa": 112.22333484331092,
+          "excessVsRiver_kPa": 69.79508484331089,
+          "maxDisplacement_mm": 9.10400755329496,
+          "maxGradient": 1.6427735034522217,
+          "maxArmorBaseMovement_mm": 9.10400755329496,
+          "maxVerticalCompression_kPa": 243.07543838755737,
+          "balance_m3": 6.505231527620392e-7
+        },
+        {
+          "day": 46,
+          "river_m": 90.13,
+          "probePressure_kPa": 112.1736854453716,
+          "excessVsRiver_kPa": 71.65838544537164,
+          "maxDisplacement_mm": 9.139414057658083,
+          "maxGradient": 1.6721824588756742,
+          "maxArmorBaseMovement_mm": 9.139414057658083,
+          "maxVerticalCompression_kPa": 243.05099973920096,
+          "balance_m3": 6.676931198490443e-7
+        },
+        {
+          "day": 47,
+          "river_m": 89.935,
+          "probePressure_kPa": 112.12660656440629,
+          "excessVsRiver_kPa": 73.52425656440627,
+          "maxDisplacement_mm": 9.172768395135616,
+          "maxGradient": 1.70231300116389,
+          "maxArmorBaseMovement_mm": 9.172768395135616,
+          "maxVerticalCompression_kPa": 243.02714750440998,
+          "balance_m3": 6.844011383455584e-7
+        },
+        {
+          "day": 48,
+          "river_m": 89.74000000000001,
+          "probePressure_kPa": 112.08196186551484,
+          "excessVsRiver_kPa": 75.39256186551475,
+          "maxDisplacement_mm": 9.20417295776234,
+          "maxGradient": 1.7333123045792047,
+          "maxArmorBaseMovement_mm": 9.20417295776234,
+          "maxVerticalCompression_kPa": 243.00385639240227,
+          "balance_m3": 7.006365947692661e-7
+        },
+        {
+          "day": 49,
+          "river_m": 89.545,
+          "probePressure_kPa": 112.03958942444828,
+          "excessVsRiver_kPa": 77.26313942444827,
+          "maxDisplacement_mm": 9.233738053997763,
+          "maxGradient": 1.7653402217230043,
+          "maxArmorBaseMovement_mm": 9.233738053997763,
+          "maxVerticalCompression_kPa": 242.98110146672846,
+          "balance_m3": 7.169616989544103e-7
+        },
+        {
+          "day": 50,
+          "river_m": 89.35000000000001,
+          "probePressure_kPa": 111.99931143865344,
+          "excessVsRiver_kPa": 79.13581143865335,
+          "maxDisplacement_mm": 9.261580971749616,
+          "maxGradient": 1.7985689509394145,
+          "maxArmorBaseMovement_mm": 9.261580971749616,
+          "maxVerticalCompression_kPa": 242.95885816218438,
+          "balance_m3": 7.326091595594164e-7
+        },
+        {
+          "day": 51,
+          "river_m": 89.155,
+          "probePressure_kPa": 111.96094249421574,
+          "excessVsRiver_kPa": 81.01039249421572,
+          "maxDisplacement_mm": 9.28782513002847,
+          "maxGradient": 1.8331827591172467,
+          "maxArmorBaseMovement_mm": 9.28782513002847,
+          "maxVerticalCompression_kPa": 242.9371023797943,
+          "balance_m3": 7.480316280283894e-7
+        },
+        {
+          "day": 52,
+          "river_m": 88.96000000000001,
+          "probePressure_kPa": 111.9242966305884,
+          "excessVsRiver_kPa": 82.88669663058832,
+          "maxDisplacement_mm": 9.312599266925616,
+          "maxGradient": 1.8693778617878967,
+          "maxArmorBaseMovement_mm": 9.312599266925616,
+          "maxVerticalCompression_kPa": 242.91581045256532,
+          "balance_m3": 7.623669973089164e-7
+        },
+        {
+          "day": 53,
+          "river_m": 88.765,
+          "probePressure_kPa": 111.88919329784292,
+          "excessVsRiver_kPa": 84.76454329784292,
+          "maxDisplacement_mm": 9.336036715761097,
+          "maxGradient": 1.907362568600349,
+          "maxArmorBaseMovement_mm": 9.336036715761097,
+          "maxVerticalCompression_kPa": 242.8949592658986,
+          "balance_m3": 7.769597353268765e-7
+        },
+        {
+          "day": 54,
+          "river_m": 88.57000000000001,
+          "probePressure_kPa": 111.85546242412227,
+          "excessVsRiver_kPa": 86.64376242412219,
+          "maxDisplacement_mm": 9.358274670497698,
+          "maxGradient": 1.947357810803042,
+          "maxArmorBaseMovement_mm": 9.358274670497698,
+          "maxVerticalCompression_kPa": 242.87452620832596,
+          "balance_m3": 7.912011343313985e-7
+        },
+        {
+          "day": 55,
+          "river_m": 88.375,
+          "probePressure_kPa": 111.82294861693507,
+          "excessVsRiver_kPa": 88.52419861693507,
+          "maxDisplacement_mm": 9.379453545017338,
+          "maxGradient": 1.9895981605480417,
+          "maxArmorBaseMovement_mm": 9.379453545017338,
+          "maxVerticalCompression_kPa": 242.8544892600516,
+          "balance_m3": 8.052012178821899e-7
+        },
+        {
+          "day": 56,
+          "river_m": 88.18,
+          "probePressure_kPa": 111.79151470403319,
+          "excessVsRiver_kPa": 90.40571470403313,
+          "maxDisplacement_mm": 9.399716321067032,
+          "maxGradient": 2.0343334467875525,
+          "maxArmorBaseMovement_mm": 9.399716321067032,
+          "maxVerticalCompression_kPa": 242.83482699885744,
+          "balance_m3": 8.190412092295984e-7
+        },
+        {
+          "day": 57,
+          "river_m": 87.985,
+          "probePressure_kPa": 111.76277295995757,
+          "excessVsRiver_kPa": 92.28992295995758,
+          "maxDisplacement_mm": 9.418432475259086,
+          "maxGradient": 2.075085999956842,
+          "maxArmorBaseMovement_mm": 9.418432475259086,
+          "maxVerticalCompression_kPa": 242.81562147107314,
+          "balance_m3": 8.320194093136557e-7
+        },
+        {
+          "day": 58,
+          "river_m": 87.79,
+          "probePressure_kPa": 111.75433275564478,
+          "excessVsRiver_kPa": 94.19443275564473,
+          "maxDisplacement_mm": 9.427587253534085,
+          "maxGradient": 2.0360298447471488,
+          "maxArmorBaseMovement_mm": 9.427587253534085,
+          "maxVerticalCompression_kPa": 242.79793525946945,
+          "balance_m3": 8.351266736761342e-7
+        },
+        {
+          "day": 59,
+          "river_m": 87.595,
+          "probePressure_kPa": 111.74416152213284,
+          "excessVsRiver_kPa": 96.09721152213285,
+          "maxDisplacement_mm": 9.436633351516042,
+          "maxGradient": 1.9983691804547423,
+          "maxArmorBaseMovement_mm": 9.436633351516042,
+          "maxVerticalCompression_kPa": 242.78056036439085,
+          "balance_m3": 8.453178693967889e-7
+        },
+        {
+          "day": 60,
+          "river_m": 87.4,
+          "probePressure_kPa": 111.73236822719755,
+          "excessVsRiver_kPa": 97.9983682271975,
+          "maxDisplacement_mm": 9.445576925219413,
+          "maxGradient": 1.9620558637730594,
+          "maxArmorBaseMovement_mm": 9.445576925219413,
+          "maxVerticalCompression_kPa": 242.76348827158512,
+          "balance_m3": 8.569512034151128e-7
+        }
+      ],
+      "rejectedSteps": 0,
+      "maxAbsStepBalance_m3": 6.645563446761038e-8,
+      "stability": {
+        "tested": 125,
+        "valid": 83,
+        "outsideMesh": 0,
+        "best": {
+          "x1": 0,
+          "x2": 34,
+          "sag": 6,
+          "spencer": 1.7194923202587253,
+          "bishop": 1.7163362768156116,
+          "forceResidual": 1.0910461454242146e-13,
+          "momentResidual": 1.4143301840468873e-13,
+          "thrustOutside_m": 0,
+          "undefinedThrust": 0
+        },
+        "scope": "Trial endpoint LEM, limited circles, inspect thrust line before interpreting"
+      }
+    }
+  ]
+}

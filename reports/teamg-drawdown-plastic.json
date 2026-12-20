@@ -1,0 +1,231 @@
+{
+  "classification": "FIELD_DATA_PENDING",
+  "designApproval": false,
+  "scope": "Experimental coupled FE, S6006 geometry and uncalibrated parameters. No safe drawdown rate inferred.",
+  "scenarios": [
+    {
+      "id": "A",
+      "mode": "plastic",
+      "refinement": 1,
+      "days": 1,
+      "version": "1.0-coupled-elastoplastic-research",
+      "calculatedAt": "2026-12-20T10:43:45.169Z",
+      "elapsedMs": 28582.672929,
+      "status": "complete",
+      "reason": null,
+      "steps": 4,
+      "inputHash": "3b04705e07c9315f1db462fa15fd47603583b427627a967041679bc846eb4c3a",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": [
+        {
+          "day": 0,
+          "river_m": 99.1,
+          "probePressure_kPa": 128.51099999999997,
+          "excessVsRiver_kPa": 2.842170943040401e-14,
+          "maxDisplacement_mm": 0,
+          "maxGradient": 2.3506450997576668e-15,
+          "maxArmorBaseMovement_mm": 0,
+          "maxVerticalCompression_kPa": 255.82198605500196,
+          "balance_m3": 0,
+          "plasticPoints": 0
+        },
+        {
+          "day": 1,
+          "river_m": 87.4,
+          "probePressure_kPa": 112.16978639167688,
+          "excessVsRiver_kPa": 98.43578639167683,
+          "maxDisplacement_mm": 9.718790567025797,
+          "maxGradient": 1.9599202024955502,
+          "maxArmorBaseMovement_mm": 9.718790567025797,
+          "maxVerticalCompression_kPa": 253.54136618305782,
+          "balance_m3": -9.620397332932296e-9,
+          "plasticPoints": 233
+        }
+      ],
+      "rejectedSteps": 0,
+      "maxAbsStepBalance_m3": 8.180623456421898e-9,
+      "stability": {
+        "tested": 125,
+        "valid": 82,
+        "outsideMesh": 0,
+        "best": {
+          "x1": 0,
+          "x2": 34,
+          "sag": 6,
+          "spencer": 1.689106596419668,
+          "bishop": 1.6856260749514915,
+          "forceResidual": 9.918510720469848e-14,
+          "momentResidual": 1.3157405831017913e-13,
+          "thrustOutside_m": 0,
+          "undefinedThrust": 0
+        },
+        "scope": "Trial endpoint LEM, limited circles, inspect thrust line before interpreting"
+      }
+    },
+    {
+      "id": "B",
+      "mode": "plastic",
+      "refinement": 1,
+      "days": 3,
+      "version": "1.0-coupled-elastoplastic-research",
+      "calculatedAt": "2026-12-20T10:44:13.517Z",
+      "elapsedMs": 19129.384738,
+      "status": "unresolved",
+      "reason": "Coupled plastic residual line search stalled: force 0.0003705043877758859 fluid 0.036713632801985085",
+      "steps": 11,
+      "inputHash": "4b60664ac995739a52072393a968d8f045f47fac7e1d789dfe11fd74f0cdc06b",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": []
+    },
+    {
+      "id": "C",
+      "mode": "plastic",
+      "refinement": 1,
+      "days": 7,
+      "version": "1.0-coupled-elastoplastic-research",
+      "calculatedAt": "2026-12-20T10:44:20.357Z",
+      "elapsedMs": 6809.417722000002,
+      "status": "unresolved",
+      "reason": "Coupled plastic residual line search stalled: force 0.00019798175685573977 fluid 0.041479389073517094",
+      "steps": 12,
+      "inputHash": "3d81846fc3ba4f24a7e583070f0416824baa7179dd002419880820906c0162c9",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": []
+    },
+    {
+      "id": "D",
+      "mode": "plastic",
+      "refinement": 1,
+      "days": 15,
+      "version": "1.0-coupled-elastoplastic-research",
+      "calculatedAt": "2026-12-20T10:44:28.313Z",
+      "elapsedMs": 7901.685116999997,
+      "status": "unresolved",
+      "reason": "Coupled plastic residual line search stalled: force 0.00009177553496844242 fluid 0.03070374761964195",
+      "steps": 12,
+      "inputHash": "59981fef0e85fd542da0ec3d4bd8ea8f69a7ff9ec78dc271197a26a5d2525cf2",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": []
+    },
+    {
+      "id": "E",
+      "mode": "plastic",
+      "refinement": 1,
+      "days": 30,
+      "version": "1.0-coupled-elastoplastic-research",
+      "calculatedAt": "2026-12-20T10:44:36.938Z",
+      "elapsedMs": 8583.667889999997,
+      "status": "unresolved",
+      "reason": "Coupled plastic residual line search stalled: force 0.000046274010658292545 fluid 0.022991532391623836",
+      "steps": 12,
+      "inputHash": "c3471fce88025e527761c445cc1faf1535144ea771073525dd1b250379a93382",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": []
+    },
+    {
+      "id": "F",
+      "mode": "plastic",
+      "refinement": 1,
+      "days": 60,
+      "version": "1.0-coupled-elastoplastic-research",
+      "calculatedAt": "2026-12-20T10:44:09.780Z",
+      "elapsedMs": 10435.990674,
+      "status": "unresolved",
+      "reason": "Coupled plastic residual line search stalled: force 0.00002149596942105238 fluid 0.01890331681655436",
+      "steps": 12,
+      "inputHash": "39e0061f6af31cfe64123a86cbccc9213334bd679a8163c8854cd9c06abd3308",
+      "sizes": {
+        "nodes": 710,
+        "pressureNodes": 126,
+        "elements": 354,
+        "freeMechanicalDofs": 1555,
+        "elasticNnz": 74712,
+        "couplingNnz": 12530
+      },
+      "probe": {
+        "node": 46,
+        "xyz": [
+          21.25,
+          86,
+          10
+        ]
+      },
+      "observations": []
+    }
+  ]
+}
