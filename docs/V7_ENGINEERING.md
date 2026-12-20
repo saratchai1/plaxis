@@ -21,3 +21,9 @@ The remaining engineering constraints in [v6](V6_KNOWN_LIMITATIONS.md) still app
 ## 24 · Instrument records
 
 [The monitoring workflow](V7_MONITORING.md) checks UTC alignment, units, datum identity and calibration chronology. The demonstration uses synthetic data with three validation times per channel. Its RMSE is 0.0663 mm for settlement and 1.335 kPa for excess pressure. Relative errors may be large near zero. No measurements are authenticated here. The S6006 conflict is a hard rejection.
+
+## 25 · Reproducible site studies
+
+Each study preflights all three solver budgets before assembling a system. Matching uses elapsed seconds, chronological stage and absolute load. The result preserves absolute peak difference, time of peak difference, signed final change and peak-normalized error for both settlement and pressure. The pressure at the last step can differ much less than an earlier transient peak. See [the two new MCP tools](V7_MCP.md). The restricted evaluation service retains its one-tool boundary.
+
+There are 80 standard stdio tool definitions. Coverage tests include numerical calls and invalid inputs. This does not establish the engineering range or autonomous reasoning quality of an agent.

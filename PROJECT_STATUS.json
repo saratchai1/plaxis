@@ -121,11 +121,16 @@
       "round": 24,
       "status": "PARTIAL",
       "evidence": "12 monitoring tests passed. Verified equivalent live and CSV inputs, channel matching and calibration exclusion. S6006 trial refused pending reconciled datum. Synthetic evidence only. See docs/V7_MONITORING.md."
+    },
+    {
+      "round": 25,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Standard local MCP inventory now 80 with run_site_study and compare_monitoring. Four time-alignment tests and ten MCP suites passed. No paid provider trial. See docs/V7_MCP.md."
     }
   ],
-  "updated": "2026-12-20T18:02:01.526096+00:00",
-  "nextRound": 25,
-  "version": "6.0.0-rc.1",
+  "updated": "2026-12-20T18:03:48.089549+00:00",
+  "nextRound": 26,
+  "version": "7.0.0-rc.1",
   "release": "PARTIAL",
   "next": "docs/V7_ENGINEERING.md",
   "testCommand": "npm run test:full",
@@ -222,5 +227,12 @@
   "baseBranch": "feature/geoflow-ai-v6",
   "base": "ec0ffe4830c428f70eeebfe3befa6b4a47155599",
   "target": "7.0.0-rc.1",
-  "pullRequest": null
+  "pullRequest": null,
+  "mcp": {
+    "registered": 80,
+    "executable": 80,
+    "unsupported": 0,
+    "scope": "docs/V7_MCP.md",
+    "isolatedTools": 1
+  }
 }

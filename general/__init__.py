@@ -13,6 +13,7 @@ from .system import System, Reduced, residual
 # Only analysis families belong in the registry. No user-controlled import paths.
 MODULES = {
     "site":"general.site",
+    "site_study":"general.study",
     "contact":"general.contact",
     "cavity":"continuum.cavity", "radial_consolidation":"mechanics.radial",
     "shear_motion":"continuum.motion", "layer":"continuum.layers",
@@ -207,7 +208,7 @@ def result(model, m, states):
         model=json.loads(raw),
         sha256=hashlib.sha256(raw).hexdigest(),
         converged=True,
-        engine="GeoFlow SI 6.0.0-rc.1",
+        engine="GeoFlow SI 7.0.0-rc.1",
         calculatedAt=datetime.now(timezone.utc).isoformat(),
         mesh=m.summary(),
         states=states,

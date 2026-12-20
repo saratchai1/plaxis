@@ -1,6 +1,6 @@
 {
   "name": "geoflow-ai",
-  "version": "6.0.0-rc.1",
+  "version": "7.0.0-rc.1",
   "private": true,
   "type": "module",
   "description": "Geotechnical FEM research workbench, MCP tools and engineering verification",

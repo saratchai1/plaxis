@@ -55,7 +55,7 @@ def build(role, wheels=None):
                 shutil.copy(ROOT / "mcp" / file, context / "mcp")
             lines += ["COPY --chown=65534:65534 mcp mcp"]
             sources = {
-                "general": "__init__ __main__ mesh nonlinear system ties site contact",
+                "general": "__init__ __main__ mesh nonlinear system ties site contact study",
                 "mechanics": "__init__ checks column member point radial unsaturated fill earthworks limit",
                 "continuum": "__init__ motion cavity layers stability seepage",
             }

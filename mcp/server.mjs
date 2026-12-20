@@ -1,3 +1,4 @@
+import {v7Tools} from './v7.mjs';
 import {engineeringTools} from './engineering.mjs';
 import {busy as generalBusy} from './bridge.mjs';
 import { registerWorkflow, workflowEngine, workflowUnits, workflowModel } from './workflow.mjs';
@@ -262,7 +263,7 @@ tool('get_cross_section','Exact aligned nodal slice within 1e-8 m. No interpolat
     return {total,rows};
   });
 const workflows=registerWorkflow({tool,root,digest,fail,busy:()=>!!active||generalBusy(),audit});
-for (const entry of engineeringTools) {
+for (const entry of [...engineeringTools, ...v7Tools]) {
   const existing=tools.get(entry.spec.name);
   if(!existing)tools.set(entry.spec.name,entry);
   else {
@@ -280,7 +281,7 @@ for (const entry of engineeringTools) {
   }
 }
 
-const server=new Server({name:'geoflow',version:'6.0.0-rc.1'},{capabilities:{tools:{}}});
+const server=new Server({name:'geoflow',version:'7.0.0-rc.1'},{capabilities:{tools:{}}});
 server.setRequestHandler(ListToolsRequestSchema,()=>({tools:Array.from(tools.values(),t=>t.spec)}));
 server.setRequestHandler(CallToolRequestSchema,async({params},{signal})=>{
   const {name,arguments:args={}}=params;

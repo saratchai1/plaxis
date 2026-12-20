@@ -33,7 +33,7 @@ export async function discover(client) {
 async function main() {
   const url=endpoint(process.argv[2]);
   const token=process.env.TELLUS_MCP_TOKEN;
-  const client = new Client({name:'geoflow-discovery',version:'6.0.0-rc.1'});
+  const client = new Client({name:'geoflow-discovery',version:'7.0.0-rc.1'});
   const transport=new StreamableHTTPClientTransport(url, {
     requestInit: {headers:token ? {Authorization:'Bearer '+token} : {},redirect:'error'}
   });

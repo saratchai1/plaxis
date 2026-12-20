@@ -101,3 +101,7 @@ Ten contact tests passed including independent assembly. Four successive platen 
 ## Round 24 · 6.4.0 · PARTIAL
 
 12 monitoring tests passed. Verified equivalent live and CSV inputs, channel matching and calibration exclusion. S6006 trial refused pending reconciled datum. Synthetic evidence only. See docs/V7_MONITORING.md.
+
+## Round 25 · 6.5.0 · COMPLETE_VERIFIED
+
+Standard local MCP inventory now 80 with run_site_study and compare_monitoring. Four time-alignment tests and ten MCP suites passed. No paid provider trial. See docs/V7_MCP.md.

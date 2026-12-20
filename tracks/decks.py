@@ -73,7 +73,7 @@ def main(slug, public, out):
     if result.get("converged") is not True:
         return 4
     quantities = {k: take(result, *v) for k, v in deck["extract"].items()}
-    software = "GeoFlow general 6.0.0-rc.1"
+    software = "GeoFlow general 7.0.0-rc.1"
     raw = json.dumps(result, allow_nan=False, separators=(",", ":")).encode()
     (out / "fields.json").write_bytes(raw)
     evidence = dict(

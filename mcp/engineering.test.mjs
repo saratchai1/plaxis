@@ -48,7 +48,7 @@ test('isolated MCP exposes one solver without project or workflow tools',async t
 });
 test('stdio engineering tools produce solved calculations and reject invalid inputs',async t=>{
   const {tools,call,seen,home}=await connect(t);
-  assert.equal(tools.length,78);
+  assert.equal(tools.length,80);
   const {states}=await call('solve_model',{model});
   assert.ok(Math.abs(states.at(-1).observations[0].u[1]+.003714285714285714)<1e-12);
   const basic={...model,observations:[]};
@@ -135,6 +135,9 @@ test('stdio engineering tools produce solved calculations and reject invalid inp
   await call('activate_element',{model,stage:0,elements:[0]},'INVALID_INPUT');
   await call('create_anchor',{model},'INVALID_INPUT');
   await call('set_flow_boundary',{model:flow,face:'left',fluxIn_m_s:1e-6},'INVALID_INPUT');
+  const example=name=>readFileSync(new URL('../examples/v7-'+name,import.meta.url),'utf8');
+  await call('run_site_study',{model:JSON.parse(example('site.json'))});
+  await call('compare_monitoring',{observations:example('monitoring-observations.csv'),predictions:example('monitoring-predictions.csv')});
   assert.deepEqual(tools.filter(t=>t.outputSchema.properties.solverVersion&&!seen.has(t.name)).map(t=>t.name),[]);
   const events=readFileSync(join(home,'audit.jsonl'),'utf8').trim().split('\n').map(JSON.parse);
   assert.ok(events.some(e=>e.tool==='solve_model'&&e.projectHash&&e.parametersHash));
