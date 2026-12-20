@@ -57,3 +57,7 @@ Round 02 is COMPLETE_VERIFIED for the pinned runner. Isolated and development gr
 ## Round 13 · 5.1.0 · COMPLETE_VERIFIED
 
 Archived ebf61dc reproduced 424 passes, 54 matching submissions and 80 matching synthetic results. Classified all methods, tightened evidence validation and fixed affine Tet10 survey-origin tolerance with a translated element regression. Scope and limitations in docs/INDEPENDENT_ENGINEERING_AUDIT.md and docs/BENCHMARK_INTEGRITY_AUDIT.md.
+
+## Round 14 · 5.2.0 · PARTIAL
+
+Added the general SI solver, 2D/axisymmetric/3D continuum and layered-line modules. 20 focused tests passed with refined modal check. Baseline passed. Arbitrary meshing, excavation stress memory and nonlinear 3D support remain limited. See docs/GENERAL_FEM.md.

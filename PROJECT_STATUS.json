@@ -69,7 +69,8 @@
     },
     {
       "round": 14,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Added the general SI solver, 2D/axisymmetric/3D continuum and layered-line modules. 20 focused tests passed with refined modal check. Baseline passed. Arbitrary meshing, excavation stress memory and nonlinear 3D support remain limited. See docs/GENERAL_FEM.md."
     },
     {
       "round": 15,
@@ -96,8 +97,8 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T11:31:16.718064+00:00",
-  "nextRound": 14,
+  "updated": "2026-12-20T11:34:48.399460+00:00",
+  "nextRound": 15,
   "version": "5.0.0-rc.1",
   "release": "PARTIAL",
   "next": "PROGRESS.md",
@@ -136,5 +137,6 @@
   },
   "base": "ebf61dcdfea8dc2ae34c4bef0207790899b35da0",
   "target": "6.0.0-rc.1",
-  "baseBranch": "feature/geoflow-ai-v5"
+  "baseBranch": "feature/geoflow-ai-v5",
+  "pullRequest": "https://github.com/saratchai1/plaxis/pull/62"
 }
