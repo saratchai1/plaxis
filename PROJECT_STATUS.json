@@ -51,7 +51,8 @@
     },
     {
       "round": 10,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Recovered the isolated PR comparison code from 8df97e1 and extended it. 9 interoperability checks plus 21 comparison tests passed. Independent mixed FE settlement crosscheck included. Real licensed verification pending."
     },
     {
       "round": 11,
@@ -62,6 +63,6 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:58:02.097285+00:00",
-  "nextRound": 10
+  "updated": "2026-12-20T10:58:20.002836+00:00",
+  "nextRound": 11
 }

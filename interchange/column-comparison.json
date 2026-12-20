@@ -1,0 +1,201 @@
+{
+  "schema": "geoflow.crosscheck/1",
+  "geoflow": {
+    "model": {
+      "schema": "geoflow.model/1",
+      "profile": "confined-column",
+      "units": "m N Pa s",
+      "axes": "X,Y up,Z",
+      "parameters": {
+        "thickness_m": 4,
+        "E_Pa": 20000000,
+        "nu": 0.3,
+        "k_m_s": 1.3625e-08,
+        "surcharge_Pa": 20000,
+        "duration_s": 3888000
+      },
+      "geometry": {
+        "size_m": [
+          1,
+          4,
+          1
+        ]
+      },
+      "materials": [
+        {
+          "law": "saturated linear Biot",
+          "E_Pa": 20000000,
+          "nu": 0.3,
+          "k_m_s": 1.3625e-08,
+          "assumed": {
+            "alpha": 0.9,
+            "storage_per_Pa": 2e-08,
+            "water_N_m3": 9810
+          }
+        }
+      ],
+      "boundaries": {
+        "sides": "normal roller, sealed",
+        "base": "normal roller, sealed",
+        "top": "drained after instantaneous load"
+      },
+      "initial": "zero excess pressure and stress increment before step",
+      "stages": [
+        {
+          "duration_s": 3888000,
+          "surcharge_Pa": 20000
+        }
+      ],
+      "analysis": "backward Euler, small strain",
+      "mesh": {
+        "elements": "Tet10/Tet4",
+        "layers": [
+          8,
+          16,
+          16
+        ],
+        "maxStep_s": [
+          38880,
+          38880,
+          19440
+        ]
+      },
+      "observations": [
+        {
+          "surface": "top",
+          "reduction": "area average",
+          "quantity": "settlement_m",
+          "positive": "down"
+        }
+      ]
+    },
+    "elements": 96,
+    "steps": 200,
+    "samples": [
+      {
+        "time_s": 0,
+        "settlement_m": 0.0011865373645178934,
+        "forceResidual_N": 6.552980380547524e-08,
+        "waterResidual_m": -1.7025362239811437e-18
+      },
+      {
+        "time_s": 388800,
+        "settlement_m": 0.002678820183159605,
+        "forceResidual_N": 2.0313351001277624e-07,
+        "waterResidual_m": -2.3852447794681098e-17
+      },
+      {
+        "time_s": 777600,
+        "settlement_m": 0.0029122455983664284,
+        "forceResidual_N": 1.5803536257408268e-07,
+        "waterResidual_m": -2.688821387764051e-17
+      },
+      {
+        "time_s": 1166400,
+        "settlement_m": 0.002959458135302059,
+        "forceResidual_N": 1.8351897779211868e-07,
+        "waterResidual_m": -2.688821387764051e-17
+      },
+      {
+        "time_s": 1555200,
+        "settlement_m": 0.0029690074132181425,
+        "forceResidual_N": 1.9042900589738565e-07,
+        "waterResidual_m": -2.7321894746634712e-17
+      },
+      {
+        "time_s": 1944000,
+        "settlement_m": 0.0029709388643684703,
+        "forceResidual_N": 1.616875522358896e-07,
+        "waterResidual_m": -2.6454533008646308e-17
+      },
+      {
+        "time_s": 2332800,
+        "settlement_m": 0.0029713295225500497,
+        "forceResidual_N": 1.5591083979415998e-07,
+        "waterResidual_m": -2.8189256484623115e-17
+      },
+      {
+        "time_s": 2721600,
+        "settlement_m": 0.0029714085376547333,
+        "forceResidual_N": 1.8449242134011001e-07,
+        "waterResidual_m": -2.905661822261152e-17
+      },
+      {
+        "time_s": 3110400,
+        "settlement_m": 0.0029714245193672956,
+        "forceResidual_N": 2.2224355689104414e-07,
+        "waterResidual_m": -2.7755575615628914e-17
+      },
+      {
+        "time_s": 3499200,
+        "settlement_m": 0.002971427751852242,
+        "forceResidual_N": 1.737312516070233e-07,
+        "waterResidual_m": -2.688821387764051e-17
+      },
+      {
+        "time_s": 3888000,
+        "settlement_m": 0.002971428405659455,
+        "forceResidual_N": 1.5923973251119605e-07,
+        "waterResidual_m": -2.905661822261152e-17
+      }
+    ]
+  },
+  "scipy": "1.17.0",
+  "reference": "Confined 1D P2/P1 mixed FE, backward Euler, SI units",
+  "sourceSha256": "21e4d33b6fed7a34c26e6b4308aa1dab5440822935cf2bbde87c2e5c9b59c66b",
+  "wallSeconds": {
+    "jsWithStartup": 0.5214789340000152,
+    "pythonTwoMeshes": 0.4158533710000256
+  },
+  "coarse": {
+    "elements": 32,
+    "steps": 400,
+    "settlement_m": [
+      0.001186537364518011,
+      0.002687774252936255,
+      0.002915815692579136,
+      0.002960525167975563,
+      0.002969290861435567,
+      0.0029710094542205606,
+      0.0029713463997427946,
+      0.0029714124609330587,
+      0.0029714254128216312,
+      0.0029714279521554946,
+      0.0029714284500146665
+    ],
+    "maxScaledResidual": 5.2853876231978426e-17
+  },
+  "fine": {
+    "elements": 64,
+    "steps": 800,
+    "settlement_m": [
+      0.0011865373645181903,
+      0.0026923733732044336,
+      0.002917604357609684,
+      0.002961046941407989,
+      0.0029694261596102793,
+      0.0029710423456550126,
+      0.0029713540760895303,
+      0.002971414202746443,
+      0.00297142579999351,
+      0.0029714280368739066,
+      0.0029714284683240466
+    ],
+    "maxScaledResidual": 1.3152033252736298e-16
+  },
+  "signedDifference_m": [
+    -2.968545548265311e-16,
+    -1.3553190044828748e-05,
+    -5.3587592432555176e-06,
+    -1.5888061059301205e-06,
+    -4.187463921367582e-07,
+    -1.0348128654229932e-07,
+    -2.4553539480689363e-08,
+    -5.665091709541187e-09,
+    -1.2806262144476888e-09,
+    -2.850216646900494e-10,
+    -6.266459139786518e-11
+  ],
+  "maxAbsoluteDifference_m": 1.3553190044828748e-05,
+  "finalRelativeDifference": -2.108904591373503e-08
+}
