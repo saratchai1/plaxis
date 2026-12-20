@@ -1,6 +1,6 @@
 {
   "name": "geoflow-ai",
-  "version": "5.4.0",
+  "version": "5.5.0",
   "private": true,
   "type": "module",
   "description": "Geotechnical FEM research workbench, MCP tools and engineering verification",
@@ -37,7 +37,10 @@
     "benchmark:teamg": "node teamg/catalog.mjs --run",
     "benchmark:figures": "python numerical/studies/figures.py",
     "verify:sensitivity": "python numerical/studies/sensitivity.py",
-    "verify:cross": "python interchange/crosscheck.py"
+    "verify:cross": "python interchange/crosscheck.py",
+    "s6006:study": "node investigation/reproduce.mjs",
+    "s6006:compare": "node investigation/view.mjs",
+    "test:bank": "python investigation/browser.py"
   },
   "engines": {
     "node": ">=22.14"

@@ -84,7 +84,8 @@
     },
     {
       "round": 17,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Reproduced six drawdowns, 164 ramp and hold states plus 60 refill states, 28 sensitivity runs, Spencer/Bishop and strength screens. Spatial variation exceeds the duration spread. Five focused tests, regression and Chromium comparison passed. No safe-rate conclusion. See docs/V6_S6006_REPORT.md."
     },
     {
       "round": 18,
@@ -99,8 +100,8 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T11:37:38.484225+00:00",
-  "nextRound": 17,
+  "updated": "2026-12-20T11:39:08.864337+00:00",
+  "nextRound": 18,
   "version": "5.0.0-rc.1",
   "release": "PARTIAL",
   "next": "PROGRESS.md",

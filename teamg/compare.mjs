@@ -29,7 +29,7 @@ export function sampler(mesh, pressure) {
 }
 
 // Supplemental LEM, not a FEM strength-reduction result.
-function stability(result, snapshot) {
+export function stability(result, snapshot) {
   const cfg = result.inputs.flow, { geometry:g, loads, layers, water } = cfg.mechanical.project;
   const section = { toe:g.toeElevation, crest:g.crestElevation, ratio:g.slopeHV,
     base:g.toeElevation-g.foundationDepth, river:snapshot.river, head:cfg.initialRiver,

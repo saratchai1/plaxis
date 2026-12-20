@@ -69,3 +69,7 @@ Added associated Drucker–Prager continuum, material return maps and reduced so
 ## Round 16 · 5.4.0 · PARTIAL
 
 78 MCP tools with positive and negative stdio coverage, including all 30 formerly unsupported names under narrow contracts. 15 focused workflow and MCP tests and baseline passed. Thai/English controlled grammar, CSV/XLSX import and JSON. No live provider or unrestricted natural language validation. See docs/V6_MCP_AUDIT.md.
+
+## Round 17 · 5.5.0 · PARTIAL
+
+Reproduced six drawdowns, 164 ramp and hold states plus 60 refill states, 28 sensitivity runs, Spencer/Bishop and strength screens. Spatial variation exceeds the duration spread. Five focused tests, regression and Chromium comparison passed. No safe-rate conclusion. See docs/V6_S6006_REPORT.md.
