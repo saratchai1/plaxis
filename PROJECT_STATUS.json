@@ -106,10 +106,15 @@
       "round": 21,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Reproduced 590 v6 checks, mixed-column comparison and 54-deck preflight. Unified benchmark checkout selection. All ten focused runner tests passed. See docs/V7_ENGINEERING.md."
+    },
+    {
+      "round": 22,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "12 focused site tests passed. Synthetic day 40 settlement 24.854 mm and base excess 6.434 kPa. Nodal integration checked drainage and global forces. See docs/V7_SITE.md."
     }
   ],
-  "updated": "2026-12-20T17:57:45.641013+00:00",
-  "nextRound": 22,
+  "updated": "2026-12-20T18:01:16.404230+00:00",
+  "nextRound": 23,
   "version": "6.0.0-rc.1",
   "release": "PARTIAL",
   "next": "docs/V7_ENGINEERING.md",

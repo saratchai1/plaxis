@@ -89,3 +89,7 @@ Clean installation, 590 automated tests, independent Tet4/Tet10 checks, two pack
 ## Round 21 · 6.1.0 · COMPLETE_VERIFIED
 
 Reproduced 590 v6 checks, mixed-column comparison and 54-deck preflight. Unified benchmark checkout selection. All ten focused runner tests passed. See docs/V7_ENGINEERING.md.
+
+## Round 22 · 6.2.0 · COMPLETE_VERIFIED
+
+12 focused site tests passed. Synthetic day 40 settlement 24.854 mm and base excess 6.434 kPa. Nodal integration checked drainage and global forces. See docs/V7_SITE.md.

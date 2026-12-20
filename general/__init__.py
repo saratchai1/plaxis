@@ -12,6 +12,7 @@ from .system import System, Reduced, residual
 
 # Only analysis families belong in the registry. No user-controlled import paths.
 MODULES = {
+    "site":"general.site",
     "cavity":"continuum.cavity", "radial_consolidation":"mechanics.radial",
     "shear_motion":"continuum.motion", "layer":"continuum.layers",
     "limit":"mechanics.limit", "groundwater":"continuum.seepage",
