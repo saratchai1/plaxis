@@ -46,7 +46,8 @@
     },
     {
       "round": 9,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Reduced Tier C models graded 0.8674333 across three cases. 4 synthetic field checks, 2 metrics tests and regression passed. Instrument time series, calibration and measurement uncertainty unavailable. See docs/FIELD.md."
     },
     {
       "round": 10,
@@ -61,6 +62,6 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:58:02.057748+00:00",
-  "nextRound": 9
+  "updated": "2026-12-20T10:58:02.097285+00:00",
+  "nextRound": 10
 }

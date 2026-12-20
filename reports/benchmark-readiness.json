@@ -38,7 +38,7 @@
       "solver": "coupled consolidation",
       "time": "transient",
       "gap": "Verify mass balance, initial step and drainage refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "prandtl-strip-footing",
@@ -61,7 +61,7 @@
       "solver": "plastic collapse",
       "time": "load increments",
       "gap": "Require mesh and domain convergence of collapse pressure",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "soil-column-amplification",
@@ -94,7 +94,7 @@
       "solver": "wave equation",
       "time": "time domain",
       "gap": "Check phase, damping, bandwidth and time refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "slope-griffiths-lane",
@@ -117,7 +117,7 @@
       "solver": "strength reduction",
       "time": "quasi-static",
       "gap": "Verify failure bracket and mode independently",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "gvda-site-response",
@@ -145,7 +145,7 @@
       "solver": "base acceleration",
       "time": "time domain",
       "gap": "Check component units, frequency band and sampling",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "excavation-sukhumvit",
@@ -173,7 +173,7 @@
       "solver": "staged plastic equilibrium",
       "time": "construction stages",
       "gap": "Qualify wall joints, interfaces and stress history",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "embankment-muar",
@@ -201,7 +201,7 @@
       "solver": "coupled elastoplasticity",
       "time": "staged transient",
       "gap": "Qualify lift activation and loss of stability",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "vacuum-pvd-sbia",
@@ -234,7 +234,7 @@
       "solver": "coupled elastoplasticity",
       "time": "staged transient",
       "gap": "Qualify smear, drainage resistance and vacuum transfer",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "strip-load-stress",
@@ -267,7 +267,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Check stress recovery and outer boundary location",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "circular-load-stress",
@@ -295,7 +295,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Verify radial integration and domain extent",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "circular-load-settlement",
@@ -323,7 +323,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Verify radial integration and domain extent",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "rigid-circular-footing-settlement",
@@ -346,7 +346,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Verify radial integration and domain extent",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "rectangular-load-stress",
@@ -374,7 +374,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Verify load footprint and recovered stress",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "kirsch-tunnel-elastic",
@@ -402,7 +402,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Check stress recovery and outer boundary location",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "lame-thick-cylinder",
@@ -430,7 +430,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Check stress recovery and outer boundary location",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "spherical-cavity-elastic",
@@ -453,7 +453,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Verify radial integration and domain extent",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "gravity-column",
@@ -481,7 +481,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Verify total weight and reaction",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "winkler-beam-point-load",
@@ -509,7 +509,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Verify moment recovery and foundation resultant",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "winkler-lateral-pile",
@@ -537,7 +537,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Verify moment recovery and foundation resultant",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "winkler-axial-pile",
@@ -565,7 +565,7 @@
       "solver": "linear equilibrium",
       "time": "static",
       "gap": "Check load transfer to shaft and toe",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "circular-footing-undrained",
@@ -593,7 +593,7 @@
       "solver": "plastic collapse",
       "time": "load increments",
       "gap": "Check interface limits and locking",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "strip-footing-surcharge-undrained",
@@ -616,7 +616,7 @@
       "solver": "plastic collapse",
       "time": "load increments",
       "gap": "Require mesh and domain convergence of collapse pressure",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "cphi-strip-footing",
@@ -639,7 +639,7 @@
       "solver": "plastic collapse",
       "time": "load increments",
       "gap": "Require mesh and domain convergence of collapse pressure",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "strip-footing-ngamma-rough",
@@ -662,7 +662,7 @@
       "solver": "plastic collapse",
       "time": "load increments",
       "gap": "Require mesh and domain convergence of collapse pressure",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "strip-footing-ngamma-smooth",
@@ -685,7 +685,7 @@
       "solver": "plastic collapse",
       "time": "load increments",
       "gap": "Require mesh and domain convergence of collapse pressure",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "strip-footing-inclined-undrained",
@@ -708,7 +708,7 @@
       "solver": "plastic collapse",
       "time": "load increments",
       "gap": "Require mesh and domain convergence of collapse pressure",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "thick-cylinder-tresca",
@@ -736,7 +736,7 @@
       "solver": "plastic collapse",
       "time": "increments",
       "gap": "Verify yield and limit pressure",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "thick-sphere-tresca",
@@ -759,7 +759,7 @@
       "solver": "plastic collapse",
       "time": "increments",
       "gap": "Verify yield and limit pressure",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "cylindrical-cavity-expansion",
@@ -782,7 +782,7 @@
       "solver": "finite strain plasticity",
       "time": "increments",
       "gap": "Require geometric update and near-incompressibility checks",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "spherical-cavity-expansion",
@@ -805,7 +805,7 @@
       "solver": "finite strain plasticity",
       "time": "increments",
       "gap": "Require geometric update and near-incompressibility checks",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "tunnel-mohr-coulomb",
@@ -833,7 +833,7 @@
       "solver": "elastoplastic equilibrium",
       "time": "increments",
       "gap": "Verify pressure path, plastic extent and reactions",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "tunnel-undrained-tresca",
@@ -861,7 +861,7 @@
       "solver": "elastoplastic equilibrium",
       "time": "increments",
       "gap": "Verify pressure path, plastic extent and reactions",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "rankine-wall",
@@ -889,7 +889,7 @@
       "solver": "elastoplastic equilibrium",
       "time": "increments",
       "gap": "Verify pressure path, plastic extent and reactions",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "infinite-slope-dry",
@@ -912,7 +912,7 @@
       "solver": "strength reduction",
       "time": "quasi-static",
       "gap": "Verify failure bracket and mode independently",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "infinite-slope-seepage",
@@ -935,7 +935,7 @@
       "solver": "strength reduction",
       "time": "quasi-static",
       "gap": "Verify failure bracket and mode independently",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "triaxial-mohr-coulomb",
@@ -958,7 +958,7 @@
       "solver": "constitutive equilibrium",
       "time": "strain increments",
       "gap": "Verify yield residual and path refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "triaxial-mcc-undrained",
@@ -986,7 +986,7 @@
       "solver": "constitutive equilibrium",
       "time": "strain increments",
       "gap": "Verify yield residual and path refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "triaxial-mcc-drained",
@@ -1014,7 +1014,7 @@
       "solver": "constitutive equilibrium",
       "time": "strain increments",
       "gap": "Verify yield residual and path refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "oedometer-soft-soil",
@@ -1037,7 +1037,7 @@
       "solver": "constitutive equilibrium",
       "time": "stress increments",
       "gap": "Check K0 yield initialization and path refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "terzaghi-double-drainage",
@@ -1070,7 +1070,7 @@
       "solver": "coupled consolidation",
       "time": "transient",
       "gap": "Verify mass balance, initial step and drainage refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "terzaghi-ramp-loading",
@@ -1103,7 +1103,7 @@
       "solver": "coupled consolidation",
       "time": "transient",
       "gap": "Verify mass balance, initial step and drainage refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "mandel-consolidation",
@@ -1136,7 +1136,7 @@
       "solver": "coupled consolidation",
       "time": "transient",
       "gap": "Check plate constraint and pressure overshoot",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "radial-consolidation-ideal-drain",
@@ -1164,7 +1164,7 @@
       "solver": "coupled consolidation",
       "time": "transient",
       "gap": "Verify drain flux and radial/time refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "radial-consolidation-smear",
@@ -1192,7 +1192,7 @@
       "solver": "coupled consolidation",
       "time": "transient",
       "gap": "Verify drain flux and radial/time refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "thiem-well",
@@ -1220,7 +1220,7 @@
       "solver": "Darcy",
       "time": "steady",
       "gap": "Check pumped flux and head",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "theis-well",
@@ -1248,7 +1248,7 @@
       "solver": "Darcy",
       "time": "transient",
       "gap": "Verify transient mass balance",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "sheet-pile-seepage",
@@ -1271,7 +1271,7 @@
       "solver": "Darcy",
       "time": "steady",
       "gap": "Verify flux balance and local gradient refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "dam-free-surface-seepage",
@@ -1294,7 +1294,7 @@
       "solver": "nonlinear Darcy",
       "time": "steady",
       "gap": "Verify complementarity and free surface",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "tunnel-inflow",
@@ -1317,7 +1317,7 @@
       "solver": "Darcy",
       "time": "steady",
       "gap": "Verify flux balance and local gradient refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "two-layer-seepage-column",
@@ -1345,7 +1345,7 @@
       "solver": "Darcy",
       "time": "steady",
       "gap": "Verify interlayer flux continuity",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "column-natural-frequencies",
@@ -1378,7 +1378,7 @@
       "solver": "generalized eigensolve",
       "time": "modal",
       "gap": "Check eigenpairs and mass orthogonality",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "layered-column-frequency",
@@ -1401,7 +1401,7 @@
       "solver": "generalized eigensolve",
       "time": "modal",
       "gap": "Check eigenpairs and mass orthogonality",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "elastic-bedrock-amplification",
@@ -1429,7 +1429,7 @@
       "solver": "wave equation",
       "time": "time domain",
       "gap": "Check phase, damping, bandwidth and time refinement",
-      "status": "UNTESTED"
+      "status": "GRADED"
     },
     {
       "id": "rayleigh-wave-velocity",
@@ -1452,7 +1452,7 @@
       "solver": "wave equation",
       "time": "time domain",
       "gap": "Check source, arrival detection and boundary reflections",
-      "status": "UNTESTED"
+      "status": "GRADED"
     }
   ]
 }

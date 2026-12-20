@@ -33,3 +33,7 @@ Added T6 zero-dilation strength reduction with rejection history, shared-pressur
 ## Round 08 · PARTIAL
 
 Six Tier B development tasks graded, mean 0.9936833 after mesh refinements, compared with 0.5598 in first run with missing slope. Historical CI checks passed. FE limit method gives capacities without full elastic load histories. Regenerate plots per docs/NUMERICS.md.
+
+## Round 09 · PARTIAL
+
+Reduced Tier C models graded 0.8674333 across three cases. 4 synthetic field checks, 2 metrics tests and regression passed. Instrument time series, calibration and measurement uncertainty unavailable. See docs/FIELD.md.
