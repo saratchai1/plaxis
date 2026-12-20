@@ -18,3 +18,7 @@ test('solver interface rejects unsupported profiles, units and boundary changes'
     assert.throws(()=>dispatch({...model,...changed},new Map()),/mismatch/);
   assert.equal(dispatch(model,new Map([[model.profile,m=>m.geometry.size_m[1]]])),5);
 });
+test('contradictory assumptions or unparsed numerical input block execution',()=>{
+  for(const extra of ['q=not-a-pressure','alpha=0.2','two layers 5 m','unsaturated clay','double drainage'])
+    assert.ok(parseIntent(example+' '+extra).errors.length>0,extra);
+});

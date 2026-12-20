@@ -16,3 +16,9 @@ table,.num,.table-name,.table-name button{font-size:14px}
 #verification-dialog{max-width:1020px}#verification-content td:first-child{white-space:normal;min-width:180px}#verification-content td{vertical-align:top}#verification-content .field-note{max-width:250px}#verify-fem{border:1px solid #b7d3c3;background:#f8fcf8;border-radius:4px;text-decoration:none;padding:3px 9px;color:#39745b;font-weight:600}
 @media(max-width:760px){.mode>span{font-size:12px}.header-actions .button{font-size:12px}.field-head,.field select,.input-box input,.checkbox-field{font-size:14px}.table-name,.num,table{font-size:13px}.inspector-note,.panel-note,.parameter-status{font-size:13px}.basis-strip{flex-wrap:wrap}.basis-strip p{flex-basis:calc(100% - 25px)}.basis-strip button{max-width:none;white-space:nowrap;margin-left:21px}.basis-strip button+button{margin-left:0}#verify-fem{font-size:11px;padding:3px 8px}}
 @media(max-width:760px){.data-dock>.content-heading{flex-wrap:wrap;gap:9px}.dock-actions{margin-left:auto;flex-wrap:wrap}}
+
+.view-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:white;border-block-end:1px solid #d6e4e7;padding:8px 12px}
+.view-options select{color:#264a5a;background:white;border:1px solid #cbd9df;border-radius:4px;padding:6px;font-size:12px}
+#amplification{margin-left:auto;font-weight:bold;color:#196a63;font-size:12px}
+.data-dock>.content-heading,.dock-actions{flex-wrap:wrap;gap:7px}
+#view-basis{width:100%}

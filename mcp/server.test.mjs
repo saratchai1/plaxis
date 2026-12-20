@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -42,7 +42,7 @@ test('stdio round trip through every advertised tool, real Tet4 and persistent i
   const {client,seen,call}=await connect(t,home);
   const {tools}=await client.listTools();
   for(const spec of tools) {
-    assert.ok(spec.inputSchema.properties.id && spec.outputSchema.properties.data);
+    assert.ok((spec.inputSchema.properties.id||spec.inputSchema.properties.workflowId||spec.inputSchema.properties.instruction) && spec.outputSchema.properties.data);
     if (spec.description.startsWith('Unsupported')) await call(spec.name,{},'UNSUPPORTED_CAPABILITY');
   }
   await call('create_project',{id:'../../outside'},'INVALID_INPUT');
@@ -82,6 +82,9 @@ test('stdio round trip through every advertised tool, real Tet4 and persistent i
   assert.equal(s.status,'complete',s.failure);
   for(const name of ['check_convergence','check_equilibrium','validate_results']) assert.ok((await call(name)).passed);
   const query={phase:'extra',index:1};
+  const slice=await call('get_cross_section',{phase:'extra',axis:'y',coordinate_m:78,offset:0,limit:5});
+  assert.ok(slice.total>=5);
+  assert.ok(slice.rows.every(r=>r.xyz_m[1]===78 && Number.isFinite(r.pressure_kPa)));
   for(const name of ['get_displacement','get_stress','get_strain','get_effective_stress','get_pore_pressure']) {
     const {value}=await call(name,query);
     assert.ok([value].flat().every(Number.isFinite));
@@ -94,7 +97,7 @@ test('stdio round trip through every advertised tool, real Tet4 and persistent i
   const reopened=await connect(t,home);
   assert.equal((await reopened.call('open_project')).name,p.name);
   assert.equal((await reopened.call('export_project')).project.loads.surcharge,12);
-  assert.deepEqual(tools.map(t=>t.name).filter(n=>!seen.has(n)&&!reopened.seen.has(n)),[]);
+  assert.deepEqual(tools.filter(t=>t.inputSchema.properties.id).map(t=>t.name).filter(n=>!seen.has(n)&&!reopened.seen.has(n)),[]);
   const events=readFileSync(join(home,'audit.jsonl'),'utf8').trim().split('\n').map(line=>JSON.parse(line));
   assert.ok(events.some(e=>e.status==='complete'&&e.projectHash&&e.jobId));
   assert.ok(events.some(e=>e.error==='INVALID_INPUT'));
@@ -112,4 +115,57 @@ test('reject unknown dimensions, unsupported material substitutions, and unconve
   assert.equal(s.status,'failed');
   assert.ok(s.failure);
   await call('export_results',{},'NO_VERIFIED_RESULT');
+});
+test('workflow intake, cancellation, Biot history, separate refinements, integrity and persistence',async t=>{
+  const home=mkdtempSync(join(tmpdir(),'geoflow-'));
+  const {client}=await connect(t,home);
+  const seen=new Set();
+  async function invoke(name,args,code,c=client) {
+    const result=await c.callTool({name,arguments:args});
+    const r=result.structuredContent;
+    assert.ok(r,result.content[0].text.slice(0,200));
+    assert.equal(r.error?.code,code);
+    assert.equal(r.engine,'GeoFlow 5.0.0-rc.1');
+    assert.equal(result.isError,!!code);
+    if (!code) seen.add(name);
+    if (args.workflowId && !code) assert.equal(r.jobId,args.workflowId);
+    return r.data;
+  }
+  const instruction='วิเคราะห์การทรุดตัว H=5 m E=10 MPa nu=0.3 k=1e-8 m/s q=50 kPa duration=30 d';
+  const incomplete=await invoke('create_workflow_job',{instruction:'consolidation'});
+  assert.equal(incomplete.status,'NEEDS_INPUT');
+  await invoke('get_workflow_status',{id:'River'},'INVALID_INPUT');
+  await invoke('run_workflow_job',{workflowId:incomplete.workflowId},'NEEDS_INPUT');
+  const {workflowId}=await invoke('create_workflow_job',{instruction});
+  const key={workflowId};
+  await invoke('get_time_history',key,'NO_VERIFIED_RESULT');
+  assert.equal((await invoke('run_workflow_job',key)).status,'RUNNING');
+  let job;
+  for(let i=0;i<400;i++){
+    job=await invoke('get_workflow_status',key);
+    if(job.status!=='RUNNING')break;
+    await sleep(100);
+  }
+  assert.equal(job.status,'REVIEW_REQUIRED',JSON.stringify(job.lastEvent));
+  assert.equal(job.designApproved,false);
+  const history=await invoke('get_time_history',key);
+  assert.equal(history.samples.length,11);
+  assert.equal(history.samples.at(-1).day,30);
+  assert.ok((await invoke('check_mass_balance',key)).passed);
+  const m=await invoke('check_mesh_sensitivity',key);
+  const d=await invoke('check_time_step_sensitivity',key);
+  assert.equal(m.initial.maxStep_days,m.refined.maxStep_days);
+  assert.equal(d.initial.layers,d.refined.layers);
+  assert.ok(m.initial.layers<m.refined.layers && d.initial.maxStep_days>d.refined.maxStep_days);
+  assert.equal(d.refined.finalSettlement_mm,history.samples.at(-1).settlement_mm);
+  const other=await connect(t,home);
+  assert.deepEqual(await invoke('get_time_history',key,undefined,other.client),history);
+  writeFileSync(join(home,'workflows',workflowId,'calculation.json'),'{}');
+  await invoke('get_time_history',key,'INTEGRITY');
+  const cancel=await invoke('create_workflow_job',{instruction});
+  const target={workflowId:cancel.workflowId};
+  await invoke('run_workflow_job',target);
+  assert.equal((await invoke('cancel_workflow_job',target)).status,'CANCELLED');
+  const {tools}=await client.listTools();
+  assert.deepEqual(tools.filter(t=>!t.inputSchema.properties.id&&!seen.has(t.name)).map(t=>t.name),[]);
 });

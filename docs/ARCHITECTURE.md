@@ -1,0 +1,20 @@
+# GeoFlow architecture
+
+The integration uses two independent solver families. Results cannot be exchanged solely by matching array dimensions.
+
+| Component | Responsibility | Evidence boundary |
+|---|---|---|
+| web/soil3d | Inherited browser-native elasticity, seepage, coupled research branches, stability and postprocessing | Each worker or CLI identifies the model and fields it actually computes |
+| web/model.mjs, web/intent.mjs, web/column-solve.mjs | Explicit SI column profile, limited EN/TH extraction and three mixed FEM discretizations | Full schedules, mesh and analytical comparison in the result |
+| workflows/ | Provider-neutral worker, UUID storage, budgets and cancellation | Atomic state, history and SHA-256 linkage under runs/jobs |
+| mcp/ | SDK stdio tools, model validation and one active numerical worker | Per-user project and audit directory, capability errors for unsupported operations |
+| numerical/ | Python/SciPy/Clarabel task-specific FE implementations | Public asset hashes, source digests, mesh levels, residuals and extracted quantities |
+| bench/ | Public task staging, subprocess or container control, independent grade process | Grading is outside the solver. Published scores remain separate |
+| competition/ | Repeated paired trials with matched controls | Requires reviewed offline agents, identity and resource configuration |
+| teamg/ | Synthetic definitions, daily bank calculations and CSV headers | No measured TEAMG data. Raw accepted states under runs/teamg |
+| interchange/, validation/ | Model translation, independent column solve, authorized import and calibration split | Compare only compatible quantities and units |
+| web/index.html, scripts/workbench.mjs | Dashboard with embedded layered studio, staged summaries and local export | Numerical job, static phases and precomputed bank histories are separate datasets |
+
+The original static editor uses a layered geometry schema. MCP and the editor share the normalizer and result validator. The separate column profile has its own fixed boundary and constitutive semantics. Python benchmark cases verify the SHA-256 of permitted files before calculation. They do not translate arbitrary editor projects. The grade process stages a fresh copy of the official grader after solver exit. Docker mode has no source checkout or network mount in the solver. Development mode shares host permissions.
+
+The calculation record must include original inputs, constitutive law, geometry, boundary and initial conditions, phases, time settings, mesh, solver identity, convergence and extraction convention. For benchmark replay keep the entire local run directory and matching commit. Summary tables are indexes to evidence. They do not contain all raw fields. Only curated summaries and reproducible scripts belong in Git.

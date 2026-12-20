@@ -45,3 +45,11 @@ Recovered the isolated PR comparison code from 8df97e1 and extended it. 9 intero
 ## Round 11 · PARTIAL
 
 80 synthetic cases executed and ten import templates created. Six elastic and six plastic S6006 ramps completed with 122 observations per family, retaining failures before Krylov retry. 31 daily states verified against the local E record. Six TEAMG tests and regression passed. No site acceptance.
+
+## Round 12 · PARTIAL
+
+Integrated the workbench, borehole editor, staged section register, reports and linked playback. 424 automated tests passed, 0 failed, 0 skipped. Browser, packaging, clean setup and portable checks passed. General structural coupling, provider trials and production release remain pending.
+
+## Final replay and integration
+
+Round 02 is COMPLETE_VERIFIED for the pinned runner. Isolated and development grade paths returned identical scores and answer hashes for all 54. Round 04 now exposes 75 tools with 45 operational and 30 explicit capability errors. The latest test totals and numerical gaps are in docs/FINAL_VALIDATION_REPORT.md and docs/FINAL_BENCHMARK_REPORT.md. Work remains for the release gates in docs/NEXT_DEVELOPMENT_PHASE.md. No deployment or continuing automation.

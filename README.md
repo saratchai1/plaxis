@@ -1,3 +1,20 @@
+# GeoFlow AI · 5.0.0-rc.1
+
+ชุดพัฒนาสำหรับตรวจสอบทางวิศวกรรม มีเว็บแบบจำลองตลิ่งสามมิติ ตัวคำนวณ FEM, MCP แบบ stdio และชุดทดสอบเชิงตัวเลข ผลที่ได้ยังต้องผ่านการตรวจอิสระก่อนใช้ในงานออกแบบ
+
+~~~sh
+python -m venv .venv
+. .venv/bin/activate
+npm run setup
+npm run dev
+~~~
+
+Open http://localhost:3000/ after startup. Use Node 22.14+ and Python 3.12 on Linux. Run `npm test` for local suites, `npm run mcp` for the MCP server, and `npm run benchmark:all` after cloning the pinned public benchmark next to this checkout. Raw solver artifacts stay local.
+
+[Installation](docs/INSTALLATION.md) · [ไทย](docs/USER_MANUAL_TH.md) · [English](docs/USER_MANUAL_EN.md) · [MCP](docs/MCP_SETUP.md) · [AI jobs](docs/AI_AGENT_GUIDE.md) · [Engineering findings](docs/FINAL_ENGINEERING_REPORT.md) · [Benchmark results](docs/FINAL_BENCHMARK_REPORT.md) · [Validation](docs/FINAL_VALIDATION_REPORT.md) · [Limitations](docs/KNOWN_LIMITATIONS.md)
+
+The 54-task scores are for task-specific Python finite element implementations. Browser FEM verification is reported separately. No blind agent leaderboard position, site certification or commercial parity is claimed. The following original studio guide retains its component version and historical examples. For current startup and validation use the instructions above.
+
 # S6006 · Geotechnical Studio 3D
 
 พื้นที่สร้างแบบจำลองดินหลายชั้น วิเคราะห์ FEM และตรวจรายการคำนวณ **เขื่อนป้องกันตลิ่งริมแม่น้ำโขง บ้านแดนเมือง ต.วัดหลวง อ.โพนพิสัย จ.หนองคาย** ในเบราว์เซอร์ รุ่น **0.4.0**
@@ -12,7 +29,7 @@
 
 ทดสอบหน้าจอจริงผ่าน HTTP preview และตรวจ inlined worker เทียบ source solver ทุก phase แล้ว การเปิดไฟล์จากเครื่องผู้ใช้โดยตรงยังต้อง smoke-test กับ Chrome/Edge ที่จะใช้ประชุม อ่าน [คู่มือภาษาไทย](docs/advanced/quickstart-th.md) และ [ผลตรวจสอบ](docs/advanced/verification.md)
 
-สำหรับผู้พัฒนา (ไม่มี dependency ที่ต้อง npm install):
+สำหรับการตรวจรุ่นเดิม (ใช้ npm run setup ก่อนรันชุดทดสอบปัจจุบัน)
 
 ```sh
 npm test

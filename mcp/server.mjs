@@ -1,3 +1,4 @@
+import { registerWorkflow, workflowEngine, workflowUnits, workflowModel } from './workflow.mjs';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
@@ -53,7 +54,7 @@ function archive(id, project) {
 }
 function begin({id,timeoutSeconds=120}) {
   const entry = state(id);
-  if (active) fail('BUSY','One running analysis per server');
+  if (active || workflows.busy()) fail('BUSY','One running analysis per server');
   if ([...projects.values()].filter(s=>s!==entry && s.result).length>=2)
     fail('LIMIT','Export results and restart after two distinct projects');
   const worker = new Worker(new URL('./solve.mjs',import.meta.url), {
@@ -89,8 +90,8 @@ const str = z.string(), num = z.number(), obj = z.record(str,z.unknown());
 const summary = { name:str, analysis:obj, phases:z.array(str), status:str };
 const indexed = {phase:key,index:z.int().nonnegative()};
 const schema = shape => z.toJSONSchema(z.strictObject(shape), {target:'draft-7'});
-function tool(name, description, args, data, run) {
-  const input = {id:key,...args};
+function tool(name, description, args, data, run, workflow=false) {
+  const input = workflow?args:{id:key,...args};
   const output = {
     ok:z.boolean(), tool:str, units:str, model:str, timestamp:str, engine:str,
     projectHash:str.nullable(), jobId:str.nullable(), calculatedAt:str.nullable(),
@@ -98,7 +99,7 @@ function tool(name, description, args, data, run) {
     error:z.strictObject({code:str,message:str}).nullable(),
   };
   tools.set(name, {
-    spec:{name,description:description+' '+units,inputSchema:schema(input),outputSchema:schema(output)},
+    workflow,spec:{name,description:description+' '+(workflow?workflowUnits:units),inputSchema:schema(input),outputSchema:schema(output)},
     validate:z.strictObject(input), output:z.strictObject(output), run,
   });
 }
@@ -243,12 +244,27 @@ tool('export_calculation_report','Generate traceable HTML from verified solver o
   return {html:buildAdvancedReport({project:result.project,result})};
 });
 
+tool('get_cross_section','Exact aligned nodal slice within 1e-8 m. No interpolation.',
+  {phase:key,axis:z.enum(['x','y','z']),coordinate_m:num,offset:z.int().nonnegative(),limit:z.int().min(1).max(500)},
+  {total:num,rows:z.array(obj)},({id,phase,axis,coordinate_m,offset,limit})=>{
+    const r=resultOf(id),s=byId(states(r),phase);
+    const a='xyz'.indexOf(axis);
+    const rows=[];
+    let total=0;
+    r.mesh.nodes.forEach((xyz_m,index)=>{
+      if(Math.abs(xyz_m[a]-coordinate_m)>1e-8)return;
+      if(total++>=offset && rows.length<limit)
+        rows.push({index,xyz_m,displacement_m:s.displacements[index],pressure_kPa:s.nodalPorePressure[index]});
+    });
+    if(!total)fail('NOT_FOUND','No nodes on this coordinate plane');
+    return {total,rows};
+  });
+const workflows=registerWorkflow({tool,root,digest,fail,busy:()=>!!active,audit});
 const unavailable=`create_borehole create_embankment create_excavation create_tunnel create_surface create_volume
 set_phreatic_surface set_flow_boundary set_drainage_condition create_plate create_beam create_pile create_anchor
 create_interface create_geogrid set_displacement_boundary set_stress_boundary apply_point_load apply_line_load
 apply_gravity activate_element deactivate_element change_material set_phase_duration set_water_level_history
-initialize_stress get_groundwater_flow get_factor_of_safety get_time_history get_cross_section check_mass_balance
-check_mesh_sensitivity check_time_step_sensitivity check_boundary_sensitivity export_visualization`.split(/\s+/);
+initialize_stress get_groundwater_flow get_factor_of_safety check_boundary_sensitivity export_visualization`.split(/\s+/);
 for (const name of unavailable) {
   tool(name,'Unsupported in this MCP engine.',{},{},()=>fail('UNSUPPORTED_CAPABILITY',name));
 }
@@ -267,16 +283,20 @@ server.setRequestHandler(CallToolRequestSchema,({params})=>{
     error={code:e.code??'INVALID_INPUT',message:e.message.slice(0,1024)};
   }
   const entry=projects.get(id);
+  const workflowId=z.uuidv4().safeParse(data?.workflowId??args.workflowId).data;
   const response={
     ok:!error,tool:name,units,model,timestamp:time(),engine:ADVANCED_ENGINE_VERSION,
     projectHash:entry?.hash??null,jobId:entry?.jobId??null,calculatedAt:entry?.result?.calculatedAt??null,
+    ...(t?.workflow?{units:workflowUnits,model:workflowModel,engine:workflowEngine,
+      jobId:workflowId??null,projectHash:workflows.hash(workflowId)??null,calculatedAt:data?.calculatedAt??null}:{}),
     data,error,
   };
   if (t) t.output.parse(response);
-  audit({id,tool:name,parametersHash:digest(JSON.stringify(args)),projectHash:response.projectHash,jobId:response.jobId,error:error?.code});
+  audit({id,tool:name,engine:response.engine,parametersHash:digest(JSON.stringify(args)),projectHash:response.projectHash,jobId:response.jobId,error:error?.code});
   return {isError:!!error,structuredContent:response,content:[{type:'text',text:JSON.stringify(response)}]};
 });
 function closeSession() {
+  workflows.close();
   for (const s of projects.values()) s.stop?.('cancelled');
 }
 server.onclose=closeSession;

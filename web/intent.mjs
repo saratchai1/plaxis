@@ -15,9 +15,13 @@ export function parseIntent(text) {
   const analysis=column===bank?'unknown':column?'consolidation':'drawdown';
   const errors=[],parameters={};
   if(analysis==='unknown') errors.push('Choose one supported analysis');
+  if(column && /unsaturated|undrained|multilayer|multi-layer|double drainage|creep|ramp load|ไม่อิ่มตัว|หลายชั้น/i.test(text))
+    errors.push('Unsupported column assumptions');
+  const remaining=text.split('');
   for(const [key,labels,scale] of fields){
     const re=new RegExp('(?:^|[^a-zA-Z0-9_])(?:'+labels+')\\s*(?:[=:]\\s*)?([+-]?(?:\\d*\\.)?\\d+(?:e[+-]?\\d+)?)\\s*([a-zA-Z/ก-๙]*)(?=$|[\\s,;])','gi');
     for(const match of text.matchAll(re)){
+      remaining.fill(' ',match.index,match.index+match[0].length);
       const unit=match[2],value=Number(match[1])*scale[unit];
       if(Object.hasOwn(parameters,key)) errors.push('Duplicate '+key);
       if(!Object.hasOwn(scale,unit)||!Number.isFinite(value)||value<=0||(key==='nu'&&value>=.499))
@@ -25,6 +29,9 @@ export function parseIntent(text) {
       else parameters[key]=value;
     }
   }
+  if (/[0-9๐-๙=]/.test(remaining.join(''))) errors.push('Unparsed number or assignment');
+  if(parameters.duration_s!==undefined&&(parameters.duration_s<1||parameters.duration_s>3.16e9))
+    errors.push('Unsupported duration');
   const required=analysis==='drawdown'?['drop_m','duration_s']:fields.slice(0,6).map(f=>f[0]);
   for(const k in parameters) if(!required.includes(k))errors.push('Conflicting input '+k);
   return {analysis,parameters,missing:required.filter(k=>!(k in parameters)),errors};

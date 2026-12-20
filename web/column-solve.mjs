@@ -1,7 +1,10 @@
 import {solveBiotTet10Column, trialBiotTet10Column} from './soil3d/biot-tet10-column.mjs';
 import {biotColumnReference} from './soil3d/consolidation-column.mjs';
 
+import {columnModel} from './model.mjs';
+
 export function solveColumn({text, parameters: p}) {
+    const model=columnModel(p);
     const days = p.duration_s / 86400;
     const common = {
       ...trialBiotTet10Column(), height:p.thickness_m, E:p.E_Pa/1000, nu:p.nu,
@@ -24,7 +27,7 @@ export function solveColumn({text, parameters: p}) {
       return {config, solution, samples};
     };
     const coarse = solve(8,100), spatial = solve(16,100), refined = solve(16,200);
-    return {text, parameters:p, timestamp:new Date().toISOString(), coarse, spatial, refined,
+    return {model,text, parameters:p, timestamp:new Date().toISOString(), coarse, spatial, refined,
       formulation:'Tet10 displacement / Tet4 pressure. Backward Euler. Linear saturated Biot with instantaneous loading, confined sides, drained top and sealed base. Settlement from top-face integral. Reference is a 200-term analytical series.',
       release:'Research only. Inspect convergence and series truncation near zero time. No design approval.'};
 }

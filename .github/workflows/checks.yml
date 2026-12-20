@@ -18,7 +18,8 @@ jobs:
           node-version: '22'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
+      - run: npm run setup
       - run: npm test
       - run: npm run build
       - run: npm run verify:portable
