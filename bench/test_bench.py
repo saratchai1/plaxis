@@ -16,6 +16,12 @@ class HarnessTests(unittest.TestCase):
         self.out.mkdir()
         self.task = dict(id='unit-test-contract', quantities={'force': {}})
 
+    def test_split_checkout_location(self):
+        with patch.dict("os.environ", GEOFEM_BENCH=str(self.root)):
+            self.assertEqual(run.repository(), self.root.resolve())
+        with patch.dict("os.environ", GEOFEM_BENCH=""):
+            self.assertEqual(run.repository(), run.ROOT.parent / "GeoFEM-Bench")
+
     def test_docker_contains_no_checkout_or_host_network(self):
         with patch('os.getuid', return_value=2000):
             cmd = run.docker_command('sha256:' + 'a'*64, '/public', '/empty', 'example', 512, 'test')

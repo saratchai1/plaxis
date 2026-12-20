@@ -85,3 +85,7 @@ Independent scikit-fem 11 comparisons passed for eleven synthetic models at thre
 ## Round 20 · 6.0.0-rc.1 · PARTIAL
 
 Clean installation, 590 automated tests, independent Tet4/Tet10 checks, two package builds and three Chromium workflows passed. All five edited projects changed results. Trial templates, legacy language coverage and deployment limits remain. See docs/V6_FINAL_ENGINEERING_REPORT.md.
+
+## Round 21 · 6.1.0 · COMPLETE_VERIFIED
+
+Reproduced 590 v6 checks, mixed-column comparison and 54-deck preflight. Unified benchmark checkout selection. All ten focused runner tests passed. See docs/V7_ENGINEERING.md.
