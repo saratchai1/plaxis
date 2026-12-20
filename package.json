@@ -21,7 +21,9 @@
     "benchmark:tier-c": "python bench/run.py tier-c",
     "benchmark:all": "python bench/run.py all",
     "benchmark:report": "python bench/run.py report",
-    "test:bench": "python -m unittest discover -s bench -p 'test_*.py'"
+    "test:bench": "python -m unittest discover -s bench -p 'test_*.py'",
+    "mcp": "node mcp/server.mjs",
+    "test:mcp": "node --test mcp/*.test.mjs"
   },
   "engines": {
     "node": ">=20"

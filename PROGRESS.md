@@ -13,3 +13,7 @@ Pinned MIT upstream a67ea121, discovered 54 public tasks, 8 runner checks passed
 ## Round 03 · PARTIAL
 
 54 task mappings and solver gap backlog. First strict model profile for SI confined Biot column. Two schema tests, eight harness tests and baseline suite passed. General geometry translation pending.
+
+## Round 04 · PARTIAL
+
+SDK stdio tests passed for 71 tools, 36 operational and 35 unsupported. HTTP disabled. Local CLI subprocess test required unrestricted pipes, 319 Node and 26 Python checks including restored comparison then passed.

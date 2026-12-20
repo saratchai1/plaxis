@@ -21,7 +21,8 @@
     },
     {
       "round": 4,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "SDK stdio tests passed for 71 tools, 36 operational and 35 unsupported. HTTP disabled. Local CLI subprocess test required unrestricted pipes, 319 Node and 26 Python checks including restored comparison then passed."
     },
     {
       "round": 5,
@@ -56,6 +57,6 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:49:09.097867+00:00",
-  "nextRound": 4
+  "updated": "2026-12-20T10:50:59.171087+00:00",
+  "nextRound": 5
 }
