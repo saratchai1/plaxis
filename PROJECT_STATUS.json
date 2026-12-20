@@ -11,7 +11,8 @@
     },
     {
       "round": 2,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Pinned MIT upstream a67ea121, discovered 54 public tasks, 8 runner checks passed plus baseline suite. Archived pre-adapter results are ungraded. Docker isolation requires separate verification. See docs/BENCHMARK_SETUP.md."
     },
     {
       "round": 3,
@@ -54,6 +55,6 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T10:47:21.141892+00:00",
-  "nextRound": 2
+  "updated": "2026-12-20T10:47:54.014840+00:00",
+  "nextRound": 3
 }

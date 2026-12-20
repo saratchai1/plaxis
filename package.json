@@ -13,7 +13,17 @@
     "package:review": "node scripts/package-review.mjs",
     "package:geotech": "node scripts/package-geotech.mjs",
     "verify:independent": "node scripts/verify-independent-fem.mjs",
-    "study:mesh": "node scripts/mesh-study.mjs"
+    "study:mesh": "node scripts/mesh-study.mjs",
+    "benchmark:list": "python bench/run.py list",
+    "benchmark:baseline": "python bench/run.py baseline",
+    "benchmark:tier-a": "python bench/run.py tier-a",
+    "benchmark:tier-b": "python bench/run.py tier-b",
+    "benchmark:tier-c": "python bench/run.py tier-c",
+    "benchmark:all": "python bench/run.py all",
+    "benchmark:report": "python bench/run.py report",
+    "test:bench": "python -m unittest discover -s bench -p 'test_*.py'"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
