@@ -1,0 +1,302 @@
+{
+  "base": "f559b170b0eefdb722f5b243e6daddc2c6837bfa",
+  "originalNodeFilesFailed": 1,
+  "afterFixes": {
+    "node": 298,
+    "python": 26,
+    "failed": 0,
+    "skipped": 0
+  },
+  "independentBank": {
+    "cases": 4,
+    "maxDeltaM": 5.610908e-10,
+    "maxDeltaKPa": 1.829995e-06
+  },
+  "biot": {
+    "benchmark": "3D Tet10/Tet4 confined saturated linear Biot against independent analytical column",
+    "results": [
+      {
+        "layers": 8,
+        "timeStep": 0.08,
+        "steps": 565,
+        "tet10": 48,
+        "displacementNodes": 153,
+        "pressureNodes": 36,
+        "samples": [
+          {
+            "day": 0,
+            "maxPressureErrorKPa": 4.511946372076636e-13,
+            "settlementMM": 1.186537364517995,
+            "referenceMM": 1.1865373645179693,
+            "settlementErrorMM": 2.5804011705155006e-14,
+            "topOutflowM3PerM2": 0,
+            "waterBalanceErrorM3PerM2": -1.3383120566617945e-19,
+            "supportReactionKN": [
+              2.546940436332079e-11,
+              20.000000000022883,
+              2.525846198864201e-11
+            ]
+          },
+          {
+            "day": 0.25,
+            "maxPressureErrorKPa": 0.46098167942710866,
+            "settlementMM": 1.5680288736085553,
+            "referenceMM": 1.5762195116524944,
+            "settlementErrorMM": 0.00819063804393923,
+            "topOutflowM3PerM2": 0.0005715851413980746,
+            "waterBalanceErrorM3PerM2": 1.5178830414797062e-18,
+            "supportReactionKN": [
+              -8.591960476422855e-11,
+              20.000000000145697,
+              -8.531786388488172e-11
+            ]
+          },
+          {
+            "day": 1,
+            "maxPressureErrorKPa": 0.12820798699500813,
+            "settlementMM": 1.960383676800282,
+            "referenceMM": 1.9657794545436795,
+            "settlementErrorMM": 0.005395777743397515,
+            "topOutflowM3PerM2": 0.001159446654214386,
+            "waterBalanceErrorM3PerM2": 3.2526065174565133e-18,
+            "supportReactionKN": [
+              -7.425970949270777e-11,
+              20.000000000137558,
+              -7.517131361822749e-11
+            ]
+          },
+          {
+            "day": 4,
+            "maxPressureErrorKPa": 0.11265574673636003,
+            "settlementMM": 2.635933147622296,
+            "referenceMM": 2.6413970321805413,
+            "settlementErrorMM": 0.005463884558245483,
+            "topOutflowM3PerM2": 0.0021716160750271636,
+            "waterBalanceErrorM3PerM2": -5.204170427930421e-18,
+            "supportReactionKN": [
+              -7.546396840751868e-11,
+              20.000000000194834,
+              -7.560230219638697e-11
+            ]
+          },
+          {
+            "day": 15,
+            "maxPressureErrorKPa": 0.005289186160031073,
+            "settlementMM": 2.965384109640364,
+            "referenceMM": 2.965759967483599,
+            "settlementErrorMM": 0.0003758578432347566,
+            "topOutflowM3PerM2": 0.0026652293540166162,
+            "waterBalanceErrorM3PerM2": -3.469446951953614e-18,
+            "supportReactionKN": [
+              6.360212356781858e-11,
+              20.000000000062002,
+              6.340472591404023e-11
+            ]
+          },
+          {
+            "day": 45,
+            "maxPressureErrorKPa": 2.35504086793908e-07,
+            "settlementMM": 2.9714284656619485,
+            "referenceMM": 2.971428484407513,
+            "settlementErrorMM": 1.8745564562411277e-08,
+            "topOutflowM3PerM2": 0.0026742855558164772,
+            "waterBalanceErrorM3PerM2": -3.903127820947816e-18,
+            "supportReactionKN": [
+              6.22911722203412e-11,
+              20.00000000005474,
+              6.320277634586091e-11
+            ]
+          }
+        ]
+      },
+      {
+        "layers": 16,
+        "timeStep": 0.02,
+        "steps": 2251,
+        "tet10": 96,
+        "displacementNodes": 297,
+        "pressureNodes": 68,
+        "samples": [
+          {
+            "day": 0,
+            "maxPressureErrorKPa": 1.4424017535930034e-12,
+            "settlementMM": 1.1865373645178934,
+            "referenceMM": 1.1865373645179693,
+            "settlementErrorMM": 7.589415207398531e-14,
+            "topOutflowM3PerM2": 0,
+            "waterBalanceErrorM3PerM2": -1.7025362239811437e-18,
+            "supportReactionKN": [
+              5.1251447530376026e-11,
+              20.00000000006553,
+              5.134970226805535e-11
+            ]
+          },
+          {
+            "day": 0.25,
+            "maxPressureErrorKPa": 0.15298807251513313,
+            "settlementMM": 1.573377632412408,
+            "referenceMM": 1.5762195116524944,
+            "settlementErrorMM": 0.0028418792400865082,
+            "topOutflowM3PerM2": 0.0005795991364265902,
+            "waterBalanceErrorM3PerM2": -9.75781955236954e-19,
+            "supportReactionKN": [
+              1.391370352266108e-10,
+              20.000000000112088,
+              1.388727466355988e-10
+            ]
+          },
+          {
+            "day": 1,
+            "maxPressureErrorKPa": 0.05469959705361305,
+            "settlementMM": 1.9642570518026816,
+            "referenceMM": 1.9657794545436795,
+            "settlementErrorMM": 0.0015224027409979982,
+            "topOutflowM3PerM2": 0.0011652500955643473,
+            "waterBalanceErrorM3PerM2": -1.9081958235744878e-17,
+            "supportReactionKN": [
+              8.466138901042086e-11,
+              20.000000000161418,
+              8.410955265603093e-11
+            ]
+          },
+          {
+            "day": 4,
+            "maxPressureErrorKPa": 0.03930521345493432,
+            "settlementMM": 2.6399650504202365,
+            "referenceMM": 2.6413970321805413,
+            "settlementErrorMM": 0.0014319817603046514,
+            "topOutflowM3PerM2": 0.002177657037082846,
+            "waterBalanceErrorM3PerM2": -3.686287386450715e-17,
+            "supportReactionKN": [
+              1.129396576260433e-10,
+              20.000000000169692,
+              1.1341194650071884e-10
+            ]
+          },
+          {
+            "day": 15,
+            "maxPressureErrorKPa": 0.0014993604315724218,
+            "settlementMM": 2.9656656182498313,
+            "referenceMM": 2.965759967483599,
+            "settlementErrorMM": 9.434923376773485e-05,
+            "topOutflowM3PerM2": 0.002665651135719867,
+            "waterBalanceErrorM3PerM2": -4.423544863740858e-17,
+            "supportReactionKN": [
+              1.4285406191305583e-10,
+              20.000000000173326,
+              1.4268536352446404e-10
+            ]
+          },
+          {
+            "day": 45,
+            "maxPressureErrorKPa": 5.831708254456242e-08,
+            "settlementMM": 2.9714284799709847,
+            "referenceMM": 2.971428484407513,
+            "settlementErrorMM": 4.4365284015968065e-09,
+            "topOutflowM3PerM2": 0.0026742855772559217,
+            "waterBalanceErrorM3PerM2": -4.2500725161431774e-17,
+            "supportReactionKN": [
+              1.5360296368172044e-10,
+              20.000000000171763,
+              1.5359247207413773e-10
+            ]
+          }
+        ]
+      },
+      {
+        "layers": 32,
+        "timeStep": 0.005,
+        "steps": 9000,
+        "tet10": 192,
+        "displacementNodes": 585,
+        "pressureNodes": 132,
+        "samples": [
+          {
+            "day": 0,
+            "maxPressureErrorKPa": 6.158629162200668e-12,
+            "settlementMM": 1.186537364517634,
+            "referenceMM": 1.1865373645179693,
+            "settlementErrorMM": 3.3523531173251797e-13,
+            "topOutflowM3PerM2": 0,
+            "waterBalanceErrorM3PerM2": 3.3093577249225514e-18,
+            "supportReactionKN": [
+              1.8936519019518983e-11,
+              19.999999998418183,
+              1.8844759086533713e-11
+            ]
+          },
+          {
+            "day": 0.25,
+            "maxPressureErrorKPa": 0.047802969896085123,
+            "settlementMM": 1.5754640632294308,
+            "referenceMM": 1.5762195116524944,
+            "settlementErrorMM": 0.0007554484230637253,
+            "topOutflowM3PerM2": 0.0005827252161041027,
+            "waterBalanceErrorM3PerM2": -3.144186300207963e-17,
+            "supportReactionKN": [
+              1.766620183474288e-11,
+              19.999999997079357,
+              1.773109437053222e-11
+            ]
+          },
+          {
+            "day": 1,
+            "maxPressureErrorKPa": 0.027753450419572445,
+            "settlementMM": 1.9653886399308662,
+            "referenceMM": 1.9657794545436795,
+            "settlementErrorMM": 0.00039081461281325475,
+            "topOutflowM3PerM2": 0.0011669455434183903,
+            "waterBalanceErrorM3PerM2": -1.1384122811097797e-16,
+            "supportReactionKN": [
+              -4.866806957437575e-11,
+              19.9999999977591,
+              -4.8713977296444e-11
+            ]
+          },
+          {
+            "day": 4,
+            "maxPressureErrorKPa": 0.01503621081143125,
+            "settlementMM": 2.641036083624843,
+            "referenceMM": 2.6413970321805413,
+            "settlementErrorMM": 0.0003609485556979944,
+            "topOutflowM3PerM2": 0.0021792617560643496,
+            "waterBalanceErrorM3PerM2": -2.723515857283587e-16,
+            "supportReactionKN": [
+              -3.112396451676602e-11,
+              19.999999999181494,
+              -3.105421475524395e-11
+            ]
+          },
+          {
+            "day": 15,
+            "maxPressureErrorKPa": 0.0004628847176536416,
+            "settlementMM": 2.96573639958842,
+            "referenceMM": 2.965759967483599,
+            "settlementErrorMM": 2.3567895179269632e-05,
+            "topOutflowM3PerM2": 0.002665757186734654,
+            "waterBalanceErrorM3PerM2": -3.5431726996826285e-16,
+            "supportReactionKN": [
+              3.2509550607073834e-11,
+              19.999999996377415,
+              3.253264324598604e-11
+            ]
+          },
+          {
+            "day": 45,
+            "maxPressureErrorKPa": 1.5721164639004645e-08,
+            "settlementMM": 2.9714284833122786,
+            "referenceMM": 2.971428484407513,
+            "settlementErrorMM": 1.095234580111848e-09,
+            "topOutflowM3PerM2": 0.0026742855822628107,
+            "waterBalanceErrorM3PerM2": -3.391384395534658e-16,
+            "supportReactionKN": [
+              -4.777844786474361e-12,
+              19.999999996100787,
+              -4.985040158445031e-12
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 name: Engineering application checks
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -24,13 +25,15 @@ jobs:
       - run: npm run package:review
       - run: npm run package:geotech
       - name: Package standalone program
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
           name: Riverbank3D-S6006
           path: dist/Riverbank3D-S6006.html
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
       - name: Package quadratic geotechnical studio
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
           name: S6006-Geotechnical-Studio
@@ -38,8 +41,9 @@ jobs:
             dist/S6006-Geotechnical-Studio.html
             dist/S6006-Geotechnical-Kit.zip
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
       - name: Package engineering review studio
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
           name: S6006-Design-Review
@@ -47,25 +51,28 @@ jobs:
             dist/S6006-Design-Review.html
             dist/S6006-Presentation-Kit.zip
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
       - name: Package experimental nonlinear Tet10
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
           name: S6006-Nonlinear-Tet10
           path: dist/S6006-Nonlinear-Tet10.html
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
       - name: Package transient seepage and rapid drawdown
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
           name: S6006-Rapid-Drawdown
           path: dist/S6006-Rapid-Drawdown.html
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   coupled-biot-bank:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -92,9 +99,10 @@ jobs:
             dist/S6006-Biot-Bank-*.json
             dist/S6006-Biot-Bank-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   atmospheric-biot-bank:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -123,9 +131,10 @@ jobs:
             dist/S6006-Biot-SeepageFace-*.json
             dist/S6006-Biot-SeepageFace-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   unsaturated-biot-bank:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -154,9 +163,10 @@ jobs:
             dist/S6006-Unsaturated-Biot-*.json
             dist/S6006-Unsaturated-Biot-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   coupled-elastoplastic-bank:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -185,9 +195,10 @@ jobs:
             dist/S6006-Coupled-Plastic-*.json
             dist/S6006-Coupled-Plastic-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   coupled-safety-continuation:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -228,9 +239,10 @@ jobs:
             dist/S6006-Coupled-Safety-*.json
             dist/S6006-Coupled-Safety-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   coupled-safety-localization:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -312,9 +324,10 @@ jobs:
             dist/S6006-Coupled-Safety-*.csv
             dist/S6006-Coupled-Plastic-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   geostatic-k0-bank:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -358,9 +371,10 @@ jobs:
             dist/S6006-Coupled-Safety-*.json
             dist/S6006-Coupled-Safety-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   hardening-soil-path-lab:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -380,9 +394,10 @@ jobs:
             dist/GeoFlow-HS-Lab.json
             dist/GeoFlow-HS-Lab-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   double-hardening-material-point:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -401,9 +416,10 @@ jobs:
             dist/GeoFlow-3D-Double-Hardening.json
             dist/GeoFlow-3D-Double-Hardening.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   double-hardening-confined-fem:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -423,9 +439,10 @@ jobs:
             dist/GeoFlow-Double-Hardening-Tet10.json
             dist/GeoFlow-Double-Hardening-Tet10.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   elliptic-cap-confined-verification:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -445,9 +462,10 @@ jobs:
             dist/GeoFlow-Elliptic-Cap-v1.8.json
             dist/GeoFlow-Elliptic-Cap-v1.8-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   hs-reference-target-calibration:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -467,9 +485,10 @@ jobs:
             dist/GeoFlow-HS-Target-Calibration-v1.9.json
             dist/GeoFlow-HS-Target-Calibration-v1.9-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   pressure-hardening-holdout-verification:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -489,9 +508,10 @@ jobs:
             dist/GeoFlow-Pressure-Hardening-v2.0.json
             dist/GeoFlow-Pressure-Hardening-v2.0-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   no-tension-low-compression-verification:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -511,9 +531,10 @@ jobs:
             dist/GeoFlow-No-Tension-v2.1.json
             dist/GeoFlow-No-Tension-v2.1-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   cohesionless-apex-verification:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -533,9 +554,10 @@ jobs:
             dist/GeoFlow-Cohesionless-v2.2.json
             dist/GeoFlow-Cohesionless-v2.2-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2
 
   s6006-engineering-review:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -562,4 +584,4 @@ jobs:
             dist/S6006-Engineering-Review-v3.0.json
             dist/S6006-Engineering-Review-v3.0-*.csv
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 2

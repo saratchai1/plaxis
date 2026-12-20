@@ -197,6 +197,9 @@ function multiply(system, x, out = new Float64Array(x.length)) {
 function dot(a, b) { let sum = 0; for (let i = 0; i < a.length; i++) sum += a[i] * b[i]; return sum; }
 
 function pcg(system, b, { initial, tolerance, maxIterations, onProgress }) {
+  if (initial != null && (initial.length !== b.length || !Array.from(initial).every(Number.isFinite))) {
+    throw new Error('Invalid reduced initial displacement vector.');
+  }
   const n = b.length, x = initial ? Float64Array.from(initial) : new Float64Array(n);
   const r = new Float64Array(n), z = new Float64Array(n), p = new Float64Array(n), ap = new Float64Array(n);
   const bNorm = Math.sqrt(dot(b, b));
@@ -251,7 +254,7 @@ export function solveElasticSystem(system, forces, { initial, tolerance = 1e-8, 
   if (!(tolerance > 0 && tolerance < 0.1) || !Number.isInteger(maxIterations) || maxIterations < 1) throw new Error('Invalid iterative solver settings.');
   const ndof = system.mesh.nodes.length * 3;
   if (forces.length !== ndof || [...forces].some(v => !Number.isFinite(v))) throw new Error('Invalid full nodal force vector.');
-  if (initial && initial.length !== ndof) throw new Error('Invalid initial displacement vector.');
+  if (initial != null && (initial.length !== ndof || !Array.from(initial).every(Number.isFinite))) throw new Error('Invalid initial displacement vector.');
   const b = Float64Array.from(system.freeDofs, i => forces[i]);
   const solution = pcg(system, b, { initial: initial ? Float64Array.from(system.freeDofs, i => initial[i]) : null, tolerance, maxIterations, onProgress });
   const displacements = new Float64Array(ndof);

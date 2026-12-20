@@ -10,3 +10,6 @@ __pycache__/
 .env
 .env.*
 .DS_Store
+
+/mcp/node_modules/
+/web/workbench-data/

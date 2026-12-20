@@ -1,0 +1,59 @@
+{
+  "base": "f559b170b0eefdb722f5b243e6daddc2c6837bfa",
+  "branch": "feature/geoflow-ai-v5",
+  "target": "5.0.0-rc.1",
+  "designApproval": false,
+  "rounds": [
+    {
+      "round": 1,
+      "status": "PARTIAL",
+      "evidence": "298 Node and 26 Python checks passed after solver guard, packaging and subprocess fixes. Independent reference checks passed. Full historical nonlinear CI matrix remains pending. See docs/BASELINE_RESULTS.md."
+    },
+    {
+      "round": 2,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 3,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 4,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 5,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 6,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 7,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 8,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 9,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 10,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 11,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 12,
+      "status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "updated": "2026-12-20T10:47:21.141892+00:00",
+  "nextRound": 2
+}

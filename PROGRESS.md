@@ -1,0 +1,7 @@
+# Integration log
+
+Base f559b170b0eefdb722f5b243e6daddc2c6837bfa from open PR #60. All fetched branches were ancestors except codex/8-s6006-plaxis-result-comparison. main held only README. Local package previously read 0.4.0. No pre-existing integration branch, AGENTS, ROADMAP or PROGRESS found.
+
+## Round 01 · PARTIAL
+
+298 Node and 26 Python checks passed after solver guard, packaging and subprocess fixes. Independent reference checks passed. Full historical nonlinear CI matrix remains pending. See docs/BASELINE_RESULTS.md.
