@@ -31,8 +31,9 @@ for (const a of links) {
   a.insertAdjacentHTML('afterbegin','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="'+a.dataset.icon+'"/></svg>');
 }
 function route() {
-  const current = links.find(a => a.hash === location.hash) || links[0];
+  const current = links.find(a => a.hash && a.hash === location.hash) || links[0];
   for (const a of links) {
+    if (!a.hash) continue;
     if (a === current) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     $(a.hash.slice(1)).hidden = a !== current;
   }

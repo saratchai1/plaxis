@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layered consolidation · GeoFlow AI</title>
+<link href="./site.css" rel="stylesheet">
+<script type="module" src="./site.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/#calculate" aria-label="GeoFlow AI">
+      <svg width="31" height="31" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path fill="#80ecce" d="M1 10 18 2l17 8-17 8z"/><path fill="#41c4b2" d="m1 14 17 8 17-8v6l-17 8-17-8z"/><path fill="#279796" d="m1 23 17 8 17-8v4l-17 8-17-8z"/></svg>
+      <span>GeoFlow <b>AI</b></span>
+    </a>
+    <a href="/#calculate" class="back" data-i="back"></a>
+    <div class="actions">
+      <select id="site-lang" aria-label="Language / ภาษา"><option value="en">English</option><option value="th">ภาษาไทย</option></select>
+      <button id="site-browse" data-i="open" data-icon="open"></button>
+      <input type="file" hidden id="site-open" accept=".json,application/json">
+      <button id="site-json" data-i="save" data-icon="save"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <div>
+      <div class="eyebrow">GeoFlow · Biot FEM <span id="source"></span></div>
+      <h1 data-i="title"></h1>
+    </div>
+    <div class="runner">
+      <div role="status" aria-live="polite" id="site-state" data-state="ready"></div>
+      <button class="primary" id="site-run"></button>
+    </div>
+  </div>
+  <div class="workspace">
+    <aside>
+      <section class="geometry">
+        <div class="row"><h2 data-i="geometry" data-icon="box"></h2>
+          <select id="site-mode" aria-label="Model / แบบจำลอง"></select>
+        </div>
+        <div id="geometry"></div>
+      </section>
+      <section>
+        <div class="row"><h2 data-i="soil" data-icon="layers"></h2>
+          <button id="site-add-layer" class="add" data-i="addLayer" data-icon="plus"></button>
+        </div>
+        <p class="caption" data-i="soilNote"></p>
+        <div id="layers"></div>
+      </section>
+      <section>
+        <div class="row"><h2 data-i="loading" data-icon="load"></h2>
+          <button id="site-add-stage" class="add" data-i="addStage" data-icon="plus"></button>
+        </div>
+        <p class="caption" data-i="stageNote"></p>
+        <div id="stages"></div>
+      </section>
+    </aside>
+    <div class="view">
+      <article id="diagram">
+        <div class="row">
+          <h2 data-i="section" data-icon="cut"></h2>
+          <label class="switch"><input type="checkbox" checked id="show-mesh"><span data-i="mesh"></span></label>
+        </div>
+        <div id="site-section"></div>
+        <div class="diagram-key" id="diagram-key"></div>
+        <div id="campaign"></div>
+      </article>
+      <article id="guide">
+        <h2 data-i="scope" data-icon="info"></h2>
+        <p data-i="scopeNote"></p>
+        <p data-i="studyNote"></p>
+      </article>
+      <article id="site-output" hidden>
+        <div class="row">
+          <h2 data-i="results" data-icon="chart"></h2>
+          <div class="exports">
+            <button id="site-evidence" data-icon="save" data-i="resultJSON"></button>
+            <button id="site-csv" data-icon="save">CSV</button>
+            <button id="site-print" data-i="print" data-icon="print"></button>
+          </div>
+        </div>
+        <div id="site-metrics"></div>
+        <div id="site-plot"></div>
+        <div class="timebar">
+          <button id="prev" aria-label="Previous / ก่อนหน้า">−</button>
+          <input type="range" min="0" step="1" id="site-time" aria-label="Solved state / ผลที่คำนวณแล้ว">
+          <button id="next" aria-label="Next / ถัดไป">+</button>
+          <output for="site-time" id="elapsed"></output>
+        </div>
+        <section id="checks"></section>
+        <details id="monitoring"></details>
+        <div class="record" id="provenance"></div>
+      </article>
+    </div>
+  </div>
+  <footer data-i="disclaimer"></footer>
+</main>
+<noscript>Enable JavaScript to run GeoFlow.</noscript>
+</body>
+</html>

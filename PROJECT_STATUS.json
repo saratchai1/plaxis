@@ -131,10 +131,15 @@
       "round": 26,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Seven independent checks passed on the two-layer loading and unloading path. Finest matched-time spatial differences ≤0.01852%. At 608 steps, modal pressure difference 0.29745%. See docs/V7_INDEPENDENT.md."
+    },
+    {
+      "round": 27,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Editable Thai and English Q4/H8 site calculator, SI import and export, real solver replay, refinement, instrument pairing and PDF checks passed in Chromium. Edited settlement changed from 24.854 to 32.540 mm and the original digest was recovered on reopen."
     }
   ],
-  "updated": "2026-12-20T18:04:01.122041+00:00",
-  "nextRound": 27,
+  "updated": "2026-12-20T18:11:38.961004+00:00",
+  "nextRound": 28,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",
   "next": "docs/V7_ENGINEERING.md",

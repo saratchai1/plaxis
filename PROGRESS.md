@@ -109,3 +109,7 @@ Standard local MCP inventory now 80 with run_site_study and compare_monitoring. 
 ## Round 26 · 6.6.0 · COMPLETE_VERIFIED
 
 Seven independent checks passed on the two-layer loading and unloading path. Finest matched-time spatial differences ≤0.01852%. At 608 steps, modal pressure difference 0.29745%. See docs/V7_INDEPENDENT.md.
+
+## Round 27 · 6.7.0 · COMPLETE_VERIFIED
+
+Editable Thai and English Q4/H8 site calculator, SI import and export, real solver replay, refinement, instrument pairing and PDF checks passed in Chromium. Edited settlement changed from 24.854 to 32.540 mm and the original digest was recovered on reopen.

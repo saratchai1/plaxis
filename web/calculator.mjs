@@ -219,7 +219,7 @@ export function mountCalculator({audit,table,stats}) {
         state('busy',label+' '+number(step.time)+' d');
       }):await local('solve',{id,values:input.values},signal);
       const hash=result.inputHash??result.sha256??result.provenance.input_sha256;
-      current={...input,model,result,hash,...extract(id,result),balance:balanceCheck(id,model,result),version:'6.0.0-rc.1',description:demos[id].scope,
+      current={...input,model,result,hash,...extract(id,result),balance:balanceCheck(id,model,result),version:'7.0.0-rc.1',description:demos[id].scope,
         calculatedAt:result.calculatedAt??result.provenance?.calculatedUTC??new Date().toISOString(),
         elapsedMs:performance.now()-began,solver:result.engine??result.version??result.provenance.solver};
       show();audit('Solved',id+' · '+hash);

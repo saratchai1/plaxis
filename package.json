@@ -31,7 +31,7 @@
     "setup": "npm ci --prefix mcp --ignore-scripts && python -m pip install -r requirements.txt",
     "test:legacy": "node --test tests/domain.test.mjs tests/soil3d/*.test.mjs && python -m unittest discover -s tests -p 'test_*.py'",
     "test:browser": "python scripts/workbench-browser.py",
-    "test:full": "npm test && npm run build && npm run verify:portable && npm run verify:independent && npm run package:review && npm run package:geotech && npm run test:browser && npm run test:browser:v6 && npm run test:bank",
+    "test:full": "npm test && npm run build && npm run verify:portable && npm run verify:independent && npm run package:review && npm run package:geotech && npm run test:browser && npm run test:browser:v6 && npm run test:bank && npm run test:browser:v7",
     "s6006:viewer": "node teamg/viewer.mjs && node scripts/workbench.mjs",
     "s6006:elastic": "node teamg/drawdown.mjs && node teamg/compare.mjs",
     "benchmark:teamg": "node teamg/catalog.mjs --run",
@@ -49,7 +49,8 @@
     "test:browser:v6": "python scripts/v6-browser.py",
     "profile:fem": "python scripts/profile-fem.py --study",
     "verify:site": "python -m crossv6.site_compare",
-    "verify:monitoring": "python -m validation.monitoring examples/v7-monitoring-observations.csv examples/v7-monitoring-model.json"
+    "verify:monitoring": "python -m validation.monitoring examples/v7-monitoring-observations.csv examples/v7-monitoring-model.json",
+    "test:browser:v7": "python scripts/v7-browser.py"
   },
   "engines": {
     "node": ">=22.14"
