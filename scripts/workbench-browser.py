@@ -57,7 +57,8 @@ def exercise(browser):
         page.select_option('#tier', tier)
         expect(page.locator('#tasks tbody tr')).to_have_count(count)
     data = json.loads((root/'web/workbench-data/summary.json').read_text())
-    full = data.get('benchmark-summary')
+    release = data.get('v7-development', {})
+    full = release.get('trackA') or data.get('benchmark-summary')
     numeric = full or data.get('numerical-tier-a')
     if numeric:
         page.select_option('#tier','' if full else 'A')
@@ -70,7 +71,9 @@ def exercise(browser):
     if 'v6-track-b' in data:
         page.select_option('#track','B')
         expect(page.locator('#tasks tbody tr')).to_have_count(54)
-        assert data['v6-track-b']['timestamp'] in page.locator('#bench-note').inner_text()
+        assert release.get('trackB', data['v6-track-b'])['timestamp'] in page.locator('#bench-note').inner_text()
+        if release:
+            expect(page.locator('#bench-note')).to_contain_text(release['release'])
         page.select_option('#track','C')
         expect(page.locator('#scores')).to_be_hidden()
         expect(page.locator('#tasks tbody tr')).to_have_count(len(data['v6-isolation']['rows']))

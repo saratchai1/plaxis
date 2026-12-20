@@ -121,6 +121,7 @@ function displayReports(reports) {
   };
   $('scenario').onchange();
   const runs = ['benchmark-baseline','benchmark-summary'].map(k=>reports[k]).filter(Boolean);
+  const release = reports['v7-development'];
   const readiness = reports['benchmark-readiness']?.tasks || [];
   $('track').onchange = () => {
     $('tier').value='';
@@ -145,15 +146,16 @@ function displayReports(reports) {
     $('environment').parentNode.hidden = team;
     if (team) {
       const cases = reports['teamg-catalog']?.cases || [];
-      $('bench-note').textContent = cases.length+' definitions · Synthetic cases do not represent actual projects.';
+      $('bench-note').textContent = cases.length+' definitions · '+(release ? release.teamg.count+' executed in '+release.release+' · ' : '')+'Synthetic cases do not represent actual projects.';
       $('tasks').innerHTML = table(['Case','Category','Data','Solver','Scope'],cases.map(c=>[c.id,c.category,c.classification,c.solver,c.scope]));
       return;
     }
     const partial=reports['numerical-tier-'+tier.toLowerCase()];
-    const run=track==='B' ? reports['v6-track-b'] : reports['benchmark-summary'] || partial || runs.at(-1);
+    const published=track==='B' ? release?.trackB : release?.trackA;
+    const run=published || (track==='B' ? reports['v6-track-b'] : reports['benchmark-summary'] || partial || runs.at(-1));
     if (!run) { $('bench-note').textContent = 'No local benchmark report'; for(const k of ['scores','tasks','environment','trends']) $(k).replaceChildren(); return; }
     const tasks = run.tasks.filter(t=>!tier||t.tier===tier);
-    $('bench-note').textContent = 'v'+run.version+' · '+run.commit.slice(0,10)+' · '+run.mode+' · '+run.timestamp+' · '+tasks.filter(t=>t.status==='GRADED').length+' of '+tasks.length+' graded. Local numerical scores only. Some tasks use reduced models. Tier C has three field cases, insufficient for broad validation. No external leaderboard, blind agent ranking or design approval is inferred. '+(run.scope||'');
+    $('bench-note').textContent = (published?'GeoFlow '+release.release+' · ':'')+'GeoFEM-Bench v'+run.version+' · '+run.commit.slice(0,10)+' · '+run.mode+' · '+run.timestamp+' · '+tasks.filter(t=>t.status==='GRADED').length+' of '+tasks.length+' graded. Local numerical scores only. Some tasks use reduced models. Tier C has three field cases, insufficient for broad validation. No external leaderboard, blind agent ranking or design approval is inferred. '+(run.scope||'');
     $('scores').innerHTML = stats(['overall','A','B','C'].map(key=>[key==='overall'?'Overall':'Tier '+key,key==='overall'&&run.tasks.length!==54?'—':n(run.scores?.[key])]));
     $('tasks').innerHTML = table(['Task','Tier','Status','Score','Run (s)','Peak KiB','Elements','DOF','Details'],tasks.map(t=>{
       const errors = Object.entries(t.errors||{}).map(([k,e])=>k+' abs '+n(e?.absolute)+' '+(e?.unit||'')+' rel '+n(e?.relative)).join(', ');
@@ -169,7 +171,7 @@ function displayReports(reports) {
     });
     $('environment').textContent = JSON.stringify(run.environment,null,2);
     const tiers=['a','b','c'].map(t=>reports['numerical-tier-'+t]).filter(Boolean);
-    const series=(track==='B'?[run]:[...runs,...tiers]).sort((a,b)=>a.timestamp.localeCompare(b.timestamp));
+    const series=(track==='B'?[reports['v6-track-b'],published]:[...runs,...tiers,published]).filter(Boolean).sort((a,b)=>a.timestamp.localeCompare(b.timestamp));
     $('trends').innerHTML = table(['Run','Tasks','Overall','A','B','C'],series.map(r=>[r.timestamp,r.tasks.length,r.tasks.length===54?n(r.scores?.overall):'—',...['A','B','C'].map(k=>n(r.scores?.[k]))]));
   };
   $('tier').onchange();

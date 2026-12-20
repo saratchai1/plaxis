@@ -39,3 +39,30 @@ A scikit-fem quadratic line discretization uses confined symmetry and its own ba
 Use [the Thai guide](V7_USER_MANUAL_TH.md) or start the loopback server with `npm run dev` and select **Layered soil**. Enter layers from base to surface, with E in MPa. Each increment of construction uses a duration in days and an absolute surcharge in kPa. The profile is a vertical section even in H8 mode. The plot selects solved samples. Editing an input clears any previous calculation and instrument match. The local API accepts only the bounded site schema. JSON project files use SI. The separate result JSON and time-series CSV are calculation records.
 
 `npm run test:browser:v7` checks the real server, cross-origin and budget rejection, exports, keyboard selection, Thai mobile layout, monitoring CSV rejections and the computed results against direct solver replay. Chromium returned 24.85353577 mm for the 40-day synthetic example. Changing the lower stratum from 15 to 18 MPa and the second surcharge from 70 to 100 kPa produced 32.54004698 mm with both plane strain and H8. Reopening the original project restored its input digest and result. The comparison uses the same engine in two clients. Independent checks are in Round 26. Screenshots and a three-page Thai print example are regenerated under `runs/browser-v7/`.
+
+## 28 · Release verification
+
+[Validation summary](../reports/v7-validation.json) · [Public scores and remaining field errors](V7_BENCHMARK_REPORT.md) · [Installation](INSTALLATION.md) · [Next development phase](NEXT_DEVELOPMENT_PHASE.md)
+
+The 7.0.0-rc.1 package is a local research preview. Two clean Python environments passed the dependency check, one using the setup command directly and another via `bash scripts/local-v7.sh setup`. The latter also ran the check, start and MCP entry points. A fresh SDK client listed 80 tools and executed the prescribed contact model with `solve_model`. The full release suite ran on CPU with system Chromium, Python 3.12 and Node 24. The dashboard reads the reviewed historical evidence. Interactive calculations invoke the local solver.
+
+| Round | Regression checks passed | Verified scope | Status |
+|---|---:|---|---|
+| 21 | 591 | v6 baseline and split-checkout benchmark preflight | COMPLETE_VERIFIED |
+| 22 | 603 | Confined Q4 and H8 consolidation | COMPLETE_VERIFIED |
+| 23 | 613 | Prescribed rigid frictionless contact | COMPLETE_VERIFIED |
+| 24 | 625 | Instrument matching and synthetic test data. Authorized field evidence pending | PARTIAL |
+| 25 | 632 | Site refinement and monitoring over local MCP | COMPLETE_VERIFIED |
+| 26 | 639 | Independent confined site reference | COMPLETE_VERIFIED |
+| 27 | 643 | Layer editor, bounded local API, instrument CSV and reports | COMPLETE_VERIFIED |
+| 28 | 647 | CPU release checks, public replay and packaging. External platform checks pending | COMPLETE_PENDING_EXTERNAL_VERIFICATION |
+
+Round 21 first returned eight process or transport failures in the restricted execution environment. The same regression passed with local child processes permitted. The clean release suite includes 370 Node and 277 Python passes, zero failures and zero skips with the benchmark checkout present. These counts exclude separate build, packaging, portable verification, five independent element checks and browser exercises. Chromium also exercised the original workbench, five v6 editable examples, six S6006 playback scenarios, the v7 layered study and monitoring. The interactive day-30 viewer is separately generated when needed. Legacy playback tests do not resolve site uncertainty.
+
+## Limits on engineering use
+
+- Numerical evidence is specific to the tested formulations, loading, time grid and observation quantities. The homogeneous and two-layer comparisons use horizontal confinement. They do not establish accuracy for partially saturated, large-strain, localized or yielding banks.
+- The 40-day browser example is intentionally coarse. Halving the timestep changes the endpoint pressure by 8.47%. The separate 13-day validation case shows how independently propagated pressure can reveal time integration error. No automatic claim of pressure convergence is made.
+- Contact is linear elastic with an axis-aligned prescribed rigid surface. Friction, forced penetration by an unknown platen displacement, coupled contact flow and general moving interfaces remain outside its scope.
+- Monitoring input classifications are user declarations. No authorized independent field campaign, verified S6006 datum or safe drawdown rate is available. The current calibration and validation data are synthetic.
+- No new blind AI provider score, PLAXIS or Tellus3D run, Windows/WSL2 execution, GPU trial, public deployment or engineering approval is included. Use a reviewed deployment environment and obtain independent professional review for design.

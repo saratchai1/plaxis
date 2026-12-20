@@ -2,7 +2,7 @@
 
 ## Install and connect
 
-Use Node 22 or newer in a trusted single-user directory. Run these commands at the repository root.
+Use Node 22.14 or newer in a trusted single-user directory. Run these commands at the repository root.
 
 ```sh
 python -m venv .venv
@@ -123,8 +123,31 @@ The workflow worker uses a 192 MiB old-generation limit and shares the single-an
 
 ## Scope and storage
 
-- The full server has 78 tools. The 37 static project operations and eight persisted workflow tools remain available. Thirty former placeholders now run scoped analyses. Three additions provide general model solving, controlled language analysis and tabular ingestion. Check the scope in [the audit](V6_MCP_AUDIT.md) before selecting an operation.
+- The full server has 80 tools. [Two v7 operations](V7_MCP.md) add matched refinement and instrument comparisons. The 37 static project operations and eight persisted workflow tools remain available. Thirty former placeholders now run scoped analyses. Three additions provide general model solving, controlled language analysis and tabular ingestion. Check the scope in [the audit](V6_MCP_AUDIT.md) before selecting an operation.
 - `create_project` accepts a complete `riverbank-geotechnical/1` object under `project`. Omitting it loads the S6006 trial assumptions. Supplied evidence claims are rebuilt by the canonical model normalizer. Material strength is a local diagnostic. Permeability, dilation and K0 remain inactive inventory. Static phases solve independently. No drawdown time integration or global stability factor is inferred.
 - Set the server process variable `GEOFLOW_MCP_HOME` to a dedicated, private writable directory. Default storage is `geoflow-runs/mcp/` under this checkout. Use a separate directory per user and concurrent session. Do not share it with untrusted writers. Saves replace the normalized input for the selected ID atomically. A fresh server uses `open_project` to load it. Export inputs before editing if you need past revisions. Results are volatile and invalidated on model changes or rerun.
 - One analysis can run at once per server, with at most two solved projects in memory. The worker's old-generation heap is limited to 1024 MiB. This excludes typed arrays, transferred results and process overhead. Use OS memory limits for untrusted workloads. Timeout range is 1 to 600 seconds. Input and result metadata are recorded locally in `audit.jsonl` with timestamps, parameter hashes, solver version and job identifiers. Archive the returned data with the project. The log alone cannot reproduce every edit.
 - The server has no network listener or user-selectable filesystem paths. Restrict access to its standard streams, audit directory and reports. This is a local engineering review tool. Human approval and independent validation remain necessary.
+
+## Local v7 launcher
+
+After `bash scripts/local-v7.sh setup`, a Linux or WSL2 client can launch the included script to select the checkout's Python interpreter and limit BLAS threads. Use an absolute path visible inside the client environment. The server communicates over stdio. Keep `GEOFLOW_MCP_HOME` private and outside the web root. Choose one configuration per client.
+
+~~~toml
+[mcp_servers.geoflow]
+command = "bash"
+args = ["/absolute/path/plaxis/scripts/local-v7.sh", "mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
+[mcp_servers.geoflow.env]
+GEOFLOW_MCP_HOME = "/absolute/private/path/geoflow-v7"
+~~~
+
+For Claude Code in the same environment, use the equivalent local registration.
+
+~~~sh
+claude mcp add --transport stdio --scope local geoflow -- bash /absolute/path/plaxis/scripts/local-v7.sh mcp
+~~~
+
+The SDK launcher test enumerates the tools and calls `solve_model` with [the contact example](../examples/v7-contact.json). Model-provider authentication and competitive trials remain separate.

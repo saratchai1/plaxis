@@ -113,3 +113,7 @@ Seven independent checks passed on the two-layer loading and unloading path. Fin
 ## Round 27 · 6.7.0 · COMPLETE_VERIFIED
 
 Editable Thai and English Q4/H8 site calculator, SI import and export, real solver replay, refinement, instrument pairing and PDF checks passed in Chromium. Edited settlement changed from 24.854 to 32.540 mm and the original digest was recovered on reopen.
+
+## Round 28 · 7.0.0-rc.1 · COMPLETE_PENDING_EXTERNAL_VERIFICATION
+
+Clean Linux release suite passed 647 tests with zero failures and skips. Both public tracks graded 54 tasks twice, with 108 repeat submission digests matching. All 80 synthetic cases executed. The launcher, 80-tool MCP inventory, site study and Chromium workflows passed. Independent field, commercial, provider and target workstation trials remain pending.
