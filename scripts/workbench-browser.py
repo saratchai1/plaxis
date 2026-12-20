@@ -67,6 +67,15 @@ def exercise(browser):
         if not full:
             assert page.locator('#scores b').first.inner_text() == '—'
         shot('benchmarks')
+    if 'v6-track-b' in data:
+        page.select_option('#track','B')
+        expect(page.locator('#tasks tbody tr')).to_have_count(54)
+        assert data['v6-track-b']['timestamp'] in page.locator('#bench-note').inner_text()
+        page.select_option('#track','C')
+        expect(page.locator('#scores')).to_be_hidden()
+        expect(page.locator('#tasks tbody tr')).to_have_count(len(data['v6-isolation']['rows']))
+        expect(page.locator('#bench-note')).to_contain_text('No live AI provider score')
+        page.select_option('#track','A')
     # Schema-only fixture with no grades or trial data.
     page.locator('#comparison').set_input_files({
         'name':'comparison.json', 'mimeType':'application/json',

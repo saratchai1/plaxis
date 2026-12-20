@@ -1,0 +1,26 @@
+{
+  "excavation-sukhumvit": {
+    "site": true,
+    "sha256": "7ca21a7f0c23ad16cb9c9cc8afbdfa5307955328c28f9f5c2f9d818e636a0c2a",
+    "model": {"units":"SI","analysis":"excavation","maxStep":0.25,"confinementFloor":10000},
+    "wall": "Wall long side",
+    "extract": {
+      "wall_max_deflection_final":[["history",-1,"peak"],1000],
+      "depth_of_max_deflection_final":[["history",-1,"peakDepth"],1]
+    },
+    "elements":112,"dofs":226
+  },
+  "vacuum-pvd-sbia": {
+    "site":true,
+    "sha256":"16c9a1613f4fa79dc339d9ead6074620383d65fc9793f4740768abd903cb34ce",
+    "model": {"units":"SI","analysis":"vacuum_column","maxStep":0.25,"observations":[0,3,6]},
+    "dwConvention":"radius",
+    "maxDays":1,
+    "extract":{
+      "settlement_surface_145d":[["history",-1,"settlement",0],1],
+      "settlement_3m_145d":[["history",-1,"settlement",1],1],
+      "settlement_6m_145d":[["history",-1,"settlement",2],1]
+    },
+    "elements":72,"dofs":73
+  }
+}

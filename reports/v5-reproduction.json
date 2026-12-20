@@ -1,0 +1,897 @@
+{
+  "base": "ebf61dcdfea8dc2ae34c4bef0207790899b35da0",
+  "officialPin": "a67ea121d383f185dde19c24694849da604b08f8",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "cpus": 5,
+    "memory_mib": 2048,
+    "timeout_s": 14400,
+    "image": null
+  },
+  "run": "2026-12-20T11:25:34.709639+00:00",
+  "tests": {
+    "node": 339,
+    "python": 85,
+    "failed": 0,
+    "skipped": 0
+  },
+  "developmentScores": {
+    "A": 1.0,
+    "B": 0.9936833333333333,
+    "C": 0.8674333333333334,
+    "overall": 0.9919333333333333
+  },
+  "matchingAnswers": 54,
+  "classification": {
+    "REDUCED_ORDER_MODEL": 34,
+    "TASK_SPECIFIC_FEM": 17,
+    "HYBRID_METHOD": 3
+  },
+  "tasks": [
+    {
+      "id": "terzaghi-consolidation",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "P2/P1 Biot column condensed to consistent pressure capacity with backward Euler. Integrate effective strain for settlement. 365 d/year.",
+      "score": 1.0,
+      "matchedSubmission": "c40a7addb39884f42a74343ddf9b1e207cea8fbdfa694e75b08cc1b7ac373519"
+    },
+    {
+      "id": "prandtl-strip-footing",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
+      "score": 1.0,
+      "matchedSubmission": "1e65eef6aaa7c559e313610549c25b1a7ea5a4937beb0db91a9d08612f140250"
+    },
+    {
+      "id": "soil-column-amplification",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear shear column, consistent mass, average acceleration Newmark. Harmonic input. Project absolute surface acceleration onto last four cycles. Rigid base relative coordinates and stiffness damping.",
+      "score": 1.0,
+      "matchedSubmission": "0b14a87d8572031430ccefab2ae38017e203950b482206e4ab9b9b4224a38d20"
+    },
+    {
+      "id": "slope-griffiths-lane",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Plane strain T6, gravity first, fixed toe-level base, roller at right. Zero-dilation MC with apex cap. Reduce c and tan(phi) together. Report the last equilibrated strength factor below numerical loss of convergence, not a proven physical failure load.",
+      "score": 1.0,
+      "matchedSubmission": "3525a36181029c3f567c3512b3a4ca6c74d158ae5d2a7fe6b6028289038f9574"
+    },
+    {
+      "id": "gvda-site-response",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear shear column, consistent mass, average acceleration Newmark. Prescribed recorded within motion. 2% Rayleigh at 1.64 and 8.2 Hz. Peak absolute surface acceleration (g).",
+      "score": 0.9621,
+      "matchedSubmission": "4bafd13d408695e1d366c31e1b41d10e926a33bf132b5db2d80af13f98c47238"
+    },
+    {
+      "id": "excavation-sukhumvit",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "IN4 long wall, free ends. Staged Hermite beam with bilateral Winkler soil Eur and E50 springs, Rankine caps, drained pit and unloading below toe. Apply K0 effective pressure plus supplied water. Activate slab axial springs stress-free at cast position. Excludes HS plasticity, columns, corner and slip effects.",
+      "score": 1.0,
+      "matchedSubmission": "67d8993f0ca5989790a7ad19fa7f909280225d9e96863846d28b75a07a941f9d"
+    },
+    {
+      "id": "embankment-muar",
+      "method": "HYBRID_METHOD",
+      "formulation": "Centre section plane strain Q4 Biot, local pressure projection. Symmetry, fixed base, outer roller, top drainage only after each undrained lift. Secant bulk from POP/kappa*/lambda*, shear from elastic kappa*, K0 stress, fill strips as loads. Failure estimate = last lift before trial arc moment deficit using FE effective stress and c/phi. Include fill cohesion below Rankine tension crack on vertical cut. No constitutive collapse or post-failure solution. Settlement estimate at end of 4 m consolidation interval.",
+      "score": 0.8307,
+      "matchedSubmission": "05f69aaced50c236fc54f4d0f8a4ee8361002021e25ed67ca431bfe6fa0e1405"
+    },
+    {
+      "id": "vacuum-pvd-sbia",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Centreline linear pressure FEM, small strain vertical consolidation with constrained logarithmic compression (kappa*, lambda*, POP), Hansbo equivalent PVD leakage including smear and well resistance, dw taken as diameter. Stage fill as undrained uniform pressure, stage vacuum at top/drains, sealed base. Backward Euler, lagged tangent. No creep, unloading memory or lateral strain.",
+      "score": 0.7716,
+      "matchedSubmission": "b8f5043ac40278713303c02d1e39116b0ce6d92c080b9b8ec4315cb4fcea6279"
+    },
+    {
+      "id": "strip-load-stress",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Q1 tensor product elasticity, roller box with base fixed vertically. Symmetry. Nodal settlement and stress recovered from depth derivatives on axis and adjacent lateral differences.",
+      "score": 1.0,
+      "matchedSubmission": "48633d24f7ec242e752838e20d2b37b4365dfbfef08e5b13fef453049c2fc43c"
+    },
+    {
+      "id": "circular-load-stress",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Q1 tensor product elasticity, roller box with base fixed vertically. Symmetry. Nodal settlement and stress recovered from depth derivatives on axis and adjacent lateral differences.",
+      "score": 1.0,
+      "matchedSubmission": "c32b961a7bc813902ca999d52cd142bbba97a16480b0161acd1ed8c37526ae51"
+    },
+    {
+      "id": "circular-load-settlement",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Q1 tensor product elasticity, roller box with base fixed vertically. Symmetry. Nodal settlement and stress recovered from depth derivatives on axis and adjacent lateral differences.",
+      "score": 1.0,
+      "matchedSubmission": "0c9c89299b934f2ba51fa5427e4d02498d9abb135f04dd0aef60e611511f5b86"
+    },
+    {
+      "id": "rigid-circular-footing-settlement",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Q1 tensor product elasticity, roller box with base fixed vertically. Symmetry. Nodal settlement and stress recovered from depth derivatives on axis and adjacent lateral differences.",
+      "score": 1.0,
+      "matchedSubmission": "357458830c8ab905973cd20fb3862686118bbb052d846bc8d5fac6aab28417b4"
+    },
+    {
+      "id": "rectangular-load-stress",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Q1 tensor product elasticity, roller box with base fixed vertically. Symmetry. Nodal settlement and stress recovered from depth derivatives on axis and adjacent lateral differences.",
+      "score": 1.0,
+      "matchedSubmission": "6631018befdbb970a17a4ce474a1342c11920867d3b103842e1acc2c6c47b596"
+    },
+    {
+      "id": "kirsch-tunnel-elastic",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Radial P1 annuli with midpoint integration. Kirsch uses Fourier modes 0 and 2 with side and crown stress extrapolation. Outer traction natural.",
+      "score": 1.0,
+      "matchedSubmission": "3714c73d08edc7813cee160ea3faed9d8dd8d1dee201d3c3f69401ae95a8e9da"
+    },
+    {
+      "id": "lame-thick-cylinder",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Radial P1 annuli with midpoint integration. Kirsch uses Fourier modes 0 and 2 with side and crown stress extrapolation. Outer traction natural.",
+      "score": 1.0,
+      "matchedSubmission": "680bb78412d42a8e756a78af8ce263f03b0d5fc1e4d55fc65a33dbda3cddc030"
+    },
+    {
+      "id": "spherical-cavity-elastic",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Radial P1 annuli with midpoint integration. Kirsch uses Fourier modes 0 and 2 with side and crown stress extrapolation. Outer traction natural.",
+      "score": 1.0,
+      "matchedSubmission": "743bb9ae306da21c3d9c7a3372c806f621679d4a2f65dd274004fc41e59da137"
+    },
+    {
+      "id": "gravity-column",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear constrained strain column. Consistent gravity loads, base fixed. Average adjacent element stresses at midheight.",
+      "score": 1.0,
+      "matchedSubmission": "ba727b827d277b01f790398226446bbcfccb71381bc442a527979f2e96616346"
+    },
+    {
+      "id": "winkler-beam-point-load",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Cubic Euler-Bernoulli beam, free ends. Tributary Winkler springs. Peak absolute end moment.",
+      "score": 1.0,
+      "matchedSubmission": "8a5d772b17683ad3d40fbdca01804b022f9e79720dd09bc78d4aa5161b012efb"
+    },
+    {
+      "id": "winkler-lateral-pile",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Cubic Euler-Bernoulli beam, free ends. Tributary Winkler springs. Peak absolute end moment.",
+      "score": 1.0,
+      "matchedSubmission": "2d645ffe4968502ca82a4dacb903d07f74c2f288bb2e979a8b9387b2481b1f0c"
+    },
+    {
+      "id": "winkler-axial-pile",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear axial pile, consistent shaft and discrete tip springs. Head displacement and tip reaction.",
+      "score": 1.0,
+      "matchedSubmission": "7683c71f187c40ff3cb27077410834c7df5ec8494e2e0098f059bb3f6c2d4651"
+    },
+    {
+      "id": "circular-footing-undrained",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
+      "score": 1.0,
+      "matchedSubmission": "db3b0619b427be5498656c0a59f3fca359576c8c403d6374e9a759fc83484cf6"
+    },
+    {
+      "id": "strip-footing-surcharge-undrained",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
+      "score": 1.0,
+      "matchedSubmission": "5ebf855457b2c1969135fce3aa15f881733b3a4c38528ffde94c0be53252738f"
+    },
+    {
+      "id": "cphi-strip-footing",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
+      "score": 1.0,
+      "matchedSubmission": "aad386f2565b264931332576b3cff12461c3d67c561f63b54daffcd414036bcd"
+    },
+    {
+      "id": "strip-footing-ngamma-rough",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
+      "score": 1.0,
+      "matchedSubmission": "2e89e79ff0ba3f761bcd391ddcb4bf131ab25e6b9f96805a76ad2a9b887f4d40"
+    },
+    {
+      "id": "strip-footing-ngamma-smooth",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
+      "score": 1.0,
+      "matchedSubmission": "f607dc72be490afaab5a02868f59bb0ae8a59cd8a049fab9ab66f76100934e55"
+    },
+    {
+      "id": "strip-footing-inclined-undrained",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
+      "score": 1.0,
+      "matchedSubmission": "b461af33a33b42d64dcf8c71d53cc00c91ba294929afb1e83c613db42f0489b3"
+    },
+    {
+      "id": "thick-cylinder-tresca",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear radial displacement, centroid quadrature, zero dilatancy, monotonic principal-face return with corner correction. Outer traction fixed. Plastic front taken at the outer edge of the last yielded cell. Collapse requires all stations plastic.",
+      "score": 1.0,
+      "matchedSubmission": "44c1ada0cd9683cf91162e281003fab5762aab3339b51d1ae924ee2ce04fb5ef"
+    },
+    {
+      "id": "thick-sphere-tresca",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear radial displacement, centroid quadrature, zero dilatancy, monotonic principal-face return with corner correction. Outer traction fixed. Plastic front taken at the outer edge of the last yielded cell. Collapse requires all stations plastic.",
+      "score": 1.0,
+      "matchedSubmission": "840cf344fe16fa3a332f71980ae4cf388543c3bb5a894762328d7734145f6e2b"
+    },
+    {
+      "id": "cylindrical-cavity-expansion",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Mixed linear radial volume coordinate, constant element pressure. Finite deformation incompressible Tresca, monotone Hencky stretch return. Limit is final converged wall reaction after plateau check.",
+      "score": 1.0,
+      "matchedSubmission": "5523389140c5c50db1f15799848d17adadea3ca08b06bc86737e5faa59f4e32c"
+    },
+    {
+      "id": "spherical-cavity-expansion",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Mixed linear radial volume coordinate, constant element pressure. Finite deformation incompressible Tresca, monotone Hencky stretch return. Limit is final converged wall reaction after plateau check.",
+      "score": 1.0,
+      "matchedSubmission": "3c034fdb65f1c191e6e1ce79c0dd5be351e29ad68cf4cf1745e08475c8eb94de"
+    },
+    {
+      "id": "tunnel-mohr-coulomb",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear radial displacement, centroid quadrature, zero dilatancy, monotonic principal-face return with corner correction. Outer traction fixed. Plastic front taken at the outer edge of the last yielded cell. Collapse requires all stations plastic.",
+      "score": 1.0,
+      "matchedSubmission": "5f38a6f5e3102a9b82232c95e6ee46b39bb3d2ae19030f764afc006fd772544d"
+    },
+    {
+      "id": "tunnel-undrained-tresca",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear radial displacement, centroid quadrature, zero dilatancy, monotonic principal-face return with corner correction. Outer traction fixed. Plastic front taken at the outer edge of the last yielded cell. Collapse requires all stations plastic.",
+      "score": 1.0,
+      "matchedSubmission": "dab56f259eef94948d4acf86115cd78fac470e0520459b878d742fbabf024964"
+    },
+    {
+      "id": "rankine-wall",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Mixed crossed linear triangles, piecewise constant stress, associated Mohr-Coulomb cone limit analysis. Extremal integrated contact thrust under weak equilibrium. Rigid-plastic collapse only, no elastic history. Shared mean pressure on four-triangle axisymmetric macroelements, hoop at centroid for circular footing. Compression positive and depth down.",
+      "score": 1.0,
+      "matchedSubmission": "dafa8d08861f0168148349c43c6b05fe88ddb43c13f64982e2a3eea205d85fc8"
+    },
+    {
+      "id": "infinite-slope-dry",
+      "method": "HYBRID_METHOD",
+      "formulation": "Periodic slope slice, normal and shear bars. Effective gravity and prescribed seepage. Bisect Mohr-Coulomb strength against element stresses at zero dilation plastic flow. Periodic strain constraints, no end effects.",
+      "score": 1.0,
+      "matchedSubmission": "84d178c92c2c436c8c6c803f8f08ce68978e5a59c921e8b71b3b1fb148dd5ab0"
+    },
+    {
+      "id": "infinite-slope-seepage",
+      "method": "HYBRID_METHOD",
+      "formulation": "Periodic slope slice, normal and shear bars. Effective gravity and prescribed seepage. Bisect Mohr-Coulomb strength against element stresses at zero dilation plastic flow. Periodic strain constraints, no end effects.",
+      "score": 1.0,
+      "matchedSubmission": "db1e4520536157790867193070669cc2dcd5b0628c894d06b019d7c360d44106"
+    },
+    {
+      "id": "triaxial-mohr-coulomb",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Homogeneous axisymmetric Q4, smooth ends. Axial displacement increments and radial traction equilibrium. Active-set triaxial return, zero dilatancy. Failure from plateau of computed boundary reactions.",
+      "score": 1.0,
+      "matchedSubmission": "2a9c45ac1b74d30a5a2a54a07948f5664747c589529395a463e1fff166a61318"
+    },
+    {
+      "id": "triaxial-mcc-undrained",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Axisymmetric Q4 tied homogeneous specimen, smooth platens. Associated modified Cam-Clay, implicit return solved with traction equilibrium. Small-strain compression positive. Undrained uses a constant pressure multiplier. Oedometer preconditioned under zero lateral strain.",
+      "score": 1.0,
+      "matchedSubmission": "a78ea521fc2e8d2140d4ac73197cdb40f265b1e323b4157c8375d22df1920a6e"
+    },
+    {
+      "id": "triaxial-mcc-drained",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Axisymmetric Q4 tied homogeneous specimen, smooth platens. Associated modified Cam-Clay, implicit return solved with traction equilibrium. Small-strain compression positive. Undrained uses a constant pressure multiplier. Oedometer preconditioned under zero lateral strain.",
+      "score": 1.0,
+      "matchedSubmission": "2ba3f73ff07d119665c3d966c3a2901996dcfe853ac962a05e3c706f352327a2"
+    },
+    {
+      "id": "oedometer-soft-soil",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Axisymmetric Q4 tied homogeneous specimen, smooth platens. Associated modified Cam-Clay, implicit return solved with traction equilibrium. Small-strain compression positive. Undrained uses a constant pressure multiplier. Oedometer preconditioned under zero lateral strain.",
+      "score": 1.0,
+      "matchedSubmission": "33affcf87f6b8ce9ca17c16ca15c3cb48a54525ce86ef2db26cee22e2354bd19"
+    },
+    {
+      "id": "terzaghi-double-drainage",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "P2/P1 Biot column condensed to consistent pressure capacity with backward Euler. Integrate effective strain for settlement. 365 d/year.",
+      "score": 1.0,
+      "matchedSubmission": "ffba99958d1744aba7d7a5203ebd10279f160814830742d73a9f06680746ef92"
+    },
+    {
+      "id": "terzaghi-ramp-loading",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "P2/P1 Biot column condensed to consistent pressure capacity with backward Euler. Integrate effective strain for settlement. 365 d/year.",
+      "score": 1.0,
+      "matchedSubmission": "961796ee463dee96e74c9c12ef0c98aaa3796768b5be7c98fb9518550608a9dd"
+    },
+    {
+      "id": "mandel-consolidation",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Mandel symmetry-reduced plane strain Biot, P2 lateral displacement, common vertical strain, P1 lateral pressure, half width. Backward Euler.",
+      "score": 1.0,
+      "matchedSubmission": "ef13dc4bd0773b0185b22574055122a4b421795eb172999c421590e79b5f12e4"
+    },
+    {
+      "id": "radial-consolidation-ideal-drain",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Annular P1 pressures and common vertical strain. Condensed rigid plate, zero radial strain. Backward Euler.",
+      "score": 1.0,
+      "matchedSubmission": "d0b3119430b729063a8405ed74a32a90927960527551cbf024441000c418a92c"
+    },
+    {
+      "id": "radial-consolidation-smear",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Annular P1 pressures and common vertical strain. Condensed rigid plate, zero radial strain. Backward Euler.",
+      "score": 1.0,
+      "matchedSubmission": "c46363729ff27a9cb34231dc74859dbc5f23cfb802016bfc0758cad917af5377"
+    },
+    {
+      "id": "thiem-well",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Annular P1 Darcy elements, midpoint circumference, pumping flux, fixed far head. Interpolate drawdown in radius.",
+      "score": 1.0,
+      "matchedSubmission": "e0b79bb7460e154b4d96a06fe25b06668b3eb5ed4b9bd1cd7144597740561dab"
+    },
+    {
+      "id": "theis-well",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Annular P1 Darcy elements, midpoint circumference, pumping flux, fixed far head. Interpolate drawdown in radius.",
+      "score": 1.0,
+      "matchedSubmission": "3454c0949ff64438458da18165f844ae2ba265ccd4f9fe05f85c1cc87672fa70"
+    },
+    {
+      "id": "sheet-pile-seepage",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Q4 half-domain head, zero downstream and 2 m on symmetry below the impermeable pile tip. Refined tip mesh. Sum exit reactions.",
+      "score": 1.0,
+      "matchedSubmission": "4828b23b943547d19e204ce0957bcbde79cd3d0c8f75e461bbc265456f49ebd3"
+    },
+    {
+      "id": "dam-free-surface-seepage",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Depth-integrated unconfined P1 Darcy flow. Picard transmissivity iteration, reservoir heads, zero recharge. Dupuit approximation neglects vertical flow and does not resolve the exit face height.",
+      "score": 1.0,
+      "matchedSubmission": "62645d218ce8bf19627f41ac2118630bd572854bf0517907e370fd16a1c523ac"
+    },
+    {
+      "id": "tunnel-inflow",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Plane P1 seepage, right half symmetric. Tunnel head zero, water table 20 m above axis. Distant sides and base no flux. Integrated reaction on lining.",
+      "score": 1.0,
+      "matchedSubmission": "eba6d4b44cef0315f8aa78315146057dfcd9d65a5d61a8906962d4b604d40590"
+    },
+    {
+      "id": "two-layer-seepage-column",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear head elements, prescribed heads. Top boundary reaction and nodal interface head.",
+      "score": 1.0,
+      "matchedSubmission": "44dc4e23a697f904e9609cd25bb55845bc4d3703ad4e21628714f353ba72458f"
+    },
+    {
+      "id": "column-natural-frequencies",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear shear column, consistent mass, rigid base eigenpairs.",
+      "score": 1.0,
+      "matchedSubmission": "42d945462b26a3217c22419a0cde4921fe33058bbda5936f1d74b7c9b00c303b"
+    },
+    {
+      "id": "layered-column-frequency",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear shear column, consistent mass, rigid base eigenpairs.",
+      "score": 1.0,
+      "matchedSubmission": "d6d284e01777ce730bfbebec665f5d33095241c4ab7e8b81debad6d3941989ed"
+    },
+    {
+      "id": "elastic-bedrock-amplification",
+      "method": "REDUCED_ORDER_MODEL",
+      "formulation": "Linear shear column, consistent mass, average acceleration Newmark. Harmonic input. Project absolute surface acceleration onto last four cycles. Lysmer base with outcrop velocity forcing.",
+      "score": 1.0,
+      "matchedSubmission": "439b704e992ab9e387bbd7bf38a46b25a38352773b87773d3ead83feea04a56e"
+    },
+    {
+      "id": "rayleigh-wave-velocity",
+      "method": "TASK_SPECIFIC_FEM",
+      "formulation": "Plane strain Q4, lumped mass, symmetry boundary and distant free edges. Central differences. Peak vertical displacement lag between surface receivers.",
+      "score": 1.0,
+      "matchedSubmission": "8b2390eb273f19bf34e29863cc1d64a9adeccb1c03d0a3921766579ff87ccbd7"
+    }
+  ],
+  "teamg": [
+    {
+      "id": "TG-BSC-01",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "792e2d0377ef5934ea92d7301cfb90938ffe2f97158d2a4c204471ee2de26f02",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-02",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "e6e93b101c7dd0a35c262c8e05bd38271f64c5742ecedf330eb2c11f875cc234",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-03",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "0c8a7b15d03adf8eba33e083f16b1a42745e9b2824955bf839e8c03b4743c1c7",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-04",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "bbcc8d71d88aa09e6ec13bdd80ccb0fbf30197a2016f0ff1cab69da1ddf670eb",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-05",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "b362d480b646ca59c2bca9a3d921c55024e5e97a1485b725eb9f5d132ad5107d",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-06",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "0d1ab0cf5b2a4cc168338020ef2e22cef753969609266134e90ade9480daac42",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-07",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "88c606382a4579c1dd1223e40e13c42f8e7d466e05efd221e450b30f9e823dac",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-08",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "8c01f6552bb4c470d7011d5b6701d14bbcb6e6f12816c7a8753bfd4d5409fa62",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-09",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "1ddd2a5f12739174cbaf232835d188495e9a2653144a23a665f571f6eb081533",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-BSC-10",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "0238cb48123e43fa384a8173a0a94a30af017bcbc215cc0171353d167beed7fa",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-01",
+      "scope": "Winkler beam",
+      "matchedInput": "9106b94b86b90ac427e96580ab3fb6ef77fe7af4502b5898cc762f5987c810fe",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-02",
+      "scope": "Winkler beam",
+      "matchedInput": "04e4f536fd6be24f30424e08419c9f76172dde0d4b5af0ab4cbeab2bdd9fa41b",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-03",
+      "scope": "Winkler beam",
+      "matchedInput": "de835082b8d3dd3f3f0c6d239ab146f9075f81f246cb8f4aaaee12db9cc52922",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-04",
+      "scope": "Winkler beam",
+      "matchedInput": "8bb0c80fc72a25aa8851a0452a543ea1202868b116cdf86e1f3667589f86d197",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-05",
+      "scope": "Winkler beam",
+      "matchedInput": "8362f9e9db11ab1568508513f46b943206984a6b9c7c9952db647ccd4daabea2",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-06",
+      "scope": "Winkler beam",
+      "matchedInput": "1ca2a954823abd5d5526798454a1c6d8124134b6e82154343f8087a15ae70c85",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-07",
+      "scope": "Winkler beam",
+      "matchedInput": "499d8fa09dc6856d2189360f4c0b7cd5dd13d2291e7945b6c02030e2cf89a947",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-08",
+      "scope": "Winkler beam",
+      "matchedInput": "8e4def511874801887fdfe9eda39cc601c5ec4d3fc6067bc67063f66ed01fdac",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-09",
+      "scope": "Winkler beam",
+      "matchedInput": "94a0b9867a976edc9c7f95c2797b0defeab360491c2b8c37406d773c6a1ea205",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EXC-10",
+      "scope": "Winkler beam",
+      "matchedInput": "47ba19c67fec643719a37f38ad4b9bdcac3ce4e2598a39501affd0a506064bbe",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-01",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "bf5d7872d84d691e4bfbb7696b5f7e05666f2e04954f40f9f0413f98fea9512d",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-02",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "8226fea8fd931b1d6989e769ad2db52b7c8b7b4fc42a5d80fb41f482d405b46f",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-03",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "cd9a2740c5b00b28f04cb5e155bc2fded4f2f8348d408cab055715a416b7ed95",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-04",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "685ff9bdfc757974895247053eab40a54014c2d92808f3c5ad8f6b15502619f0",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-05",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "4f5bcabe6703e85ef0ed482c10ae5bbebc71f4ba07bccc70c10bf8c57e2bef4b",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-06",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "08999148150ea7a8a6c552a0a2d621859a49b699b165cf4d499d18c0bc9de37e",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-07",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "39ef8f6a7fcbfb556df8b555d2d16c21b5e8317e77014068475a946628e9cf12",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-08",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "ac1f07feafe38bac93ae91f636639edc9b263219213d2d784c6b4ebd823de52b",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-09",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "7fe195d5a1abe11566d990d6ad952a1201ebf720a83974cf92d79c9c8eeca283",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-EMB-10",
+      "scope": "Tet10/Tet4 confined Biot",
+      "matchedInput": "b1e2c35117109509ea8be6410907a7c995b9c52b5f1a9a15c04c82efbf9ccd08",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PVD-01",
+      "scope": "P1 radial drainage",
+      "matchedInput": "579c5d39c31e6a5b985d0cd7540685263d7709424acac1ce5594f5463076d688",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PVD-02",
+      "scope": "P1 radial drainage",
+      "matchedInput": "d27160cea40427b849463691759a46f36214d2e3bf2475fcef83d4fddcb8a4a4",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PVD-03",
+      "scope": "P1 radial drainage",
+      "matchedInput": "2c248f92b95f3a4266fffbbe768e746e366ebe34a195e27888e5ab9a7939a0c6",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PVD-04",
+      "scope": "P1 radial drainage",
+      "matchedInput": "39b65887219d4cde0762631e57960c88d69158a079c85d6bb55d3499432d32b9",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PVD-05",
+      "scope": "P1 radial drainage",
+      "matchedInput": "c40f9a0303588c7900c29dbbb26ca62beafeddab2272b755848ce5d4c1e87281",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-01",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "5bf86db1944909de69bdfdb197d5b7afb2caa804360ad0bce802a84a4836adf5",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-02",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "470f8f3a18108ce0fba1569921f5add180c1e0513451bd483ee321cea564fffe",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-03",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "eb7e718729674aa0d201c42fe13f5ce9beeb93e723273063c4a541798d4df1b0",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-04",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "9fbb883bdaed7a29f1d45ffd9511c54476ab4388854be99841493e7e71bbac2c",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-05",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "4f56d5a819eac1787557aa8c67fb96d955f36a6fa596352aeed91c961b98a406",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-06",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "31b6258b7822f6a43f5ea20e615e1fa76be48a9137b856fc53808783eac2e6db",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-07",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "908bd1e9c10139b312d397ea1cd3253e5fb6ba76f3c61e2c639c4e63f1499b04",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-08",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "f5316c0785353bb351719ef0f0a1e2e5bbe68132a13a443a24def94a6c0d520c",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-09",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "30fca8d07a421a7f6f01d7649e9b663da903f3745a2aa1f9544e08cccb3935c1",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RIV-10",
+      "scope": "Bishop limit equilibrium",
+      "matchedInput": "18931d0ea4334b930fff89d54629757e5b055a5e7036a4c24f3bc371c49b5bdf",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RDD-01",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "312951fba062f45f4cb16c3873dc09457b85d80d645bc72b58888ced81eae69c",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RDD-02",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "cb71c0ddbeba5ca985b1914cd6484d79c74565d2b808ef635a552303b51f26e9",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RDD-03",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "5dda1f0be9475a1f1a31a0995bccb66d3d911400b752cdaa1fe7cbb309cc4710",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RDD-04",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "ac216c524cf38a6bb0b3b4fa3c672f2815466ff86e63659c0bb7905916751d47",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-RDD-05",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "40ce2516c1276be95969e82cfe43acdd7cbf303eb4d541a498f4cc5e7f79889d",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-01",
+      "scope": "Winkler beam",
+      "matchedInput": "05ddd22e1afb040b861f95a862fd95f96e3b5ef177dcf8793776cc1d317083b1",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-02",
+      "scope": "Winkler beam",
+      "matchedInput": "a9762a5b1f72b000d8edc6f5eea723c13dabc5f901a8919b9b4357b1b0a2eee2",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-03",
+      "scope": "Winkler beam",
+      "matchedInput": "22152075e988f6975d8c8a8efd864d03cb73b7ee35e07fd10a9716f001f4a233",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-04",
+      "scope": "Winkler beam",
+      "matchedInput": "55e05deb80010c64740e598dfb3b003388ac6b97e0f49bb5adc1c198d4b51ab5",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-05",
+      "scope": "Winkler beam",
+      "matchedInput": "1a07887167d339bf46e33233beebf26b0173d3355f3dcea68f27a9857de7c637",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-06",
+      "scope": "Winkler beam",
+      "matchedInput": "0f6fe1acc23265b6bc0e64812ee240805570a63660a3f0ead41e1aa22d0511b8",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-07",
+      "scope": "Winkler beam",
+      "matchedInput": "8a865814be374aba623ab48791fe9bdf1ace4bf79fcc56e63142f7a8479e323d",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-08",
+      "scope": "Winkler beam",
+      "matchedInput": "7788b9a92b7b6294b694f575321a2ef08c719dc9c7fd45b18892dc016aa481b6",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-09",
+      "scope": "Winkler beam",
+      "matchedInput": "b9c0943e145c8f07703cec8eb4d99c47bcd5c2a09569e13537f1535d8f0ee105",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-PIL-10",
+      "scope": "Winkler beam",
+      "matchedInput": "fb5833b82b4bf012f3333c041681d5aaaec7e50a6029b3c6e2d982cca6ff1879",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-TUN-01",
+      "scope": "annular elasticity",
+      "matchedInput": "45792a3c7be36a0f77afc1d19491feb49f82c4fc11169d04cb3f5cf0089f0320",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-TUN-02",
+      "scope": "annular elasticity",
+      "matchedInput": "3eef27cf103f107bffcdd49e8088a869fc370bb50c737f95ae4be78402b89a7f",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-TUN-03",
+      "scope": "annular elasticity",
+      "matchedInput": "769e923f0b80ea76834a8a37c19a6254955ad1f1dde00a350376db04c2e22409",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-TUN-04",
+      "scope": "annular elasticity",
+      "matchedInput": "8483e1142ec2dfea1e809ff3f9ce5ce33a8af5460b97c8761a95002e324b79e7",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-TUN-05",
+      "scope": "annular elasticity",
+      "matchedInput": "9a4b8651088710fe717d4d9fd4c7dfadc08633770fe560ec8328f9022eed2abc",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-01",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "510afd7a9965aa2eb03776397c1237c442b2d849df4ca3d42dc5cb14a8192c02",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-02",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "e1d1cc9142dd723e6526758047110bd8cf7a20dd82244af547bcd3c3cbdc758d",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-03",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "718cbb7c82573283f57bc2ce3801e64462ae2664871ee217b6c3249714ba40b8",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-04",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "fbe342b8b2a14e890b0dedda32e107798440b311a136945f9430e5ba18fb0939",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-05",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "04b66d5310c2b5c230cdd1bb5778fcd942227be841d17dedd263bc3dc85022b5",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-06",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "8642204f8f90502cb83307a86deb6b4f79918f12ed6a6f57d093b07330ce8e6c",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-07",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "ea68dd5e05a6808f1d9c31815c41e1e9580a126713c3c44ec154d34e687b4d6c",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-08",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "6af2a6f00e90ea83cdea6676f56c87ee84a567460b3f4e6ad8b2e52986d888b3",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-09",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "a75a954f828a1bd0012959ba3bc6e7b30f4bc9c0ca718a11651da9d799a05693",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-DAM-10",
+      "scope": "Tet4 transient flow",
+      "matchedInput": "901bf6b995737d015fa049640e2b9465d7ed76ca8768045aee5654c0ae3a944d",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-SSI-01",
+      "scope": "Winkler beam",
+      "matchedInput": "61105912a63c73c594dbc098add10fcaa43b879f9a78b9703b204a031cc4c9f0",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-SSI-02",
+      "scope": "Winkler beam",
+      "matchedInput": "0cd2338c60c9d5a2108b95bd2f5546864e36005c32b4fca4178c3f94fdbe9d2d",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-SSI-03",
+      "scope": "Winkler beam",
+      "matchedInput": "f456dbde7ca834f07e74e5f308cfbcde2aae9938af84f53dc03e0d9dd95f46d8",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-SSI-04",
+      "scope": "Winkler beam",
+      "matchedInput": "1eb8c2de1034b772283c772e941024106f09e2f2780d7518bf77155630daa16c",
+      "classification": "SYNTHETIC"
+    },
+    {
+      "id": "TG-SSI-05",
+      "scope": "Winkler beam",
+      "matchedInput": "a71aaefdfda3837e677bf74492882c4750dafc865ebe20c47527c64fe55a752f",
+      "classification": "SYNTHETIC"
+    }
+  ],
+  "cross": {
+    "maxAbsoluteDifference_m": 1.3553190044828748e-05,
+    "finalRelativeDifference": -2.108904591373503e-08
+  }
+}

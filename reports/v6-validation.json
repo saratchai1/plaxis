@@ -1,0 +1,46 @@
+{
+  "version": "6.0.0-rc.1",
+  "command": "npm run test:full",
+  "environment": "Clean Linux Python 3.12 venv, Node 24, Chromium via Playwright 1.62.0, pinned upstream present",
+  "tests": {
+    "passed": 590,
+    "failed": 0,
+    "skipped": 0,
+    "node": 363,
+    "python": {
+      "tests": 31,
+      "bench": 9,
+      "competition": 6,
+      "numerical": 34,
+      "validation": 2,
+      "interchange": 9,
+      "general": 29,
+      "continuum": 37,
+      "mechanics": 56,
+      "tracks": 7,
+      "crossv6": 7
+    }
+  },
+  "releaseChecksOutsideCount": [
+    "portable bundle verification",
+    "independent Tet4/Tet10 checks",
+    "review and geotechnical packages",
+    "legacy Chromium workflow",
+    "five editable demo projects with seven exports each",
+    "six-scenario playback and CSV"
+  ],
+  "earlierFailures": [
+    "Tet10 survey datum tolerance",
+    "radial capacity integration",
+    "pressure-dissipation refinement at 48 rings",
+    "two initial Docker trials rejected before initialization",
+    "S6006 high conductivity absolute mass closure"
+  ],
+  "evidence": [
+    "docs/V6_BROWSER.md",
+    "docs/V6_BLIND_AGENT_REPORT.md",
+    "docs/S6006_HYDRAULIC_SENSITIVITY.md",
+    "docs/RADIAL.md",
+    "docs/INDEPENDENT_ENGINEERING_AUDIT.md"
+  ]
+}

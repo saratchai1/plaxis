@@ -1,6 +1,6 @@
 {
   "name": "geoflow-mcp",
-  "version": "5.0.0-rc.1",
+  "version": "6.0.0-rc.1",
   "type": "module",
   "private": true,
   "scripts": {

@@ -11,6 +11,7 @@
   <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path fill="#61dcc8" d="M1 10 18 2l17 8-17 8z"/><path fill="#31b3ae" d="m1 14 17 8 17-8v6l-17 8-17-8z"/><path fill="#23868b" d="m1 23 17 8 17-8v4l-17 8-17-8z"/></svg>GeoFlow <b>AI</b></div>
   <nav aria-label="Workbench">
     <a href="#project" data-icon="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z">Project</a>
+    <a href="#calculate" data-icon="M4 2h16v20H4zM7 6h10M7 11h2m3 0h2m3 0h1M7 16h2m3 0h2m3 0h1">Calculations</a>
     <a href="#studio" data-icon="M12 2 2 7v10l10 5 10-5V7zM12 22V12L2 7m10 5 10-5">3D studio</a>
     <a href="#site" data-icon="M5 3h14v18H5zM5 9h14M5 15h14M9 3v18">Site records</a>
     <a href="#assistant" data-icon="M2 12h5l3-9 4 18 3-9h5">Assistant</a>
@@ -19,7 +20,7 @@
     <a href="#verification" data-icon="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6">Verification</a>
     <a href="#records" data-icon="M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h3">Audit trail</a>
   </nav>
-  <div class="version">GeoFlow AI &nbsp; 5.0.0-rc.1<br>Engineering preview</div>
+  <div class="version">GeoFlow AI &nbsp; 6.0.0-rc.1<br>Engineering preview</div>
 </aside>
 <main>
   <header><strong>Engineering workbench</strong><span>/</span><span id="route"></span><small>Local session</small></header>
@@ -35,6 +36,7 @@
     </div>
     <h2 class="section-title">Analysis tools</h2>
     <div class="labs">
+      <a href="#calculate"><b>New calculation →</b>Five editable FEM projects · English / ภาษาไทย</a>
       <a href="#site" data-icon="M5 3h14v18H5zM5 9h14M5 15h14M9 3v18">Site records</a>
     <a href="#assistant"><b>Consolidation →</b>Confined Biot column from Thai or English input</a>
       <a href="./soil3d/drawdown.html" target="_blank" rel="noopener"><b>Transient seepage →</b>Groundwater modeling and flow history</a>
@@ -46,6 +48,58 @@
     <p>Trial parameters require investigation. No design approval or safe drawdown rate is implied.</p>
   </section>
   <iframe title="3D geotechnical studio" hidden id="studio" src="./soil3d/advanced.html"></iframe>
+  <section id="calculate" hidden>
+    <div class="row title">
+      <div><div class="overline" id="calc-caption"></div><h1 id="calc-heading"></h1></div>
+      <div class="tools">
+        <button id="calc-mcp">Test MCP</button>
+        <select id="calc-lang" aria-label="Language"><option value="0">English</option><option value="1">ภาษาไทย</option></select>
+      </div>
+    </div>
+    <p id="calc-status" role="status" hidden></p>
+    <div class="calc-grid">
+      <article>
+        <div class="bar"><select id="calc-template" aria-label="Model"></select></div>
+        <form id="calc-form" class="detail">
+          <label><span id="calc-label"></span><input id="calc-title" type="text" maxlength="80" required></label>
+          <div id="calc-fields"></div>
+          <div class="tools"><button class="primary" id="calc-run"></button>
+            <button type="button" id="calc-stop" hidden></button>
+            <button type="button" id="calc-reset"></button></div>
+        </form>
+        <div class="tools bar">
+          <button id="calc-save"></button><button id="calc-load"></button>
+          <input type="file" accept=".json" id="calc-file" hidden>
+        </div>
+      </article>
+      <div class="calc-right">
+        <article>
+          <div class="row bar"><h2 id="calc-method"></h2><span id="calc-kind"></span></div>
+          <div class="detail">
+            <p id="calc-scope"></p>
+            <div id="calc-state" role="status"></div>
+            <div id="calc-output" hidden>
+              <div class="row stats" id="calc-stats"></div>
+              <div class="row"><select id="calc-series" aria-label="Chart"></select>
+              <label id="calc-compare"><input type="checkbox" id="calc-overlay" checked> <span></span></label></div>
+              <canvas id="calc-plot" width="1320" height="632" aria-label="Calculated response"></canvas>
+              <p id="calc-check"></p>
+              <details><summary id="calc-summary"></summary><div id="calc-table"></div></details>
+            </div>
+          </div>
+        </article>
+        <article class="detail" id="calc-export" hidden><h2></h2><div class="tools"></div></article>
+        <details id="calc-assist">
+          <summary></summary>
+          <textarea id="calc-assist-text" aria-label="Consolidation parameters" rows="3" maxlength="2000">consolidation W=4 m H=10 m E=10 MPa nu=0.30 q=50 kPa k=1e-8 m/s alpha=0.9 storage=2e-8 1/Pa duration=30 d</textarea>
+          <button id="calc-assist-button"></button>
+          <p id="calc-assist-note" role="status"></p>
+        </details>
+        <details id="calc-input"><summary></summary><pre></pre></details>
+        <a id="calc-bank-link" href="./workbench-data/comparison.html" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </div>
+  </section>
   <section id="site" hidden>
     <div class="overline">Local input editor</div><h1>Site records</h1>
     <article class="detail">
@@ -85,13 +139,14 @@
   </section>
   <section id="drawdown" hidden>
     <div class="overline">S6006 · Experimental Biot model</div><h1>Rapid drawdown</h1>
+    <p><a href="#calculate">Run a new calculation →</a> &nbsp; <a id="comparison-bank-link" href="./workbench-data/comparison.html" hidden target="_blank" rel="noopener">Six-scenario investigation →</a></p>
     <p id="playback"><code>npm run s6006:viewer</code> generates the local 3D plasticity and movement viewer for scenario E. Reload this page after calculation.</p>
     <article class="detail"><div class="row"><h2>11.7 m river level reduction</h2><select id="scenario" aria-label="Scenario"></select></div><p>Daily solver snapshots for the supplied trial model. No interpolation or safety recommendation. Compare durations at equivalent stages of drawdown.</p><div id="history"></div></article>
   </section>
   <section id="benchmarks" hidden>
     <div class="overline">Local results</div><h1>Benchmarks</h1>
     <article class="detail">
-      <div class="row"><h2 id="bench-title">GeoFEM-Bench</h2><select id="tier" aria-label="Select tier"><option value="">All tiers</option><option>A</option><option>B</option><option>C</option><option value="TEAMG">TEAMG GeoBench</option></select></div>
+      <div class="row"><h2 id="bench-title">GeoFEM-Bench</h2><select id="track" aria-label="Select evaluation track"><option value="A">A · v5 task adapters</option><option value="B">B · v6 model decks</option><option value="C">C · offline MCP</option></select><select id="tier" aria-label="Select tier"><option value="">All tiers</option><option>A</option><option>B</option><option>C</option><option value="TEAMG">TEAMG GeoBench</option></select></div>
       <p id="bench-note"></p><div id="scores" class="row stats"></div><div id="tasks"></div>
       <details><summary>Run environment &amp; history</summary><pre id="environment"></pre><div id="trends"></div></details>
       <h2 class="section-title">Solver &amp; agent comparisons</h2>

@@ -1,0 +1,5 @@
+{
+  "units":"SI", "width":12, "height":6, "E":32000000, "nu":0.25,
+  "strip":[4,8], "stages":[25000,50000], "cells":[48,24],
+  "observations":[[6,6],[3,5]]
+}

@@ -120,14 +120,28 @@ def submission(folder, task):
     def invalid(_):
         raise ValueError("Non-finite JSON number")
 
-    answer = json.loads(safe_read(folder / "answer.json"), parse_constant=invalid)
-    evidence = json.loads(safe_read(folder / "evidence.json"), parse_constant=invalid)
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate submission key")
+        return obj
+
+    def finite(token):
+        value = float(token)
+        return value if math.isfinite(value) else invalid(token)
+
+    def read(name):
+        return json.loads(safe_read(folder / name), parse_constant=invalid,
+                          parse_float=finite, object_pairs_hook=unique)
+
+    answer = read("answer.json")
+    evidence = read("evidence.json")
     report = safe_read(folder / "report.md").decode()
     if not all(isinstance(o, dict) for o in [answer, evidence]):
         raise ValueError("Missing object")
     q = answer.get("quantities")
     if (not report.strip() or answer.get("task") != task["id"] or not isinstance(answer.get("software"), str) or not answer["software"].strip()
-            or not isinstance(q, dict) or not q or not q.keys() <= task["quantities"].keys()
+            or not isinstance(q, dict) or not q or q.keys() != task["quantities"].keys()
             or any(type(v) not in (float, int) or not math.isfinite(v) for v in q.values())):
         raise ValueError("Bad answer or report")
     return answer, evidence

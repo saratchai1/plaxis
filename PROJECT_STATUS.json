@@ -1,7 +1,5 @@
 {
-  "base": "f559b170b0eefdb722f5b243e6daddc2c6837bfa",
-  "branch": "feature/geoflow-ai-v5",
-  "target": "5.0.0-rc.1",
+  "branch": "feature/geoflow-ai-v6",
   "designApproval": false,
   "rounds": [
     {
@@ -63,40 +61,140 @@
       "round": 12,
       "status": "PARTIAL",
       "evidence": "Integrated the workbench, borehole editor, staged section register, reports and linked playback. 424 automated tests passed, 0 failed, 0 skipped. Browser, packaging, clean setup and portable checks passed. General structural coupling, provider trials and production release remain pending."
+    },
+    {
+      "round": 13,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Archived ebf61dc reproduced 424 passes, 54 matching submissions and 80 matching synthetic results. Classified all methods, tightened evidence validation and fixed affine Tet10 survey-origin tolerance with a translated element regression. Scope and limitations in docs/INDEPENDENT_ENGINEERING_AUDIT.md and docs/BENCHMARK_INTEGRITY_AUDIT.md."
+    },
+    {
+      "round": 14,
+      "status": "PARTIAL",
+      "evidence": "Added the general SI solver, 2D/axisymmetric/3D continuum and layered-line modules. 20 focused tests passed with refined modal check. Baseline passed. Arbitrary meshing, excavation stress memory and nonlinear 3D support remain limited. See docs/GENERAL_FEM.md."
+    },
+    {
+      "round": 15,
+      "status": "PARTIAL",
+      "evidence": "Added associated Drucker–Prager continuum, material return maps and reduced soft-soil, member and interface laws. 55 joint numerical tests and regression passed. See docs/ADVANCED_MODELS.md and docs/FIELD_DIAGNOSIS.md for 18 controlled field perturbations. No unique physical error attribution or site calibration."
+    },
+    {
+      "round": 16,
+      "status": "PARTIAL",
+      "evidence": "78 MCP tools with positive and negative stdio coverage, including all 30 formerly unsupported names under narrow contracts. 15 focused workflow and MCP tests and baseline passed. Thai/English controlled grammar, CSV/XLSX import and JSON. No live provider or unrestricted natural language validation. See docs/V6_MCP_AUDIT.md."
+    },
+    {
+      "round": 17,
+      "status": "PARTIAL",
+      "evidence": "Reproduced six drawdowns, 164 ramp and hold states plus 60 refill states, 28 sensitivity runs, Spencer/Bishop and strength screens. Spatial variation exceeds the duration spread. Five focused tests, regression and Chromium comparison passed. No safe-rate conclusion. See docs/V6_S6006_REPORT.md."
+    },
+    {
+      "round": 18,
+      "status": "PARTIAL",
+      "evidence": "General SI decks graded 54/54, with all raw extractions replayed. Overall 0.986611, A 1, B 0.993683, C 0.771633. Six isolated rules-client tests passed after non-root image fix. No live AI score. Integrated suite passed. See docs/V6_BENCHMARK_REPORT.md and docs/V6_BLIND_AGENT_REPORT.md."
+    },
+    {
+      "round": 19,
+      "status": "PARTIAL",
+      "evidence": "Independent scikit-fem 11 comparisons passed for eleven synthetic models at three levels. Separate Bishop surface check. Seven Python and two Tellus contract tests passed alongside regression. PLAXIS and Tellus vendor runs pending. See docs/V6_CROSS_SOLVER_REPORT.md."
+    },
+    {
+      "round": 20,
+      "status": "PARTIAL",
+      "evidence": "Clean installation, 590 automated tests, independent Tet4/Tet10 checks, two package builds and three Chromium workflows passed. All five edited projects changed results. Trial templates, legacy language coverage and deployment limits remain. See docs/V6_FINAL_ENGINEERING_REPORT.md."
     }
   ],
-  "updated": "2026-12-20T11:05:44.646317+00:00",
+  "updated": "2026-12-20T11:57:05.303503+00:00",
   "nextRound": null,
-  "version": "5.0.0-rc.1",
-  "pullRequest": "https://github.com/saratchai1/plaxis/pull/61",
-  "baseBranch": "codex/60-s6006-time-animation",
+  "version": "6.0.0-rc.1",
   "release": "PARTIAL",
-  "next": "docs/NEXT_DEVELOPMENT_PHASE.md",
+  "next": "docs/V6_FINAL_ENGINEERING_REPORT.md",
   "testCommand": "npm run test:full",
+  "externalPending": [
+    "S6006 survey datum and authorized field monitoring",
+    "independent provider trials",
+    "PLAXIS and Tellus3D native execution",
+    "Windows and GPU trials",
+    "professional review"
+  ],
+  "continuationScheduled": false,
+  "v5": {
+    "base": "f559b170b0eefdb722f5b243e6daddc2c6837bfa",
+    "target": "5.0.0-rc.1",
+    "baseBranch": "codex/60-s6006-time-animation",
+    "pullRequest": "https://github.com/saratchai1/plaxis/pull/61",
+    "mcp": {
+      "executable": 45,
+      "unsupported": 30
+    },
+    "benchmark": {
+      "revision": "a67ea121d383f185dde19c24694849da604b08f8",
+      "scores": {
+        "A": 1.0,
+        "B": 0.9936833333333333,
+        "C": 0.8674333333333334,
+        "overall": 0.9919333333333333
+      },
+      "matchingIsolatedSubmissions": 54,
+      "blindAgent": false
+    },
+    "tests": {
+      "passed": 424,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "base": "ebf61dcdfea8dc2ae34c4bef0207790899b35da0",
+  "target": "6.0.0-rc.1",
+  "baseBranch": "feature/geoflow-ai-v5",
+  "pullRequest": "https://github.com/saratchai1/plaxis/pull/62",
   "tests": {
-    "passed": 424,
+    "passed": 590,
     "failed": 0,
-    "skipped": 0
+    "skipped": 0,
+    "source": "reports/v6-validation.json"
   },
   "mcp": {
-    "executable": 45,
-    "unsupported": 30
+    "registered": 78,
+    "executable": 78,
+    "unsupported": 0,
+    "scope": "docs/V6_MCP_AUDIT.md"
   },
   "benchmark": {
     "revision": "a67ea121d383f185dde19c24694849da604b08f8",
-    "scores": {
+    "trackA": {
       "A": 1.0,
       "B": 0.9936833333333333,
       "C": 0.8674333333333334,
       "overall": 0.9919333333333333
     },
-    "matchingIsolatedSubmissions": 54,
-    "blindAgent": false
+    "trackB": {
+      "A": 1.0,
+      "B": 0.9936833333333333,
+      "C": 0.7716333333333334,
+      "overall": 0.9866111111111111
+    },
+    "trackC": null,
+    "protocolFixtureOnly": 6
   },
-  "externalPending": [
-    "licensed solver execution",
-    "authorized monitoring and independent review",
-    "provider trials"
-  ],
-  "continuationScheduled": false
+  "independentVerification": {
+    "external": "scikit-fem 11.0.0",
+    "syntheticCases": 11,
+    "levels": 3,
+    "finestMaxRelativeHistoryDifference": 0.0015776085647035368
+  },
+  "resume": {
+    "read": [
+      "AGENTS.md",
+      "PROGRESS.md",
+      "docs/V6_DEPLOYMENT.md",
+      "docs/V6_KNOWN_LIMITATIONS.md"
+    ],
+    "workBranch": "feature/geoflow-ai-v6",
+    "recheck": [
+      "npm run test:full",
+      "npm run benchmark:general",
+      "npm run verify:external"
+    ],
+    "automatic": false
+  }
 }

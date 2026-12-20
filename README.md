@@ -1,19 +1,19 @@
-# GeoFlow AI · 5.0.0-rc.1
+# GeoFlow AI · 6.0.0-rc.1
 
-ชุดพัฒนาสำหรับตรวจสอบทางวิศวกรรม มีเว็บแบบจำลองตลิ่งสามมิติ ตัวคำนวณ FEM, MCP แบบ stdio และชุดทดสอบเชิงตัวเลข ผลที่ได้ยังต้องผ่านการตรวจอิสระก่อนใช้ในงานออกแบบ
+ชุดทดสอบทางวิศวกรรมสำหรับสร้างและคำนวณแบบจำลองดิน มีเว็บแอปสองภาษา ตัวแก้ FEM แบบ SI และ MCP ผ่าน stdio ผลลัพธ์ยังต้องตรวจสอบโดยวิศวกรก่อนนำไปออกแบบ
 
 ~~~sh
-python -m venv .venv
+python3.12 -m venv .venv
 . .venv/bin/activate
 npm run setup
 npm run dev
 ~~~
 
-Open http://localhost:3000/ after startup. Use Node 22.14+ and Python 3.12 on Linux. Run `npm test` for local suites, `npm run mcp` for the MCP server, and `npm run benchmark:all` after cloning the pinned public benchmark next to this checkout. Raw solver artifacts stay local.
+Open [the editable calculator](http://127.0.0.1:3000/#calculate). Use a local Linux or WSL2 session with Node 22.14+ and Python 3.12. Run `npm test` for automated checks and `npm run mcp` for the stdio server. For a direct model run `python -m general < general/column.json`. The separate [installation guide](docs/V6_DEPLOYMENT.md) covers browser dependencies, full release checks, benchmark pinning and private workstations.
 
-[Installation](docs/INSTALLATION.md) · [ไทย](docs/USER_MANUAL_TH.md) · [English](docs/USER_MANUAL_EN.md) · [MCP](docs/MCP_SETUP.md) · [AI jobs](docs/AI_AGENT_GUIDE.md) · [Engineering findings](docs/FINAL_ENGINEERING_REPORT.md) · [Benchmark results](docs/FINAL_BENCHMARK_REPORT.md) · [Validation](docs/FINAL_VALIDATION_REPORT.md) · [Limitations](docs/KNOWN_LIMITATIONS.md)
+[คู่มือภาษาไทย](docs/V6_USER_MANUAL_TH.md) · [General models](docs/GENERAL_FEM.md) · [MCP setup](docs/MCP_SETUP.md) · [Engineering evidence](docs/V6_FINAL_ENGINEERING_REPORT.md) · [Benchmark tracks](docs/V6_BENCHMARK_REPORT.md) · [S6006](docs/V6_S6006_REPORT.md) · [Screenshots](docs/V6_BROWSER.md) · [Limitations](docs/V6_KNOWN_LIMITATIONS.md)
 
-The 54-task scores are for task-specific Python finite element implementations. Browser FEM verification is reported separately. No blind agent leaderboard position, site certification or commercial parity is claimed. The following original studio guide retains its component version and historical examples. For current startup and validation use the instructions above.
+The v5 task adapters remain available through `npm run benchmark:all`. Use `npm run benchmark:general` for the separate v6 public models. Both require the pinned GeoFEM-Bench repository. Development grades, [isolated protocol trials](docs/V6_BLIND_AGENT_REPORT.md), [independent numerical comparisons](docs/V6_CROSS_SOLVER_REPORT.md) and field measurements have distinct evidence requirements. No design approval or safe drawdown rate is issued. The following inherited studio guide retains its historical versions.
 
 # S6006 · Geotechnical Studio 3D
 

@@ -1,0 +1,493 @@
+{
+  "soil-column-amplification": {
+    "model": {
+      "units": "SI",
+      "analysis": "shear_motion",
+      "base": {
+        "kind": "rigid"
+      },
+      "layers": [
+        {
+          "cells": 80,
+          "rho": 2000,
+          "length": 20,
+          "Vs": 200
+        }
+      ],
+      "motions": [
+        {
+          "frequency": 1,
+          "accelerationAmplitude": 1,
+          "cycles": 36,
+          "samplesPerCycle": 160,
+          "window": 4
+        },
+        {
+          "frequency": 2.5,
+          "accelerationAmplitude": 1,
+          "cycles": 36,
+          "samplesPerCycle": 160,
+          "window": 4
+        },
+        {
+          "frequency": 4,
+          "accelerationAmplitude": 1,
+          "cycles": 36,
+          "samplesPerCycle": 160,
+          "window": 4
+        }
+      ],
+      "damping": [
+        0,
+        0.01061
+      ]
+    },
+    "elements": 80,
+    "dofs": 81,
+    "extract": {
+      "amplification_1p0Hz": [
+        [
+          "states",
+          0,
+          "amplification"
+        ],
+        1
+      ],
+      "amplification_2p5Hz": [
+        [
+          "states",
+          1,
+          "amplification"
+        ],
+        1
+      ],
+      "amplification_4p0Hz": [
+        [
+          "states",
+          2,
+          "amplification"
+        ],
+        1
+      ]
+    }
+  },
+  "elastic-bedrock-amplification": {
+    "model": {
+      "units": "SI",
+      "analysis": "shear_motion",
+      "base": {
+        "kind": "compliant",
+        "rho": 2500,
+        "Vs": 1000
+      },
+      "layers": [
+        {
+          "cells": 80,
+          "rho": 2000,
+          "length": 20,
+          "Vs": 200
+        }
+      ],
+      "motions": [
+        {
+          "frequency": 1.25,
+          "accelerationAmplitude": 1,
+          "cycles": 36,
+          "samplesPerCycle": 160,
+          "window": 4
+        },
+        {
+          "frequency": 2.5,
+          "accelerationAmplitude": 1,
+          "cycles": 36,
+          "samplesPerCycle": 160,
+          "window": 4
+        }
+      ],
+      "damping": [
+        0,
+        0
+      ]
+    },
+    "elements": 80,
+    "dofs": 81,
+    "extract": {
+      "amplification_1p25Hz": [
+        [
+          "states",
+          0,
+          "amplification"
+        ],
+        1
+      ],
+      "amplification_2p5Hz": [
+        [
+          "states",
+          1,
+          "amplification"
+        ],
+        1
+      ]
+    }
+  },
+  "gvda-site-response": {
+    "model": {
+      "units": "SI",
+      "analysis": "shear_motion",
+      "base": {
+        "kind": "rigid"
+      },
+      "layers": [
+        {
+          "cells": 6,
+          "rho": 1651.3761467889908,
+          "length": 1.4,
+          "Vs": 225
+        },
+        {
+          "cells": 5,
+          "rho": 1651.3761467889908,
+          "length": 1.1,
+          "Vs": 150
+        },
+        {
+          "cells": 2,
+          "rho": 2048.929663608563,
+          "length": 0.3,
+          "Vs": 150
+        },
+        {
+          "cells": 3,
+          "rho": 2048.929663608563,
+          "length": 0.7,
+          "Vs": 195
+        },
+        {
+          "cells": 4,
+          "rho": 2048.929663608563,
+          "length": 1.0,
+          "Vs": 193.2
+        },
+        {
+          "cells": 4,
+          "rho": 2048.929663608563,
+          "length": 1.0,
+          "Vs": 171.7
+        },
+        {
+          "cells": 4,
+          "rho": 1997.9612640163098,
+          "length": 1.0,
+          "Vs": 184.3
+        },
+        {
+          "cells": 4,
+          "rho": 1997.9612640163098,
+          "length": 1.0,
+          "Vs": 188.7
+        },
+        {
+          "cells": 4,
+          "rho": 1997.9612640163098,
+          "length": 1.0,
+          "Vs": 192.3
+        },
+        {
+          "cells": 4,
+          "rho": 1957.1865443425077,
+          "length": 1.0,
+          "Vs": 203.0
+        },
+        {
+          "cells": 4,
+          "rho": 1957.1865443425077,
+          "length": 1.0,
+          "Vs": 190.5
+        },
+        {
+          "cells": 4,
+          "rho": 1957.1865443425077,
+          "length": 1.0,
+          "Vs": 181.0
+        },
+        {
+          "cells": 4,
+          "rho": 1957.1865443425077,
+          "length": 1.0,
+          "Vs": 188.7
+        },
+        {
+          "cells": 4,
+          "rho": 1957.1865443425077,
+          "length": 1.0,
+          "Vs": 166.0
+        },
+        {
+          "cells": 4,
+          "rho": 1957.1865443425077,
+          "length": 1.0,
+          "Vs": 213.9
+        },
+        {
+          "cells": 4,
+          "rho": 1681.9571865443424,
+          "length": 1.0,
+          "Vs": 245.4
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 272.1
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 281.7
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 357.1
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 404.9
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 469.5
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 295.0
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 483.1
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 467.3
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 485.4
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 549.5
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 523.6
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 543.5
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 442.5
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 675.7
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 793.7
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 526.3
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 546.4
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 613.5
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 568.2
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 565.0
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 609.8
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 568.2
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 571.4
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 543.5
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 537.6
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 581.4
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 515.5
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 571.4
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 662.3
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 490.2
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 520.8
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 512.8
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 502.5
+        },
+        {
+          "cells": 4,
+          "rho": 2171.2538226299694,
+          "length": 1.0,
+          "Vs": 463.0
+        },
+        {
+          "cells": 2,
+          "rho": 2171.2538226299694,
+          "length": 0.5,
+          "Vs": 525.0
+        }
+      ],
+      "damping": [
+        0.343480796792484,
+        0.0006469713133816885
+      ]
+    },
+    "elements": 202,
+    "dofs": 203,
+    "records": {
+      "profile": {
+        "name": "profile.json",
+        "sha256": "a97349ea144b780c70373b4b0e3bf11982624c28d7520e50b35df1512636351c"
+      },
+      "files": [
+        {
+          "name": "gvda2016_d050m_E_22-47s.txt",
+          "sha256": "3365cdb4b1394c253d5e4938c3460fc719015a79d8243ebbb69af2d1cc0b4d53"
+        },
+        {
+          "name": "gvda2016_d050m_N_22-47s.txt",
+          "sha256": "f05bb731eaf205957f0eb9bdf63077e2deec8511cfb7e0b88e0eb7f3c8eb18c5"
+        }
+      ],
+      "dt": 0.005,
+      "substeps": 4,
+      "samples": 5001
+    },
+    "extract": {
+      "pga_E": [
+        [
+          "states",
+          0,
+          "peakAccelerationG"
+        ],
+        1
+      ],
+      "pga_N": [
+        [
+          "states",
+          1,
+          "peakAccelerationG"
+        ],
+        1
+      ]
+    }
+  }
+}

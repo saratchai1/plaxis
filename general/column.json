@@ -1,0 +1,10 @@
+{
+  "units": "SI",
+  "analysis": "elastic",
+  "mode": "plane_strain",
+  "geometry": {"size":[4,2], "cells":[8,4]},
+  "materials": [{"E":20000000, "nu":0.3}],
+  "constraints": [{"face":"bottom","axis":"y"},{"face":"left","axis":"x"},{"face":"right","axis":"x"}],
+  "loads": [{"face":"top","traction":[0,-50000]}],
+  "observations": [[2,2]]
+}

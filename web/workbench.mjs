@@ -121,7 +121,22 @@ function displayReports(reports) {
   $('scenario').onchange();
   const runs = ['benchmark-baseline','benchmark-summary'].map(k=>reports[k]).filter(Boolean);
   const readiness = reports['benchmark-readiness']?.tasks || [];
+  $('track').onchange = () => {
+    $('tier').value='';
+    $('tier').onchange();
+  };
   $('tier').onchange = () => {
+    const track=$('track').value;
+    $('tier').hidden=track==='C';
+    if (track==='C') {
+      const trials=reports['v6-isolation']?.rows||[];
+      $('bench-title').textContent='Offline MCP trials';
+      $('bench-note').textContent='Synthetic verification of a deterministic rules client. No live AI provider score. Each case uses an isolated solver, agent and grader.';
+      $('scores').hidden=true;
+      $('environment').parentNode.hidden=true;
+      $('tasks').innerHTML=table(['Problem','Client','Outcome','MCP calls','Time (s)','Relative error'],trials.map(r=>[r.family,r.agent,r.status,r.calls,n(r.runtime),n(r.relativeError)]));
+      return;
+    }
     const tier = $('tier').value;
     const team = tier==='TEAMG';
     $('bench-title').textContent = team ? 'TEAMG GeoBench' : 'GeoFEM-Bench';
@@ -134,8 +149,8 @@ function displayReports(reports) {
       return;
     }
     const partial=reports['numerical-tier-'+tier.toLowerCase()];
-    const run=reports['benchmark-summary'] || partial || runs.at(-1);
-    if (!run) { $('bench-note').textContent = 'No local benchmark report'; return; }
+    const run=track==='B' ? reports['v6-track-b'] : reports['benchmark-summary'] || partial || runs.at(-1);
+    if (!run) { $('bench-note').textContent = 'No local benchmark report'; for(const k of ['scores','tasks','environment','trends']) $(k).replaceChildren(); return; }
     const tasks = run.tasks.filter(t=>!tier||t.tier===tier);
     $('bench-note').textContent = 'v'+run.version+' · '+run.commit.slice(0,10)+' · '+run.mode+' · '+run.timestamp+' · '+tasks.filter(t=>t.status==='GRADED').length+' of '+tasks.length+' graded. Local numerical scores only. Some tasks use reduced models. Tier C has three field cases, insufficient for broad validation. No external leaderboard, blind agent ranking or design approval is inferred. '+(run.scope||'');
     $('scores').innerHTML = stats(['overall','A','B','C'].map(key=>[key==='overall'?'Overall':'Tier '+key,key==='overall'&&run.tasks.length!==54?'—':n(run.scores?.[key])]));
@@ -153,7 +168,7 @@ function displayReports(reports) {
     });
     $('environment').textContent = JSON.stringify(run.environment,null,2);
     const tiers=['a','b','c'].map(t=>reports['numerical-tier-'+t]).filter(Boolean);
-    const series=[...runs,...tiers].sort((a,b)=>a.timestamp.localeCompare(b.timestamp));
+    const series=(track==='B'?[run]:[...runs,...tiers]).sort((a,b)=>a.timestamp.localeCompare(b.timestamp));
     $('trends').innerHTML = table(['Run','Tasks','Overall','A','B','C'],series.map(r=>[r.timestamp,r.tasks.length,r.tasks.length===54?n(r.scores?.overall):'—',...['A','B','C'].map(k=>n(r.scores?.[k]))]));
   };
   $('tier').onchange();
@@ -328,3 +343,6 @@ for (const key of ['bore','member']) {
     } catch(error) {status.textContent=error.message;}
   };
 }
+
+import {mountCalculator} from './calculator.mjs';
+mountCalculator({audit,table,stats});

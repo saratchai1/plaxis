@@ -1,0 +1,17 @@
+{
+  "units": "SI",
+  "analysis": "unsaturated_flow",
+  "length": 1,
+  "segments": 20,
+  "alpha": 2,
+  "n": 1.8,
+  "thetaR": 0.08,
+  "thetaS": 0.43,
+  "ks": 0.000001,
+  "storage": 0.0001,
+  "initialHead": -0.5,
+  "stages": [
+    {"infiltration": 0.0000001, "seconds": 43200, "steps": 12},
+    {"seconds": 43200, "steps": 12}
+  ]
+}

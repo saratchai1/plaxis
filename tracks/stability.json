@@ -1,0 +1,78 @@
+{
+  "slope-griffiths-lane": {
+    "model": {
+      "units": "SI",
+      "analysis": "slope",
+      "geometry": {
+        "height": 10,
+        "run": 20,
+        "crest": 40,
+        "divisions": 16,
+        "crestDivisions": 32
+      },
+      "material": {
+        "unitWeight": 20000,
+        "E": 100000000.0,
+        "nu": 0.3,
+        "c": 10000.0,
+        "phi": 20,
+        "psi": 0
+      },
+      "search": {
+        "step": 0.1,
+        "resolution": 0.0063,
+        "maximum": 3,
+        "iterations": 60,
+        "gravitySteps": 2
+      }
+    },
+    "elements": 1280,
+    "dofs": 5346,
+    "extract": {
+      "factor_of_safety": [
+        [
+          "lastEquilibratedFactor"
+        ],
+        1
+      ]
+    }
+  },
+  "rayleigh-wave-velocity": {
+    "model": {
+      "units": "SI",
+      "analysis": "rayleigh",
+      "geometry": {
+        "width": 110,
+        "depth": 100,
+        "nx": 220,
+        "nz": 200
+      },
+      "material": {
+        "rho": 2000,
+        "Vs": 200,
+        "nu": 0.25
+      },
+      "pulse": {
+        "frequency": 10,
+        "delay": 0.12,
+        "amplitude": 1000
+      },
+      "receivers": [
+        20,
+        40
+      ],
+      "duration": 0.4,
+      "steps": 640
+    },
+    "elements": 44000,
+    "dofs": 88842,
+    "extract": {
+      "rayleigh_velocity": [
+        [
+          "velocity"
+        ],
+        1
+      ]
+    }
+  }
+}

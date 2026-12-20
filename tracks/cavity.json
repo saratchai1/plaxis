@@ -1,0 +1,269 @@
+{
+  "kirsch-tunnel-elastic": {
+    "model": {
+      "units": "SI",
+      "analysis": "cavity",
+      "kind": "elastic",
+      "symmetry": "cylinder",
+      "inner": 3,
+      "outer": 150,
+      "elements": 650,
+      "control": {
+        "pressure": 0,
+        "outsideX": 1000000.0,
+        "outsideY": 2000000.0
+      },
+      "E": 500000000.0,
+      "nu": 0.25
+    },
+    "extract": {
+      "hoop_stress_springline": [
+        [
+          "hoopX"
+        ],
+        0.001
+      ],
+      "hoop_stress_crown": [
+        [
+          "hoopY"
+        ],
+        0.001
+      ]
+    },
+    "elements": 650,
+    "dofs": 1953
+  },
+  "spherical-cavity-elastic": {
+    "model": {
+      "units": "SI",
+      "analysis": "cavity",
+      "kind": "elastic",
+      "symmetry": "sphere",
+      "inner": 1,
+      "outer": 60,
+      "elements": 650,
+      "control": {
+        "pressure": 100000.0
+      },
+      "E": 20000000.0,
+      "nu": 0.3
+    },
+    "extract": {
+      "u_wall": [
+        [
+          "meanWallDisplacement"
+        ],
+        1000
+      ]
+    },
+    "elements": 650,
+    "dofs": 651
+  },
+  "thick-sphere-tresca": {
+    "model": {
+      "units": "SI",
+      "analysis": "cavity",
+      "kind": "tresca",
+      "symmetry": "sphere",
+      "inner": 1,
+      "outer": 2,
+      "elements": 500,
+      "control": {
+        "steps": 32,
+        "expansion": 0.03,
+        "stopAtFullYield": true
+      },
+      "initial": 0,
+      "E": 15000000.0,
+      "nu": 0.49,
+      "cohesion": 50000.0
+    },
+    "extract": {
+      "p_collapse": [
+        [
+          "history",
+          -1,
+          "pressure"
+        ],
+        0.001
+      ]
+    },
+    "elements": 500,
+    "dofs": 501
+  },
+  "spherical-cavity-expansion": {
+    "model": {
+      "units": "SI",
+      "analysis": "cavity",
+      "kind": "incompressible_tresca",
+      "symmetry": "sphere",
+      "inner": 0.05,
+      "outer": 150,
+      "elements": 1500,
+      "control": {
+        "steps": 40,
+        "stretch": 32,
+        "requirePlateau": true
+      },
+      "initial": 200000.0,
+      "G": 5000000.0,
+      "cohesion": 50000.0
+    },
+    "extract": {
+      "p_limit": [
+        [
+          "history",
+          -1,
+          "pressure"
+        ],
+        0.001
+      ]
+    },
+    "elements": 1500,
+    "dofs": 3001
+  },
+  "thick-cylinder-tresca": {
+    "model": {
+      "units": "SI",
+      "analysis": "cavity",
+      "kind": "tresca",
+      "symmetry": "cylinder",
+      "inner": 1,
+      "outer": 2,
+      "elements": 500,
+      "control": {
+        "steps": 32,
+        "expansion": 0.03,
+        "stopAtFullYield": true
+      },
+      "initial": 0,
+      "E": 15000000.0,
+      "nu": 0.49,
+      "cohesion": 50000.0
+    },
+    "extract": {
+      "p_collapse": [
+        [
+          "history",
+          -1,
+          "pressure"
+        ],
+        0.001
+      ],
+      "p_first_yield": [
+        [
+          "firstYieldPressure"
+        ],
+        0.001
+      ]
+    },
+    "elements": 500,
+    "dofs": 501
+  },
+  "cylindrical-cavity-expansion": {
+    "model": {
+      "units": "SI",
+      "analysis": "cavity",
+      "kind": "incompressible_tresca",
+      "symmetry": "cylinder",
+      "inner": 0.05,
+      "outer": 150,
+      "elements": 1500,
+      "control": {
+        "steps": 40,
+        "stretch": 32,
+        "requirePlateau": true
+      },
+      "initial": 200000.0,
+      "G": 5000000.0,
+      "cohesion": 50000.0
+    },
+    "extract": {
+      "p_limit": [
+        [
+          "history",
+          -1,
+          "pressure"
+        ],
+        0.001
+      ]
+    },
+    "elements": 1500,
+    "dofs": 3001
+  },
+  "tunnel-mohr-coulomb": {
+    "model": {
+      "units": "SI",
+      "analysis": "cavity",
+      "kind": "mohr_coulomb",
+      "symmetry": "cylinder",
+      "inner": 3,
+      "outer": 240,
+      "elements": 1000,
+      "control": {
+        "steps": 32,
+        "pressure": 100000.0
+      },
+      "phi": 25,
+      "cohesion": 150000.0,
+      "initial": 2000000.0,
+      "E": 200000000.0,
+      "nu": 0.3
+    },
+    "extract": {
+      "plastic_radius": [
+        [
+          "plasticRadius"
+        ],
+        1
+      ],
+      "wall_convergence": [
+        [
+          "history",
+          -1,
+          "contraction"
+        ],
+        1000
+      ]
+    },
+    "elements": 1000,
+    "dofs": 1001
+  },
+  "tunnel-undrained-tresca": {
+    "model": {
+      "units": "SI",
+      "analysis": "cavity",
+      "kind": "tresca",
+      "symmetry": "cylinder",
+      "inner": 3,
+      "outer": 240,
+      "elements": 1000,
+      "control": {
+        "steps": 32,
+        "pressure": 100000.0
+      },
+      "cohesion": 60000.0,
+      "initial": 250000.0,
+      "E": 17880000,
+      "nu": 0.49
+    },
+    "extract": {
+      "plastic_radius": [
+        [
+          "plasticRadius"
+        ],
+        1
+      ],
+      "wall_convergence": [
+        [
+          "history",
+          -1,
+          "contraction"
+        ],
+        1000
+      ]
+    },
+    "elements": 1000,
+    "dofs": 1001
+  }
+}

@@ -50,7 +50,13 @@ function geometry(points) {
   if (points.length !== 10 || points.some(p => p.length !== 3 || !p.every(Number.isFinite))) throw new Error('Tet10 requires ten finite 3D nodes.');
   const g = tetraGeometry(points.slice(0, 4));
   TET10_EDGES.forEach(([a, b], i) => {
-    for (let k = 0; k < 3; k++) if (Math.abs(points[4 + i][k] - (points[a][k] + points[b][k]) / 2) > 1e-9 * Math.max(1, Math.abs(points[a][k]), Math.abs(points[b][k]))) throw new Error('Curved Tet10 geometry is not supported; midside nodes must be exact edge midpoints.');
+    // A survey datum may be many orders of magnitude larger than a local edge.
+    const length = Math.hypot(...points[a].map((v, k) => v - points[b][k]));
+    for (let k = 0; k < 3; k++) {
+      const u = points[a][k], v = points[b][k];
+      const roundoff = 8 * Number.EPSILON * Math.max(Math.abs(u), Math.abs(v));
+      if (Math.abs(points[4 + i][k] - (u + v) / 2) > 1e-9 * length + roundoff) throw new Error('Curved Tet10 geometry is not supported; midside nodes must be exact edge midpoints.');
+    }
   });
   return { ...g, cornerGradients: g.gradients,
     quadrature: TET10_QUADRATURE.map(q => ({ bary: [...q.bary], weight: q.weight,

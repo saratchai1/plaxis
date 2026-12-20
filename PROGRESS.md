@@ -53,3 +53,35 @@ Integrated the workbench, borehole editor, staged section register, reports and 
 ## Final replay and integration
 
 Round 02 is COMPLETE_VERIFIED for the pinned runner. Isolated and development grade paths returned identical scores and answer hashes for all 54. Round 04 now exposes 75 tools with 45 operational and 30 explicit capability errors. The latest test totals and numerical gaps are in docs/FINAL_VALIDATION_REPORT.md and docs/FINAL_BENCHMARK_REPORT.md. Work remains for the release gates in docs/NEXT_DEVELOPMENT_PHASE.md. No deployment or continuing automation.
+
+## Round 13 · 5.1.0 · COMPLETE_VERIFIED
+
+Archived ebf61dc reproduced 424 passes, 54 matching submissions and 80 matching synthetic results. Classified all methods, tightened evidence validation and fixed affine Tet10 survey-origin tolerance with a translated element regression. Scope and limitations in docs/INDEPENDENT_ENGINEERING_AUDIT.md and docs/BENCHMARK_INTEGRITY_AUDIT.md.
+
+## Round 14 · 5.2.0 · PARTIAL
+
+Added the general SI solver, 2D/axisymmetric/3D continuum and layered-line modules. 20 focused tests passed with refined modal check. Baseline passed. Arbitrary meshing, excavation stress memory and nonlinear 3D support remain limited. See docs/GENERAL_FEM.md.
+
+## Round 15 · 5.3.0 · PARTIAL
+
+Added associated Drucker–Prager continuum, material return maps and reduced soft-soil, member and interface laws. 55 joint numerical tests and regression passed. See docs/ADVANCED_MODELS.md and docs/FIELD_DIAGNOSIS.md for 18 controlled field perturbations. No unique physical error attribution or site calibration.
+
+## Round 16 · 5.4.0 · PARTIAL
+
+78 MCP tools with positive and negative stdio coverage, including all 30 formerly unsupported names under narrow contracts. 15 focused workflow and MCP tests and baseline passed. Thai/English controlled grammar, CSV/XLSX import and JSON. No live provider or unrestricted natural language validation. See docs/V6_MCP_AUDIT.md.
+
+## Round 17 · 5.5.0 · PARTIAL
+
+Reproduced six drawdowns, 164 ramp and hold states plus 60 refill states, 28 sensitivity runs, Spencer/Bishop and strength screens. Spatial variation exceeds the duration spread. Five focused tests, regression and Chromium comparison passed. No safe-rate conclusion. See docs/V6_S6006_REPORT.md.
+
+## Round 18 · 5.6.0 · PARTIAL
+
+General SI decks graded 54/54, with all raw extractions replayed. Overall 0.986611, A 1, B 0.993683, C 0.771633. Six isolated rules-client tests passed after non-root image fix. No live AI score. Integrated suite passed. See docs/V6_BENCHMARK_REPORT.md and docs/V6_BLIND_AGENT_REPORT.md.
+
+## Round 19 · 5.7.0 · PARTIAL
+
+Independent scikit-fem 11 comparisons passed for eleven synthetic models at three levels. Separate Bishop surface check. Seven Python and two Tellus contract tests passed alongside regression. PLAXIS and Tellus vendor runs pending. See docs/V6_CROSS_SOLVER_REPORT.md.
+
+## Round 20 · 6.0.0-rc.1 · PARTIAL
+
+Clean installation, 590 automated tests, independent Tet4/Tet10 checks, two package builds and three Chromium workflows passed. All five edited projects changed results. Trial templates, legacy language coverage and deployment limits remain. See docs/V6_FINAL_ENGINEERING_REPORT.md.

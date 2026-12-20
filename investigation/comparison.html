@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoFlow · S6006 scenario comparison</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#eef3f6;color:#17364a;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112c41;color:white;padding:20px max(4vw,20px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{font-size:clamp(21px,3vw,30px);letter-spacing:-.6px;margin:0} h2{font-size:19px;margin:0 0 10px} small{font-size:13px} header small{color:#90ded8;font-weight:600;letter-spacing:1px}
+main{width:min(1260px,94%);margin:18px auto}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{background:white;border:1px solid #dae2e7;padding:18px;border-radius:12px;min-width:0;margin-bottom:16px}
+.warn{color:#784310;background:#fff2d6;padding:10px 15px;border-radius:6px;margin:0 0 16px}
+label{display:block;font-size:13px;color:#43576a}button,select,input{font:inherit;color:#17364a;border:1px solid #b6c7d3;background:#fff;border-radius:6px;padding:6px 9px;max-width:100%}button,select{cursor:pointer}button:hover{background:#e6f1f1}
+input{flex:1;accent-color:#047d7d;padding:0;min-width:80px}button.active,button#play{background:#15566b;color:white;border-color:#15566b}
+svg{display:block;width:100%;margin:14px 0}svg text{font-size:14px;fill:#364e63}
+#cases{margin-top:14px} #cases button{border-left-width:6px;padding:4px 9px}
+p{margin:9px 0 0;color:#41596b;font-size:14px}.results{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:8px;border-bottom:1px solid #e1eaee}th{font-weight:600;background:#f0f5f7}td:first-child,th:first-child{text-align:left}
+#values{background:#f1f6f7;color:#164b5b;padding:8px;border-radius:6px}
+@media(max-width:930px){.grid{grid-template-columns:1fr}section{padding:12px}svg{max-width:660px}#metric{max-width:260px}}
+</style>
+<header><div><small>GEOFLOW / S6006</small><h1>Rapid drawdown · 6 scenarios</h1></div><button id="download">Export daily CSV</button></header>
+<main><p class="warn"><b>Trial inputs · Field verification pending.</b> Datum conflict unresolved. No safe rate inferred. <span lang="th">ผลทดลอง ไม่ใช้กำหนดอัตราลดน้ำที่ปลอดภัย</span></p>
+<div class="grid"><section>
+<h2>Daily comparison</h2>
+<div class="row"><label>Quantity<br><select id="metric"></select></label><label>Time axis<br><select id="axis"><option>Elapsed days</option><option>Days from low water</option></select></label></div>
+<div id="cases" class="row"></div>
+<svg id="graph" viewBox="0 0 560 265" role="img" aria-label="Six daily histories"></svg>
+<p>Markers are solved daily states. Connecting lines guide the eye. Probe at (21.25, 86, 10) m. Excess uses instantaneous river head.</p>
+</section>
+<section><h2 id="title">Solved profile</h2>
+<div class="row"><button id="play">Play</button><input type="range" id="day" min="0" value="1" aria-label="Solved day">
+<label>Scale <select id="scale"><option value="1">1×</option><option value="100">100×</option><option value="250" selected>250×</option></select></label></div>
+<svg id="bank" viewBox="0 0 560 270" role="img" aria-label="Deformed bank at midsection"></svg>
+<div id="values"></div><p>Solid line shows displaced surface nodes at z = 10 m. Dashed line shows original geometry. No temporal interpolation. The 3D maximum may lie outside this section.</p>
+</section></div>
+<section class="results"><h2>End of drawdown · 87.4 m</h2>
+<table><thead><tr><th>Ramp</th><th>Peak |u|, mm</th><th>Peak |uy|, mm</th><th>Probe, kPa</th><th>Plastic points</th><th>Max gradient</th><th>Spencer</th><th>Bishop</th><th>|u| +7 d, mm</th></tr></thead><tbody></tbody></table>
+<p>Coupled Tet10/Tet4 trial, 354 elements. Displacement relative to 99.1 m equilibrium. Plastic counts are Gauss points with accumulated increments. Stability columns screen a limited set of circles using model pore pressures. No certified factor of safety.</p></section>
+</main>
+<script>
+const data=/*SOLVED_STATES*/;
+const $=id=>document.getElementById(id),cases=data.cases;
+const colors=['#0c7285','#b64418','#6c53bd','#276d40','#a23667','#3656b3'];
+const names=['Day','River level (m)','Maximum displacement (mm)','Maximum horizontal (mm)','Maximum vertical (mm)','Probe pressure (kPa)','Excess pressure (kPa)','Maximum gradient','Peak Darcy flux (m/day)','Plastic points','Peak accumulated plastic strain','Spencer screen','Bishop screen','Exposed outflow (m³)','Storage change (m³)'];
+names.slice(1).forEach((s,i)=>$('metric').add(new Option(s,i+1)));$('metric').value=2;
+let current=0,timer=null;
+const fmt=(v,d=3)=>v===null?'—':v.toFixed(d);
+const line=(x,y,u,v,c='#d6e2e9')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'"/>';
+const label=(x,y,text,a='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+text+'</text>';
+function graph(){
+  const k=+$('metric').value,offset=$('axis').selectedIndex===1;
+  const t=(c,r)=>r[0]-(offset?c.days:0),x=v=>68+470*(v+(offset?60:0))/67;
+  const all=cases.flatMap(c=>c.frames.map(r=>r[k])).filter(Number.isFinite);
+  if(!all.length){$('graph').innerHTML=label(90,125,'No accepted observations');return;}
+  const lo=Math.min(...all),hi=Math.max(...all),span=hi-lo||1,y=v=>230-205*(v-lo)/span;
+  let html='';
+  for(let i=0;i<=4;i++){
+    const v=lo+i*span/4;
+    html+=line(68,y(v),538,y(v))+label(62,y(v)+5,fmt(v,span<.05?5:span>20?1:2),'end');
+  }
+  for(const tick of offset?[-60,-45,-30,-15,0,7]:[0,15,30,45,60,67]){
+    html+=line(x(tick),20,x(tick),230,!tick?'#7d96a8':'#e4ebef')+label(x(tick),252,tick,'middle');
+  }
+  for(const i of [...cases.keys()].sort((a,b)=>Number(a===current)-Number(b===current))){
+    const c=cases[i],color=colors[i];
+    let previous=null;
+    html+='<g opacity="'+(i===current?1:.68)+'">';
+    for(const r of c.frames){
+      if(!Number.isFinite(r[k])){previous=null;continue;}
+      const a=x(t(c,r)),b=y(r[k]);
+      if(previous)html+=line(...previous,a,b,color);
+      html+='<circle cx="'+a+'" cy="'+b+'" r="'+(i===current?3.1:2.2)+'" fill="'+color+'"><title>'+c.id+' · Day '+r[0]+' · '+r[k]+'</title></circle>';
+      previous=[a,b];
+    }
+    html+='</g>';
+  }
+  const c=cases[current],r=c.frames[+$('day').value];
+  if(Number.isFinite(r[k]))html+='<circle cx="'+x(t(c,r))+'" cy="'+y(r[k])+'" r="6" fill="none" stroke="#10283f" stroke-width="2"/>';
+  $('graph').innerHTML=html;
+}
+function draw(){
+  const c=cases[current],r=c.frames[+$('day').value],scale=+$('scale').value,d=scale/1000;
+  const X=x=>28+(x+12)*8.5,Y=y=>225-(y-78)*8.5;
+  const profile=deform=>c.section.map(([x,y],i)=>[X(x+deform*r[15][2*i]),Y(y+deform*r[15][2*i+1])].join(',')).join(' ');
+  const wetEnd=X((r[1]-88)*2.5);
+  const water=r[1]>88?'<polygon fill="#a7dbf1" points="28,'+Y(88)+' 28,'+Y(r[1])+' '+wetEnd+','+Y(r[1])+' '+X(0)+','+Y(88)+'"/>':'';
+  $('bank').innerHTML=water+'<polygon fill="#ebddbe" points="28,225 '+profile(0)+' '+X(46.5)+',225"/>'+
+    '<polyline stroke="#806034" stroke-width="2" stroke-dasharray="5 3" fill="none" points="'+profile(0)+'"/>'+
+    '<polyline stroke="'+colors[current]+'" stroke-width="3" fill="none" points="'+profile(d)+'"/>'+
+    c.section.map(([x,y],i)=>'<circle r="3.4" fill="'+colors[current]+'" cx="'+X(x+d*r[15][2*i])+'" cy="'+Y(y+d*r[15][2*i+1])+'"/>').join('')+
+    line(6,Y(r[1]),Math.max(28,wetEnd),Y(r[1]),'#145884')+
+    '<circle cx="'+X(21.25)+'" cy="'+Y(86)+'" r="4" fill="#17364a"/>'+label(X(21.25)+10,Y(86)+5,'Probe')+
+    label(10,18,'River '+fmt(r[1],2)+' m')+label(540,251,'Deformation ×'+scale,'end')+label(28,251,'Section z = 10 m');
+  $('title').textContent='Scenario '+c.id+' · Day '+r[0]+' · '+(r[0]<c.days?'Ramp':r[0]===c.days?'Low water':'Hold +'+(r[0]-c.days)+' d');
+  $('values').textContent='3D peak '+fmt(r[2])+' mm · Probe '+fmt(r[5],2)+' kPa · '+r[9]+' plastic points';
+  graph();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play';}
+function pick(i){
+  stop();current=i;
+  const c=cases[i];$('day').max=c.frames.length-1;$('day').value=c.days;
+  [...$('cases').children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j);});
+  draw();
+}
+cases.forEach((c,i)=>{
+  const b=document.createElement('button');b.textContent=c.id+' · '+c.days+' d';b.style.borderLeftColor=colors[i];b.onclick=()=>pick(i);$('cases').append(b);
+  const tr=document.querySelector('tbody').insertRow(),r=c.frames[c.days];
+  for(const v of [b.textContent,fmt(r[2]),fmt(r[4]),fmt(r[5]),r[9],fmt(r[7]),fmt(r[11]),fmt(r[12]),fmt(c.frames.at(-1)[2])])tr.insertCell().textContent=v;
+});
+$('day').oninput=()=>{stop();draw();};$('scale').onchange=draw;$('metric').onchange=graph;$('axis').onchange=graph;
+$('play').onclick=()=>{
+  if(timer)return stop();
+  $('day').value=0;draw();$('play').textContent='Pause';
+  timer=setInterval(()=>{$('day').stepUp();draw();if($('day').value===$('day').max)stop();},350);
+};
+$('download').onclick=()=>{
+  const lines=[['scenario','ramp_days','input_hash',...data.columns.slice(0,-1)],...cases.flatMap(c=>c.frames.map(r=>[c.id,c.days,c.checks.inputHash,...r.slice(0,-1)]))];
+  const a=document.createElement('a');a.download='s6006-daily.csv';
+  a.href=URL.createObjectURL(new Blob([lines.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+pick(0);
+</script></html>

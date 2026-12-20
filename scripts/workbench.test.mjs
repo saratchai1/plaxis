@@ -73,3 +73,49 @@ test('Member register section properties and phase ordering',()=>{
   assert.throws(()=>sectionRegister(p,csv.replace('beam','pile')));
   assert.throws(()=>sectionRegister(p,csv.replace('GPa','kPa')));
 });
+
+import {demos,generalModel,validateDemo} from '../web/examples.mjs';
+import {balanceCheck,extract,vtk} from '../web/calculation-results.mjs';
+import {trialModel} from '../web/calculation-bank.mjs';
+const defaults=id=>Object.fromEntries(Object.entries(demos[id].fields).map(([key,v])=>[key,v[3]]));
+test('Calculation templates reject unbounded, missing and unknown fields',()=>{
+  for(const id of Object.keys(demos)){
+    const draft=defaults(id);
+    validateDemo(id,draft);
+    assert.throws(()=>validateDemo(id,{...draft,unexpected:1}));
+    const key=Object.keys(draft)[0];
+    assert.throws(()=>validateDemo(id,{...draft,[key]:Infinity}));
+    delete draft[key];
+    assert.throws(()=>validateDemo(id,draft));
+  }
+  assert.throws(()=>validateDemo('__proto__',{}));
+  assert.throws(()=>validateDemo(['clay'],defaults('clay')));
+  assert.throws(()=>generalModel('wall',{...defaults('wall'),cut:13}));
+  assert.throws(()=>trialModel({...defaults('bank'),end:99.1}));
+});
+test('Calculation templates convert geometry, units, stages and hydraulic multipliers',()=>{
+  const clay=generalModel('clay',defaults('clay'));
+  assert.deepEqual(clay.loads[0].traction,[0,-50000]);
+  assert.equal(clay.stages[0].duration,30*86400);
+  assert.equal(clay.materials[0].E,10e6);
+  const drains=generalModel('drains',defaults('drains'));
+  assert.equal(drains.radius,0.035);
+  assert.equal(drains.stages[1].vacuum,60000);
+  const wall=generalModel('wall',defaults('wall'));
+  assert.equal(wall.I,0.5**3/12);
+  assert.equal(wall.stages[1].supports[0].stiffness,20e6);
+  const pile=generalModel('pile',defaults('pile'));
+  assert.equal(pile.A,Math.PI*.6**2/4);
+  const bank=trialModel({...defaults('bank'),scale:10,hold:2});
+  assert.deepEqual(bank.outputDays,[0,.25,.5,.75,1,2,3]);
+  assert.equal(bank.flow.hydraulics[0].kx,10*trialModel(defaults('bank')).flow.hydraulics[0].kx);
+});
+test('Response extraction checks finite values and carries physical signs into VTK',()=>{
+  const history=[{stage:1,displacement:[.002,.001],axial:[-100,-90],reaction:[-10,-90],residual:1e-9,imbalance:0}];
+  const result={depth:[0,1],history};
+  assert.equal(balanceCheck('pile',{stages:[{force:100}],length:1},result).maxAbs,0);
+  assert.equal(extract('pile',result).rows[0][1],2);
+  assert.match(vtk({id:'pile',result}),/0 -0.002 0/);
+  history[0].displacement[0]=NaN;
+  assert.throws(()=>extract('pile',result));
+});
