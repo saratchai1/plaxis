@@ -23,7 +23,9 @@
     "benchmark:report": "python bench/run.py report",
     "test:bench": "python -m unittest discover -s bench -p 'test_*.py'",
     "mcp": "node mcp/server.mjs",
-    "test:mcp": "node --test mcp/*.test.mjs"
+    "test:mcp": "node --test mcp/*.test.mjs",
+    "job": "node workflows/jobs.mjs",
+    "test:jobs": "node --test workflows/*.test.mjs"
   },
   "engines": {
     "node": ">=20"

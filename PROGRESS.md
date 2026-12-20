@@ -17,3 +17,7 @@ Pinned MIT upstream a67ea121, discovered 54 public tasks, 8 runner checks passed
 ## Round 04 · PARTIAL
 
 SDK stdio tests passed for 71 tools, 36 operational and 35 unsupported. HTTP disabled. Local CLI subprocess test required unrestricted pipes, 319 Node and 26 Python checks including restored comparison then passed.
+
+## Round 05 · PARTIAL
+
+Five bilingual parsing, model and persisted job tests passed, plus six competition contracts and regression suite. Restricted column profile. Provider intake adapters only, no autonomous provider trials.
