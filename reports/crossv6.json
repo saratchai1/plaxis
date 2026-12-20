@@ -1,0 +1,731 @@
+{
+  "classification": "SYNTHETIC",
+  "external": "scikit-fem",
+  "version": "11.0.0",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "timestamp": "2026-12-20T11:50:42.836850+00:00",
+  "source": {
+    "problems.py": "60129b39d75dfdd675c964d7f81ecc65741829179d425ab3d18e3c5103d8f738",
+    "reference.py": "ef4d587a01d5ed3cae59c65695a1919daa64a6279523a0d8f0c140f8521344ff",
+    "compare.py": "c6ab13e9094f997dcea6848a20d5418d718d17689298b76fb5d6e4d5623e1987",
+    "slope.mjs": "6aa698ea01c18bee4ecd8386e6cd918bd317bfe436299f25950d3064579ad52a"
+  },
+  "solverSource": {
+    "web/soil3d/stability-kernel.mjs": "9207750cb6479cce2258127fe2c670ca0318685717371952f46c097e6019aaa4",
+    "general/__init__.py": "088f54567ed1477674dad83a515503a66c325abf38b5294a622821f9f96590e7",
+    "general/__main__.py": "2f97b3a42334f9d22cc1aef617586a14efd5c08af4bb06a2337741485064db8e",
+    "general/mesh.py": "1ac924c0463513e6978fb177abb0d97e2958d1949fbfdbc5788d6ef6fe1d330c",
+    "general/nonlinear.py": "71fad734fb2c22ffe99eb5080f2948eda73c3705178f7374ba3e5730c53db60e",
+    "general/system.py": "7a68c3035883df8819ffdf810aee404b1d0e8a794a260f802c62bc35dc7b3d9f",
+    "general/ties.py": "9c6cc0008d47d39dfb461ab986378ab857f4c258949a1b2034f2a2168c3c6b25",
+    "mechanics/__init__.py": "aa83c194f6b68280ebb632aab61dbfe35d39ae4c059bbfca3182c0a066d3c0c8",
+    "mechanics/__main__.py": "551d65fb946e21b5453389d05bcdc2694309a858bf22636b4a680aadc72bf583",
+    "mechanics/checks.py": "95d4006ca001eb17cb80dc0509c2486f08668887e339401bac6ef8b4d5449d84",
+    "mechanics/column.py": "ea12f60d34457de41081675c23988e7dff09473070c6ed1070df6a2ddf72b314",
+    "mechanics/earthworks.py": "64c9d47af9dcaaf427a180109ac81129cff0c6306875b20e4a6730786746dee2",
+    "mechanics/evidence.py": "c4d78ce911befd6911ab74872559674ddbf03d73f7a75be33a440d313b082780",
+    "mechanics/fill.py": "08e4cecf7ff99a75a77ba604ff908cda3e1fe7e61d33bb7e2f14e1fa35766b83",
+    "mechanics/limit.py": "ff04023722bbd932af5c6d1d6a2ef06d9d791872532bfd557dac5481b472faf7",
+    "mechanics/member.py": "5fe776ce27a5d3a74acdc8fb54de3f81ceeafa6ee7cf280539008501c2dc6f9c",
+    "mechanics/point.py": "141439843f729058dba09d396a94c26e7a3b442496fd879055f6b1a3fc3e0dc8",
+    "mechanics/radial.py": "e971c465789fc54f226c93dec931ce6119196d5efad116a1edd0b299a697d8d9",
+    "mechanics/unsaturated.py": "32c1dd86947a92ffaa4f67ce970555f08c0c523f7f1b25e3202afe6899ecd006"
+  },
+  "geoflow": "general.solve",
+  "commercial": "PENDING",
+  "levels": {
+    "8": {
+      "fem": [
+        {
+          "case": "elastic foundation",
+          "inputSHA256": "580a5863986e8900b1c794e3516a7b4474adead254804c205afb262c9d9c3ff8",
+          "unit": "m",
+          "steps": 1,
+          "elements": 128,
+          "geoflow": -0.00597089828798826,
+          "reference": -0.006030090213036137,
+          "referenceDOF": 1122,
+          "referenceElement": "T6",
+          "absFinalError": 5.9191925047876945e-05,
+          "normalizedMaxError": 0.009816092787453332,
+          "residualGeoFlow": 1.2579038430267728e-16,
+          "residualIndependent": 1.7613028139560826e-14,
+          "seconds": [
+            0.00429,
+            0.01108
+          ]
+        },
+        {
+          "case": "embankment",
+          "inputSHA256": "c2febec0ad19d1cd7341b7d2ed94d52cde2921390dd5fa6cd74560cfa3b3fa06",
+          "unit": "m",
+          "steps": 1,
+          "elements": 128,
+          "geoflow": -0.005439070677678272,
+          "reference": -0.005444571166899775,
+          "referenceDOF": 1122,
+          "referenceElement": "T6",
+          "absFinalError": 5.500489221503015e-06,
+          "normalizedMaxError": 0.0010102704240405917,
+          "residualGeoFlow": 1.3116991940700917e-16,
+          "residualIndependent": 2.5887033802834937e-14,
+          "seconds": [
+            0.00329,
+            0.01135
+          ]
+        },
+        {
+          "case": "slope under gravity",
+          "inputSHA256": "c279540de251a6c745769ea0a761577d0523dd7eee5b04f06780f84759ba2865",
+          "unit": "m",
+          "steps": 1,
+          "elements": 128,
+          "geoflow": -0.0024215725226308907,
+          "reference": -0.0024209539460059598,
+          "referenceDOF": 1122,
+          "referenceElement": "T6",
+          "absFinalError": 6.18576624930936e-07,
+          "normalizedMaxError": 0.0002555094556637275,
+          "residualGeoFlow": 2.4333762407148233e-16,
+          "residualIndependent": 1.4885804872625186e-13,
+          "seconds": [
+            0.00283,
+            0.01074
+          ]
+        },
+        {
+          "case": "three-dimensional confinement",
+          "inputSHA256": "a4ad089ae348ac814d4f2cc100c40bbe07faebd9b5d10515a6f3eaf427f52c3b",
+          "unit": "m",
+          "steps": 1,
+          "elements": 8,
+          "geoflow": -0.00857436399217221,
+          "reference": -0.00857436399217221,
+          "referenceDOF": 81,
+          "referenceElement": "Tet4",
+          "absFinalError": 0.0,
+          "normalizedMaxError": 0.0,
+          "residualGeoFlow": 5.892879872434063e-17,
+          "residualIndependent": 7.655814158080533e-16,
+          "seconds": [
+            0.00343,
+            0.00595
+          ]
+        },
+        {
+          "case": "consolidation",
+          "inputSHA256": "e71d2ebe0889d309ba65cd1e25e89fe3513c8d0b0bb225a4487fb295720bd8ce",
+          "unit": "m",
+          "steps": 32,
+          "elements": 16,
+          "geoflow": -0.006477129618993137,
+          "reference": -0.006473206495439849,
+          "referenceDOF": 17,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 3.923123553287687e-06,
+          "normalizedMaxError": 0.005273106770394827,
+          "residualGeoFlow": 1.7398753886811828e-16,
+          "residualIndependent": 3.0974602310161783e-15,
+          "seconds": [
+            0.02327,
+            0.00147
+          ]
+        },
+        {
+          "case": "dynamic response",
+          "inputSHA256": "df973f949378a46940ecf969e6f5ca1c8f6677cb9f5fb65f4767dd4eb0cc4770",
+          "unit": "m",
+          "steps": 64,
+          "elements": 16,
+          "geoflow": -0.0001282430045812725,
+          "reference": -0.0001280619436025679,
+          "referenceDOF": 17,
+          "referenceElement": "P2 modal",
+          "absFinalError": 1.8106097870461998e-07,
+          "normalizedMaxError": 0.0017981901650664385,
+          "residualGeoFlow": 1.7980901074557513e-16,
+          "residualIndependent": 1.7148275981583365e-15,
+          "seconds": [
+            0.00666,
+            0.00107
+          ]
+        },
+        {
+          "case": "groundwater flow",
+          "inputSHA256": "15714313ad3ad594f26091607711bde796180f44de68b672b94a6a4e558c4cf6",
+          "unit": "Pa",
+          "steps": 1,
+          "elements": 16,
+          "geoflow": 24525.00000000005,
+          "reference": 24525.000000000153,
+          "referenceDOF": 17,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 1.0186340659856796e-10,
+          "normalizedMaxError": 4.153451849075121e-15,
+          "residualGeoFlow": 9.075353006296076e-17,
+          "residualIndependent": 3.1763735522036253e-16,
+          "seconds": [
+            0.00202,
+            0.00111
+          ]
+        },
+        {
+          "case": "rapid drawdown",
+          "inputSHA256": "55b86777aa8169cf6cf745b7b525506b6e214a2f4ec10182a69225a4c266aee4",
+          "unit": "Pa",
+          "steps": 32,
+          "elements": 16,
+          "geoflow": 36325.368525260135,
+          "reference": 36409.570009514646,
+          "referenceDOF": 17,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 84.20148425451043,
+          "normalizedMaxError": 0.022618070647844983,
+          "residualGeoFlow": 2.2021082389628933e-16,
+          "residualIndependent": 4.645843549906116e-16,
+          "seconds": [
+            0.00473,
+            0.00162
+          ]
+        },
+        {
+          "case": "pile loading",
+          "inputSHA256": "43f2fdef99b0ebf3ee9e9bc50f2fe7b635a4bfd85aa4191629ad231095112d36",
+          "unit": "m",
+          "steps": 2,
+          "elements": 16,
+          "geoflow": 0.004530851359489614,
+          "reference": 0.004530958265167396,
+          "referenceDOF": 33,
+          "referenceElement": "P2 bar",
+          "absFinalError": 1.0690567778161991e-07,
+          "normalizedMaxError": 2.359449624673828e-05,
+          "residualGeoFlow": 4.6602508518844844e-14,
+          "residualIndependent": 1.862645149230957e-13,
+          "seconds": [
+            0.00228,
+            0.00149
+          ]
+        },
+        {
+          "case": "retaining wall",
+          "inputSHA256": "d4f63a1d7ffbfb94845df48f02065b0a66c11ce4b2a1037b2bb9cf492d009725",
+          "unit": "m",
+          "steps": 1,
+          "elements": 16,
+          "geoflow": 0.007830538379483732,
+          "reference": 0.00793339831037393,
+          "referenceDOF": 34,
+          "referenceElement": "Hermite",
+          "absFinalError": 0.00010285993089019681,
+          "normalizedMaxError": 0.012965431315315952,
+          "residualGeoFlow": 3.4309447404335846e-12,
+          "residualIndependent": 2.7928101851333767e-12,
+          "seconds": [
+            0.00076,
+            0.00163
+          ]
+        },
+        {
+          "case": "deep excavation",
+          "inputSHA256": "40ce3b1dfbefb51eb4ab79a620761d3663d62679d1d88f0a2672c0978cd27906",
+          "unit": "m",
+          "steps": 2,
+          "elements": 16,
+          "geoflow": 0.007247740414586883,
+          "reference": 0.007282261937544749,
+          "referenceDOF": 34,
+          "referenceElement": "Hermite",
+          "absFinalError": 3.452152295786628e-05,
+          "normalizedMaxError": 0.0047404945405610304,
+          "residualGeoFlow": 2.5565896066837012e-12,
+          "residualIndependent": 2.590119644687476e-12,
+          "seconds": [
+            0.00235,
+            0.00227
+          ]
+        }
+      ],
+      "bishopLEM": {
+        "fixture": {
+          "crest": 5,
+          "length": 16,
+          "ratio": 2,
+          "sag": 2,
+          "gamma": 18,
+          "phi": 30,
+          "slices": 64
+        },
+        "reference": 1.9615253855375778,
+        "geoflow": 1.9615238380582483,
+        "residual": 1.5417764842595716e-08,
+        "relativeError": 7.88916289851116e-07
+      }
+    },
+    "16": {
+      "fem": [
+        {
+          "case": "elastic foundation",
+          "inputSHA256": "a9536d83ad3ac4b8b30a06563877e0992f243b87d1dc7d76bae121ae58eb0b9e",
+          "unit": "m",
+          "steps": 1,
+          "elements": 512,
+          "geoflow": -0.00601083216771825,
+          "reference": -0.0060213683699812766,
+          "referenceDOF": 4290,
+          "referenceElement": "T6",
+          "absFinalError": 1.0536202263026866e-05,
+          "normalizedMaxError": 0.001749801974506939,
+          "residualGeoFlow": 1.7377073273971994e-16,
+          "residualIndependent": 2.932210918515917e-14,
+          "seconds": [
+            0.00904,
+            0.12961
+          ]
+        },
+        {
+          "case": "embankment",
+          "inputSHA256": "2be4fd186ec6888bc5f38dd2192ebbba8161f002f2416d3925055a66c8410cef",
+          "unit": "m",
+          "steps": 1,
+          "elements": 512,
+          "geoflow": -0.005442863158809972,
+          "reference": -0.005444020099766599,
+          "referenceDOF": 4290,
+          "referenceElement": "T6",
+          "absFinalError": 1.1569409566272726e-06,
+          "normalizedMaxError": 0.00021251592305415512,
+          "residualGeoFlow": 1.4235042949665306e-16,
+          "residualIndependent": 4.419899234984674e-14,
+          "seconds": [
+            0.02665,
+            0.0537
+          ]
+        },
+        {
+          "case": "slope under gravity",
+          "inputSHA256": "3b7545793331b00a8c3a346210efb57a26bbb752071652c5c1aa7999bf8761f1",
+          "unit": "m",
+          "steps": 1,
+          "elements": 512,
+          "geoflow": -0.0024210364262131773,
+          "reference": -0.0024208668677233027,
+          "referenceDOF": 4290,
+          "referenceElement": "T6",
+          "absFinalError": 1.695584898745231e-07,
+          "normalizedMaxError": 7.004040252489551e-05,
+          "residualGeoFlow": 2.457942181918662e-16,
+          "residualIndependent": 1.219404873575491e-12,
+          "seconds": [
+            0.00892,
+            0.03141
+          ]
+        },
+        {
+          "case": "three-dimensional confinement",
+          "inputSHA256": "79ebdf94e6160587fc7eac430c7b2bc691421ebcb2b1c9a65f6887d6885270c3",
+          "unit": "m",
+          "steps": 1,
+          "elements": 64,
+          "geoflow": -0.00857436399217221,
+          "reference": -0.008574363992172184,
+          "referenceDOF": 375,
+          "referenceElement": "Tet4",
+          "absFinalError": 2.6020852139652106e-17,
+          "normalizedMaxError": 3.0347267929618324e-15,
+          "residualGeoFlow": 1.5714346326490825e-16,
+          "residualIndependent": 4.707048808568202e-15,
+          "seconds": [
+            0.00553,
+            0.01385
+          ]
+        },
+        {
+          "case": "consolidation",
+          "inputSHA256": "456db33dd5c4c9d03a4ba98ab71e5a8ad61104d582f7098837ac9fada8d13cf9",
+          "unit": "m",
+          "steps": 64,
+          "elements": 32,
+          "geoflow": -0.006490989628694107,
+          "reference": -0.006490012169366566,
+          "referenceDOF": 33,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 9.77459327541376e-07,
+          "normalizedMaxError": 0.001888736027309639,
+          "residualGeoFlow": 2.2146524686008283e-16,
+          "residualIndependent": 5.9880226260723335e-15,
+          "seconds": [
+            0.01241,
+            0.00277
+          ]
+        },
+        {
+          "case": "dynamic response",
+          "inputSHA256": "3417613fbbd58a8aac9d37354051fa22c14e1dcbc408ca9342b36125a28623c2",
+          "unit": "m",
+          "steps": 128,
+          "elements": 32,
+          "geoflow": -0.00012801964006515387,
+          "reference": -0.00012800397489043505,
+          "referenceDOF": 33,
+          "referenceElement": "P2 modal",
+          "absFinalError": 1.566517471881905e-08,
+          "normalizedMaxError": 0.00023212914853086152,
+          "residualGeoFlow": 2.3151786150383686e-16,
+          "residualIndependent": 3.3674464593492112e-15,
+          "seconds": [
+            0.01507,
+            0.00167
+          ]
+        },
+        {
+          "case": "groundwater flow",
+          "inputSHA256": "407c27f43b0a25d5383118b787f54446c7d087b53ffe26af71f015d4e5fe0332",
+          "unit": "Pa",
+          "steps": 1,
+          "elements": 32,
+          "geoflow": 24525.000000000004,
+          "reference": 24525.000000000626,
+          "referenceDOF": 33,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 6.220943760126829e-10,
+          "normalizedMaxError": 2.5365723792565425e-14,
+          "residualGeoFlow": 8.470329472543006e-17,
+          "residualIndependent": 3.1763735522036253e-16,
+          "seconds": [
+            0.00206,
+            0.001
+          ]
+        },
+        {
+          "case": "rapid drawdown",
+          "inputSHA256": "fd9137773d3cf79da4fb8cfddde9f40dcb3eee6b9df20a858b066db798026877",
+          "unit": "Pa",
+          "steps": 64,
+          "elements": 32,
+          "geoflow": 36191.18010950009,
+          "reference": 36212.16479770804,
+          "referenceDOF": 33,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 20.984688207950967,
+          "normalizedMaxError": 0.005648968762197943,
+          "residualGeoFlow": 1.5451823407111418e-16,
+          "residualIndependent": 5.986320195912573e-16,
+          "seconds": [
+            0.00428,
+            0.00255
+          ]
+        },
+        {
+          "case": "pile loading",
+          "inputSHA256": "cb57caf121580e6753feca68af0948241773f4d0ddb8e606ef49e1af73baefca",
+          "unit": "m",
+          "steps": 2,
+          "elements": 32,
+          "geoflow": 0.004530931537530159,
+          "reference": 0.004530958265245111,
+          "referenceDOF": 65,
+          "referenceElement": "P2 bar",
+          "absFinalError": 2.672771495272619e-08,
+          "normalizedMaxError": 5.898909985055954e-06,
+          "residualGeoFlow": 9.47534317674581e-14,
+          "residualIndependent": 2.2351741790771485e-13,
+          "seconds": [
+            0.00186,
+            0.00181
+          ]
+        },
+        {
+          "case": "retaining wall",
+          "inputSHA256": "fa5bd84b1230bee9fed768c56709cc76a282f5d8725ce66dfc6413930f81a3bf",
+          "unit": "m",
+          "steps": 1,
+          "elements": 32,
+          "geoflow": 0.007907429878620116,
+          "reference": 0.007933418753698124,
+          "referenceDOF": 66,
+          "referenceElement": "Hermite",
+          "absFinalError": 2.5988875078007678e-05,
+          "normalizedMaxError": 0.0032758733510560114,
+          "residualGeoFlow": 6.366859782825817e-11,
+          "residualIndependent": 4.801239066885584e-11,
+          "seconds": [
+            0.00083,
+            0.00182
+          ]
+        },
+        {
+          "case": "deep excavation",
+          "inputSHA256": "d14251736ee733e8aa4ab9125ab496fb5b4c32f2e7552df0c2d1384527987ffa",
+          "unit": "m",
+          "steps": 2,
+          "elements": 32,
+          "geoflow": 0.007273569702493564,
+          "reference": 0.007282268352729266,
+          "referenceDOF": 66,
+          "referenceElement": "Hermite",
+          "absFinalError": 8.69865023570178e-06,
+          "normalizedMaxError": 0.0011944973481294024,
+          "residualGeoFlow": 6.123445928096772e-11,
+          "residualIndependent": 2.4243369504291867e-11,
+          "seconds": [
+            0.00163,
+            0.00239
+          ]
+        }
+      ],
+      "bishopLEM": {
+        "fixture": {
+          "crest": 5,
+          "length": 16,
+          "ratio": 2,
+          "sag": 2,
+          "gamma": 18,
+          "phi": 30,
+          "slices": 128
+        },
+        "reference": 1.9615253855375778,
+        "geoflow": 1.9615249964111607,
+        "residual": 1.541698457785401e-08,
+        "relativeError": 1.9837949583045855e-07
+      }
+    },
+    "32": {
+      "fem": [
+        {
+          "case": "elastic foundation",
+          "inputSHA256": "dd404fa3a179e3e5da7639f45e3747fcaece2526c1592c1b19c7cb783cb29274",
+          "unit": "m",
+          "steps": 1,
+          "elements": 2048,
+          "geoflow": -0.006018303270128986,
+          "reference": -0.0060206918119252864,
+          "referenceDOF": 16770,
+          "referenceElement": "T6",
+          "absFinalError": 2.3885417963004016e-06,
+          "normalizedMaxError": 0.000396722149366519,
+          "residualGeoFlow": 2.5098930536854234e-16,
+          "residualIndependent": 9.313225746154774e-14,
+          "seconds": [
+            0.04378,
+            0.2341
+          ]
+        },
+        {
+          "case": "embankment",
+          "inputSHA256": "a59cc84fcf1eaf9b2afe8b28c33536cb4b721f64eb6fcd01f8e4d941bbfb2756",
+          "unit": "m",
+          "steps": 1,
+          "elements": 2048,
+          "geoflow": -0.00544371506800895,
+          "reference": -0.005443994410148405,
+          "referenceDOF": 16770,
+          "referenceElement": "T6",
+          "absFinalError": 2.793421394553866e-07,
+          "normalizedMaxError": 5.1311981315530345e-05,
+          "residualGeoFlow": 3.640606216051555e-16,
+          "residualIndependent": 1.3620592653751359e-13,
+          "seconds": [
+            0.03533,
+            0.1932
+          ]
+        },
+        {
+          "case": "slope under gravity",
+          "inputSHA256": "08df310df5703d0c63f1ef88ee3522b94813293f5dcad84b4da305cb310721bb",
+          "unit": "m",
+          "steps": 1,
+          "elements": 2048,
+          "geoflow": -0.0024209008155562086,
+          "reference": -0.0024208569328580693,
+          "referenceDOF": 16770,
+          "referenceElement": "T6",
+          "absFinalError": 4.388269813932616e-08,
+          "normalizedMaxError": 1.8126927512200462e-05,
+          "residualGeoFlow": 3.111721219488743e-16,
+          "residualIndependent": 6.689664080702294e-12,
+          "seconds": [
+            0.0335,
+            0.18799
+          ]
+        },
+        {
+          "case": "three-dimensional confinement",
+          "inputSHA256": "a298a42f2145189eecf766d4b80e36d350a38204cfec9e1fcaecaf3bfd07e983",
+          "unit": "m",
+          "steps": 1,
+          "elements": 512,
+          "geoflow": -0.00857436399217222,
+          "reference": -0.008574363992172075,
+          "referenceDOF": 2187,
+          "referenceElement": "Tet4",
+          "absFinalError": 1.43982048506075e-16,
+          "normalizedMaxError": 1.6792154921055686e-14,
+          "residualGeoFlow": 4.512262302320935e-16,
+          "residualIndependent": 2.1558505455548972e-14,
+          "seconds": [
+            0.06573,
+            0.10967
+          ]
+        },
+        {
+          "case": "consolidation",
+          "inputSHA256": "869dc26152a1e06c3083da6ca8e2c6a08edb5d761b0192ea995c2dcb9267f4bb",
+          "unit": "m",
+          "steps": 128,
+          "elements": 64,
+          "geoflow": -0.006498742785885864,
+          "reference": -0.006498498757211096,
+          "referenceDOF": 65,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 2.440286747682277e-07,
+          "normalizedMaxError": 0.0006722737957147813,
+          "residualGeoFlow": 3.124945342086847e-16,
+          "residualIndependent": 1.464408145863634e-14,
+          "seconds": [
+            0.11502,
+            0.0217
+          ]
+        },
+        {
+          "case": "dynamic response",
+          "inputSHA256": "30be71cc81055b3163d056c97e407a60624b6dfcf7b6e0c8719c8d37972c2072",
+          "unit": "m",
+          "steps": 256,
+          "elements": 64,
+          "geoflow": -0.00012800064933223676,
+          "reference": -0.00012799866031515167,
+          "referenceDOF": 65,
+          "referenceElement": "P2 modal",
+          "absFinalError": 1.9890170850959087e-09,
+          "normalizedMaxError": 3.152584890912868e-05,
+          "residualGeoFlow": 2.368528212993671e-16,
+          "residualIndependent": 2.283446534209059e-15,
+          "seconds": [
+            0.13499,
+            0.0022
+          ]
+        },
+        {
+          "case": "groundwater flow",
+          "inputSHA256": "6eb31052bcbdd87d158e0ccbc6a3dd0b112299b4c3af9dbe47e37c0c8b3c4f1f",
+          "unit": "Pa",
+          "steps": 1,
+          "elements": 64,
+          "geoflow": 24524.999999999913,
+          "reference": 24525.000000002958,
+          "referenceDOF": 65,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 3.0449882615357637e-09,
+          "normalizedMaxError": 1.2415854277412422e-13,
+          "residualGeoFlow": 5.4647286919632326e-17,
+          "residualIndependent": 6.352747104407251e-16,
+          "seconds": [
+            0.00662,
+            0.00339
+          ]
+        },
+        {
+          "case": "rapid drawdown",
+          "inputSHA256": "f34de22c003a0575e790186249592369a641559623242f57c78f6fc6ae75d105",
+          "unit": "Pa",
+          "steps": 128,
+          "elements": 64,
+          "geoflow": 36108.773366678935,
+          "reference": 36114.00622902567,
+          "referenceDOF": 65,
+          "referenceElement": "P2 diffusion",
+          "absFinalError": 5.2328623467328725,
+          "normalizedMaxError": 0.0015776085647035368,
+          "residualGeoFlow": 1.8595183625613392e-16,
+          "residualIndependent": 6.251526565099788e-16,
+          "seconds": [
+            0.01151,
+            0.00421
+          ]
+        },
+        {
+          "case": "pile loading",
+          "inputSHA256": "a16c660250e2b17c12ec8c93fcefd6f492e6d3b0fe3628c559741ab76258d4f7",
+          "unit": "m",
+          "steps": 2,
+          "elements": 64,
+          "geoflow": 0.004530951583223489,
+          "reference": 0.004530958265324727,
+          "referenceDOF": 129,
+          "referenceElement": "P2 bar",
+          "absFinalError": 6.6821012386503176e-09,
+          "normalizedMaxError": 1.4747655677581972e-06,
+          "residualGeoFlow": 1.6358967513951938e-13,
+          "residualIndependent": 5.960464477539063e-13,
+          "seconds": [
+            0.00235,
+            0.00253
+          ]
+        },
+        {
+          "case": "retaining wall",
+          "inputSHA256": "177850a145d31b1c704511a4be712786cd3f0067e61fcb7dfcce22dee910f2b5",
+          "unit": "m",
+          "steps": 1,
+          "elements": 64,
+          "geoflow": 0.007926905485725862,
+          "reference": 0.00793342004113684,
+          "referenceDOF": 130,
+          "referenceElement": "Hermite",
+          "absFinalError": 6.5145554109784926e-06,
+          "normalizedMaxError": 0.0008211534719199076,
+          "residualGeoFlow": 9.916045448996804e-10,
+          "residualIndependent": 1.1592254105229915e-09,
+          "seconds": [
+            0.00145,
+            0.00225
+          ]
+        },
+        {
+          "case": "deep excavation",
+          "inputSHA256": "c25c14b0152af92a3e4d5540528a65791fca7dba3ade9a7cbb6bb418f5723c26",
+          "unit": "m",
+          "steps": 2,
+          "elements": 64,
+          "geoflow": 0.007280089778826769,
+          "reference": 0.007282268756485235,
+          "referenceDOF": 130,
+          "referenceElement": "Hermite",
+          "absFinalError": 2.1789776584665854e-06,
+          "normalizedMaxError": 0.00029921686926565207,
+          "residualGeoFlow": 1.173466444015503e-09,
+          "residualIndependent": 5.340841501383751e-10,
+          "seconds": [
+            0.00214,
+            0.00342
+          ]
+        }
+      ],
+      "bishopLEM": {
+        "fixture": {
+          "crest": 5,
+          "length": 16,
+          "ratio": 2,
+          "sag": 2,
+          "gamma": 18,
+          "phi": 30,
+          "slices": 256
+        },
+        "reference": 1.9615253855375778,
+        "geoflow": 1.96152528713018,
+        "residual": 1.5416789622690885e-08,
+        "relativeError": 5.0168811771555966e-08
+      }
+    }
+  },
+  "metric": "max(abs(GeoFlow - independent)) / max(abs(independent)) over matched states",
+  "thresholds": {
+    "finestFEM": 0.005,
+    "finestBishop": 0.0001,
+    "residual": 1e-07
+  },
+  "passed": true
+}

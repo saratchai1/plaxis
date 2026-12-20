@@ -1,6 +1,6 @@
 {
   "name": "geoflow-ai",
-  "version": "5.6.0",
+  "version": "5.7.0",
   "private": true,
   "type": "module",
   "description": "Geotechnical FEM research workbench, MCP tools and engineering verification",
@@ -44,7 +44,8 @@
     "benchmark:general": "python -m tracks.run",
     "benchmark:freeze": "python tracks/freeze.py",
     "benchmark:isolated": "python tracks/trials.py runs/freeze.json",
-    "test:tracks": "python -m unittest tracks.test_tracks"
+    "test:tracks": "python -m unittest tracks.test_tracks",
+    "verify:external": "python -m crossv6.compare"
   },
   "engines": {
     "node": ">=22.14"

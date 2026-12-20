@@ -94,15 +94,16 @@
     },
     {
       "round": 19,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Independent scikit-fem 11 comparisons passed for eleven synthetic models at three levels. Separate Bishop surface check. Seven Python and two Tellus contract tests passed alongside regression. PLAXIS and Tellus vendor runs pending. See docs/V6_CROSS_SOLVER_REPORT.md."
     },
     {
       "round": 20,
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T11:51:17.936332+00:00",
-  "nextRound": 19,
+  "updated": "2026-12-20T11:51:29.079407+00:00",
+  "nextRound": 20,
   "version": "5.0.0-rc.1",
   "release": "PARTIAL",
   "next": "PROGRESS.md",

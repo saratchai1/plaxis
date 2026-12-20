@@ -77,3 +77,7 @@ Reproduced six drawdowns, 164 ramp and hold states plus 60 refill states, 28 sen
 ## Round 18 · 5.6.0 · PARTIAL
 
 General SI decks graded 54/54, with all raw extractions replayed. Overall 0.986611, A 1, B 0.993683, C 0.771633. Six isolated rules-client tests passed after non-root image fix. No live AI score. Integrated suite passed. See docs/V6_BENCHMARK_REPORT.md and docs/V6_BLIND_AGENT_REPORT.md.
+
+## Round 19 · 5.7.0 · PARTIAL
+
+Independent scikit-fem 11 comparisons passed for eleven synthetic models at three levels. Separate Bishop surface check. Seven Python and two Tellus contract tests passed alongside regression. PLAXIS and Tellus vendor runs pending. See docs/V6_CROSS_SOLVER_REPORT.md.
