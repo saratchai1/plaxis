@@ -250,9 +250,9 @@ add('export_visualization','Solve and return ASCII legacy VTK 3.0 mesh of last g
 add('import_records','Validate a GeoFlow TEAMG header CSV or plain Excel .xlsx (base64, explicit sheet). Does not infer soil properties or authenticate measurements.',
   {kind:z.enum(Object.keys(templates)),csv:z.string().max(1000000).optional(),xlsx:z.string().max(1400000).optional(),sheet:z.string().min(1).max(31).optional()},
   async({kind,csv,xlsx,sheet},signal)=>{
-    ensure((csv&&!xlsx&&!sheet)||(!csv&&xlsx&&sheet),'Specify csv or xlsx plus sheet');
+    ensure((csv&&xlsx===undefined&&sheet===undefined)||(csv===undefined&&xlsx&&sheet),'Specify csv or xlsx plus sheet');
     const text=csv??await execute(['workflows/workbook.py'],{xlsx,sheet},signal);
-    const records=readRecords(kind,text);
+    const records=readRecords(kind,text.replace(/^\uFEFF/,''));
     ensure(records.length>0&&records.length<=5000,'Use 1–5000 records');
     return {records,kind,sourceHash:hash(csv??xlsx),header:templates[kind],classification:'USER_SUPPLIED_UNVERIFIED'};
   },'Explicit per template header or laboratory unit column');

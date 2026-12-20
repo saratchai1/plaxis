@@ -34,3 +34,17 @@ test('layer alignment is corrected without altering depths or load sequence',()=
   assert.equal(parseProblem(text,{layers:[layers[0]],stages}).model,null);
   assert.equal(parseProblem(text,{layers:[{baseDepth_m:3,material:{E:12}}],stages}).model,null);
 });
+test('space-separated labels preserve dimensionless properties without swallowing the next field',()=>{
+  const plan=parseProblem('วิเคราะห์อัดตัวคายน้ำ กว้าง 4 เมตร หนา 10 เมตร E 10 MPa nu .3 q 50 kPa k 1e-8 m/s alpha .9 storage 2e-8 1/Pa ภายใน 30 วัน');
+  assert.equal(plan.status,'READY',JSON.stringify(plan.errors));
+  assert.equal(plan.model.materials[0].alpha,.9);
+  assert.equal(plan.model.loads[0].traction[1],-50000);
+  assert.equal(plan.model.stages[0].duration,2592000);
+  assert.equal(parseProblem('elastic W=6m H=3m E=10MPa nu=.3 Pa q=100 kPa').model,null);
+});
+test('invalid heads cannot silently round to zero or serialize to null pressure',()=>{
+  for(const head of ['1e-500','1e308','-1e308']){
+    assert.equal(parseProblem('seepage W=6m H=3m k=1e-8m/s left='+head+'m right=0m').model,null);
+  }
+  assert.equal(parseProblem('elastic W=6m H=3m q=100kPa',{layers:[null]}).model,null);
+});

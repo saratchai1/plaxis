@@ -1,6 +1,6 @@
 {
   "name": "geoflow-ai",
-  "version": "5.7.0",
+  "version": "6.0.0-rc.1",
   "private": true,
   "type": "module",
   "description": "Geotechnical FEM research workbench, MCP tools and engineering verification",
@@ -31,7 +31,7 @@
     "setup": "npm ci --prefix mcp --ignore-scripts && python -m pip install -r requirements.txt",
     "test:legacy": "node --test tests/domain.test.mjs tests/soil3d/*.test.mjs && python -m unittest discover -s tests -p 'test_*.py'",
     "test:browser": "python scripts/workbench-browser.py",
-    "test:full": "npm test && npm run build && npm run verify:portable && npm run verify:independent && npm run package:review && npm run package:geotech && npm run test:browser",
+    "test:full": "npm test && npm run build && npm run verify:portable && npm run verify:independent && npm run package:review && npm run package:geotech && npm run test:browser && npm run test:browser:v6 && npm run test:bank",
     "s6006:viewer": "node teamg/viewer.mjs && node scripts/workbench.mjs",
     "s6006:elastic": "node teamg/drawdown.mjs && node teamg/compare.mjs",
     "benchmark:teamg": "node teamg/catalog.mjs --run",
@@ -45,7 +45,9 @@
     "benchmark:freeze": "python tracks/freeze.py",
     "benchmark:isolated": "python tracks/trials.py runs/freeze.json",
     "test:tracks": "python -m unittest tracks.test_tracks",
-    "verify:external": "python -m crossv6.compare"
+    "verify:external": "python -m crossv6.compare",
+    "test:browser:v6": "python scripts/v6-browser.py",
+    "profile:fem": "python scripts/profile-fem.py --study"
   },
   "engines": {
     "node": ">=22.14"

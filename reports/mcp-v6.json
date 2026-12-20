@@ -94,12 +94,17 @@
   "scope": "Successful stdio integration for the limited formulations in docs/V6_MCP_AUDIT.md. Static permeability is inventory only. No general field or agent readiness claim.",
   "testCommand": "node --test --experimental-test-isolation=none mcp/*.test.mjs workflows/*.test.mjs",
   "tests": {
-    "passCount": 15,
+    "passCount": 20,
     "failCount": 0,
     "skipCount": 0
   },
   "setupFindings": [
     "Sandbox child-process test invocation failed without IPC. Repeated with permitted stdio.",
     "Planner test originally required literal 1e-5 for 0.864 m/day. Actual binary64 division is 0.000009999999999999999. Now assert exact equality to 0.864/86400."
+  ],
+  "followUpChecks": [
+    "Bilingual controlled grammar, numeric overflow and underflow rejection",
+    "All ten TEAMG CSV template imports and workbook external relationship rejection",
+    "Loopback and origin enforcement, payload size checks, split Thai UTF-8 decoding, editable Biot model, reaction balance and report escaping"
   ]
 }

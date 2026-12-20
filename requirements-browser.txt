@@ -1,0 +1,2 @@
+# Optional for browser regressions only
+playwright==1.62.0

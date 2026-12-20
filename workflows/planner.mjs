@@ -18,7 +18,13 @@ const analyses={elastic:/^(?:elastic(?:ity)?|ยืดหยุ่น)$/i,seepag
   consolidation:/^(?:consolidation|อัดตัวคายน้ำ)$/i};
 const requirements={elastic:['W','H','E','nu','q'],seepage:['W','H','k','left','right'],
   consolidation:['W','H','E','nu','q','k','alpha','storage','duration']};
-const suffix='([+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*(1\\/\\w+|[a-zA-Z/ก-๙]+)?(?=$|[\\s,;])';
+const quantity='([+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?)';
+// Dimensionless values end at the next delimiter. Otherwise a following
+// space-separated label (e.g. "nu .3 q 50 kPa") can be mistaken for a unit.
+const patterns=Object.entries(fields).map(([key,[label,factors]])=>{
+  const suffix=Object.hasOwn(factors,'')?'':'\\s*(1\\/\\w+|[a-zA-Z/ก-๙]+)';
+  return [key,factors,new RegExp('^(?:'+label+')\\s*(?:[=:]\\s*)?'+quantity+suffix+'(?=$|[\\s,;])','i')];
+});
 export function parseProblem(text,{nx=8,ny=8,steps=8,layers,stages}={}) {
   if(typeof text!=='string'||!text.trim()||text.length>8000) throw Error('Invalid instruction');
   const errors=[],missing=[],assumptions=[],p={};
@@ -31,14 +37,16 @@ export function parseProblem(text,{nx=8,ny=8,steps=8,layers,stages}={}) {
   let tail=input.slice(first.length);
   while((tail=tail.replace(/^[\s,;]+/,''))){
     let parsed=false;
-    for(const [key,[label,factors]] of Object.entries(fields)) {
-      const match=tail.match(new RegExp('^(?:'+label+')\\s*(?:[=:]\\s*)?'+suffix,'i'));
+    for(const [key,factors,pattern] of patterns) {
+      const match=tail.match(pattern);
       if(!match)continue;
       const [,raw,unit='']=match;
       const value=Number(raw)*factors[unit];
       if(!keys.includes(key)) errors.push('Conflicting assignment '+key);
       if(Object.hasOwn(p,key)) errors.push('Repeated '+key);
-      if(!Object.hasOwn(factors,unit)||!Number.isFinite(value)) errors.push('Invalid unit or number for '+key);
+      const underflow=value===0&&/[1-9]/.test(raw.split(/[eE]/,1)[0]);
+      if(!Object.hasOwn(factors,unit)||!Number.isFinite(value)||underflow||
+        (['left','right'].includes(key)&&!Number.isFinite(9810*value))) errors.push('Invalid unit or number for '+key);
       else if (key==='nu'?value<0||value>=.499:key==='alpha'?value<=0||value>1:
         !['left','right'].includes(key)&&value<=0) errors.push('Out of range '+key);
       else p[key]=value;
@@ -52,7 +60,7 @@ export function parseProblem(text,{nx=8,ny=8,steps=8,layers,stages}={}) {
   if(![nx,ny,steps].every(n=>Number.isInteger(n)&&n>=2&&n<=32)) errors.push('Mesh and step counts must be 2–32');
   if(stages) {
     if(analysis!=='consolidation'||!Array.isArray(stages)||!stages.length||stages.length>8||
-       !stages.every(s=>Number.isFinite(s.duration_s)&&s.duration_s>0&&Number.isFinite(s.surcharge_Pa)&&s.surcharge_Pa>=0))
+       !stages.every(s=>s&&Number.isFinite(s.duration_s)&&s.duration_s>0&&Number.isFinite(s.surcharge_Pa)&&s.surcharge_Pa>=0))
       errors.push('Specify 1–8 consolidation load stages with positive duration and nonnegative absolute surcharge');
   }
   let rows;
@@ -61,6 +69,7 @@ export function parseProblem(text,{nx=8,ny=8,steps=8,layers,stages}={}) {
     else {
       let previous=0;
       for(const l of layers) {
+        if(!l||typeof l!=='object'){errors.push('Invalid layer');continue;}
         if(!Number.isFinite(l.baseDepth_m)||l.baseDepth_m<=previous) errors.push('Layer bases must increase downwards');
         previous=l.baseDepth_m;
         if(!l.material||Object.keys(l.material).length!==materialKeys.length||

@@ -1,0 +1,323 @@
+{
+  "timestamp": "2026-12-20T11:39:48.096266+00:00",
+  "python": "3.12.14",
+  "system": "Linux",
+  "machine": "x86_64",
+  "threadsRequested": 1,
+  "settings": {
+    "cells": 48,
+    "brick": 9,
+    "steps": 8,
+    "repeat": 3,
+    "timeout": 60,
+    "study": true,
+    "case": "all"
+  },
+  "results": [
+    {
+      "case": "plane",
+      "status": "SOLVED",
+      "modelSha256": "20dc69e526bad395fcd3dc9b2c8cd3bed9936bbd659beee16a2fe99f9985c58e",
+      "engine": "GeoFlow SI 6.0.0-rc.1",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "elements": 2304,
+      "nodes": 2401,
+      "dof": 4802,
+      "freeDof": 4655,
+      "csrEntries": 83905,
+      "factorEntries": 679186,
+      "csrBytes": 1026072,
+      "steps": 1,
+      "calls": {
+        "mesh": 1,
+        "elementAssembly": 1,
+        "scaleAndFactor": 1,
+        "backsolveAndResidual": 1,
+        "extract": 1
+      },
+      "maxRelativeResidual": 5.480189351959366e-16,
+      "maxVerticalForceImbalanceN": 1.4681518223369494e-09,
+      "maxWaterImbalanceM3": null,
+      "settlementM": 0.003714285714285753,
+      "referenceM": 0.0037142857142857142,
+      "relativeSettlementError": 1.0436096431476471e-14,
+      "wallSeconds": [
+        0.17048274700027832,
+        0.18844434800030285,
+        0.07918777299983049
+      ],
+      "medianSeconds": 0.17048274700027832,
+      "medianPhaseSeconds": {
+        "mesh": 0.007553425999958563,
+        "elementAssembly": 0.015163776999997935,
+        "scaleAndFactor": 0.1051542159998462,
+        "backsolveAndResidual": 0.003066693999699055,
+        "extract": 0.011546111000370729
+      },
+      "peakRssBytes": 75329536
+    },
+    {
+      "case": "coupled",
+      "status": "SOLVED",
+      "modelSha256": "8b7087afd7117b1b4d2c5a874ddad8f25ea4f57acfa7bfc394189125bbe7ac46",
+      "engine": "GeoFlow SI 6.0.0-rc.1",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "elements": 2304,
+      "nodes": 2401,
+      "dof": 7203,
+      "freeDof": 7007,
+      "csrEntries": 188456,
+      "factorEntries": 1427593,
+      "csrBytes": 2290288,
+      "steps": 8,
+      "calls": {
+        "mesh": 1,
+        "elementAssembly": 1,
+        "scaleAndFactor": 1,
+        "backsolveAndResidual": 8,
+        "extract": 8
+      },
+      "maxRelativeResidual": 6.901760199879918e-16,
+      "maxVerticalForceImbalanceN": 2.57409737969283e-09,
+      "maxWaterImbalanceM3": 7.047314121155779e-17,
+      "settlementM": 0.003068102434587951,
+      "referenceM": 0.0031315942575768315,
+      "relativeSettlementError": 0.02027460065596398,
+      "wallSeconds": [
+        0.3681882969999606,
+        0.3469441209999786,
+        0.23452824500009228
+      ],
+      "medianSeconds": 0.3469441209999786,
+      "medianPhaseSeconds": {
+        "mesh": 0.006500986999981251,
+        "elementAssembly": 0.020464053000068816,
+        "scaleAndFactor": 0.1100530659996366,
+        "backsolveAndResidual": 0.0434209640006884,
+        "extract": 0.12627753299921096
+      },
+      "peakRssBytes": 122507264
+    },
+    {
+      "case": "brick",
+      "status": "SOLVED",
+      "modelSha256": "2f7e0acc83efea59f72b26b4a541c9ca14b73a945c245d3f30f33b9c1b1a022a",
+      "engine": "GeoFlow SI 6.0.0-rc.1",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "elements": 729,
+      "nodes": 1000,
+      "dof": 3000,
+      "freeDof": 2500,
+      "csrEntries": 194658,
+      "factorEntries": 1167495,
+      "csrBytes": 2347900,
+      "steps": 1,
+      "calls": {
+        "mesh": 1,
+        "elementAssembly": 1,
+        "scaleAndFactor": 1,
+        "backsolveAndResidual": 1,
+        "extract": 1
+      },
+      "maxRelativeResidual": 4.621718518138272e-16,
+      "maxVerticalForceImbalanceN": 1.1838210411951877e-09,
+      "maxWaterImbalanceM3": null,
+      "settlementM": 0.0037142857142857064,
+      "referenceM": 0.0037142857142857142,
+      "relativeSettlementError": 2.1094237467877974e-15,
+      "wallSeconds": [
+        0.152784426999915,
+        0.23080585800016706,
+        0.14765924599987557
+      ],
+      "medianSeconds": 0.152784426999915,
+      "medianPhaseSeconds": {
+        "mesh": 0.006540129000313755,
+        "elementAssembly": 0.044415646999823366,
+        "scaleAndFactor": 0.0944130180000684,
+        "backsolveAndResidual": 0.0021850910002285673,
+        "extract": 0.0023867470004006464
+      },
+      "peakRssBytes": 89247744
+    },
+    {
+      "study": "coarser",
+      "case": "plane",
+      "status": "SOLVED",
+      "modelSha256": "5e97804274458045477f79b757753b87b3c21b0ca7e0af1f2c7fff50376eecd4",
+      "engine": "GeoFlow SI 6.0.0-rc.1",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "elements": 576,
+      "nodes": 625,
+      "dof": 1250,
+      "freeDof": 1175,
+      "csrEntries": 21245,
+      "factorEntries": 95532,
+      "csrBytes": 259944,
+      "steps": 1,
+      "calls": {
+        "mesh": 1,
+        "elementAssembly": 1,
+        "scaleAndFactor": 1,
+        "backsolveAndResidual": 1,
+        "extract": 1
+      },
+      "maxRelativeResidual": 2.847113849028316e-16,
+      "maxVerticalForceImbalanceN": 4.611138137988746e-10,
+      "maxWaterImbalanceM3": null,
+      "settlementM": 0.003714285714285694,
+      "referenceM": 0.0037142857142857142,
+      "relativeSettlementError": 5.440092820663267e-15,
+      "wallSeconds": [
+        0.016782709999915824,
+        0.01888825399964844,
+        0.015944367999964015
+      ],
+      "medianSeconds": 0.016782709999915824,
+      "medianPhaseSeconds": {
+        "mesh": 0.0034367799999017734,
+        "elementAssembly": 0.0038825339997856645,
+        "scaleAndFactor": 0.006032283999957144,
+        "backsolveAndResidual": 0.0004560499996841827,
+        "extract": 0.000519914000051358
+      },
+      "peakRssBytes": 53460992
+    },
+    {
+      "study": "coarser",
+      "case": "coupled",
+      "status": "SOLVED",
+      "modelSha256": "1ba2d7d3c0dc2e84d6b91fe493297ca368f30535c15a13946b09e4d6e948bab9",
+      "engine": "GeoFlow SI 6.0.0-rc.1",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "elements": 576,
+      "nodes": 625,
+      "dof": 1875,
+      "freeDof": 1775,
+      "csrEntries": 47606,
+      "factorEntries": 201664,
+      "csrBytes": 578776,
+      "steps": 8,
+      "calls": {
+        "mesh": 1,
+        "elementAssembly": 1,
+        "scaleAndFactor": 1,
+        "backsolveAndResidual": 8,
+        "extract": 8
+      },
+      "maxRelativeResidual": 4.156742566437318e-16,
+      "maxVerticalForceImbalanceN": 5.284164217300713e-10,
+      "maxWaterImbalanceM3": 1.8214596497756474e-17,
+      "settlementM": 0.003068288466876084,
+      "referenceM": 0.0031315942575768315,
+      "relativeSettlementError": 0.020215195677914077,
+      "wallSeconds": [
+        0.05549783700007538,
+        0.041164040000239766,
+        0.05156828200006203
+      ],
+      "medianSeconds": 0.05156828200006203,
+      "medianPhaseSeconds": {
+        "mesh": 0.0028222969999660563,
+        "elementAssembly": 0.004896554999959335,
+        "scaleAndFactor": 0.01056351099987296,
+        "backsolveAndResidual": 0.005644995000693598,
+        "extract": 0.004960530999596813
+      },
+      "peakRssBytes": 64405504
+    },
+    {
+      "study": "coarser",
+      "case": "brick",
+      "status": "SOLVED",
+      "modelSha256": "4e850b54af106c1225488294a9150d0f0b2495a361ff9493481049d2540c75c4",
+      "engine": "GeoFlow SI 6.0.0-rc.1",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "elements": 64,
+      "nodes": 125,
+      "dof": 375,
+      "freeDof": 250,
+      "csrEntries": 19323,
+      "factorEntries": 29392,
+      "csrBytes": 233380,
+      "steps": 1,
+      "calls": {
+        "mesh": 1,
+        "elementAssembly": 1,
+        "scaleAndFactor": 1,
+        "backsolveAndResidual": 1,
+        "extract": 1
+      },
+      "maxRelativeResidual": 1.4271516426610632e-16,
+      "maxVerticalForceImbalanceN": 2.4647306418046355e-10,
+      "maxWaterImbalanceM3": null,
+      "settlementM": 0.0037142857142857116,
+      "referenceM": 0.0037142857142857142,
+      "relativeSettlementError": 6.661338147750939e-16,
+      "wallSeconds": [
+        0.012409404000209179,
+        0.011132527999961894,
+        0.04428073399958521
+      ],
+      "medianSeconds": 0.012409404000209179,
+      "medianPhaseSeconds": {
+        "mesh": 0.002791081000395934,
+        "elementAssembly": 0.0034459029998288315,
+        "scaleAndFactor": 0.004269983999620308,
+        "backsolveAndResidual": 0.00020143599977018312,
+        "extract": 0.00012504400001489557
+      },
+      "peakRssBytes": 51687424
+    },
+    {
+      "study": "shorterTimeStep",
+      "case": "coupled",
+      "status": "SOLVED",
+      "modelSha256": "7db460fac5c031f419fd32457c53a6088ff7d8b28e5f637297ffb61044c60fb2",
+      "engine": "GeoFlow SI 6.0.0-rc.1",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "elements": 2304,
+      "nodes": 2401,
+      "dof": 7203,
+      "freeDof": 7007,
+      "csrEntries": 188456,
+      "factorEntries": 1427593,
+      "csrBytes": 2290288,
+      "steps": 32,
+      "calls": {
+        "mesh": 1,
+        "elementAssembly": 1,
+        "scaleAndFactor": 1,
+        "backsolveAndResidual": 32,
+        "extract": 32
+      },
+      "maxRelativeResidual": 6.781934711386616e-16,
+      "maxVerticalForceImbalanceN": 2.0502284314716235e-09,
+      "maxWaterImbalanceM3": 9.324138683375338e-18,
+      "settlementM": 0.0031151529006548657,
+      "referenceM": 0.0031315942575768315,
+      "relativeSettlementError": 0.0052501555340978,
+      "wallSeconds": [
+        0.6453014949997851,
+        0.7057225359999393,
+        0.7494897159999709
+      ],
+      "medianSeconds": 0.7057225359999393,
+      "medianPhaseSeconds": {
+        "mesh": 0.007665410000299744,
+        "elementAssembly": 0.04522784600021623,
+        "scaleAndFactor": 0.09686214899966217,
+        "backsolveAndResidual": 0.16125073599823736,
+        "extract": 0.3073960139990959
+      },
+      "peakRssBytes": 205676544
+    }
+  ]
+}

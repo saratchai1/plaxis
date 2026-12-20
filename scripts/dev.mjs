@@ -1,3 +1,4 @@
+import {localApi} from "./v6-api.mjs";
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -8,11 +9,12 @@ const web = path.join(root, 'web');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.py': 'text/plain; charset=utf-8' };
 const option = name => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : undefined; };
 const port = Number(option('--port') || process.env.PORT || 3000);
-const host = option('--host') || '0.0.0.0';
+const host = option('--host') || '127.0.0.1';
 
 http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if(pathname.startsWith('/api/'))return localApi(req,res,root,pathname);
     const candidate = pathname === '/runner/geoflow_runner.py'
       ? path.join(root, 'runner/geoflow_runner.py')
       : path.resolve(web, '.' + (pathname === '/' ? '/index.html' : pathname));

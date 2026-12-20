@@ -141,14 +141,40 @@ test('stdio engineering tools produce solved calculations and reject invalid inp
 });
 test('Excel workbook import rejects formula cells and preserves units and UTC',async t=>{
   const {call}=await connect(t);
-  const create=async cell=>execute(['-c',[
+  const create=async (cell,link=false)=>execute(['-c',[
     'import sys,io,json,base64,openpyxl',
     'wb=openpyxl.Workbook(); s=wb.active; s.title="Log"',
     'for r in json.load(sys.stdin): s.append(r)',
+    link?'s["A2"].hyperlink="https://example.invalid/unused"':'',
     'b=io.BytesIO(); wb.save(b);print(json.dumps(base64.b64encode(b.getvalue()).decode()))',
   ].join('\n')],[templates.settlement.split(','),['C','A','UTM','MSL','P1','2026-01-01T00:00:00Z',cell]]);
   const args={kind:'settlement',sheet:'Log'};
   const data=await call('import_records',{...args,xlsx:await create(1.5)});
   assert.equal(data.records[0].settlement_down_mm,1.5);
   await call('import_records',{...args,xlsx:await create('=1+1')},'SOLVER_REJECTED');
+  await call('import_records',{...args,xlsx:await create(1.5,true)},'SOLVER_REJECTED');
+});
+test('TEAMG CSV imports preserve units, source labels and unverified classification',async t=>{
+  const {call}=await connect(t);
+  const rows={
+    borelogs:'BH1,1,2,94,0,3,ดินเหนียว',
+    spt:'BH1,3,12,300,60',
+    cptu:'CPT1,5,1000,25,31',
+    laboratory:'S1,2,Triaxial,su,15,kPa',
+    soils:'Clay,15000,0.3,3,25,16,1e-8,1e-8,1e-8',
+    inclinometer:'I1,2025-03-12T00:00:00Z,1,2,3',
+    settlement:'S1,2025-03-12T00:00:00Z,12',
+    piezometer:'P1,2025-03-12T00:00:00Z,85,20',
+    groundwater:'G1,2025-03-12T00:00:00Z,91',
+    construction:'Phase1,2025-03-12T00:00:00Z,2025-03-13T00:00:00Z,loading,25,kPa',
+  };
+  for(const [kind,row] of Object.entries(rows)){
+    const csv='\uFEFF'+templates[kind]+'\r\nTrial,Synthetic,Local,MSL,'+row;
+    const data=await call('import_records',{kind,csv});
+    assert.equal(data.classification,'USER_SUPPLIED_UNVERIFIED');
+    assert.equal(data.header,templates[kind]);
+    assert.equal(data.records[0].source_id,'Synthetic');
+    await call('import_records',{kind,csv:csv.replace('Local','')},'INVALID_INPUT');
+  }
+  await call('import_records',{kind:'settlement',csv:'',xlsx:'a',sheet:'Log'},'INVALID_INPUT');
 });

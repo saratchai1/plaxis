@@ -1,9 +1,14 @@
 # GeoFlow architecture
 
-The integration uses two independent solver families. Results cannot be exchanged solely by matching array dimensions.
+The integration maintains separate browser-native, benchmark-adapter and SI model solver paths. Results cannot be exchanged solely by matching array dimensions.
 
 | Component | Responsibility | Evidence boundary |
 |---|---|---|
+| general/, continuum/, mechanics/ | General SI model service, sparse assembly, constitutive paths and reduced models | Model family determines dimensions and admissible fields. See GENERAL_FEM.md |
+| tracks/ | Immutable model input manifests, isolated roles, MCP transcripts and field extraction replay | Agent evaluation and public model deck scoring are separate |
+| investigation/ | Coupled S6006 campaigns, recovery and solved-state viewer | Numerical trials only |
+| crossv6/ | Independent scikit-fem comparisons and commercial scripting contracts | Local synthetic tests and external execution are distinct |
+| scripts/v6-api.mjs | Bounded local calculation routes and temporary MCP handshake | Four Python templates plus browser-native bank worker |
 | web/soil3d | Inherited browser-native elasticity, seepage, coupled research branches, stability and postprocessing | Each worker or CLI identifies the model and fields it actually computes |
 | web/model.mjs, web/intent.mjs, web/column-solve.mjs | Explicit SI column profile, limited EN/TH extraction and three mixed FEM discretizations | Full schedules, mesh and analytical comparison in the result |
 | workflows/ | Provider-neutral worker, UUID storage, budgets and cancellation | Atomic state, history and SHA-256 linkage under runs/jobs |

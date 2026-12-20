@@ -81,3 +81,7 @@ General SI decks graded 54/54, with all raw extractions replayed. Overall 0.9866
 ## Round 19 · 5.7.0 · PARTIAL
 
 Independent scikit-fem 11 comparisons passed for eleven synthetic models at three levels. Separate Bishop surface check. Seven Python and two Tellus contract tests passed alongside regression. PLAXIS and Tellus vendor runs pending. See docs/V6_CROSS_SOLVER_REPORT.md.
+
+## Round 20 · 6.0.0-rc.1 · PARTIAL
+
+Clean installation, 590 automated tests, independent Tet4/Tet10 checks, two package builds and three Chromium workflows passed. All five edited projects changed results. Trial templates, legacy language coverage and deployment limits remain. See docs/V6_FINAL_ENGINEERING_REPORT.md.

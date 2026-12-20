@@ -36,7 +36,7 @@ All edits take an SI `model`, rerun the resulting model, and return `data.model`
 
 ## Controlled instructions
 
-The deterministic planner accepts a controlled Thai and English vocabulary, rejects ambiguous numbers and missing units, and returns NEEDS_INPUT on incomplete instructions. It supports homogeneous rectangular or explicitly layered Q4 plane-strain models. A client can submit other structured JSON directly to solve_model. No model weights, network inference or external credentials are required. The caller must read the assumptions and retain the original prompt and response.
+The deterministic planner accepts a controlled Thai and English vocabulary, rejects ambiguous numbers and missing units, and returns NEEDS_INPUT on incomplete instructions. It supports homogeneous rectangular or explicitly layered Q4 plane-strain models. A client can submit other structured JSON directly to solve_model. No model weights, network inference or external credentials are required. The caller must read the assumptions and retain the original prompt and response. Space-separated inputs are supported, including dimensionless fields such as `nu .3`. Conversion overflow and numeric underflow block execution.
 
 - `elastic W=8m H=4m E=10MPa nu=.3 q=40kPa` solves a confined uniform surcharge.
 - `น้ำซึม กว้าง 4 เมตร หนา 2 เมตร k=1e-5m/s ซ้าย 6 เมตร ขวา 1 เมตร` solves Darcy flow under fixed total heads.
@@ -63,7 +63,7 @@ If the proposed uniform mesh misses an interface, the planner increases the numb
 
 ## Input records
 
-`import_records` accepts a TEAMG template kind and CSV text, or a base64 XLSX with a named sheet. The available [headers](../teamg/templates) cover borelogs, SPT, CPTu, laboratory, soils, inclinometer, settlement, piezometer, groundwater and construction records. Supply timestamp cells as UTC text. Formula cells, merged or empty values, commas inside fields and workbook macros are unsupported. Use plain values, one record per row, up to 5,000 rows. Inputs pass the TEAMG structural and unit-header checks. They remain unverified. Laboratory unit strings require interpretation before assigning materials. They are never treated as authenticated field measurements.
+`import_records` accepts a TEAMG template kind and CSV text, or a base64 XLSX with a named sheet. The available [headers](../teamg/templates) cover borelogs, SPT, CPTu, laboratory, soils, inclinometer, settlement, piezometer, groundwater and construction records. Supply timestamp cells as UTC text. Formula cells, merged or empty values, commas inside fields, external workbook relationships and macros are unsupported. Use plain values, one record per row, up to 5,000 rows. The selected sheet must have accurate dimensions and expand to at most 1 MB of UTF-8 CSV. A UTF-8 BOM on uploaded CSV text is accepted. Inputs pass the TEAMG structural and unit-header checks. They remain unverified. Laboratory unit strings require interpretation before assigning materials. They are never treated as authenticated field measurements.
 
 ## Runtime and reproduction
 

@@ -1,0 +1,40 @@
+name: GeoFlow public model replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GEOFEM_BENCH: ${{ github.workspace }}/upstream
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plaxis
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Sompote/GeoFEM-Bench
+          ref: a67ea121d383f185dde19c24694849da604b08f8
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm run setup
+        working-directory: plaxis
+      - run: npm run benchmark:all -- --report-file runs/task-regression.json
+        working-directory: plaxis
+      - run: npm run benchmark:general
+        working-directory: plaxis
+      - run: npm run verify:external
+        working-directory: plaxis
+      - run: npm run benchmark:teamg
+        working-directory: plaxis
+      # Summary scores and counts stay in the job log. No field, archive or cache uploads.
