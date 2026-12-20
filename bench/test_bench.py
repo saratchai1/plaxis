@@ -42,6 +42,18 @@ class HarnessTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run.submission(self.out, self.task)
 
+    def test_ambiguous_or_incomplete_submission(self):
+        (self.out / 'report.md').write_text('Fixture')
+        (self.out / 'answer.json').write_text(json.dumps(dict(task=self.task['id'], software='Test', quantities={'force':2})))
+        for raw in ['{"residual":1e400}', '{"a":1,"a":2}']:
+            (self.out / 'evidence.json').write_text(raw)
+            with self.assertRaises(ValueError):
+                run.submission(self.out, self.task)
+        (self.out / 'evidence.json').write_text('{}')
+        self.task['quantities']['settlement'] = {}
+        with self.assertRaises(ValueError):
+            run.submission(self.out, self.task)
+
     def test_denominator(self):
         rows = [dict(status="GRADED", score=.5, tier='B'), dict(status="TIMEOUT", score=None, tier='B'),
                 dict(status="UNSUPPORTED", score=None, tier='A')]

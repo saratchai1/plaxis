@@ -53,3 +53,7 @@ Integrated the workbench, borehole editor, staged section register, reports and 
 ## Final replay and integration
 
 Round 02 is COMPLETE_VERIFIED for the pinned runner. Isolated and development grade paths returned identical scores and answer hashes for all 54. Round 04 now exposes 75 tools with 45 operational and 30 explicit capability errors. The latest test totals and numerical gaps are in docs/FINAL_VALIDATION_REPORT.md and docs/FINAL_BENCHMARK_REPORT.md. Work remains for the release gates in docs/NEXT_DEVELOPMENT_PHASE.md. No deployment or continuing automation.
+
+## Round 13 · 5.1.0 · COMPLETE_VERIFIED
+
+Archived ebf61dc reproduced 424 passes, 54 matching submissions and 80 matching synthetic results. Classified all methods, tightened evidence validation and fixed affine Tet10 survey-origin tolerance with a translated element regression. Scope and limitations in docs/INDEPENDENT_ENGINEERING_AUDIT.md and docs/BENCHMARK_INTEGRITY_AUDIT.md.

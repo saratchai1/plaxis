@@ -123,3 +123,14 @@ test('clipped hydrostatic loads cancel effective stress in a partially wet layer
   for (const points of r.reference.integrationPointStress) for (const s of points) for (const v of s) close(v, 0, 1e-8);
   for (let e = 0; e < r.mesh.elements.length; e++) for (let a = 0; a < 6; a++) close(r.reference.effectiveStress[e][a], r.reference.integrationPointStress[e].reduce((sum, s) => sum + s[a], 0) / TET10_QUADRATURE.length, 1e-12);
 });
+
+test('Tet10 midpoint check rejects the same curved edge at local and survey coordinates', () => {
+  const stiffness = nodes => tet10Stiffness(nodes, 10000, 0.3);
+  const local = stiffness(unitTet().nodes);
+  for (const offset of [0, 1e6, -1e6]) {
+    const nodes = unitTet().nodes.map(([x,y,z]) => [x + offset, y, z]);
+    close(stiffness(nodes)[0][0], local[0][0]);
+    nodes[4][0] += 0.0005;
+    assert.throws(() => stiffness(nodes), /Curved Tet10/);
+  }
+});

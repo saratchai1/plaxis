@@ -1,7 +1,5 @@
 {
-  "base": "f559b170b0eefdb722f5b243e6daddc2c6837bfa",
-  "branch": "feature/geoflow-ai-v5",
-  "target": "5.0.0-rc.1",
+  "branch": "feature/geoflow-ai-v6",
   "designApproval": false,
   "rounds": [
     {
@@ -63,40 +61,80 @@
       "round": 12,
       "status": "PARTIAL",
       "evidence": "Integrated the workbench, borehole editor, staged section register, reports and linked playback. 424 automated tests passed, 0 failed, 0 skipped. Browser, packaging, clean setup and portable checks passed. General structural coupling, provider trials and production release remain pending."
+    },
+    {
+      "round": 13,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Archived ebf61dc reproduced 424 passes, 54 matching submissions and 80 matching synthetic results. Classified all methods, tightened evidence validation and fixed affine Tet10 survey-origin tolerance with a translated element regression. Scope and limitations in docs/INDEPENDENT_ENGINEERING_AUDIT.md and docs/BENCHMARK_INTEGRITY_AUDIT.md."
+    },
+    {
+      "round": 14,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 15,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 16,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 17,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 18,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 19,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "round": 20,
+      "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T11:05:44.646317+00:00",
-  "nextRound": null,
+  "updated": "2026-12-20T11:31:16.718064+00:00",
+  "nextRound": 14,
   "version": "5.0.0-rc.1",
-  "pullRequest": "https://github.com/saratchai1/plaxis/pull/61",
-  "baseBranch": "codex/60-s6006-time-animation",
   "release": "PARTIAL",
-  "next": "docs/NEXT_DEVELOPMENT_PHASE.md",
+  "next": "PROGRESS.md",
   "testCommand": "npm run test:full",
-  "tests": {
-    "passed": 424,
-    "failed": 0,
-    "skipped": 0
-  },
-  "mcp": {
-    "executable": 45,
-    "unsupported": 30
-  },
-  "benchmark": {
-    "revision": "a67ea121d383f185dde19c24694849da604b08f8",
-    "scores": {
-      "A": 1.0,
-      "B": 0.9936833333333333,
-      "C": 0.8674333333333334,
-      "overall": 0.9919333333333333
-    },
-    "matchingIsolatedSubmissions": 54,
-    "blindAgent": false
-  },
   "externalPending": [
     "licensed solver execution",
     "authorized monitoring and independent review",
     "provider trials"
   ],
-  "continuationScheduled": false
+  "continuationScheduled": false,
+  "v5": {
+    "base": "f559b170b0eefdb722f5b243e6daddc2c6837bfa",
+    "target": "5.0.0-rc.1",
+    "baseBranch": "codex/60-s6006-time-animation",
+    "pullRequest": "https://github.com/saratchai1/plaxis/pull/61",
+    "mcp": {
+      "executable": 45,
+      "unsupported": 30
+    },
+    "benchmark": {
+      "revision": "a67ea121d383f185dde19c24694849da604b08f8",
+      "scores": {
+        "A": 1.0,
+        "B": 0.9936833333333333,
+        "C": 0.8674333333333334,
+        "overall": 0.9919333333333333
+      },
+      "matchingIsolatedSubmissions": 54,
+      "blindAgent": false
+    },
+    "tests": {
+      "passed": 424,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "base": "ebf61dcdfea8dc2ae34c4bef0207790899b35da0",
+  "target": "6.0.0-rc.1",
+  "baseBranch": "feature/geoflow-ai-v5"
 }
