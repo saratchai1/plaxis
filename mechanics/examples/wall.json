@@ -1,0 +1,1 @@
+{"units":"SI","analysis":"member","kind":"plate","length":10,"segments":20,"E":30e9,"A":0.5,"I":0.01,"soil":1e7,"tip":1e8,"stages":[{"force":0,"load":20000,"excavation":1},{"force":0,"load":50000,"excavation":4,"supports":[{"depth":2,"stiffness":1e7,"kind":"anchor"}]}]}

@@ -74,7 +74,8 @@
     },
     {
       "round": 15,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL",
+      "evidence": "Added associated Drucker–Prager continuum, material return maps and reduced soft-soil, member and interface laws. 55 joint numerical tests and regression passed. See docs/ADVANCED_MODELS.md and docs/FIELD_DIAGNOSIS.md for 18 controlled field perturbations. No unique physical error attribution or site calibration."
     },
     {
       "round": 16,
@@ -97,8 +98,8 @@
       "status": "NOT_IMPLEMENTED"
     }
   ],
-  "updated": "2026-12-20T11:34:48.399460+00:00",
-  "nextRound": 15,
+  "updated": "2026-12-20T11:37:00.186563+00:00",
+  "nextRound": 16,
   "version": "5.0.0-rc.1",
   "release": "PARTIAL",
   "next": "PROGRESS.md",

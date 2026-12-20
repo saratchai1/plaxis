@@ -1,0 +1,56 @@
+{
+  "scope": "Synthetic reduced models and constitutive paths in SI",
+  "relativePileHeadError": {
+    "8": 0.0037048751759007903,
+    "16": 0.0009305983788077121,
+    "32": 0.00023292510710681835,
+    "64": 5.824852443880868e-05,
+    "128": 1.4563209510765063e-05
+  },
+  "absoluteDegreeOfConsolidationError": {
+    "10": 0.0011596191694769331,
+    "20": 0.0008357426514098432,
+    "40": 0.0004821098324745421,
+    "80": 0.00025792531355828263
+  },
+  "relativeEffectiveTangentError": {
+    "perturbation": 1e-08,
+    "increment": [
+      0.002,
+      -0.003,
+      0.001,
+      0.006,
+      0.001,
+      0.0
+    ],
+    "MohrCoulomb": 1.4805308622750303e-10,
+    "CamClay": 2.986406326935419e-10
+  },
+  "examples": {
+    "cell.json": {
+      "hash": "97e805ce3fab956ad09fb0fc9fbcd2235c49bf7c6370a6268b95f4def6a4aa2d",
+      "stepCount": 70,
+      "maximumResidual": 7.750575605314225e-10
+    },
+    "path.json": {
+      "hash": "c44cd2cfecfeeccde30ad2c1b7ab08f9357751af43e77a57cd944d87c9658d05",
+      "stepCount": 1,
+      "maximumResidual": 0.0
+    },
+    "pvd.json": {
+      "hash": "f7a5dc2dd1a04e77bb74e51cd1da92756caccfc8e9fee6f0bd6f0b736285b9f8",
+      "stepCount": 30,
+      "maximumResidual": 6.667247779104735e-09,
+      "headDisplacementM": 1.452232830584292,
+      "absoluteImbalanceMax": 4.929497125164689e-10,
+      "cumulativeWaterDefectM": -7.127727297273623e-10
+    },
+    "wall.json": {
+      "hash": "45cc90fde133831feb73213de49b4e1adea445f99f29582e3b2a38e71354f9b1",
+      "stepCount": 2,
+      "maximumResidual": 1.2069940567016601e-11,
+      "headDisplacementM": 0.02503179710195659,
+      "absoluteImbalanceMax": 5.7392753660678864e-08
+    }
+  }
+}

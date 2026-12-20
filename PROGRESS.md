@@ -61,3 +61,7 @@ Archived ebf61dc reproduced 424 passes, 54 matching submissions and 80 matching 
 ## Round 14 · 5.2.0 · PARTIAL
 
 Added the general SI solver, 2D/axisymmetric/3D continuum and layered-line modules. 20 focused tests passed with refined modal check. Baseline passed. Arbitrary meshing, excavation stress memory and nonlinear 3D support remain limited. See docs/GENERAL_FEM.md.
+
+## Round 15 · 5.3.0 · PARTIAL
+
+Added associated Drucker–Prager continuum, material return maps and reduced soft-soil, member and interface laws. 55 joint numerical tests and regression passed. See docs/ADVANCED_MODELS.md and docs/FIELD_DIAGNOSIS.md for 18 controlled field perturbations. No unique physical error attribution or site calibration.

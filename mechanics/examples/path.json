@@ -1,0 +1,1 @@
+{"units":"SI","analysis":"material_point","kind":"mohr_coulomb","E":10e6,"nu":0.3,"phi":30,"psi":0,"cohesion":1e4,"vertical":50000,"ocr":1.2,"stages":[{"strain":[0,0,0,0,0,0]}]}

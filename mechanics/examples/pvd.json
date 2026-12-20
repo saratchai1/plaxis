@@ -1,0 +1,1 @@
+{"units":"SI","analysis":"soft_column","length":10,"segments":20,"stress":50000,"ocr":1.2,"lambda":0.15,"kappa":0.025,"kv":1e-9,"kh":2e-9,"spacing":1.2,"radius":0.035,"stages":[{"load":10000,"vacuum":30000,"seconds":864000,"steps":10},{"load":50000,"vacuum":60000,"seconds":8640000,"steps":20}]}

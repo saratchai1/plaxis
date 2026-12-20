@@ -22,6 +22,11 @@ def solve(model):
             from mechanics import solve as member
 
             return member(model)
+        if a in ("plasticity", "strength_reduction"):
+            from .nonlinear import run
+
+            mesh, states = run(model)
+            return result(model, mesh, states)
         keys(
             model,
             "units analysis mode geometry materials constraints loads observations stages initial damping",
@@ -68,7 +73,7 @@ def solve(model):
             require(
                 type(steps) is int
                 and 0 < steps <= 2000
-                and (len(states) + steps) * m.n <= 300000,
+                and (len(states) + steps) * max(m.n, m.ne, len(points)) <= 300000,
                 "Invalid or excessive step count",
             )
             dt = number(stage.get("duration", 0)) / steps
@@ -175,15 +180,19 @@ def solve(model):
                 t += dt
                 diag.update(relativeResidual=err)
                 states.append(s.state(u, p, t, diag, points))
-        raw = json.dumps(
-            model, sort_keys=True, separators=(",", ":"), allow_nan=False
-        ).encode()
-        return dict(
-            model=json.loads(raw),
-            sha256=hashlib.sha256(raw).hexdigest(),
-            converged=True,
-            engine="GeoFlow SI 6.0.0-rc.1",
-            calculatedAt=datetime.now(timezone.utc).isoformat(),
-            mesh=m.summary(),
-            states=states,
-        )
+        return result(model, m, states)
+
+
+def result(model, m, states):
+    raw = json.dumps(
+        model, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()
+    return dict(
+        model=json.loads(raw),
+        sha256=hashlib.sha256(raw).hexdigest(),
+        converged=True,
+        engine="GeoFlow SI 6.0.0-rc.1",
+        calculatedAt=datetime.now(timezone.utc).isoformat(),
+        mesh=m.summary(),
+        states=states,
+    )

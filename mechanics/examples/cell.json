@@ -1,0 +1,15 @@
+{
+  "analysis": "material_point",
+  "units": "SI",
+  "kind": "cam_clay",
+  "K0": 1,
+  "vertical": 80000,
+  "M": 1.15,
+  "nu": 0.2,
+  "lambda": 0.14,
+  "kappa": 0.025,
+  "stages": [
+    {"cell": 80000, "axial": 0.001, "repeat": 60},
+    {"cell": 80000, "axial": -0.0002, "repeat": 10}
+  ]
+}

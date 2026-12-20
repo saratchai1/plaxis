@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from itertools import product
+from math import prod
 import numpy as np
 
 
@@ -89,13 +90,17 @@ class Mesh:
         names = ["left", "right", "bottom", "top", "front", "back"][: 2 * d]
         self.facets = defaultdict(list)
         self.faces = {}
+        element_limit = 10000 if d == 2 else 3000
         if "size" in spec:
             keys(spec, "size cells origin top layerIds")
             size = array(spec["size"], (d,))
             low = array(spec.get("origin", [0] * d), (d,))
             cells = indices(spec["cells"], 5001, (d,))
             require(
-                cells.min() >= 1 and cells.prod() <= 10000 and size.min() > 0,
+                cells.min() >= 1
+                and prod(map(int, cells)) <= element_limit
+                and prod(int(i) + 1 for i in cells) * d <= 40000
+                and size.min() > 0,
                 "Check mesh dimensions",
             )
             axes = [np.linspace(a, a + s, n + 1) for a, s, n in zip(low, size, cells)]
@@ -117,8 +122,11 @@ class Mesh:
         else:
             keys(spec, "nodes elements materialIds")
             n = len(spec["nodes"])
-            x = array(spec["nodes"], (n, d))
             ne = len(spec["elements"])
+            require(
+                0 < n * d <= 40000 and 0 < ne <= element_limit, "Mesh resource limit"
+            )
+            x = array(spec["nodes"], (n, d))
             conn = indices(spec["elements"], n, (ne, 2**d))
             mids = indices(spec.get("materialIds", [0] * ne), count, (ne,))
             for i, name in enumerate(names):

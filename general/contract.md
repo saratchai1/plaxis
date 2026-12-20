@@ -17,3 +17,9 @@ From repository root call `python -m general` with one JSON model on stdin or `f
 - Extra state fields include `stage`, `volume` (m³), `inactive`, `strain` (engineering shear), `totalStress` (coupled only), `flux` (Darcy velocity m/s), `reactions` (N), `forceBalanceError` (N), `fluidReaction` (m³/s), `fluidStorageChange`, `fluidDeformationChange`, `fluidInput`, `waterBalanceError` (m³ per step or m³/s at steady state). Stress, strain and flux are evaluated at the parent cell centre. For a point on a shared face the lowest-index containing cell wins. Displacement and pressure are interpolated using the cell shape functions.
 - Extension analyses `line` (continuum package) and `member`, `material_point`, `soft_column` (mechanics package) have separate reduced model contracts. Their outputs are specific to each formulation.
 - Run tests with `OPENBLAS_NUM_THREADS=1 python -m unittest general.test_general -v`. See [engineering notes](../docs/GENERAL_FEM.md).
+
+## Drained plasticity
+
+Set `analysis` to `plasticity` for associated perfectly plastic Drucker–Prager. Supply `c` in Pa and `phi` in degrees with each elastic material. Plane strain, axisymmetry and 3D are available. The initial state is stress free. Each stage linearly ramps its loads and prescribed motions from the previous stage over `steps` increments. Keep the same support degrees of freedom throughout. For a single reduced-strength trial, use `analysis: "strength_reduction"` with a top-level `factor` ≥ 1. This is a user-selected trial, never an automatic safety factor.
+
+Outputs include `stress` and `plasticStrain` averaged by volume over Gauss points, `yieldingPoints` as counts of returned integration points in that increment per cell, `iterations` as free force residuals per Newton iteration and `strengthFactor` as the imposed divisor. Nonconvergence is an error. See `general/test_plastic.py` for loading, unloading, strength reduction and collapse rejection examples.
