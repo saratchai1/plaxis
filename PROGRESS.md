@@ -117,3 +117,7 @@ Editable Thai and English Q4/H8 site calculator, SI import and export, real solv
 ## Round 28 · 7.0.0-rc.1 · COMPLETE_PENDING_EXTERNAL_VERIFICATION
 
 Clean Linux release suite passed 647 tests with zero failures and skips. Both public tracks graded 54 tasks twice, with 108 repeat submission digests matching. All 80 synthetic cases executed. The launcher, 80-tool MCP inventory, site study and Chromium workflows passed. Independent field, commercial, provider and target workstation trials remain pending.
+
+## Handover check · 7.0.0-rc.1 · test maintenance (not a new round)
+
+Claude Code restored the bundle at 6b84ab3 on Linux CPU with Python 3.12.3, Node 22.23.5 and Chrome for Testing 158. With the pinned GeoFEM-Bench a67ea121 checkout, npm test passed 647 with zero failures and skips, and benchmark:v7 reproduced Track A 0.991933 and Track B 0.986611 with 54/54 extraction replay. test:browser:v6 failed on Chromium 158 because the PDF preview calls print() on load and Page.printToPDF reported the page was already printing. The v6 browser test now records that single print() call on the popup window and then captures the PDF. Application code is unchanged. test:full then passed in one run. Earlier rounds and evidence files are unchanged.

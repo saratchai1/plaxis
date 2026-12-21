@@ -143,7 +143,7 @@
       "evidence": "Clean Linux release suite passed 647 tests with zero failures and skips. Both public tracks graded 54 tasks twice, with 108 repeat submission digests matching. All 80 synthetic cases executed. The launcher, 80-tool MCP inventory, site study and Chromium workflows passed. Independent field, commercial, provider and target workstation trials remain pending."
     }
   ],
-  "updated": "2026-12-20T18:18:04.253547+00:00",
+  "updated": "2026-12-21T07:22:38.393131+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",
@@ -288,5 +288,13 @@
     }
   },
   "distribution": "local source and Git bundle",
-  "deployment": null
+  "deployment": null,
+  "maintenance": [
+    {
+      "date": "2026-12-21",
+      "kind": "test",
+      "scope": "scripts/v6-browser.py",
+      "evidence": "Chromium 158 rejected Page.printToPDF while the PDF preview's own print() was pending. The test now records exactly one print() call on the popup and then captures the PDF. Application code unchanged. test:full passed in one run with the pinned GeoFEM-Bench checkout: 647 tests, zero failures and skips, all four browser suites."
+    }
+  ]
 }
