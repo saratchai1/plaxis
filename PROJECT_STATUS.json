@@ -141,9 +141,14 @@
       "round": 28,
       "status": "COMPLETE_PENDING_EXTERNAL_VERIFICATION",
       "evidence": "Clean Linux release suite passed 647 tests with zero failures and skips. Both public tracks graded 54 tasks twice, with 108 repeat submission digests matching. All 80 synthetic cases executed. The launcher, 80-tool MCP inventory, site study and Chromium workflows passed. Independent field, commercial, provider and target workstation trials remain pending."
+    },
+    {
+      "round": 29,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Strip contact resultant: uniform Q4 converged at order 1.01 and graded Q4 at 1.75 to within 0.01% of an independent scikit-fem P2 limit of 61,325.62 N/m (order 2.00, GCI 0.014%). The 1.71% step is edge-singularity first-order error. Side-boundary distance lowered the resultant by up to 6.8% (width limit 57,160 N/m). Seven new tests. Solver and tolerances unchanged. Synthetic elastic plane strain only. See docs/V7_CONTACT.md and npm run verify:contact."
     }
   ],
-  "updated": "2026-12-21T07:22:38.393131+00:00",
+  "updated": "2026-12-21T10:39:42.050384+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

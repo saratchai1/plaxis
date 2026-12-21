@@ -16,7 +16,7 @@ The remaining engineering constraints in [v6](V6_KNOWN_LIMITATIONS.md) still app
 
 ## 23 · Frictionless contact
 
-[Independent active set enumeration](V7_CONTACT.md) checks nonuniform contact against scikit-fem. A rigid platen closes and reopens in the patch example. Force-controlled or frictional soil–structure interfaces require other formulations. Midstrip reaction still changed by 1.71% on the last refinement.
+[Independent active set enumeration](V7_CONTACT.md) checks nonuniform contact against scikit-fem. A rigid platen closes and reopens in the patch example. Force-controlled or frictional soil–structure interfaces require other formulations. The 1.71% midstrip change was first-order convergence from the edge singularity. Round 29 graded meshes agree with an independent P2 limit within 0.01%. Moving the side supports outward lowers the resultant by up to 6.8%. See the round 29 section of the contact note.
 
 ## 24 · Instrument records
 

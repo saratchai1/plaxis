@@ -65,7 +65,37 @@ For a central 1 m strip on the same 4 m wide example, the `test_midstrip_refinem
 | 32 × 16 | 9 | 63.448 kN |
 | 64 × 32 | 17 | 62.381 kN |
 
-The last two reactions differ by 1.71% relative to the finest result despite algebraic residuals below 10⁻¹⁵. This illustrates sensitivity to discretization around a sharp footing edge. The sequence alone does not establish a continuum limit.
+The last two reactions differ by 1.71% relative to the finest result despite algebraic residuals below 10⁻¹⁵. This illustrates sensitivity to discretization around a sharp footing edge. Round 29 resolves this sequence below.
+
+## Round 29 · convergence and boundary distance of the strip resultant
+
+Reproduce with `npm run verify:contact`, which writes `runs/v7-contact.json`. Add `--deep` to the Python module for a 96-level reference. The study keeps the example material, the 3 mm net closure and the 1 m central strip. Unit tests are in `crossv6/test_contact_compare.py`.
+
+The independent reference in `crossv6/contact_reference.py` imports no GeoFlow code. It uses scikit-fem quadratic triangles, prescribes u_y = −3 mm under the strip with u_x free, and sums the vertical reactions of every footing DOF. This bilateral idealisation equals the unilateral problem only when every candidate node stays in contact and in compression. The study checks that for every production run. A strip spanning the whole width reproduces the uniaxial-strain resultant B M w / H within 10⁻¹⁰.
+
+The rigid edge carries a square-root traction singularity. On uniform Q4 meshes the resultant therefore converges at first order. The 1.71% step is the expected halving of a first-order error, not a solver defect. Power grading x = L (i/n)² toward both footing edges and the surface raises the observed order. Orders and extrapolations use the last three levels with a refinement ratio of 2. The grid convergence index (GCI) uses a safety factor of 1.25.
+
+| Family | Levels | Finest resultant | Observed order | Extrapolated | vs reference |
+|---|---|---:|---:|---:|---:|
+| Q4 uniform, production | 8 … 128 cells across | 61,851.53 N | 1.01 | 61,331.66 N | +0.0099% |
+| Q4 graded β = 2, production | n = 6 … 48 | 61,370.75 N | 1.75 | 61,323.51 N | −0.0034% |
+| P2 graded β = 2, reference | n = 6 … 48 | 61,332.55 N | 2.00 | 61,325.62 N | GCI 0.014% |
+
+The 128 × 64 uniform mesh is within 0.86% of the reference limit. The graded n = 48 mesh with 9,216 Q4 cells is within 0.074%. The original 64 × 32 result of 62,381 N overstates the limit by 1.72%. For this geometry, use the graded mesh or report the extrapolated value with its GCI.
+
+The side rollers sit only 1.5 m from each footing edge in the example. The resultant falls as the layer widens with the 2 m depth and footing fixed. Each width uses three graded levels for both solvers. Production and reference agree within 0.016% at every width.
+
+| Layer width | Edge distance | Reference resultant | Change from 4 m |
+|---:|---:|---:|---:|
+| 4 m | 1.5 m | 61,325.6 N | 0 |
+| 8 m | 3.5 m | 58,613.6 N | −4.42% |
+| 16 m | 7.5 m | 57,871.5 N | −5.63% |
+| 32 m | 15.5 m | 57,510.8 N | −6.22% |
+| 64 m | 31.5 m | 57,333.0 N | −6.51% |
+
+The width change halves with each doubling, an observed order of 1.02. Extrapolating the last three widths gives 57,160 N with a GCI of 0.38%, about 6.8% below the 4 m example. Side-boundary distance therefore matters more than mesh size here. Specify the lateral extent from the physical problem, and repeat a boundary study whenever a footing sits close to a support.
+
+Limits of this round: plane strain, linear elasticity, one smooth rigid strip on a layer with a roller base, synthetic properties. The study does not address friction, pore pressure, plasticity, 3D footings or a deformable footing. The production solver and its acceptance tolerances are unchanged.
 
 ## Limits
 

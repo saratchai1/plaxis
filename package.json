@@ -49,6 +49,7 @@
     "test:browser:v6": "python scripts/v6-browser.py",
     "profile:fem": "python scripts/profile-fem.py --study",
     "verify:site": "python -m crossv6.site_compare",
+    "verify:contact": "python -m crossv6.contact_compare",
     "verify:monitoring": "python -m validation.monitoring examples/v7-monitoring-observations.csv examples/v7-monitoring-model.json",
     "test:browser:v7": "python scripts/v7-browser.py",
     "benchmark:v7": "npm run benchmark:all -- --report-file runs/v7/track-a.json && npm run benchmark:general && mkdir -p runs/v7 && (cd runs/v7 && node ../../teamg/catalog.mjs --run) && python -m bench.release"
