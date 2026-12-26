@@ -146,9 +146,14 @@
       "round": 29,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Strip contact resultant: uniform Q4 converged at order 1.01 and graded Q4 at 1.75 to within 0.01% of an independent scikit-fem P2 limit of 61,325.62 N/m (order 2.00, GCI 0.014%). The 1.71% step is edge-singularity first-order error. Side-boundary distance lowered the resultant by up to 6.8% (width limit 57,160 N/m). Seven new tests. Solver and tolerances unchanged. Synthetic elastic plane strain only. See docs/V7_CONTACT.md and npm run verify:contact."
+    },
+    {
+      "round": 30,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Round 30 synthetic contact study verified. H27 n=5 to 6 changes below 1% for normal, shear, moment and work on both cycles. Energy discrepancy below 0.094% on n=4 to 6. Independent contact iteration checked 411 stages. Minimum norm selection passed the 0.1% local shear sensitivity check on subdivided n=2 and 3. Loaded corner mean changed by 1.55%. No claim of unique physical tractions or field validation. See docs/V7_SQUARE_CONTACT.md."
     }
   ],
-  "updated": "2026-12-21T10:39:42.050384+00:00",
+  "updated": "2026-12-26T08:29:18+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

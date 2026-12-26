@@ -1,5 +1,7 @@
 # Frictionless contact with a prescribed rigid plane
 
+The separate [Round 30 square footing study](V7_SQUARE_CONTACT.md) explores friction under a single proportional indentation. The API below remains frictionless.
+
 Round 23 adds a unilateral boundary condition to the small-strain elastic Q4 and H8 continuum. Examples include a footing driven into soil, uplift against a ceiling and one-sided restraint by a rigid wall. The plane can push on a selected surface and lift away again. All data in the example and tests are synthetic.
 
 ## Reproduce

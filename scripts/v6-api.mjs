@@ -38,7 +38,7 @@ export async function localApi(req,res,root,pathname) {
     !/^(127\.0\.0\.1|localhost|\[::1\])(:\d{1,5})?$/.test(host) ||
     req.headers.origin!=='http://'+host || req.method!=='POST' ||
     req.headers['content-type']!=='application/json') return reply(403,{error:'Local browser only'});
-  if(!['/api/solve','/api/mcp','/api/plan','/api/site','/api/site-monitor'].includes(pathname))return reply(404,{error:'Unknown route'});
+  if(!['/api/solve','/api/mcp','/api/plan','/api/site','/api/site-monitor','/api/contact'].includes(pathname))return reply(404,{error:'Unknown route'});
   const parts=[];
   let size=0;
   try{
@@ -51,16 +51,24 @@ export async function localApi(req,res,root,pathname) {
     busy=true;
     try{
       const body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)));
-      const keys={'/api/solve':['id','values'],'/api/mcp':[],'/api/plan':['instruction'],'/api/site':['model'],
+      const keys={'/api/contact':['side','depth','E','nu','mu','n'],'/api/solve':['id','values'],'/api/mcp':[],'/api/plan':['instruction'],'/api/site':['model'],
         '/api/site-monitor':['model','site','datum','epoch','pressureID','settlementID','observations']}[pathname];
       if(!body || typeof body!=='object' || Array.isArray(body) || Object.keys(body).length!==keys.length || keys.some(k=>!Object.hasOwn(body,k))){
         return reply(422,{error:'Unexpected request fields'});
       }
-      if(pathname==='/api/site'||pathname==='/api/site-monitor'){
+      if(pathname==='/api/site'||pathname==='/api/site-monitor'||pathname==='/api/contact'){
         const controller=new AbortController();
         const cancel=()=>controller.abort();
         res.once('close',cancel);
         try {
+          if(pathname==='/api/contact'){
+            if(!keys.every(key=>Number.isFinite(body[key]))) return reply(422,{error:'Numeric inputs required'});
+            const {execute}=await import('../mcp/bridge.mjs');
+            const packet=await execute(['-m','crossv6.square_live'],body,controller.signal);
+            if(packet.designApproval!==false || packet.rock?.length!==96 || packet.travel?.length!==113 ||
+               !keys.every(k=>packet.inputs?.[k]===body[k]))throw Error('Incomplete contact result');
+            return reply(200,packet);
+          }
           return reply(200,await runSite(body,pathname==='/api/site-monitor',controller.signal));
         } finally { res.off('close',cancel); }
       }
