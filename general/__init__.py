@@ -29,6 +29,11 @@ def solve(model):
     with np.errstate(divide="raise", invalid="raise", over="raise"):
         require(model["units"] == "SI", "Use SI m N kg s Pa")
         a = model["analysis"]
+        if a == "soil_consolidation":
+            from .poro import run
+
+            mesh, states = run(model)
+            return dict(result(model, mesh, states), designApproval=False)
         if a in MODULES:
             return import_module(MODULES[a]).solve(model)
         if a in ("plasticity", "strength_reduction", "mohr_coulomb", "hardening_soil"):

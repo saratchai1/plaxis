@@ -71,3 +71,7 @@ Round 21 first returned eight process or transport failures in the restricted ex
 ## 31 · Drained soil constitutive laws
 
 The [Round 31 verification](V7_SOIL_MODELS.md) covers non-associated Mohr-Coulomb and a pressure-dependent Hardening Soil variant with coupled shear and volumetric histories. The FE integration uses staged total displacement targets and equilibrium relative to a uniform isotropic reference stress. The strip is a distributed load on an elastic-plastic layer. Replay the example inputs and generate the offline report with `npm run verify:soil31`. These opt-in paths have no effect on benchmark material selection. Site calibration, general coupled pore pressure evolution and independent commercial comparison remain open.
+
+## 32 · Coupled saturated flow
+
+The [nonlinear consolidation record](V7_COUPLED_SOIL.md) covers the hydrostatic datum, flow boundaries, soil history, balance and column checks. Design approval remains false.

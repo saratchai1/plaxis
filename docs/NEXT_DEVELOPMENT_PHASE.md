@@ -7,3 +7,5 @@ Resume from feature/geoflow-ai-v7 in the local checkout or Git bundle. Inspect g
 3. Resolve S6006 datum conflicts and provenance. Require authorized monitoring, groundwater, survey, revetment and acceptance inputs before considering a drawdown recommendation. Run spatial refinements and licensed workstation checks with frozen model manifests.
 4. Expand the common SI schema and MCP coverage only with negative and conservation tests. Qualify multi-stage load paths, reliability under interruptions and resource isolation. Separate general-purpose model generation from task-specific benchmark code.
 5. Commission a fresh, genuinely blind agent trial with approved providers, matched hardware, budgets and records. Independently review the engineering reports. Qualify the release on target workstations before any merge or deployment.
+
+After [Round 32](V7_COUPLED_SOIL.md), independently check layered drainage and lateral seepage under nonuniform loading before extending the saturated formulation to moving water tables.

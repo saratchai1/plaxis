@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoFlow • การทรุดตัวและน้ำใต้ดิน</title>
+<style>
+body{margin:0;background:#eef4f4;color:#123047;font:16px/1.6 system-ui}
+main{max-width:880px;margin:auto;padding:4vw}h1{font-size:clamp(23px,4vw,36px);margin:6px 0}
+b{color:#087469}article{background:white;padding:20px;border-radius:14px;margin:16px 0}
+button,select{font:inherit;color:#fff;background:#133a51;border:0;border-radius:8px;padding:8px;margin:3px}
+input,svg{width:100%;accent-color:#087469}#values{font-variant-numeric:tabular-nums}
+small{color:#476275}svg{display:block}label{display:block;margin-top:12px}
+</style>
+<main>
+<b>GEOFLOW　 /　 32　 •　 การทดลองเชิงตัวเลข</b>
+<h1>การทรุดตัวและน้ำใต้ดิน</h1>
+ดินอิ่มน้ำหนา 2 ม. ระบายน้ำด้านบน เพิ่มแรงกดถึง 200 kPa คงโหลด ลดเฮดน้ำจาก 3 เป็น 2 ม. แล้วคืนระดับน้ำพร้อมลดแรงกดเหลือ 100 kPa
+<article>
+<select id="metric" aria-label="ตัวแปร">
+<option value="settlement_mm">การทรุดตัวที่ผิวดิน (มม.)</option>
+<option value="excess_kPa">แรงดันน้ำส่วนเกินที่ฐาน (kPa)</option>
+<option value="netIn_m3">น้ำเข้าสุทธิสะสม (ม³)</option>
+</select>
+<button id="csv">ดาวน์โหลด CSV</button>
+<svg id="plot" viewBox="0 0 600 265" role="img" aria-label="กราฟผลตามเวลา"></svg>
+<label for="step" id="label"></label>
+<input type="range" min="0" max="115" value="51" id="step">
+<div id="values" aria-live="polite"></div>
+</article>
+<article><b>การตรวจสอบความละเอียด</b><div id="checks"></div></article>
+<small>ตัวอย่างสังเคราะห์ต่อความกว้าง 1 ม. ค่าบวกของน้ำสุทธิหมายถึงไหลเข้า ค่าลบหมายถึงไหลออก ใช้เพื่อทดสอบซอฟต์แวร์เท่านั้น ยังไม่ผ่านการรับรองเพื่อการออกแบบ</small>
+</main>
+<script>
+const data=__DATA__;
+const get=id=>document.getElementById(id), paths=Object.values(data.paths),
+names=['Mohr-Coulomb','Hardening Soil'],colors=['#087469','#bd4c19'],
+pct=x=>(100*x).toFixed(3)+'%';
+function draw(){
+ const i=+get('step').value,k=get('metric').value,r=paths[0][i],vals=paths.flat().map(a=>a[k]);
+ const lo=Math.min(0,...vals),hi=Math.max(0,...vals),x=a=>82+490*a.time_s/125000,
+ y=v=>210-185*(v-lo)/(hi-lo);
+ let svg='';
+ for(let j=0;j<=4;j++){
+  const v=lo+(hi-lo)*j/4;
+  svg+='<path d="M82 '+y(v)+'h490" stroke="#dce6ea"/><text x="75" text-anchor="end" y="'+(y(v)+5)+'">'+Number(v.toPrecision(3))+'</text>';
+ }
+ for(let j=0;j<=5;j++)svg+='<text x="'+(82+98*j)+'" y="231" text-anchor="middle">'+25*j+'</text>';
+ svg+='<text x="327" y="257" text-anchor="middle">เวลา (พันวินาที)</text><path stroke="#234" stroke-dasharray="4 3" d="M'+x(r)+' 20V210"/>';
+ get('values').innerHTML=paths.map((a,j)=>{
+  svg+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="3" points="'+a.map(b=>x(b)+','+y(b[k])).join(' ')+'"/><circle cx="'+x(r)+'" cy="'+y(a[i][k])+'" r="5" fill="'+colors[j]+'"/>';
+  return '<strong style="color:'+colors[j]+'">'+names[j]+'　'+a[i][k].toFixed(5)+'</strong>';
+ }).join('<br>');
+ get('plot').innerHTML=svg;
+ get('label').textContent=(i+1)+' / 116　'+['เพิ่มแรงกด','คงโหลด','ลดเฮดน้ำ','คืนเฮดน้ำและลดโหลด'][r.stage]+'　'+r.time_s+' s';
+}
+get('step').oninput=get('metric').onchange=draw;draw();
+const check=data.series.at(-1);
+get('checks').innerText='เทียบคำตอบอนุกรมกรณียืดหยุ่น 16 ชั้น 32 ช่วงเวลา คลาดเคลื่อนด้านแรงดัน '+pct(check.pressureError)+' และการทรุดตัว '+pct(check.settlementError)+'\nการเปลี่ยนแปลงสูงสุดของการทรุดตัวปลายช่วงเทียบกับค่าสูงสุดของชุดละเอียด\n'+Object.values(data.sensitivity).map((s,i)=>names[i]+'　เพิ่มชั้นดิน '+pct(s.mesh.settlement_mm)+'　ลดช่วงเวลา '+pct(s.time.settlement_mm)).join('\n');
+get('csv').onclick=()=>{
+ const a=document.createElement('a'),lines=['law,'+Object.keys(paths[0][0]).join(',')];
+ paths.forEach((p,i)=>p.forEach(r=>lines.push(names[i]+','+Object.values(r).join(','))));
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+ a.download='soil32.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script></html>
