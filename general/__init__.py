@@ -31,11 +31,14 @@ def solve(model):
         a = model["analysis"]
         if a in MODULES:
             return import_module(MODULES[a]).solve(model)
-        if a in ("plasticity", "strength_reduction"):
+        if a in ("plasticity", "strength_reduction", "mohr_coulomb", "hardening_soil"):
             from .nonlinear import run
 
             mesh, states = run(model)
-            return result(model, mesh, states)
+            output = result(model, mesh, states)
+            if a in ("mohr_coulomb", "hardening_soil"):
+                output["designApproval"] = False
+            return output
         keys(
             model,
             "units analysis mode geometry materials constraints loads observations stages initial damping"

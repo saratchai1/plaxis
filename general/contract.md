@@ -18,6 +18,14 @@ From repository root call `python -m general` with one JSON model on stdin or `f
 - Extension analyses `line` (continuum package) and `member`, `material_point`, `soft_column` (mechanics package) have separate reduced model contracts. Their outputs are specific to each formulation.
 - Run tests with `OPENBLAS_NUM_THREADS=1 python -m unittest general.test_general -v`. See [engineering notes](../docs/GENERAL_FEM.md).
 
+## Effective stress soil analyses
+
+For staged Q4 plane strain, axisymmetric or H8 analysis, use `mohr_coulomb` or `hardening_soil`. See [Round 31 soil model definitions](../docs/V7_SOIL_MODELS.md) for the parameter table, sign conventions, state output and limitations. External tractions are increments relative to the balanced isotropic initialPressure. Both new FEM laws report designApproval false.
+
+- [Mohr-Coulomb strip](../examples/v7-mohr_coulomb.json)
+- [Hardening Soil strip](../examples/v7-hardening_soil.json)
+- [Hardening Soil triaxial material point](../examples/v7-hs-point.json)
+
 ## Drained plasticity
 
 Set `analysis` to `plasticity` for associated perfectly plastic Drucker–Prager. Supply `c` in Pa and `phi` in degrees with each elastic material. Plane strain, axisymmetry and 3D are available. The initial state is stress free. Each stage linearly ramps its loads and prescribed motions from the previous stage over `steps` increments. Keep the same support degrees of freedom throughout. For a single reduced-strength trial, use `analysis: "strength_reduction"` with a top-level `factor` ≥ 1. This is a user-selected trial, never an automatic safety factor.

@@ -151,9 +151,14 @@
       "round": 30,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Round 30 synthetic contact study verified. H27 n=5 to 6 changes below 1% for normal, shear, moment and work on both cycles. Energy discrepancy below 0.094% on n=4 to 6. Independent contact iteration checked 411 stages. Minimum norm selection passed the 0.1% local shear sensitivity check on subdivided n=2 and 3. Loaded corner mean changed by 1.55%. No claim of unique physical tractions or field validation. See docs/V7_SQUARE_CONTACT.md."
+    },
+    {
+      "round": 31,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Opt-in drained Mohr-Coulomb and Hardening Soil variant for plane strain, axisymmetry and H8. 216 constant-cell states within 0.005 Pa of closed-form solutions. Reference constrained tangent 25.000009 MPa. Peak stage-end change from 20 to 40 increments below 0.507% on the fixed synthetic strip mesh. No field or commercial qualification. See docs/V7_SOIL_MODELS.md."
     }
   ],
-  "updated": "2026-12-26T08:29:18+00:00",
+  "updated": "2026-12-26T11:15:24+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

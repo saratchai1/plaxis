@@ -59,9 +59,12 @@ class Plastic:
                 ]
             )
             materials.append({k: v for k, v in mat.items() if k not in ("c", "phi")})
+        self.beta, self.cohesion = np.asarray(coefficients)[m.m].T
+        self.setup(m, model, materials)
+
+    def setup(self, m, model, materials):
         self.s = System(m, {**model, "analysis": "elastic", "materials": materials}, [])
         self.m = m
-        self.beta, self.cohesion = np.asarray(coefficients)[m.m].T
         self.stations = [m.station(p)[2:] for p in quadrature(m.d)]
         self.sigma = np.zeros((len(self.stations), m.ne, 6))
         self.u = np.zeros(m.width)
@@ -88,6 +91,10 @@ class Plastic:
                 K += Bt @ C @ B
         return internal, stress, yielded, K
 
+    def accept(self, sigma, u):
+        self.sigma = sigma
+        self.u = u
+
     def increment(self, force, bc):
         m = self.m
         trial = self.u.copy()
@@ -104,8 +111,7 @@ class Plastic:
             scale = max(1, np.linalg.norm(force), np.linalg.norm(internal))
             history.append(float(norm / scale))
             if history[-1] <= 1e-8:
-                self.sigma = sigma
-                self.u = trial
+                self.accept(sigma, trial)
                 residual[free] = 0
                 return residual, yielded, history
             stiffness = sparse(K, m.dofs, m.dofs, m.width, m.width)
@@ -122,16 +128,21 @@ class Plastic:
                 )
         raise ValueError(f"Plastic iteration limit, residual {history[-1]}")
 
-    def state(self, force, reaction, yielded, history, t, stage, points, factor):
+    def plastic_strain(self):
         m = self.m
-        mean = np.sum(self.weights[:, :, None] * self.sigma, axis=0)
-        plastic = np.zeros_like(mean)
+        plastic = np.zeros_like(self.sigma[0])
         for k, (B, w) in enumerate(self.stations):
             eps = (
                 B @ self.u[m.dofs][:, :, None]
                 - self.inverseC @ self.sigma[k, :, :, None]
             )[:, :, 0]
             plastic += self.weights[k, :, None] * eps
+        return plastic
+
+    def state(self, force, reaction, yielded, history, t, stage, points, factor):
+        m = self.m
+        mean = np.sum(self.weights[:, :, None] * self.sigma, axis=0)
+        plastic = self.plastic_strain()
         resultant = (force + reaction).reshape(m.n, m.d).sum(0)
         diag = dict(
             stage=stage,
@@ -173,7 +184,12 @@ def run(model):
     )
     m = Mesh(model["geometry"], model["mode"], len(model["materials"]))
     require(m.ne <= 1500, "Nonlinear mesh limit")
-    P = Plastic(m, model, factor)
+    if model["analysis"] in ("mohr_coulomb", "hardening_soil"):
+        from .soil import SoilFEM
+
+        P = SoilFEM(m, model)
+    else:
+        P = Plastic(m, model, factor)
     points = model.get("observations", [])
     require(len(points) <= 500, "Too many observations")
     points = [(x, *m.locate(x)) for x in points]

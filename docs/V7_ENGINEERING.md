@@ -66,3 +66,8 @@ Round 21 first returned eight process or transport failures in the restricted ex
 - Contact is linear elastic with an axis-aligned prescribed rigid surface. Friction, forced penetration by an unknown platen displacement, coupled contact flow and general moving interfaces remain outside its scope.
 - Monitoring input classifications are user declarations. No authorized independent field campaign, verified S6006 datum or safe drawdown rate is available. The current calibration and validation data are synthetic.
 - No new blind AI provider score, PLAXIS or Tellus3D run, Windows/WSL2 execution, GPU trial, public deployment or engineering approval is included. Use a reviewed deployment environment and obtain independent professional review for design.
+
+
+## 31 · Drained soil constitutive laws
+
+The [Round 31 verification](V7_SOIL_MODELS.md) covers non-associated Mohr-Coulomb and a pressure-dependent Hardening Soil variant with coupled shear and volumetric histories. The FE integration uses staged total displacement targets and equilibrium relative to a uniform isotropic reference stress. The strip is a distributed load on an elastic-plastic layer. Replay the example inputs and generate the offline report with `npm run verify:soil31`. These opt-in paths have no effect on benchmark material selection. Site calibration, general coupled pore pressure evolution and independent commercial comparison remain open.

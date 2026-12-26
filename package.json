@@ -56,6 +56,7 @@
     "verify:square:validation": "python -m crossv6.square_validation",
     "verify:square:faces": "python -m crossv6.square_faces",
     "verify:square:review": "python -m crossv6.square_review",
+    "verify:soil31": "python -m crossv6.soil31",
     "verify:square:resolution": "python -m crossv6.square_resolution",
     "verify:square:uniqueness": "python -m crossv6.square_uniqueness",
     "verify:square:friction": "python -m crossv6.square_friction",
