@@ -166,9 +166,14 @@
       "round": 33,
       "status": "PARTIAL",
       "evidence": "Soft Soil variant, five compression paths, 15 CU comparisons and 12 coupled wall runs. Numerical checks passed. Peak CU bias persists and the static strength interval is mesh dependent. No equivalent PLAXIS replay or field approval. See docs/V7_SOFT_SOIL_WALL.md."
+    },
+    {
+      "round": 34,
+      "status": "PARTIAL",
+      "evidence": "CU pressure history reduced mean absolute peak discrepancy from 25.54 to 12.37 kPa in 15 graph comparisons. Six two-sided flood wall cases passed balance checks. High-pressure bias and mesh sensitivity remain. See docs/V7_CU_DRAWDOWN.md."
     }
   ],
-  "updated": "2026-12-26T12:26:19+00:00",
+  "updated": "2026-12-26T18:30:24+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

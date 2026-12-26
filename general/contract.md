@@ -49,3 +49,7 @@ Use `analysis: "site_study"` on the same confined profile for independent doubli
 Use analysis soil_consolidation for coupled saturated flow with law mohr_coulomb or hardening_soil. See [inputs, outputs and reference datum](../docs/V7_COUPLED_SOIL.md).
 
 The [Soft Soil and flood wall contract](../docs/V7_SOFT_SOIL_WALL.md) covers soft_soil, per-material laws via soil_consolidation with law layered, and flood_wall. Global FS remains unavailable. The wall returns a separate optional discrete static reduction interval.
+
+## Round 34
+
+[CU preparation and two-sided drawdown](../docs/V7_CU_DRAWDOWN.md) adds cu_path and optional insideHead and hydraulicTransfer for flood_wall. The remaining priorities are independent high-pressure CU measurements and mesh convergence of the wall response.

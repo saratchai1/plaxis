@@ -79,3 +79,7 @@ The [nonlinear consolidation record](V7_COUPLED_SOIL.md) covers the hydrostatic 
 ## 33 · Soft Soil and Nava Nakorn
 
 [Round 33 evidence and limitations](V7_SOFT_SOIL_WALL.md) includes independent cell and transfer checks, staged pore pressure, flexible footing contact and static reduction. The five-hole CU peaks show systematic overprediction. Test success does not qualify the site.
+
+## Round 34
+
+[CU preparation and two-sided drawdown](V7_CU_DRAWDOWN.md) adds cu_path and optional insideHead and hydraulicTransfer for flood_wall. The remaining priorities are independent high-pressure CU measurements and mesh convergence of the wall response.

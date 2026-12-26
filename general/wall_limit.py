@@ -13,7 +13,7 @@ from .mesh import quadrature, require
 from .system import sparse
 
 
-def bracket(sys, h):
+def bracket(sys, h, inside=0.0):
     m, b, soil = sys.m, sys.base, sys.soil
     # Rigid virtual displacements of the plate (x, y, rotation about toe).
     R = np.tile(np.eye(3), (b.b + 1, 1))
@@ -22,7 +22,9 @@ def bracket(sys, h):
     free[list(sys.fixed)] = False
     virtual = sp.block_diag((sp.eye(m.width, format="csr")[free], R.T), format="csr")
     # Contact pressure and initial preload act on the common boundary.
-    rhs = virtual @ (b.load(h, 1.0) + b.N.T @ (b.wt * b.initial - b.H.T @ sys.p))
+    rhs = virtual @ (
+        b.load(h, 1.0, inside) + b.N.T @ (b.wt * b.initial) - b.U.T @ sys.p
+    )
     count = 4 * m.ne
     n = len(b.initial)
     scale = 1e5

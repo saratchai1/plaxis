@@ -12,6 +12,7 @@ from .system import System, Reduced, residual
 
 # Only analysis families belong in the registry. No user-controlled import paths.
 MODULES = {
+    "cu_path":"general.cu",
     "flood_wall":"general.flood",
     "site":"general.site",
     "site_study":"general.study",

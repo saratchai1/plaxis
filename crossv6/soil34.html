@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoFlow • นวนคร ระยะน้ำลด</title>
+<style>
+body{background:#f1f5f5;color:#143645;margin:auto;padding:4vw;max-width:920px;font:16px/1.6 system-ui}
+header{border-top:5px solid #00776a;padding-top:16px}section{padding:4%;background:white;border-radius:14px;margin:20px 0}
+h1,h2,p{margin:8px 0}h2{font-size:1.25rem}strong,small{color:#006c60}select{padding:7px;font:inherit;background:white;border:1px solid #aabdc4;border-radius:6px;max-width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #d6e4e4;padding:6px 2px}th:first-child,td:first-child{text-align:left}
+svg{width:100%;font:15px system-ui}#summary{font-size:1.2rem;font-weight:600;color:#006c60}
+@media(max-width:540px){body{font-size:14px}table{font-size:12px}h1{font-size:1.55rem}}
+</style>
+<header><strong>GEOFLOW　/　34　 •　 นวนคร</strong>
+<h1>ประวัติแรงดันดินและช่วงน้ำลด</h1>
+ผลจำลองเพื่อการวิจัยเท่านั้น ยังไม่มีค่า Global FS หรือการรับรองความปลอดภัย</header>
+<section><h2>01　แรงเฉือนสูงสุดจากการทดสอบ CU</h2>
+<p>เปรียบเทียบ q สูงสุด (kPa) กับค่าประมาณจากกราฟงานวิจัย มทส. รูป 4.6–4.16</p>
+<label>หลุมเจาะ <select id="hole"><option value="0">ทั้ง 5 หลุม</option></select></label>
+<p id="summary"></p>
+<table><thead><tr><th>BH</th><th>แรงดัน</th><th>กราฟ</th><th>ตั้ง OCR ใหม่</th><th>ตามประวัติ</th><th>ผลต่าง*</th></tr></thead><tbody id="lab"></tbody></table>
+<p>* ค่าตามประวัติลบค่าจากกราฟ เริ่มที่ 50 kPa และสมมติแรงดันครากเริ่มต้น 62.5 kPa ทุกหลุม ประวัติจริงยังไม่ทราบ</p></section>
+<section><h2>02　แรงยกส่วนเพิ่มใต้ฐานกำแพง</h2>
+<p>หลังน้ำท่วม 120 วัน เพิ่มน้ำด้านในเป็น 0.40 ม. ใน 1 วัน จากนั้นลดน้ำด้านนอกจาก 1.40 ม. จนถึงผิวดิน โดยคงระดับด้านในไว้</p>
+<label>เปรียบเทียบกับกรณีน้ำลดใน 1 วัน<br><select id="compare">
+<option value="slow">น้ำลดใน 30 วัน</option><option value="time">เพิ่มขั้นเวลาเป็นสองเท่า</option>
+<option value="coarse">ตาข่ายหยาบ</option><option value="fine">ตาข่ายละเอียด</option>
+<option value="lumped">รวมแรงดันที่จุดต่อ</option></select></label>
+<p><strong>━━ ระยะ 1 วัน (ฐาน)</strong>　<span style="color:#ad4914">┄┄ กรณีเปรียบเทียบ</span></p>
+<svg id="plot" viewBox="0 0 460 200" role="img" aria-label="แรงยกส่วนเพิ่ม kN/m ตามวันหลังเริ่มลดน้ำ"></svg>
+<p>แรงยก (kN/m) ตามวันหลังเริ่มลดน้ำ เส้นเชื่อมค่าที่คำนวณแต่ละขั้น</p>
+<table><thead><tr><th>วัน</th><th>น้ำข้างนอก<br>ม.</th><th>แรงยก<br>kN/m</th><th>ยอดกำแพง<br>มม.</th><th>แรงเฉือน<br>kN/m</th><th>โมเมนต์<br>kN·m/m</th></tr></thead><tbody id="wall"></tbody></table>
+<p>ตารางแสดงกรณีที่เลือก แรงเฉือนและโมเมนต์ที่โคนผนังคิดเฉพาะผลสุทธิจากน้ำ เครื่องหมายลบหมายถึงแรงกลับทิศจากช่วงน้ำท่วม</p>
+</section><footer>แบบจำลองสมมติระดับน้ำและเงื่อนไขขอบเขต ผลไวต่อขนาดตาข่าย ยังใช้ยืนยันผล PLAXIS 2D ไม่ได้</footer>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+for(let n=1;n<=5;n++)el('hole').add(new Option('BH-'+n,n));
+function lab(){
+ const a=data.cells.filter(v=>!+el('hole').value||v.hole===+el('hole').value);
+ const mae=k=>(a.reduce((s,v)=>s+Math.abs(v[k]-v.plot),0)/a.length).toFixed(2);
+ el('summary').textContent='ความคลาดเคลื่อนสัมบูรณ์เฉลี่ย '+mae('reset')+' → '+mae('prepared')+' kPa';
+ el('lab').innerHTML=a.map(v=>row([v.hole,v.p,v.plot,v.reset.toFixed(2),v.prepared.toFixed(2),(v.prepared-v.plot).toFixed(2)])).join('');
+}
+function wall(){
+ const a=data.cases[el('compare').value].filter(v=>v.day>=0);
+ const b=data.cases.fast.filter(v=>v.day>=0);
+ const ymax=Math.ceil(Math.max(...a.concat(b).map(v=>v.uplift))/4)*4;
+ const x=d=>36+6.7*d,y=v=>168-144*v/ymax;
+ let s='';
+ for(let i=0;i<=4;i++){
+ const v=i*ymax/4;
+ s+='<path stroke="#cdd" d="M36 '+y(v)+'h402"/><text x="7" y="'+(y(v)+5)+'">'+v+'</text>';
+ s+='<text text-anchor="middle" x="'+x(15*i)+'" y="190">'+15*i+'</text>';
+ }
+ for(const t of [b,a])s+='<polyline fill="none" stroke-width="3" stroke="'+(t===b?'#00776a':'#ad4914')+'" stroke-dasharray="'+(t===b?'none':'6 5')+'" points="'+t.map(v=>x(v.day)+','+y(v.uplift)).join(' ')+'"/>';
+ el('plot').innerHTML=s;
+ el('wall').innerHTML=a.map(v=>row([+v.day.toFixed(3),v.outer.toFixed(2),...[v.uplift,v.crest,v.shear,v.moment].map(n=>n.toFixed(3))])).join('');
+}
+el('hole').onchange=lab;el('compare').onchange=wall;lab();wall();
+</script></html>

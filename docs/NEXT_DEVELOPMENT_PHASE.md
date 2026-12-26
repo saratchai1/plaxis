@@ -11,3 +11,7 @@ Resume from feature/geoflow-ai-v7 in the local checkout or Git bundle. Inspect g
 After [Round 32](V7_COUPLED_SOIL.md), independently check layered drainage and lateral seepage under nonuniform loading before extending the saturated formulation to moving water tables.
 
 For Nava Nakorn, resolve the surveyed datum, initial stress and pore-pressure paths, wall-interface and pipe details, and raw triaxial and compression data. Investigate bias at high confinement and the difference between equilibrium continuation and static collapse before any release. Preserve the [Round 33 study](V7_SOFT_SOIL_WALL.md) and its withheld checks.
+
+## Round 34
+
+[CU preparation and two-sided drawdown](V7_CU_DRAWDOWN.md) adds cu_path and optional insideHead and hydraulicTransfer for flood_wall. The remaining priorities are independent high-pressure CU measurements and mesh convergence of the wall response.
