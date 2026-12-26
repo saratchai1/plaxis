@@ -1,0 +1,116 @@
+{
+  "units": "SI",
+  "analysis": "soil_consolidation",
+  "mode": "plane_strain",
+  "geometry": {
+    "size": [
+      1,
+      2
+    ],
+    "cells": [
+      1,
+      4
+    ]
+  },
+  "materials": [
+    {
+      "c": 2000.0,
+      "phi": 20.0,
+      "psi": 2.0,
+      "nu": 0.2,
+      "initialPressure": 50000,
+      "E": 30000000.0,
+      "alpha": 1.0,
+      "storage": 1e-09,
+      "k": 1e-07
+    }
+  ],
+  "constraints": [
+    {
+      "face": "left",
+      "axis": "x"
+    },
+    {
+      "face": "bottom",
+      "axis": "y"
+    },
+    {
+      "face": "top",
+      "axis": "head",
+      "value": 3.0
+    },
+    {
+      "face": "right",
+      "axis": "x"
+    }
+  ],
+  "observations": [
+    [
+      0.5,
+      2
+    ],
+    [
+      0.5,
+      0
+    ]
+  ],
+  "stages": [
+    {
+      "duration": 5000,
+      "steps": 20,
+      "ramp": true
+    },
+    {
+      "duration": 40000,
+      "steps": 32
+    },
+    {
+      "duration": 30000,
+      "steps": 24,
+      "constraints": [
+        {
+          "face": "left",
+          "axis": "x"
+        },
+        {
+          "face": "bottom",
+          "axis": "y"
+        },
+        {
+          "face": "top",
+          "axis": "head",
+          "value": 2.0
+        },
+        {
+          "face": "right",
+          "axis": "x"
+        }
+      ]
+    },
+    {
+      "duration": 50000,
+      "steps": 40,
+      "ramp": true,
+      "loads": [
+        {
+          "face": "top",
+          "traction": [
+            0,
+            -100000
+          ]
+        }
+      ]
+    }
+  ],
+  "law": "mohr_coulomb",
+  "waterLevel": 3.0,
+  "loads": [
+    {
+      "face": "top",
+      "traction": [
+        0,
+        -200000
+      ]
+    }
+  ]
+}

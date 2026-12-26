@@ -1,0 +1,26 @@
+{
+  "units": "SI",
+  "analysis": "cu_path",
+  "material": {
+    "c": 12000.0,
+    "phi": 20.7,
+    "nu": 0.2,
+    "initialPressure": 50000.0,
+    "pc": 62500.0,
+    "M": 1.4,
+    "lambdaStar": 0.21830253908188263,
+    "kappaStar": 0.025310439313841485
+  },
+  "pressurePath": [
+    {
+      "pressure": 200000,
+      "duration": 3600,
+      "steps": 12
+    }
+  ],
+  "shear": {
+    "strain": 0.1,
+    "duration": 3600,
+    "steps": 40
+  }
+}

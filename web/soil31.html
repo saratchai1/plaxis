@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoFlow · การตอบสนองของดิน</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#17334a;font:16px/1.6 system-ui,Tahoma,sans-serif}
+main{max-width:1000px;margin:auto;padding:2rem 4%}section{background:white;border:1px solid #dce5e7;border-radius:14px;padding:1.25rem;margin:1rem 0}
+h1,h2,p{margin:.25rem 0 .7rem}h2{font-size:1.18rem}small{color:#546975}
+header,.row{display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+select,button{font:inherit;border-radius:8px;padding:.4rem .8rem;border:1px solid #a2baba;background:white;color:inherit}button{background:#096961;color:white;cursor:pointer}
+svg{width:100%;display:block}input{width:100%;accent-color:#087971}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .25rem;border-bottom:1px solid #dae6e7}th:first-child,td:first-child{text-align:left}
+#legend{display:flex;gap:1rem;flex-wrap:wrap;font-weight:600}#legend span:before{content:"";display:inline-block;width:.8rem;height:.8rem;background:currentColor;margin-right:.4rem;border-radius:50%}
+@media(max-width:600px){main{padding:.75rem}section{padding:.7rem}h1{font-size:1.5rem}table{font-size:.84rem}}
+</style>
+<main><header><strong>GeoFlow AI　/　31</strong><small>แบบจำลองวิจัย · ยังไม่รับรองงานออกแบบ</small></header>
+<h1>ดินตอบสนองต่อโหลดอย่างไร</h1>
+<p id="help">สร้างรายงานด้วย npm run verify:soil31 แล้วเปิด runs/soil31.html</p>
+<div id="app" hidden><section>
+<div class="row"><select id="mode" aria-label="กรณีทดสอบ"><option value="strip">ฐานรากแถบ · เพิ่ม ลด และให้โหลดซ้ำ</option><option value="cell">ทดสอบสามแกนแบบระบายน้ำ</option></select>
+<select id="cell" aria-label="แรงดันรอบตัว" hidden><option>50 kPa</option><option selected>100 kPa</option><option>200 kPa</option></select><button id="csv">บันทึก CSV</button></div>
+<p id="note"></p><div id="legend"><span style="color:#006e65">Mohr-Coulomb</span><span style="color:#b7491b">Hardening Soil</span></div>
+<svg id="plot" viewBox="0 0 720 320" role="img" aria-label="กราฟเปรียบเทียบผลคำนวณทั้งสองโมเดล"></svg>
+<input type="range" id="step" min="1" aria-label="ขั้นโหลด">
+<div class="row"><strong id="label"></strong><small>เลื่อนเพื่อดูแต่ละขั้น</small></div>
+<table><thead><tr><th>แบบจำลอง</th><th id="quantity"></th></tr></thead><tbody id="values"></tbody></table>
+</section><section><h2>ขอบเขตการเปรียบเทียบ</h2>
+<p>ผลคำนวณล่วงหน้าจากดินสมมติที่มีมุมเสียดทาน 30° และแรงยึดเหนี่ยว 5 kPa ทั้งสองกรณีใช้โมดูลัสยืดหยุ่นอ้างอิง 90 MPa ส่วน Hardening Soil ใช้ E₅₀ เท่ากับ 30 MPa และ Eₒₑd เท่ากับ 25 MPa ที่แรงดันอ้างอิง 100 kPa</p>
+<p id="audit"></p><small>แรงกดบนฐานรากเป็นแรงกระจายสม่ำเสมอบนผิวดิน ความเครียดมีขนาดเล็ก ไม่มีการคำนวณแรงดันน้ำส่วนเกิน</small></section></div></main>
+<script>
+const report=/*report*/null;
+if(report){
+const el=id=>document.getElementById(id),mode=el('mode'),cell=el('cell'),step=el('step');
+const laws=[report.laws.mohr_coulomb,report.laws.hardening_soil],colors=['#006e65','#b7491b'];
+let data,strip;
+function setup(){
+ strip=mode.value==='strip';cell.hidden=strip;
+ data=laws.map(l=>strip?l.strip.map(v=>v.settlement_mm):l.cells[cell.selectedIndex].q_Pa.map(q=>q/1000));
+ step.max=data[0].length;step.value=strip?40:step.max;
+ el('quantity').textContent=strip?'ทรุดตัว (มม.)':'ความเค้นเบี่ยงเบน (kPa)';
+ el('note').textContent=strip?'ชั้นดินกว้าง 4 ม. ลึก 2 ม. เพิ่มแรงกดถึง 240 kPa ลดเหลือ 60 kPa แล้วเพิ่มกลับถึง 240 kPa':'เพิ่มความเครียดแนวแกนถึง 1.2% ที่แรงดันรอบตัวคงที่';
+ draw()
+}
+function draw(){
+ const i=+step.value,n=+step.max,peak=Math.max(...data.flat())*1.05,x=j=>65+625*j/n,y=v=>268-230*v/peak;
+ let s='<g font-size="18" fill="#38586a">';
+ for(let j=0;j<=4;j++){let v=peak*j/4;s+='<path stroke="#d7e3e5" d="M65 '+y(v)+' H690"/><text x="55" y="'+(y(v)+6)+'" text-anchor="end">'+v.toFixed(strip?1:0)+'</text>'}
+ s+='<text x="65" y="23">'+el('quantity').textContent+'</text>';
+ for(let j=0;j<=6;j++)s+='<text x="'+x(j*n/6)+'" y="300" text-anchor="middle">'+(strip?j*20:(j*.2).toFixed(1)+'%')+'</text>';
+ s+='<path stroke="#536c77" stroke-dasharray="5 4" d="M'+x(i)+' 38 V268"/>';
+ data.forEach((a,k)=>{s+='<polyline fill="none" stroke="'+colors[k]+'" stroke-width="4" points="65,268 '+a.map((v,j)=>x(j+1)+','+y(v)).join(' ')+'"/><circle cx="'+x(i)+'" cy="'+y(a[i-1])+'" r="6" fill="'+colors[k]+'"/>'});
+ el('plot').innerHTML=s+'</g>';
+ el('label').textContent='ขั้น '+i+' / '+n+' · '+(strip?'แรงกด '+laws[0].strip[i-1].load_kPa.toFixed(1)+' kPa':'ความเครียด '+(1.2*i/n).toFixed(3)+'%');
+ el('values').innerHTML=['Mohr-Coulomb','Hardening Soil'].map((v,k)=>'<tr><td>'+v+'</td><td>'+data[k][i-1].toFixed(4)+'</td></tr>').join('')
+}
+el('csv').onclick=()=>{
+ const csv=[strip?'step,load_kPa,MC_mm,HS_mm':'step,cell_kPa,strain,MC_q_kPa,HS_q_kPa',...data[0].map((v,j)=>[j+1,strip?laws[0].strip[j].load_kPa:parseInt(cell.value)+','+(.012*(j+1)/data[0].length),v,data[1][j]].join(','))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='GeoFlow-31-'+mode.value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+el('audit').textContent='เมื่อเพิ่มจาก 20 เป็น 40 ขั้นต่อช่วง ค่าทรุดตัวปลายช่วงของ Hardening Soil เปลี่ยนสูงสุด '+(laws[1].maxRelativeStepChange*100).toFixed(2)+'% การตรวจนี้ครอบคลุมความละเอียดของขั้นโหลดในตัวอย่างนี้เท่านั้น';
+mode.onchange=cell.onchange=setup;step.oninput=draw;el('app').hidden=false;el('help').hidden=true;setup()
+}
+</script></html>

@@ -151,7 +151,8 @@ def cam_clay(trial, G, pc, lam, kap, M):
 
 def point(m):
     kind = m.get("kind")
-    if kind not in ("mohr_coulomb", "cam_clay"):
+    hs = kind == "hardening_soil"
+    if not hs and kind not in ("mohr_coulomb", "cam_clay"):
         raise ValueError("Unsupported material point")
     mc = kind == "mohr_coulomb"
     fields(
@@ -160,6 +161,8 @@ def point(m):
         + (
             "E psi cohesion hardening exponent reference smallStrain strainScale"
             if mc
+            else "psi cohesion E50Ref EurRef EoedRef pRef m Rf K0nc pc"
+            if hs
             else "lambda kappa M pc"
         ),
     )
@@ -177,7 +180,47 @@ def point(m):
     accumulated = 0.0
     shear = 0.0
     history = []
-    if mc:
+    if hs:
+        from .soil import History, Soil
+
+        params = {
+            key: m[key]
+            for key in (
+                "psi",
+                "phi",
+                "nu",
+                "E50Ref",
+                "EurRef",
+                "EoedRef",
+                "pRef",
+                "m",
+                "Rf",
+                "K0nc",
+                "pc",
+            )
+            if key in m
+        }
+        law = Soil(
+            kind,
+            dict(
+                **params,
+                c=number(m, "cohesion", lo=0),
+                initialPressure=min(sv, k0 * sv),
+            ),
+        )
+        minor = min(sv, k0 * sv)
+        q = abs(sv - k0 * sv)
+        ratio = q / law.failure(minor)
+        if ratio > 1 or law.radius(np.diag(s)) > law.pc0 * (1 + 1e-10):
+            raise ValueError("Initial stress outside Hardening Soil envelope")
+        h = History(
+            2
+            * q
+            / law.weight(minor)
+            * (1 / (law.ei * (1 - law.rf * ratio)) - 1 / law.E)
+        )
+        ep = np.zeros(6)
+    elif mc:
         E = number(m, "E", lo=1)
         psi = number(m, "psi", 0, 0, phi)
         ref = number(m, "reference", 1e5, 1)
@@ -215,7 +258,9 @@ def point(m):
         p = np.trace(s) / 3
         if p <= 0:
             raise ValueError("Mean effective compression must be positive")
-        if mc:
+        if hs:
+            Et = law.E * law.weight(np.linalg.eigvalsh(s)[0])
+        elif mc:
             Et = E * (p / ref) ** exp * (1 + (boost - 1) / (1 + shear / decay))
             G = Et / (2 * (1 + nu))
             K = Et / (3 * (1 - 2 * nu))
@@ -223,6 +268,17 @@ def point(m):
             G = 1.5 * p / kap * (1 - 2 * nu) / (1 + nu)
 
         def integrate(de):
+            if hs:
+                factors = np.array([1, 1, 1, 2, 2, 2])
+                stress, next_h, dp, C, error = law.update(
+                    pack(s), pack(de) * factors, h
+                )
+                return (
+                    tensor(stress),
+                    (next_h, dp),
+                    lambda e: tensor(C @ (pack(e) * factors)),
+                    error,
+                )
             if mc:
                 return coulomb(
                     s + elastic(K, G, de), K, G, N, P, limit + H * accumulated, H
@@ -289,7 +345,19 @@ def point(m):
                 u = number(m, "pressure", 0)
             new, change, D, err = integrate(de)
         total_strain += de
-        if mc:
+        if hs:
+            next_h, dp = change
+            ep += dp
+            item = dict(
+                shearHistory=float(next_h.gamma),
+                capVolumetricStrain=float(next_h.cap_strain),
+                capPressure=float(law.pc(next_h.cap_strain)),
+                yielded=next_h != h,
+                plasticStrain=ep.tolist(),
+                E=float(Et),
+            )
+            h = next_h
+        elif mc:
             accumulated += change
             shear += np.sqrt(2) * np.linalg.norm(dev(de))
             item = dict(
@@ -322,4 +390,7 @@ def point(m):
             ).tolist(),
         )
         history.append(item)
-    return dict(history=history, formulation=kind, K0=float(k0))
+    response = dict(history=history, formulation=kind, K0=float(k0))
+    if hs:
+        response["designApproval"] = False
+    return response

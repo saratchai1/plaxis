@@ -162,7 +162,7 @@ def solve(model):
     raw = json.dumps(model,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
     result.update(
         model=json.loads(raw), sha256=hashlib.sha256(raw).hexdigest(),
-        converged=True, engine="GeoFlow SI 6.0.0-rc.1", calculatedAt=datetime.now(timezone.utc).isoformat(),
+        converged=True, engine="GeoFlow SI 7.0.0-rc.1", calculatedAt=datetime.now(timezone.utc).isoformat(),
         discharge=q, dischargeUnit="m3/s/m", massBalanceError=difference,
         elements=len(result["mesh"]["elements"]), dofs=len(result["head"]),
     )

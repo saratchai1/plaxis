@@ -21,5 +21,13 @@ See PROJECT_STATUS.json for status and PROGRESS.md for evidence. Version numbers
 18. 5.6.0 general solver decks and frozen offline MCP evaluation
 19. 5.7.0 external scikit-fem and licensed workstation contracts
 20. 6.0.0-rc.1 integrated editable local workbench and release verification
+21. 6.1 reproduce v6 and unify benchmark checkout selection
+22. 6.2 layered staged Biot models for Q4 and H8
+23. 6.3 rigid frictionless contact and release
+24. 6.4 instrument monitoring and datum gates
+25. 6.5 bounded refinement studies and MCP operations
+26. 6.6 independent stratified consolidation and regression
+27. 6.7 interactive site workbench
+28. 7.0.0-rc.1 release, verification and handoff
 
 Release requires independent engineering review, regression checks, supported domain declarations and reproducible evidence. Research targets for A/B/C and overall mean are 0.95/0.95/0.75 and 0.94.

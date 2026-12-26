@@ -12,6 +12,12 @@ from .system import System, Reduced, residual
 
 # Only analysis families belong in the registry. No user-controlled import paths.
 MODULES = {
+    "wall_adaptive":"general.adaptive",
+    "cu_path":"general.cu",
+    "flood_wall":"general.flood",
+    "site":"general.site",
+    "site_study":"general.study",
+    "contact":"general.contact",
     "cavity":"continuum.cavity", "radial_consolidation":"mechanics.radial",
     "shear_motion":"continuum.motion", "layer":"continuum.layers",
     "limit":"mechanics.limit", "groundwater":"continuum.seepage",
@@ -26,13 +32,21 @@ def solve(model):
     with np.errstate(divide="raise", invalid="raise", over="raise"):
         require(model["units"] == "SI", "Use SI m N kg s Pa")
         a = model["analysis"]
+        if a == "soil_consolidation":
+            from .poro import run
+
+            mesh, states = run(model)
+            return dict(result(model, mesh, states), designApproval=False)
         if a in MODULES:
             return import_module(MODULES[a]).solve(model)
-        if a in ("plasticity", "strength_reduction"):
+        if a in ("plasticity", "strength_reduction", "mohr_coulomb", "hardening_soil", "soft_soil"):
             from .nonlinear import run
 
             mesh, states = run(model)
-            return result(model, mesh, states)
+            output = result(model, mesh, states)
+            if a in ("mohr_coulomb", "hardening_soil", "soft_soil"):
+                output["designApproval"] = False
+            return output
         keys(
             model,
             "units analysis mode geometry materials constraints loads observations stages initial damping"
@@ -205,7 +219,7 @@ def result(model, m, states):
         model=json.loads(raw),
         sha256=hashlib.sha256(raw).hexdigest(),
         converged=True,
-        engine="GeoFlow SI 6.0.0-rc.1",
+        engine="GeoFlow SI 7.0.0-rc.1",
         calculatedAt=datetime.now(timezone.utc).isoformat(),
         mesh=m.summary(),
         states=states,

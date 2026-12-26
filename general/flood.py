@@ -1,0 +1,665 @@
+"""Plane-strain saturated flood-wall section with a flexible strip footing.
+
+SI, y upward. The footing occupies a rectangular slot. Its two rigid
+end faces and flexible underside exchange effective contact forces and
+water pressure with the Q4 grid. The loaded cantilever is condensed exactly.
+"""
+
+import math
+from itertools import pairwise
+
+import numpy as np
+from scipy.sparse import block_diag, bmat, csr_matrix, diags, hstack
+
+from mechanics.soil import History
+
+from .mesh import Mesh, keys, number, quadrature, require
+from .poro import WATER, Coupled, peak
+from .system import Reduced, sparse
+
+
+def section(model):
+    keys(
+        model,
+        "units analysis layers wall mesh stages reduction staticCheck hydraulicTransfer failureSearch",
+    )
+    wall = model["wall"]
+    keys(
+        wall,
+        "width depth height E area inertia baseThickness unitWeight kn kt friction baseEI",
+    )
+    w = {
+        k: number(wall[k], True)
+        for k in [
+            "width",
+            "depth",
+            "height",
+            "E",
+            "area",
+            "inertia",
+            "baseThickness",
+            "unitWeight",
+            "kn",
+            "kt",
+            "friction",
+        ]
+    }
+    width, d = w["width"], w["depth"]
+    require(w["baseThickness"] <= d, "Footing thicker than embedment")
+    spec = model["mesh"]
+    keys(spec, "reach side base vertical extension splits")
+    reach = number(spec["reach"], True)
+    ns, nb, nv = (spec[k] for k in ("side", "base", "vertical"))
+    require(
+        all(type(n) is int and 1 <= n <= 64 for n in (ns, nb, nv))
+        and nb >= 2
+        and ns >= 2,
+        "Invalid mesh",
+    )
+    layers = model["layers"]
+    require(type(layers) is list and 1 <= len(layers) <= 30, "Layer count")
+    depths = [0.0, d]
+    mats = []
+    gamma = []
+    for layer in layers:
+        keys(layer, "bottom saturatedWeight material")
+        bottom = number(layer["bottom"], True)
+        require(
+            bottom > depths[-1], "Base must lie in first layer and depths must increase"
+        )
+        depths.append(bottom)
+        gamma.append(number(layer["saturatedWeight"], True) - WATER)
+        require(gamma[-1] > 0, "Submerged weight must be positive")
+        mat = layer["material"]
+        require(
+            mat["law"] in ("soft_soil", "mohr_coulomb")
+            and mat["alpha"] == 1
+            and mat.get("psi", 0) == 0,
+            "Use MC or Soft Soil with alpha=1 and zero dilation",
+        )
+        mats.append(mat)
+    require((2 * ns + nb) * nv * (len(layers) + 1) <= 1500, "Wall mesh limit")
+    off = reach * np.linspace(0, 1, ns + 1)[1:] ** 2
+    if "extension" in spec:
+        extension = number(spec["extension"], True)
+        off = np.r_[off, reach + np.linspace(0, extension, 5)[1:]]
+        ns += 4
+        require((2 * ns + nb) * nv * (len(layers) + 1) <= 1500, "Extended mesh limit")
+    z = [0.0]
+    for a, b in pairwise(depths):
+        local = np.linspace(0, 1, nv + 1)[1:]
+        z.extend(a + (b - a) * (local**2 if a == d else local))
+    splits = spec.get("splits", [])
+    require(type(splits) is list and len(splits) <= 6, "Invalid refinement history")
+    for step in splits:
+        keys(step, "side rows base faces")
+
+        def bisect(axis, selected):
+            require(
+                type(selected) is list
+                and len(selected) < len(axis)
+                and all(type(i) is int and 0 <= i < len(axis) - 1 for i in selected)
+                and len(set(selected)) == len(selected),
+                "Invalid split indices",
+            )
+            return sorted([*axis] + [(axis[i] + axis[i + 1]) / 2 for i in selected])
+
+        require(all(type(step[k]) is bool for k in ("base", "faces")), "Split flags")
+        require("extension" not in spec, "Refine without extension")
+        off = np.array(bisect([0.0, *off], step["side"])[1:])
+        ns = len(off)
+        nb *= 2 if step["base"] else 1
+        nv *= 2 if step["faces"] else 1
+        z = list(np.linspace(0, d, nv + 1)[:-1]) + bisect(z[z.index(d) :], step["rows"])
+        require(
+            max(ns, nb, nv) <= 64 and (2 * ns + nb) * (len(z) - 1) <= 1500,
+            "Refined mesh limit",
+        )
+    x = np.r_[-off[::-1], np.linspace(0, width, nb + 1), width + off]
+    ids = {}
+
+    def node(i, j):
+        return ids.setdefault((i, j), len(ids))
+
+    cells = []
+    mids = []
+    for j in range(len(z) - 1):
+        for i in range(len(x) - 1):
+            if j < nv and ns <= i < ns + nb:
+                continue
+            cells.append(
+                [node(i, j + 1), node(i + 1, j + 1), node(i + 1, j), node(i, j)]
+            )
+            mids.append(int(np.searchsorted(depths[2:], (z[j] + z[j + 1]) / 2)))
+    m = Mesh(
+        {
+            "nodes": [[x[i], -z[j]] for i, j in ids],
+            "elements": cells,
+            "materialIds": mids,
+        },
+        "plane_strain",
+        len(mats),
+    )
+
+    def overburden(depth):
+        return sum(
+            g * np.clip(depth - a, 0, b - a)
+            for g, a, b in zip(gamma, [0] + depths[2:-1], depths[2:])
+        )
+
+    engine = Coupled(
+        m,
+        {
+            "mode": "plane_strain",
+            "waterLevel": 0.0,
+            "law": "layered",
+            "materials": mats,
+        },
+    )
+    soil = engine.soil
+    # Balanced K0 reference. The supplied isotropic pc / p0 is used as OCR.
+    for k, pt in enumerate(quadrature(2)):
+        depth = -(m.X[:, :, 1] @ m.station(pt)[0])
+        for i, sv in enumerate(overburden(depth)):
+            law = soil.laws[m.m[i]]
+            sh = (1 - law.sf) * sv
+            soil.sigma[k, i, :3] = [-sh, -sv, -sh]
+            if getattr(law, "soft", False):
+                p = (sv + 2 * sh) / 3 + law.shift
+                eq = p + (sv - sh) ** 2 / (law.M**2 * p)
+                cap = (eq - law.shift) * law.pc0 / law.p0 + law.shift
+                soil.hist[k, i] = History(
+                    0.0, law.hard * math.log(cap / (law.pc0 + law.shift))
+                )
+    soil.initial = soil.sigma.copy()
+    return engine, ids, x, np.array(z), w, gamma[0]
+
+
+class Footing:
+    def __init__(self, model, engine, ids, x, z, w, gamma):
+        self.w = w
+        self.m = engine.m
+        nb = int(np.count_nonzero((x >= 0) & (x <= w["width"]))) - 1
+        nv = int(np.searchsorted(z, w["depth"]))
+        ns = (len(x) - nb - 1) // 2
+        self.b = nb
+        self.length = L = w["width"] / nb
+        self.size = 3 * (nb + 1)
+        self.K = np.zeros((self.size, self.size))
+        self.gravity = np.zeros(self.size)
+        self.water = np.zeros(self.size)
+        d = w["depth"]
+        EI = number(
+            model["wall"].get("baseEI", w["E"] * w["baseThickness"] ** 3 / 12), True
+        )
+        EA = w["E"] * w["baseThickness"]
+        self.beam = (
+            EI
+            / L**3
+            * np.array(
+                [
+                    [12, 6 * L, -12, 6 * L],
+                    [6 * L, 4 * L * L, -6 * L, 2 * L * L],
+                    [-12, -6 * L, 12, -6 * L],
+                    [6 * L, 2 * L * L, -6 * L, 4 * L * L],
+                ]
+            )
+        )
+        self.uniform = L / 2 * np.array([1, L / 6, 1, -L / 6])
+        # Concrete and soil cover replace the excavated soil. Stem weight
+        # above ground acts at the left end of the footing.
+        self.net = (w["unitWeight"] - WATER - gamma) * w["baseThickness"]
+        self.gravity[1] = -w["area"] * w["unitWeight"] * w["height"]
+        for i in range(nb):
+            a = np.array([0, 3]) + 3 * i
+            b = np.array([1, 2, 4, 5]) + 3 * i
+            self.K[np.ix_(a, a)] += EA / L * np.array([[1, -1], [-1, 1]])
+            self.K[np.ix_(b, b)] += self.beam
+            self.gravity[b] -= self.net * self.uniform
+            self.water[b] -= WATER * self.uniform
+        self.K = csr_matrix(self.K)
+        # Relative motion measured from plate to soil, positive closure.
+        normals = []
+        tangents = []
+        weights = []
+        nodes = []
+        initial = []
+
+        def pair(node, i, y, normal, weight, n0):
+            for rows, (a, b) in (
+                (normals, normal),
+                (tangents, (-normal[1], normal[0])),
+            ):
+                r = np.zeros(self.m.width + self.size)
+                r[2 * node : 2 * node + 2] = a, b
+                j = self.m.width + 3 * i
+                r[j : j + 3] = [-a, -b, a * y]
+                rows.append(r)
+            weights.append(weight)
+            nodes.append(node)
+            initial.append(n0)
+
+        for i in range(nb + 1):
+            pair(
+                ids[ns + i, nv],
+                i,
+                0,
+                (0, 1),
+                L * (0.5 if i in (0, nb) else 1),
+                gamma * d,
+            )
+        for i, n in [(0, 1), (nb, -1)]:
+            for j in range(nv + 1):
+                pair(
+                    ids[ns + i, j],
+                    i,
+                    d - z[j],
+                    (n, 0),
+                    d / nv * (0.5 if j in (0, nv) else 1),
+                    (1 - engine.soil.laws[0].sf) * gamma * z[j],
+                )
+        self.N, self.T = csr_matrix(normals), csr_matrix(tangents)
+        self.wt = np.array(weights)
+        self.initial = np.array(initial)
+        self.slip = np.zeros_like(self.initial)
+        self.H = csr_matrix(
+            (self.wt, (nodes, np.arange(len(nodes)))), shape=(self.m.n, len(nodes))
+        )
+        self.nodes = np.asarray(nodes)
+        extra = 4 if "extension" in model["mesh"] else 0
+        self.top = [ids[i, 0] for i in range(ns + nb, len(x) - extra)]
+        self.left = [ids[i, 0] for i in range(extra, ns + 1)]
+
+        def surface(nodes):
+            result = np.zeros(self.m.width)
+            for a, b in pairwise(nodes):
+                result[[2 * a + 1, 2 * b + 1]] -= (
+                    WATER * (self.m.x[b, 0] - self.m.x[a, 0]) / 2
+                )
+            return result
+
+        self.surface = surface(self.top)
+        self.inside = surface(self.left)
+        self.transfer = model.get("hydraulicTransfer", "lumped")
+        require(self.transfer in ("consistent", "lumped"), "Unknown hydraulic transfer")
+        self.U = self.H @ self.N
+        if self.transfer == "consistent":
+            self.U = self.pressure_work(nv)
+
+    def pressure_work(self, nv):
+        # Integrate pressure times relative normal displacement. P1 soil and
+        # pressure traces, cubic Hermite plate, rigid vertical end faces.
+        rows, cols, vals = [], [], []
+        points, weights = np.polynomial.legendre.leggauss(3)
+        for start, count, L in [
+            (0, self.b, self.length),
+            (self.b + 1, nv, self.w["depth"] / nv),
+            (self.b + nv + 2, nv, self.w["depth"] / nv),
+        ]:
+            for j in range(count):
+                i = start + j
+                trace = self.N[i : i + 2].toarray()
+                for t, wt in zip((points + 1) / 2, weights * L / 2, strict=True):
+                    shape = np.array([1 - t, t])
+                    row = shape @ trace
+                    if start == 0:
+                        k = self.m.width + 3 * j
+                        row[k + 1 : k + 6] = [
+                            -((1 - t) ** 2) * (1 + 2 * t),
+                            -L * t * (1 - t) ** 2,
+                            0.0,
+                            -t * t * (3 - 2 * t),
+                            L * t * t * (1 - t),
+                        ]
+                    use = np.flatnonzero(row)
+                    for node, v in zip(self.nodes[i : i + 2], shape, strict=True):
+                        rows.extend([node] * len(use))
+                        cols.extend(use)
+                        vals.extend(row[use] * v * wt)
+        return csr_matrix(
+            (vals, (rows, cols)), shape=(self.m.n, self.m.width + self.size)
+        )
+
+    def stem(self, h):
+        d = self.w["depth"]
+        H = d + self.w["height"]
+        V = WATER * h**2 / 2
+        M = V * (d + h / 3)
+        flex = V * (H * d * (d + h / 3) - (H + d + h / 3) * d * d / 2 + d**3 / 3)
+        flex += WATER / 6 * ((H - d - h) * h**4 / 4 + h**5 / 5)
+        return np.array([V, M, flex])
+
+    def load(self, h, g, inside=0.0):
+        V, M, _ = self.stem(h) - self.stem(inside)
+        # The heel and its cover are on the exterior (right) side.
+        f = g * self.gravity + h * self.water
+        f[0] -= V
+        f[2] += M
+        return np.r_[h * self.surface + inside * self.inside, f]
+
+    def contact(self, u, tangent, factor=1.0):
+        w = self.w
+        kn, kt, mu = w["kn"], w["kt"], w["friction"] / factor
+        raw = self.initial + kn * (self.N @ u)
+        normal = np.maximum(0, raw)
+        rel = self.T @ u
+        trial = kt * (rel - self.slip)
+        shear = np.clip(trial, -mu * normal, mu * normal)
+        force = self.N.T @ (self.wt * (normal - self.initial)) + self.T.T @ (
+            self.wt * shear
+        )
+        K = None
+        if tangent:
+            slide = np.abs(trial) > mu * normal
+            D = diags(self.wt * kn * (raw > 0)) @ self.N
+            K = self.N.T @ D + self.T.T @ (
+                diags(mu * np.sign(trial) * slide) @ D
+                + diags(self.wt * kt * (~slide) * (raw > 0)) @ self.T
+            )
+        return force, K, rel - shear / kt, normal, shear
+
+    def outputs(self, u, h, g, inside=0.0, pressure=None):
+        a = u[-self.size :]
+        d = self.w["depth"]
+        H = d + self.w["height"]
+        V, M, flex = self.stem(h) - self.stem(inside)
+        ux = a[0] - H * a[2] - flex / (self.w["E"] * self.w["inertia"])
+        end = []
+        for i in range(self.b):
+            b = np.array([1, 2, 4, 5]) + 3 * i
+            forces = self.beam @ a[b] + (g * self.net + h * WATER) * self.uniform
+            if pressure is not None and self.transfer == "consistent":
+                # Consistent upward load from the linear underside pressure.
+                L = self.length
+                pl, pr = pressure[self.nodes[i : i + 2]]
+                forces -= (
+                    L
+                    / 60
+                    * np.array(
+                        [
+                            21 * pl + 9 * pr,
+                            L * (3 * pl + 2 * pr),
+                            9 * pl + 21 * pr,
+                            -L * (2 * pl + 3 * pr),
+                        ]
+                    )
+                )
+            end.append(forces)
+        return {
+            "crestUx": float(ux),
+            "stemMoment": float(M),
+            "stemShear": float(V),
+            "baseEndForces": np.array(end).tolist(),
+            "baseDisplacements": a.reshape(-1, 3).tolist(),
+        }
+
+
+class WallSystem:
+    def __init__(self, model):
+        engine, *args = section(model)
+        self.base = Footing(model, engine, *args)
+        self.m, self.soil, self.s = engine.m, engine.soil, engine.flow
+        self.n = self.m.width + self.base.size
+        self.u = np.zeros(self.n)
+        self.p = np.zeros(self.m.n)
+        self.Q = (
+            hstack([self.s.Q, csr_matrix((self.m.n, self.base.size))]) - self.base.U
+        )
+        self.Q = self.Q.tocsr()
+        self.fixed = self.s.supports(
+            [
+                {"face": "left", "axis": "x"},
+                {"face": "right", "axis": "x"},
+                {"face": "bottom", "axis": "y"},
+            ]
+        )
+        self.water = 0.0
+        self.input = 0.0
+
+    def step(self, h, g, dt, factor=1.0, inside=0.0, stability=False):
+        m, s, soil, n, b = self.m, self.s, self.soil, self.n, self.base
+        force = b.load(h, g, inside)
+        bc = self.fixed.copy()
+        if dt:
+            bc.update({n + i: inside * WATER for i in b.left})
+            bc.update({n + i: h * WATER for i in b.top})
+        else:
+            bc.update({n + i: v for i, v in enumerate(self.p)})
+        x = np.r_[self.u, self.p]
+        free = np.ones(len(x), bool)
+        for i, v in bc.items():
+            x[i], free[i] = v, False
+        D = s.S + dt * s.H
+
+        def residual(y, tangent):
+            u, p = y[:n], y[n:]
+            f, stress, yielded, K = soil.evaluate(u[: m.width], tangent)
+            c, k, slip, normal, shear = b.contact(u, tangent, factor)
+            ru = np.r_[f, b.K @ u[m.width :]] + c - self.Q.T @ p - force
+            rp = self.Q @ (u - self.u) + s.S @ (p - self.p) + dt * (s.H @ p)
+            A = None
+            if tangent:
+                mat = sparse(K, m.dofs, m.dofs, m.width, m.width)
+                A = bmat(
+                    [[block_diag((mat, b.K)) + k, -self.Q.T], [self.Q, D]], format="csr"
+                )
+            require(
+                np.isfinite(ru).all() and np.isfinite(rp).all(),
+                "Nonfinite wall residual",
+            )
+            return np.r_[ru, rp], A, stress, yielded, slip, normal, shear
+
+        path = []
+        for it in range(40):
+            r, A, stress, yielded, slip, normal, shear = residual(x, True)
+            if it == 0:
+                F = max(1.0, peak(force), peak(r[:n]))
+                W = max(
+                    1e-9,
+                    F * b.w["width"] / soil.laws[0].E,
+                    peak(r[n:]),
+                    peak(self.Q @ self.u),
+                    peak(s.S @ self.p),
+                )
+
+            def norm(v, F=F, W=W):
+                return max(peak(v[:n][free[:n]]) / F, peak(v[n:][free[n:]]) / W)
+
+            error = norm(r)
+            path.append(error)
+            if error <= 1e-8:
+                break
+            delta, _ = Reduced(A, dict.fromkeys(bc, 0.0)).solve(-r)
+            for j in range(15):
+                trial = x + delta * (0.5**j)
+                try:
+                    new = norm(residual(trial, False)[0])
+                except (ValueError, FloatingPointError):
+                    continue
+                if new < error:
+                    x = trial
+                    break
+            else:
+                raise ValueError(f"Wall line search failed at {error:g}")
+        else:
+            raise ValueError(f"Wall iteration limit at {error:g}")
+        u, p = x[:n], x[n:]
+        ledger = None
+        if dt:
+            change = float(
+                (self.Q @ (u - self.u)).sum() + s.integratedStorage @ (p - self.p)
+            )
+            out = -float(r[n:][b.left].sum())
+            inlet = float(r[n:][b.top].sum())
+            require(abs(change - inlet + out) <= 1e-8 * m.n * W, "Wall water balance")
+            self.water += change
+            self.input += inlet - out
+            ledger = {
+                "change": change,
+                "rightIn": inlet,
+                "leftOut": out,
+                "error": change - inlet + out,
+                "cumulativeError": self.water - self.input,
+            }
+        if stability:
+            from .wall_search import work_mode
+
+            mask = free[:n]
+            self.work = work_mode(A[:n, :n][mask][:, mask].toarray())
+        soil.accept(stress, u[: m.width])
+        b.slip = slip
+        self.u, self.p = u, p
+        return dict(
+            **b.outputs(u, h, g, inside, p),
+            insideHead=inside,
+            baseUplift=float(-np.sum((b.U.T @ p)[m.width + 1 :: 3])),
+            head=h,
+            gravityFactor=g,
+            iterations=path,
+            water=ledger,
+            contactNormal=normal.tolist(),
+            reaction=np.where(free[: m.width], 0.0, r[: m.width])
+            .reshape(-1, 2)
+            .tolist(),
+            equilibriumResidual=float(peak(r[:n][free[:n]])),
+            hydraulicResidual=float(peak(r[n:][free[n:]])),
+            contactOpening=np.maximum(0, -(b.N @ u) - b.initial / b.w["kn"]).tolist(),
+            contactPressure=p[b.nodes].tolist(),
+            contactShear=shear.tolist(),
+            contactSlip=slip.tolist(),
+            excessPressure=p.tolist(),
+            displacement=u[: m.width].reshape(-1, 2).tolist(),
+            yieldingPoints=int(yielded.sum()),
+            constitutiveResidual=float(soil.errors.max()),
+            effectiveStress=np.sum(soil.weights[:, :, None] * stress, axis=0).tolist(),
+        )
+
+
+def weaken(trial, system, factor):
+    for law, ref in zip(trial.soil.laws, system.soil.laws, strict=True):
+        a = math.asin(ref.sf)
+        law.sf = math.sin(math.atan(math.tan(a) / factor))
+        if not getattr(law, "soft", False):
+            law.limit = ref.limit * math.cos(math.asin(law.sf)) / (factor * math.cos(a))
+            law.sp = 0.0
+
+
+def reduction(system, h, factors, inside=0.0):
+    # Frozen-pressure strength continuation on a private history copy.
+    import copy
+
+    trial = copy.deepcopy(system)
+    rows = []
+    for factor in factors:
+        weaken(trial, system, factor)
+        try:
+            r = trial.step(h, 1.0, 0.0, factor, inside)
+        except (ValueError, RuntimeError, FloatingPointError) as exc:
+            rows.append({"factor": factor, "converged": False, "error": str(exc)})
+            break
+        rows.append(
+            {
+                "factor": factor,
+                "converged": True,
+                "crestUx": r["crestUx"],
+                "yieldingPoints": r["yieldingPoints"],
+                "residual": r["iterations"][-1],
+            }
+        )
+    return rows
+
+
+def solve(model):
+    from . import result
+
+    sys = WallSystem(model)
+    stages = model["stages"]
+    require(type(stages) is list and 1 <= len(stages) <= 50, "Invalid stages")
+    factors = model.get("reduction", [])
+    require(type(factors) is list and len(factors) <= 60, "Invalid reduction factors")
+    prev = 1.0
+    for factor in factors:
+        require(
+            number(factor) > prev, "Increasing reduction factors above one required"
+        )
+        prev = factor
+    search = model.get("failureSearch")
+    if "failureSearch" in model:
+        from .wall_search import validate
+
+        validate(search)
+        require(sys.n <= 1200, "Search limited to 1200 mechanical DOFs")
+    check = model.get("staticCheck", False)
+    require(type(check) is bool, "Invalid staticCheck")
+    old = old_inside = 0.0
+    time = 0.0
+    states = []
+    for i, stage in enumerate(stages):
+        keys(stage, "duration steps head insideHead ramp staticCheck")
+        steps = stage["steps"]
+        h = number(stage["head"])
+        inside = number(stage.get("insideHead", 0.0))
+        require(
+            0 <= inside <= sys.base.w["height"] and (i or inside == 0),
+            "Invalid inside water depth",
+        )
+        ramp = stage.get("ramp", False)
+        require(
+            type(ramp) is bool
+            and type(steps) is int
+            and steps > 0
+            and (len(states) + steps) * sys.m.ne <= 100000
+            and len(states) + steps <= 500,
+            "Step limit",
+        )
+        require(
+            0 <= h <= sys.base.w["height"] and (i or h == 0),
+            "Begin with construction at zero head. Avoid overtopping",
+        )
+        dt = number(stage["duration"], True) / steps
+        for j in range(1, steps + 1):
+            left = old_inside + (inside - old_inside) * j / steps if ramp else inside
+            head = old + (h - old) * j / steps if ramp else h
+            require(
+                np.isfinite(time + dt) and time + dt > time, "Invalid wall time step"
+            )
+            time += dt
+            try:
+                state = sys.step(
+                    head,
+                    1.0 if i else j / steps,
+                    dt,
+                    inside=left,
+                    stability=search is not None
+                    and i == len(stages) - 1
+                    and j == steps,
+                )
+            except (ValueError, RuntimeError, FloatingPointError) as exc:
+                raise ValueError(
+                    f"Wall stage {i}, step {j}, t={time:g}: {exc}"
+                ) from exc
+            states.append(dict(state, time=time, stage=i))
+        here = stage.get("staticCheck", check and i == len(stages) - 1)
+        require(type(here) is bool, "Invalid stage staticCheck")
+        if here and (h > 0 or inside > 0):
+            from .wall_limit import bracket
+
+            states[-1]["staticReduction"] = bracket(sys, h, inside)
+        old, old_inside = h, inside
+    extra = {}
+    if search is not None:
+        from .wall_search import trace
+
+        extra["failureSearch"] = trace(sys, old, old_inside, states[-1], search)
+    return dict(
+        result(model, sys.m, states),
+        **extra,
+        interface={
+            "nodes": sys.base.nodes.tolist(),
+            "weights": sys.base.wt.tolist(),
+            "initialNormal": sys.base.initial.tolist(),
+        },
+        designApproval=False,
+        strengthPath=reduction(sys, old, factors, old_inside) if factors else [],
+        globalFS=None,
+    )

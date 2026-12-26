@@ -85,3 +85,112 @@ Independent scikit-fem 11 comparisons passed for eleven synthetic models at thre
 ## Round 20 · 6.0.0-rc.1 · PARTIAL
 
 Clean installation, 590 automated tests, independent Tet4/Tet10 checks, two package builds and three Chromium workflows passed. All five edited projects changed results. Trial templates, legacy language coverage and deployment limits remain. See docs/V6_FINAL_ENGINEERING_REPORT.md.
+
+## Round 21 · 6.1.0 · COMPLETE_VERIFIED
+
+Reproduced 590 v6 checks, mixed-column comparison and 54-deck preflight. Unified benchmark checkout selection. All ten focused runner tests passed. See docs/V7_ENGINEERING.md.
+
+## Round 22 · 6.2.0 · COMPLETE_VERIFIED
+
+12 focused site tests passed. Synthetic day 40 settlement 24.854 mm and base excess 6.434 kPa. Nodal integration checked drainage and global forces. See docs/V7_SITE.md.
+
+## Round 23 · 6.3.0 · COMPLETE_VERIFIED
+
+Ten contact tests passed including independent assembly. Four successive platen reactions 0, 144, 48 and 0 kN. Limited to supported small-strain elastic soil. See docs/V7_CONTACT.md.
+
+## Round 24 · 6.4.0 · PARTIAL
+
+12 monitoring tests passed. Verified equivalent live and CSV inputs, channel matching and calibration exclusion. S6006 trial refused pending reconciled datum. Synthetic evidence only. See docs/V7_MONITORING.md.
+
+## Round 25 · 6.5.0 · COMPLETE_VERIFIED
+
+Standard local MCP inventory now 80 with run_site_study and compare_monitoring. Four time-alignment tests and ten MCP suites passed. No paid provider trial. See docs/V7_MCP.md.
+
+## Round 26 · 6.6.0 · COMPLETE_VERIFIED
+
+Seven independent checks passed on the two-layer loading and unloading path. Finest matched-time spatial differences ≤0.01852%. At 608 steps, modal pressure difference 0.29745%. See docs/V7_INDEPENDENT.md.
+
+## Round 27 · 6.7.0 · COMPLETE_VERIFIED
+
+Editable Thai and English Q4/H8 site calculator, SI import and export, real solver replay, refinement, instrument pairing and PDF checks passed in Chromium. Edited settlement changed from 24.854 to 32.540 mm and the original digest was recovered on reopen.
+
+## Round 28 · 7.0.0-rc.1 · COMPLETE_PENDING_EXTERNAL_VERIFICATION
+
+Clean Linux release suite passed 647 tests with zero failures and skips. Both public tracks graded 54 tasks twice, with 108 repeat submission digests matching. All 80 synthetic cases executed. The launcher, 80-tool MCP inventory, site study and Chromium workflows passed. Independent field, commercial, provider and target workstation trials remain pending.
+
+## Handover check · 7.0.0-rc.1 · test maintenance (not a new round)
+
+Claude Code restored the bundle at 6b84ab3 on Linux CPU with Python 3.12.3, Node 22.23.5 and Chrome for Testing 158. With the pinned GeoFEM-Bench a67ea121 checkout, npm test passed 647 with zero failures and skips, and benchmark:v7 reproduced Track A 0.991933 and Track B 0.986611 with 54/54 extraction replay. test:browser:v6 failed on Chromium 158 because the PDF preview calls print() on load and Page.printToPDF reported the page was already printing. The v6 browser test now records that single print() call on the popup window and then captures the PDF. Application code is unchanged. test:full then passed in one run. Earlier rounds and evidence files are unchanged.
+
+## Round 29 · 7.0.0-rc.1 · COMPLETE_VERIFIED
+
+The 1.71% midstrip contact change is first-order convergence caused by the square-root traction singularity at the rigid footing edge. Uniform Q4 meshes from 8 to 128 cells across gave an observed order of 1.01. Power grading (i/n)² toward the edges gave 1.75. An independent scikit-fem P2 bilateral reference converged at order 2.00 to 61,325.62 N per metre (GCI 0.014%). The uniform and graded production extrapolations differ from it by +0.0099% and −0.0034%. All candidate nodes stayed active and compressive with residuals below 10⁻¹⁵. Widening the layer from 4 to 64 m lowered the resultant by 6.51%, with production and reference within 0.016% at each width. The width extrapolation is 57,160 N, 6.8% below the example. Production solver and tolerances unchanged. Synthetic plane strain elastic scope only. See docs/V7_CONTACT.md and `npm run verify:contact`.
+
+## Round 30 · 7.0.0-rc.1 · COMPLETE_VERIFIED
+
+The [square footing study](docs/V7_SQUARE_CONTACT.md) compares smooth, Coulomb and fully restrained 3D contact on graded meshes. Independent H8 endpoint checks and shear replay passed. The initial 7.61% mesh change at μ = 0.1 exceeded the observed friction effect. The production solver is unchanged.
+
+WSL2 Ubuntu, Python 3.12.3, Node 22.22.2. npm test passed 370 Node and 290 Python tests with no skips, including six new tests. verify:square, verify:contact and verify:cross passed. Public development replay with GeoFEM-Bench a67ea12 returned Track A 0.991933 and Track B 0.986620 with 54/54 extraction replay. Only vacuum-pvd-sbia changed score versus reports/v7-development.json (0.4842 to 0.4847). Cause unresolved. The archived report, grading and solver parameters are unchanged.
+
+Further verification on 2026-12-26. A separate quadratic H27 friction solve yielded a 97,285.54 N mesh limit estimate at 4 m width, within 0.091% of H8 extrapolation. Moving the side rollers from 1.5 to 7.5 m from each edge reduced the H27 n=4 reaction by 3.14%. A full H8 cycle checked sticking, reverse slip, lift-off, open travel and recontact. The two lateral step sizes gave 58.4845 and 58.5092 J of dissipation. The entire study reproduced byte-for-byte. npm test passed 370 Node and 296 Python tests without skips. verify:square, verify:square:study and verify:contact passed. The next study addresses spatial refinement and partial opening.
+
+Full H8 cycle and rocking update. With 2,000 cells and 32 steps per rocking leg, 55 of 121 candidates opened at slope 0.006 and all reclosed. Independent frictionless active sets and mirrored frictional tilt checks passed. The final vertical refinement changed cycle dissipation by 0.028%, while mesh changes remained 3.06% for cyclic dissipation and 5.68% for the normal first moment at tilt. No mesh certification. npm test passed 370 Node and 302 Python checks without skips. verify:square:study passed and verify:square:cycle reproduced byte-for-byte. Production API unchanged.
+
+Independent frictional reference. A scikit-fem half-domain Newton solution matched 137 full H8 stages with maximum shear difference below 3e-6 N. The first prototype incorrectly included constrained symmetry directions and failed with a singular Jacobian. The corrected solve excludes those components. H27 n=4 to 5 changed cyclic work by 0.80% and tilt moment by 1.71%. Local reclosure refinement at n=4 reduced the largest detected closing stroke to 0.005859 mm. Rocking work remains nonmonotone across meshes. npm test passed 370 Node and 308 Python checks without skips. verify:square:validation reproduced byte-for-byte. Research only, production unchanged.
+
+H27 face audit. The n=5 nodal method missed 30.653 micrometres of penetration. Bernstein controls passed the continuous face gap bound at 1,693 accepted states. The n=5 rocking energy discrepancy decreased from 0.04994 to 0.00647 J with global load refinement. Spatial work remains nonmonotone. Control restraint and event timing need independent assessment. npm test passed 370 Node and 315 Python checks with no skips. verify:square:faces reproduced byte-for-byte. No production change.
+
+Independent H27 frictionless comparison at n=5. The fixed-mesh energy bias from original controls at 6 mrad was below 0.00085%. The first separation bracket was 1.810710 to 1.811286 mrad. With friction, rocking work remains nonmonotone on tilt and return. Added an offline Thai 3D viewer with 96 rocking and 113 translation stages. Chromium desktop and 375 px viewport checks passed. npm test passed 370 Node and 320 Python tests with no skips. Production unchanged.
+
+Live Workbench Contact 3D. Added a bounded loopback JSON adapter for six numeric fields, a shared live and offline Thai viewer and edge slip diagnostics. Conic refinement reduced tip force by 0.014% and 0.0045% on n=2 and 3. The first trials exhausted the iteration budget. Final child cases passed physical checks but 20/24 stages per mesh reported AlmostSolved. Keep the comparison preliminary. npm run test:full passed with 370 Node and 324 Python tests, no skips, and the four baseline browser workflows. The additional contact browser test passed edits, mobile, export, origin and stale result checks. No changes to the production general solver or design approval.
+
+Round 30 precision follow-up. Coupled Coulomb correction passed 96 stages including 48 child stages. Clarabel now rejects AlmostSolved. Projected child initialization exhausted its budget once at n=3 level-1 before nine successful corrections. Child shear remains seed sensitive. Workbench integrates 836 states into 209 frames. At n=3 the reversal path energy imbalance fell from 0.15886 to 0.03100 J. test:full passed 370 Node and 328 Python tests and four browser workflows. Contact browser, friction and load refinement checks passed separately. Research only. See docs/V7_SQUARE_CONTACT.md. Linear solver and regularization trials alone did not resolve reduced precision. Two projected seed scales gave tip shear of -0.98345 and -0.99722 kN at n=2. Keep child-patch comparisons experimental.
+
+Round 30 solution selection. Temporary normal compliance followed by zero-compliance correction reduced n=2 tip shear spread from 0.01376949 to 4.20e-12 kN. At n=3 one beta=10 correction required a beta=100 restart. Fixed-target replay shows distinct direct solutions. A 44-dimensional sticking nullspace leaves local shear nonunique. Research comparison only. npm test passed 370 Node and 330 Python checks. See docs/V7_SQUARE_CONTACT.md. Combined normal and tangential regularization trials stalled. Repeating the same predictor scale failed at n=3 level-3. The selected method only commits the unmodified final solve. Workbench and production solver unchanged.
+
+Round 30 synthetic contact study verified. H27 n=5 to 6 changes below 1% for normal, shear, moment and work on both cycles. Energy discrepancy below 0.094% on n=4 to 6. Independent contact iteration checked 411 stages. Minimum norm selection passed the 0.1% local shear sensitivity check on subdivided n=2 and 3. Loaded corner mean changed by 1.55%. No claim of unique physical tractions or field validation. See docs/V7_SQUARE_CONTACT.md.
+
+Adaptive stepping now resolves opening, reclosure, friction unloading and x reversal. Workbench displays five fields, a six-region pressure ledger and 209 frames. The initial minimum norm attempt preserved constrained z reactions and retained shear sensitivity. Restricting transfer equalities to mobile degrees of freedom resolved this. The four-substep travel pilot missed the energy target at n=6. Eight base travel substeps passed. The initial browser trial failed on a broken pressure table selector. The corrected contact workflow passed on desktop and mobile. The offline viewer also passed a Chromium smoke check.
+
+Local test:full passed with 370 Node and 334 Python checks and four browser workflows. After adding a separate resolution gate regression, npm test passed 370 Node and 335 Python tests without skips. The final shear change gate was evaluated from the recorded adaptive states. GeoFEM-Bench a67ea12 development replay gave Track A 0.991933, Track B 0.986620 and 54/54 verified extractions. The general solver and archived reports are unchanged.
+
+
+## Round 31 · 7.0.0-rc.1 · COMPLETE_VERIFIED
+
+Opt-in drained Mohr-Coulomb and Hardening Soil variant for plane strain, axisymmetry and H8. 216 constant-cell states within 0.005 Pa of closed-form solutions. Reference constrained tangent 25.000009 MPa. Peak stage-end change from 20 to 40 increments below 0.507% on the fixed synthetic strip mesh. No field or commercial qualification. See docs/V7_SOIL_MODELS.md.
+
+The old material point already had a six-facet MC return. The new FEM paths share its active-set law and add a pressure-dependent shear and cap update. The original Drucker-Prager analysis remains available. A first strip pilot at 100 kPa initial confinement stayed elastic for MC, so both verification strips now start at 50 kPa. HS changed 1.006% on doubling 10 to 20 increments per stage. The reported results use 40. A NumPy scalar default initially failed input validation and differencing along a cohesionless K0 ray produced a spurious negative hardening slope for m = 1. Corrected the default and differentiated the reference path analytically. The cap-only tangent at hydrostatic first yield is a branch derivative. Do not interpret it as a unique tangent across active-set switches.
+
+Local npm test passed 370 Node and 346 Python checks including 11 new regressions. The offline Thai report passed both CSV downloads and browser checks at desktop and mobile widths. All three example decks ran via the JSON CLI. verify:cross gave a maximum settlement difference of 1.35532e-5 m. The pinned GeoFEM-Bench development replay returned Track A 0.991933, Track B 0.986620 and 54/54 extraction checks. No archived report was replaced.
+
+## Round 32 · Groundwater and consolidation
+
+Added opt-in coupled saturated soil_consolidation with stage-dependent heads and flux, effective and total stresses, and a water ledger. See docs/V7_COUPLED_SOIL.md. An initial trial transposed the repository coupling operator incorrectly and stopped on mismatched dimensions. The corrected formulation passed the sealed analytic check across all three modes. The initial baseline benchmark invalidated itself after source changes. Its isolated c76e139 replay and final Round 32 replay agreed at Track A 0.991933 and B 0.986620 with 54/54 extraction checks.
+
+The coarse 29-step path showed up to 2.76% pressure sensitivity. The examples now use 116 steps. Separate mesh and time doubling changed normalized stage-end settlement by at most 0.403% and pressure by 0.995%. Cumulative volume discrepancy stayed below 7e-18 m³ in the two examples. These are synthetic checks only.
+
+Local test:full passed 370 Node and 354 Python checks plus portable, independent and browser suites. verify:cross maximum settlement difference was 1.35532e-5 m. Both CLI examples and the offline desktop/mobile Thai report with 232 exported CSV rows passed. No release or design approval.
+
+## Round 33 · Soft Soil and layered flood-wall comparison
+
+Implemented a shifted invariant cap with MC shear, staged drained and coupled integration, and a saturated Q4 wall section with flexible base, frictional separation, pressure work and fixed-pressure reduction studies. See docs/V7_SOFT_SOIL_WALL.md. The initial clean baseline lacked the local MCP dependencies. Reusing the installed dependency directory restored all baseline tests. A first construction trial stalled when the mass scale used zero prior flow. Added a characteristic displacement times width to the normalization and checked the raw signed volume discrepancy. An early static Q4-only screen was strongly susceptible to locking. The final separate static problem uses crossed triangles with centre equilibrium and integrated reference loading.
+
+npm run test:full passed 370 Node and 365 Python checks including 11 new tests. verify:cross maximum difference 1.355319e-5 m. Pinned development replay A 0.991933, B 0.986620 and 54/54 extractions. npm run verify:soil33 rebuilt the studies and passed desktop/mobile browser checks. CLI replay matched every high-water state. Initial CU mean absolute peak difference 25.54 kPa, compression-fitted 24.89 kPa. The 1,430-cell static interval was 4.633–4.637 versus published 6.717 from a different model. No verified global safety factor or design release.
+
+## Round 34 · CU preparation and drawdown
+
+Added drained isotropic pressure paths followed by sealed compression and two-sided wall heads with optional consistent pressure transfer. See docs/V7_CU_DRAWDOWN.md. A uniform pressure check initially assumed zero residual at each plate end. The submerged side faces contribute opposite thrusts and couples. The revised check verifies each force and moment separately and zero soil residual. CU peak MAE fell to 12.37 kPa across 15 approximate plot comparisons, with a remaining 27.14 kPa at 200 kPa. Six wall histories passed signed volume checks. Crest movement remains mesh sensitive.
+
+Local test:full passed with the production changes and the previous 735 checks. The final npm test passed 370 Node and 373 Python tests including eight new checks. Offline Chromium passed at 375 and 1080 px. verify:cross maximum difference 1.355319e-5 m. Pinned development replay A 0.991933 and B 0.986620 with 54/54 extractions matched the local baseline. No field validation or global FS.
+
+## Round 35 · Adaptive wall and CU comparisons
+
+Added nested refinement driven by yield-cone sensitivities and independent dual checks on the discrete static reduction. The first marking test picked a point closer to a side cell than the intended base cell. Replaced the probe with the actual base-cell centroid. Four monthly comparisons on four meshes and a separate 828-cell check show that the indicator misses important refinement below the footing. Global FS remains unavailable. Peak MAE at 200 kPa fell from 27.14 to 5.42 kPa in exploratory omitted-hole fits. The 100 kPa discrepancy rose to 7.99 kPa. Wall defaults preserved. See docs/V7_ADAPTIVE_WALL.md.
+
+Local test:full passed with the production changes. Final npm test passed 370 Node and 380 Python checks. verify:soil35 passed the seven new tests, numerical studies and offline browser at both widths. verify:cross maximum difference 1.355319e-5 m. Pinned development replay A 0.991933, B 0.986620 and 54/54 extractions. No design release.
+
+## Round 36 · Footing resolution, contact and nonlinear event detection
+
+A 0.21 m spacing target below and beside the footing produced 1120 cells. The last two grids changed crest movement by 0.009 mm and the static midpoint by about 2.4%. The nonlinear search preserves service history and separates cutbacks, displacement limits, mobilized base friction, detachment and negative work. Two starting increments reached the same 5.40625–5.421875 base friction interval on the coarse mesh. This does not identify global collapse. Normal contact stiffness had the largest crest range among nine one-at-a-time sensitivity cases. An exploratory CU fit excluding the 100 kPa peaks reduced their mean discrepancy to 1.59 kPa. See docs/V7_FOOTING_EVENTS.md.
+
+Local test:full passed with the production changes. Final npm test passed 370 Node and 390 Python checks. Ten focused tests, 15 CU histories, seven meshes, three searches, nine contact cases and Chromium offline checks at 375 and 1080 px passed. verify:cross maximum difference 1.355319e-5 m. Pinned development replay A 0.991933, B 0.986620 and 54/54 extractions. No field validation or design approval.

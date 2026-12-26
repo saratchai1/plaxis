@@ -1,5 +1,5 @@
 {
-  "branch": "feature/geoflow-ai-v6",
+  "branch": "feature/geoflow-ai-v7",
   "designApproval": false,
   "rounds": [
     {
@@ -101,13 +101,93 @@
       "round": 20,
       "status": "PARTIAL",
       "evidence": "Clean installation, 590 automated tests, independent Tet4/Tet10 checks, two package builds and three Chromium workflows passed. All five edited projects changed results. Trial templates, legacy language coverage and deployment limits remain. See docs/V6_FINAL_ENGINEERING_REPORT.md."
+    },
+    {
+      "round": 21,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Reproduced 590 v6 checks, mixed-column comparison and 54-deck preflight. Unified benchmark checkout selection. All ten focused runner tests passed. See docs/V7_ENGINEERING.md."
+    },
+    {
+      "round": 22,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "12 focused site tests passed. Synthetic day 40 settlement 24.854 mm and base excess 6.434 kPa. Nodal integration checked drainage and global forces. See docs/V7_SITE.md."
+    },
+    {
+      "round": 23,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Ten contact tests passed including independent assembly. Four successive platen reactions 0, 144, 48 and 0 kN. Limited to supported small-strain elastic soil. See docs/V7_CONTACT.md."
+    },
+    {
+      "round": 24,
+      "status": "PARTIAL",
+      "evidence": "12 monitoring tests passed. Verified equivalent live and CSV inputs, channel matching and calibration exclusion. S6006 trial refused pending reconciled datum. Synthetic evidence only. See docs/V7_MONITORING.md."
+    },
+    {
+      "round": 25,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Standard local MCP inventory now 80 with run_site_study and compare_monitoring. Four time-alignment tests and ten MCP suites passed. No paid provider trial. See docs/V7_MCP.md."
+    },
+    {
+      "round": 26,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Seven independent checks passed on the two-layer loading and unloading path. Finest matched-time spatial differences ≤0.01852%. At 608 steps, modal pressure difference 0.29745%. See docs/V7_INDEPENDENT.md."
+    },
+    {
+      "round": 27,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Editable Thai and English Q4/H8 site calculator, SI import and export, real solver replay, refinement, instrument pairing and PDF checks passed in Chromium. Edited settlement changed from 24.854 to 32.540 mm and the original digest was recovered on reopen."
+    },
+    {
+      "round": 28,
+      "status": "COMPLETE_PENDING_EXTERNAL_VERIFICATION",
+      "evidence": "Clean Linux release suite passed 647 tests with zero failures and skips. Both public tracks graded 54 tasks twice, with 108 repeat submission digests matching. All 80 synthetic cases executed. The launcher, 80-tool MCP inventory, site study and Chromium workflows passed. Independent field, commercial, provider and target workstation trials remain pending."
+    },
+    {
+      "round": 29,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Strip contact resultant: uniform Q4 converged at order 1.01 and graded Q4 at 1.75 to within 0.01% of an independent scikit-fem P2 limit of 61,325.62 N/m (order 2.00, GCI 0.014%). The 1.71% step is edge-singularity first-order error. Side-boundary distance lowered the resultant by up to 6.8% (width limit 57,160 N/m). Seven new tests. Solver and tolerances unchanged. Synthetic elastic plane strain only. See docs/V7_CONTACT.md and npm run verify:contact."
+    },
+    {
+      "round": 30,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Round 30 synthetic contact study verified. H27 n=5 to 6 changes below 1% for normal, shear, moment and work on both cycles. Energy discrepancy below 0.094% on n=4 to 6. Independent contact iteration checked 411 stages. Minimum norm selection passed the 0.1% local shear sensitivity check on subdivided n=2 and 3. Loaded corner mean changed by 1.55%. No claim of unique physical tractions or field validation. See docs/V7_SQUARE_CONTACT.md."
+    },
+    {
+      "round": 31,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Opt-in drained Mohr-Coulomb and Hardening Soil variant for plane strain, axisymmetry and H8. 216 constant-cell states within 0.005 Pa of closed-form solutions. Reference constrained tangent 25.000009 MPa. Peak stage-end change from 20 to 40 increments below 0.507% on the fixed synthetic strip mesh. No field or commercial qualification. See docs/V7_SOIL_MODELS.md."
+    },
+    {
+      "round": 32,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Saturated nonlinear Biot coupling for MC and HS. Synthetic single-drainage pressure and settlement errors below 0.49% at 16 cells and 32 steps. Separate doubling of mesh or steps changed normalized stage-end values by less than 1% in the two example columns. No field validation. See docs/V7_COUPLED_SOIL.md."
+    },
+    {
+      "round": 33,
+      "status": "PARTIAL",
+      "evidence": "Soft Soil variant, five compression paths, 15 CU comparisons and 12 coupled wall runs. Numerical checks passed. Peak CU bias persists and the static strength interval is mesh dependent. No equivalent PLAXIS replay or field approval. See docs/V7_SOFT_SOIL_WALL.md."
+    },
+    {
+      "round": 34,
+      "status": "PARTIAL",
+      "evidence": "CU pressure history reduced mean absolute peak discrepancy from 25.54 to 12.37 kPa in 15 graph comparisons. Six two-sided flood wall cases passed balance checks. High-pressure bias and mesh sensitivity remain. See docs/V7_CU_DRAWDOWN.md."
+    },
+    {
+      "round": 35,
+      "status": "PARTIAL",
+      "evidence": "Adaptive static reduction across four months and four meshes. Further transverse cuts shifted the last interval from 5.199–5.203 to 4.660–4.664. Omitted-hole CU peak MAE 6.05 kPa, with deterioration at 100 kPa. Mesh convergence and field validation remain open. See docs/V7_ADAPTIVE_WALL.md."
+    },
+    {
+      "round": 36,
+      "status": "PARTIAL",
+      "evidence": "Seven nested grids through 1120 cells, ten new tests, three nonlinear continuation paths and nine stiffness/contact cases. CU MAE at 100 kPa fell from 7.99 to 1.59 kPa with an exploratory endpoint fit. No verified global collapse or independent site validation. See docs/V7_FOOTING_EVENTS.md."
     }
   ],
-  "updated": "2026-12-20T11:57:05.303503+00:00",
+  "updated": "2026-12-26T19:29:15+00:00",
   "nextRound": null,
-  "version": "6.0.0-rc.1",
+  "version": "7.0.0-rc.1",
   "release": "PARTIAL",
-  "next": "docs/V6_FINAL_ENGINEERING_REPORT.md",
+  "next": "docs/NEXT_DEVELOPMENT_PHASE.md",
   "testCommand": "npm run test:full",
   "externalPending": [
     "S6006 survey datum and authorized field monitoring",
@@ -143,21 +223,80 @@
       "skipped": 0
     }
   },
-  "base": "ebf61dcdfea8dc2ae34c4bef0207790899b35da0",
-  "target": "6.0.0-rc.1",
-  "baseBranch": "feature/geoflow-ai-v5",
-  "pullRequest": "https://github.com/saratchai1/plaxis/pull/62",
+  "resume": {
+    "read": [
+      "AGENTS.md",
+      "PROGRESS.md",
+      "docs/V7_ENGINEERING.md",
+      "docs/V7_BENCHMARK_REPORT.md",
+      "docs/NEXT_DEVELOPMENT_PHASE.md"
+    ],
+    "workBranch": "feature/geoflow-ai-v7",
+    "recheck": [
+      "npm run test:full",
+      "npm run benchmark:v7",
+      "npm run verify:external",
+      "npm run verify:site"
+    ],
+    "automatic": false
+  },
+  "v6": {
+    "base": "ebf61dcdfea8dc2ae34c4bef0207790899b35da0",
+    "target": "6.0.0-rc.1",
+    "baseBranch": "feature/geoflow-ai-v5",
+    "pullRequest": "https://github.com/saratchai1/plaxis/pull/62",
+    "tests": {
+      "passed": 590,
+      "failed": 0,
+      "skipped": 0,
+      "source": "reports/v6-validation.json"
+    },
+    "mcp": {
+      "registered": 78,
+      "executable": 78,
+      "unsupported": 0,
+      "scope": "docs/V6_MCP_AUDIT.md"
+    },
+    "benchmark": {
+      "revision": "a67ea121d383f185dde19c24694849da604b08f8",
+      "trackA": {
+        "A": 1.0,
+        "B": 0.9936833333333333,
+        "C": 0.8674333333333334,
+        "overall": 0.9919333333333333
+      },
+      "trackB": {
+        "A": 1.0,
+        "B": 0.9936833333333333,
+        "C": 0.7716333333333334,
+        "overall": 0.9866111111111111
+      },
+      "trackC": null,
+      "protocolFixtureOnly": 6
+    },
+    "independentVerification": {
+      "external": "scikit-fem 11.0.0",
+      "syntheticCases": 11,
+      "levels": 3,
+      "finestMaxRelativeHistoryDifference": 0.0015776085647035368
+    }
+  },
+  "baseBranch": "feature/geoflow-ai-v6",
+  "base": "ec0ffe4830c428f70eeebfe3befa6b4a47155599",
+  "target": "7.0.0-rc.1",
+  "pullRequest": null,
+  "mcp": {
+    "registered": 80,
+    "executable": 80,
+    "unsupported": 0,
+    "scope": "docs/V7_MCP.md",
+    "isolatedTools": 1
+  },
   "tests": {
-    "passed": 590,
+    "passed": 647,
     "failed": 0,
     "skipped": 0,
-    "source": "reports/v6-validation.json"
-  },
-  "mcp": {
-    "registered": 78,
-    "executable": 78,
-    "unsupported": 0,
-    "scope": "docs/V6_MCP_AUDIT.md"
+    "source": "reports/v7-validation.json"
   },
   "benchmark": {
     "revision": "a67ea121d383f185dde19c24694849da604b08f8",
@@ -174,27 +313,28 @@
       "overall": 0.9866111111111111
     },
     "trackC": null,
-    "protocolFixtureOnly": 6
+    "teamgSynthetic": 80,
+    "source": "reports/v7-development.json"
   },
   "independentVerification": {
     "external": "scikit-fem 11.0.0",
     "syntheticCases": 11,
     "levels": 3,
-    "finestMaxRelativeHistoryDifference": 0.0015776085647035368
+    "finestMaxRelativeHistoryDifference": 0.0015776085647035368,
+    "site": {
+      "reference": "Confined reduction, quadratic graded line FEM, banded Cholesky with backward Euler and a separate modal exponential propagator",
+      "finestPressureModalDifference": 0.0029744571022751135,
+      "passed": true
+    }
   },
-  "resume": {
-    "read": [
-      "AGENTS.md",
-      "PROGRESS.md",
-      "docs/V6_DEPLOYMENT.md",
-      "docs/V6_KNOWN_LIMITATIONS.md"
-    ],
-    "workBranch": "feature/geoflow-ai-v6",
-    "recheck": [
-      "npm run test:full",
-      "npm run benchmark:general",
-      "npm run verify:external"
-    ],
-    "automatic": false
-  }
+  "distribution": "local source and Git bundle",
+  "deployment": null,
+  "maintenance": [
+    {
+      "date": "2026-12-21",
+      "kind": "test",
+      "scope": "scripts/v6-browser.py",
+      "evidence": "Chromium 158 rejected Page.printToPDF while the PDF preview's own print() was pending. The test now records exactly one print() call on the popup and then captures the PDF. Application code unchanged. test:full passed in one run with the pinned GeoFEM-Bench checkout: 647 tests, zero failures and skips, all four browser suites."
+    }
+  ]
 }

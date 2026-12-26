@@ -7,7 +7,7 @@ import sys
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 os.environ.update(OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1', OMP_NUM_THREADS='1')
-node_files = ['tests/domain.test.mjs', 'scripts/workbench.test.mjs']
+node_files = ['tests/domain.test.mjs', 'scripts/workbench.test.mjs', 'scripts/site.test.mjs']
 for directory in ['tests/soil3d', 'mcp', 'workflows', 'teamg', 'investigation']:
     node_files.extend(sorted(str(p) for p in Path(directory).glob('*.test.mjs')))
 node_files.append('crossv6/test_tellus.mjs')
