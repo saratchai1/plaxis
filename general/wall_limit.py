@@ -113,8 +113,10 @@ def bracket(sys, h, inside=0.0):
     cfg.verbose = False
     cfg.max_threads = 1
     path = []
+    activity = None
 
     def margin(f):
+        nonlocal activity
         mu = b.w["friction"] / f
         a = np.arctan(tan / f)
         intercept = c * np.cos(a) / f
@@ -159,8 +161,29 @@ def bracket(sys, h, inside=0.0):
             abs(sol.obj_val - sol.obj_val_dual),
         )
         require(np.isfinite(x).all() and err < 1e-6, "Static certificate residual")
+        # The first dual component of each yield cone measures sensitivity
+        # to local strength. Stationarity in the common slack gives unit sum.
+        dual = np.asarray(sol.z)
+        blocks = dual[-3 * count :].reshape(count, 3)
+        weights = blocks[:, 0]
+        dual_error = max(
+            np.max(np.abs(A.T @ dual + np.r_[np.zeros(dim - 1), 1.0])),
+            np.max(np.linalg.norm(blocks[:, 1:], axis=1) - weights),
+            -np.min(dual[len(rhs) : len(rhs) + 3 * n]),
+            abs(weights.sum() - 1),
+            abs(-target @ dual - x[-1]),
+        )
+        require(np.isfinite(dual).all() and dual_error < 1e-6, "Dual certificate")
+        if x[-1] > 0:
+            activity = weights.reshape(4, m.ne).sum(axis=0)
         path.append(
-            {"factor": f, "slackPa": float(scale * x[-1]), "residual": float(err)}
+            {
+                "factor": f,
+                "slackPa": float(scale * x[-1]),
+                "residual": float(err),
+                "dualResidual": float(dual_error),
+                "dualPa": float(-scale * (target @ dual)),
+            }
         )
         return x[-1]
 
@@ -175,7 +198,11 @@ def bracket(sys, h, inside=0.0):
             lo = mid
         else:
             hi = mid
+    upper = next(t for t in path if t["factor"] == hi)
+    lower = next(t for t in path if t["factor"] == lo)
+    require(upper["dualPa"] > 0 > lower["slackPa"], "Unresolved reduction signs")
     return {
+        "cellActivity": activity.tolist(),
         "lower": lo,
         "upper": hi,
         "method": "Discrete static MC envelope, frozen pressure",

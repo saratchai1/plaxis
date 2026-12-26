@@ -171,9 +171,14 @@
       "round": 34,
       "status": "PARTIAL",
       "evidence": "CU pressure history reduced mean absolute peak discrepancy from 25.54 to 12.37 kPa in 15 graph comparisons. Six two-sided flood wall cases passed balance checks. High-pressure bias and mesh sensitivity remain. See docs/V7_CU_DRAWDOWN.md."
+    },
+    {
+      "round": 35,
+      "status": "PARTIAL",
+      "evidence": "Adaptive static reduction across four months and four meshes. Further transverse cuts shifted the last interval from 5.199–5.203 to 4.660–4.664. Omitted-hole CU peak MAE 6.05 kPa, with deterioration at 100 kPa. Mesh convergence and field validation remain open. See docs/V7_ADAPTIVE_WALL.md."
     }
   ],
-  "updated": "2026-12-26T18:30:24+00:00",
+  "updated": "2026-12-26T18:48:29+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

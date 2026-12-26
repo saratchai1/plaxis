@@ -47,7 +47,7 @@ def section(model):
     width, d = w["width"], w["depth"]
     require(w["baseThickness"] <= d, "Footing thicker than embedment")
     spec = model["mesh"]
-    keys(spec, "reach side base vertical extension")
+    keys(spec, "reach side base vertical extension splits")
     reach = number(spec["reach"], True)
     ns, nb, nv = (spec[k] for k in ("side", "base", "vertical"))
     require(
@@ -85,12 +85,37 @@ def section(model):
         off = np.r_[off, reach + np.linspace(0, extension, 5)[1:]]
         ns += 4
         require((2 * ns + nb) * nv * (len(layers) + 1) <= 1500, "Extended mesh limit")
-    x = np.r_[-off[::-1], np.linspace(0, width, nb + 1), width + off]
     z = [0.0]
     for a, b in pairwise(depths):
-        # Resolve the stress gradient immediately under the footing.
         local = np.linspace(0, 1, nv + 1)[1:]
         z.extend(a + (b - a) * (local**2 if a == d else local))
+    splits = spec.get("splits", [])
+    require(type(splits) is list and len(splits) <= 6, "Invalid refinement history")
+    for step in splits:
+        keys(step, "side rows base faces")
+
+        def bisect(axis, selected):
+            require(
+                type(selected) is list
+                and len(selected) < len(axis)
+                and all(type(i) is int and 0 <= i < len(axis) - 1 for i in selected)
+                and len(set(selected)) == len(selected),
+                "Invalid split indices",
+            )
+            return sorted([*axis] + [(axis[i] + axis[i + 1]) / 2 for i in selected])
+
+        require(all(type(step[k]) is bool for k in ("base", "faces")), "Split flags")
+        require("extension" not in spec, "Refine without extension")
+        off = np.array(bisect([0.0, *off], step["side"])[1:])
+        ns = len(off)
+        nb *= 2 if step["base"] else 1
+        nv *= 2 if step["faces"] else 1
+        z = list(np.linspace(0, d, nv + 1)[:-1]) + bisect(z[z.index(d) :], step["rows"])
+        require(
+            max(ns, nb, nv) <= 64 and (2 * ns + nb) * (len(z) - 1) <= 1500,
+            "Refined mesh limit",
+        )
+    x = np.r_[-off[::-1], np.linspace(0, width, nb + 1), width + off]
     ids = {}
 
     def node(i, j):
@@ -105,7 +130,7 @@ def section(model):
             cells.append(
                 [node(i, j + 1), node(i + 1, j + 1), node(i + 1, j), node(i, j)]
             )
-            mids.append(max(0, j // nv - 1))
+            mids.append(int(np.searchsorted(depths[2:], (z[j] + z[j + 1]) / 2)))
     m = Mesh(
         {
             "nodes": [[x[i], -z[j]] for i, j in ids],
@@ -154,7 +179,8 @@ class Footing:
     def __init__(self, model, engine, ids, x, z, w, gamma):
         self.w = w
         self.m = engine.m
-        ns, nb, nv = [model["mesh"][k] for k in ("side", "base", "vertical")]
+        nb = int(np.count_nonzero((x >= 0) & (x <= w["width"]))) - 1
+        nv = int(np.searchsorted(z, w["depth"]))
         ns = (len(x) - nb - 1) // 2
         self.b = nb
         self.length = L = w["width"] / nb
@@ -238,7 +264,7 @@ class Footing:
             (self.wt, (nodes, np.arange(len(nodes)))), shape=(self.m.n, len(nodes))
         )
         self.nodes = np.asarray(nodes)
-        extra = ns - model["mesh"]["side"]
+        extra = 4 if "extension" in model["mesh"] else 0
         self.top = [ids[i, 0] for i in range(ns + nb, len(x) - extra)]
         self.left = [ids[i, 0] for i in range(extra, ns + 1)]
 

@@ -53,3 +53,7 @@ The [Soft Soil and flood wall contract](../docs/V7_SOFT_SOIL_WALL.md) covers sof
 ## Round 34
 
 [CU preparation and two-sided drawdown](../docs/V7_CU_DRAWDOWN.md) adds cu_path and optional insideHead and hydraulicTransfer for flood_wall. The remaining priorities are independent high-pressure CU measurements and mesh convergence of the wall response.
+
+## Round 35
+
+[Adaptive wall and CU comparison](../docs/V7_ADAPTIVE_WALL.md) documents wall_adaptive, nested mesh splits, dual checks and the four monthly comparisons. Next investigate separate error indicators under the footing and obtain raw CU pore-pressure paths. No mesh-independent safety factor.
