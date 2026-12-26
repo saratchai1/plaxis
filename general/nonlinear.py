@@ -184,7 +184,7 @@ def run(model):
     )
     m = Mesh(model["geometry"], model["mode"], len(model["materials"]))
     require(m.ne <= 1500, "Nonlinear mesh limit")
-    if model["analysis"] in ("mohr_coulomb", "hardening_soil"):
+    if model["analysis"] in ("mohr_coulomb", "hardening_soil", "soft_soil"):
         from .soil import SoilFEM
 
         P = SoilFEM(m, model)

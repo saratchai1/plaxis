@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from mechanics.soft import SoftSoil
 from mechanics.soil import History, Soil
 
 from .mesh import require
@@ -10,7 +11,14 @@ from .nonlinear import Plastic
 
 class SoilFEM(Plastic):
     def __init__(self, m, model):
-        self.laws = [Soil(model["analysis"], mat) for mat in model["materials"]]
+        def law(mat):
+            kind = model["analysis"]
+            if kind == "layered":
+                mat = dict(mat)
+                kind = mat.pop("law", None)
+            return SoftSoil(mat) if kind == "soft_soil" else Soil(kind, mat)
+
+        self.laws = [law(mat) for mat in model["materials"]]
         require(
             len({law.p0 for law in self.laws}) == 1,
             "Require uniform initial confinement",
@@ -90,9 +98,16 @@ class SoilFEM(Plastic):
             constitutiveResidual=float(self.errors.max()),
             initialPressure=self.laws[0].p0,
         )
-        if self.laws[0].hs:
+        if any(hasattr(law, "pc0") for law in self.laws):
+            # A layer with no cap has no cap pressure.
+            pressures = average(
+                lambda law, h: law.pc(h.cap_strain) if hasattr(law, "pc0") else 0.0
+            )
+            for i, j in enumerate(self.m.m):
+                if not hasattr(self.laws[j], "pc0"):
+                    pressures[i] = None
             state.update(
-                capPressure=average(lambda law, h: law.pc(h.cap_strain)),
+                capPressure=pressures,
                 capVolumetricStrain=average(lambda law, h: h.cap_strain),
             )
         return state

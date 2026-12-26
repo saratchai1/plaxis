@@ -75,3 +75,7 @@ The [Round 31 verification](V7_SOIL_MODELS.md) covers non-associated Mohr-Coulom
 ## 32 · Coupled saturated flow
 
 The [nonlinear consolidation record](V7_COUPLED_SOIL.md) covers the hydrostatic datum, flow boundaries, soil history, balance and column checks. Design approval remains false.
+
+## 33 · Soft Soil and Nava Nakorn
+
+[Round 33 evidence and limitations](V7_SOFT_SOIL_WALL.md) includes independent cell and transfer checks, staged pore pressure, flexible footing contact and static reduction. The five-hole CU peaks show systematic overprediction. Test success does not qualify the site.

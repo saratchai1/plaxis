@@ -164,7 +164,7 @@ def run(model):
         model,
         "units analysis law mode geometry materials constraints loads observations stages waterLevel",
     )
-    require(model["law"] in ("mohr_coulomb", "hardening_soil"), "Unsupported soil law")
+    require(model["law"] in ("mohr_coulomb", "hardening_soil", "soft_soil", "layered"), "Unsupported soil law")
     require(model["mode"] != "plane_stress", "Plane stress unsupported")
     mats = model["materials"]
     require(type(mats) is list and 0 < len(mats) <= 1000, "Material count")

@@ -9,3 +9,5 @@ Resume from feature/geoflow-ai-v7 in the local checkout or Git bundle. Inspect g
 5. Commission a fresh, genuinely blind agent trial with approved providers, matched hardware, budgets and records. Independently review the engineering reports. Qualify the release on target workstations before any merge or deployment.
 
 After [Round 32](V7_COUPLED_SOIL.md), independently check layered drainage and lateral seepage under nonuniform loading before extending the saturated formulation to moving water tables.
+
+For Nava Nakorn, resolve the surveyed datum, initial stress and pore-pressure paths, wall-interface and pipe details, and raw triaxial and compression data. Investigate bias at high confinement and the difference between equilibrium continuation and static collapse before any release. Preserve the [Round 33 study](V7_SOFT_SOIL_WALL.md) and its withheld checks.

@@ -161,9 +161,14 @@
       "round": 32,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Saturated nonlinear Biot coupling for MC and HS. Synthetic single-drainage pressure and settlement errors below 0.49% at 16 cells and 32 steps. Separate doubling of mesh or steps changed normalized stage-end values by less than 1% in the two example columns. No field validation. See docs/V7_COUPLED_SOIL.md."
+    },
+    {
+      "round": 33,
+      "status": "PARTIAL",
+      "evidence": "Soft Soil variant, five compression paths, 15 CU comparisons and 12 coupled wall runs. Numerical checks passed. Peak CU bias persists and the static strength interval is mesh dependent. No equivalent PLAXIS replay or field approval. See docs/V7_SOFT_SOIL_WALL.md."
     }
   ],
-  "updated": "2026-12-26T11:32:47+00:00",
+  "updated": "2026-12-26T12:26:19+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

@@ -47,3 +47,5 @@ The [contact model](../docs/V7_CONTACT.md) adds a prescribed rigid coordinate pl
 Use `analysis: "site_study"` on the same confined profile for independent doubling of the vertical cells and of the time increments. The returned baseline model and SHA identify the underlying `site` run. `study.requestSha256` identifies the complete study request. Time refinement is compared at the matching base times. A zero peak gives null relative error. No convergence of the discretization is certified by this sensitivity screen. See [MCP and examples](../docs/V7_MCP.md).
 
 Use analysis soil_consolidation for coupled saturated flow with law mohr_coulomb or hardening_soil. See [inputs, outputs and reference datum](../docs/V7_COUPLED_SOIL.md).
+
+The [Soft Soil and flood wall contract](../docs/V7_SOFT_SOIL_WALL.md) covers soft_soil, per-material laws via soil_consolidation with law layered, and flood_wall. Global FS remains unavailable. The wall returns a separate optional discrete static reduction interval.

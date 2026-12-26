@@ -12,6 +12,7 @@ from .system import System, Reduced, residual
 
 # Only analysis families belong in the registry. No user-controlled import paths.
 MODULES = {
+    "flood_wall":"general.flood",
     "site":"general.site",
     "site_study":"general.study",
     "contact":"general.contact",
@@ -36,12 +37,12 @@ def solve(model):
             return dict(result(model, mesh, states), designApproval=False)
         if a in MODULES:
             return import_module(MODULES[a]).solve(model)
-        if a in ("plasticity", "strength_reduction", "mohr_coulomb", "hardening_soil"):
+        if a in ("plasticity", "strength_reduction", "mohr_coulomb", "hardening_soil", "soft_soil"):
             from .nonlinear import run
 
             mesh, states = run(model)
             output = result(model, mesh, states)
-            if a in ("mohr_coulomb", "hardening_soil"):
+            if a in ("mohr_coulomb", "hardening_soil", "soft_soil"):
                 output["designApproval"] = False
             return output
         keys(
