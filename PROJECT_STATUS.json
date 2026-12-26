@@ -176,9 +176,14 @@
       "round": 35,
       "status": "PARTIAL",
       "evidence": "Adaptive static reduction across four months and four meshes. Further transverse cuts shifted the last interval from 5.199–5.203 to 4.660–4.664. Omitted-hole CU peak MAE 6.05 kPa, with deterioration at 100 kPa. Mesh convergence and field validation remain open. See docs/V7_ADAPTIVE_WALL.md."
+    },
+    {
+      "round": 36,
+      "status": "PARTIAL",
+      "evidence": "Seven nested grids through 1120 cells, ten new tests, three nonlinear continuation paths and nine stiffness/contact cases. CU MAE at 100 kPa fell from 7.99 to 1.59 kPa with an exploratory endpoint fit. No verified global collapse or independent site validation. See docs/V7_FOOTING_EVENTS.md."
     }
   ],
-  "updated": "2026-12-26T18:48:29+00:00",
+  "updated": "2026-12-26T19:29:15+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

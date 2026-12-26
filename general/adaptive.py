@@ -35,8 +35,31 @@ def mark(mesh, activity, width, depth, fraction):
     return {"side": s, "rows": r, "base": base, "faces": faces}
 
 
+def footing_split(mesh, width, depth, target):
+    # Split rows beneath the plate within one footing width of its underside.
+    # Include the adjacent side strips to resolve the corner gradients.
+    x, y = np.array(mesh["nodes"]).T
+    x = np.unique(x)
+    z = np.unique(-y)
+    z = z[z >= depth]
+    off = np.r_[0.0, -x[x < 0][::-1]]
+    n = np.count_nonzero((x >= 0) & (x <= width)) - 1
+
+    def choose(axis):
+        return np.flatnonzero(
+            (axis[:-1] < width) & (np.diff(axis) > target * (1 + 1e-10))
+        ).tolist()
+
+    return {
+        "base": bool(width / n > target * (1 + 1e-10)),
+        "faces": False,
+        "side": choose(off),
+        "rows": choose(z - depth),
+    }
+
+
 def solve(model):
-    keys(model, "units analysis section levels fraction")
+    keys(model, "units analysis section levels fraction footingTarget")
     m = model["section"]
     require(m["analysis"] == "flood_wall" and m["units"] == "SI", "Need SI wall")
     require(
@@ -49,9 +72,10 @@ def solve(model):
         type(levels) is int and 2 <= levels <= 6 and fraction < 1,
         "Invalid levels or marking fraction",
     )
+    target = number(model["footingTarget"], True) if "footingTarget" in model else None
     history = []
     splits = []
-    for level in range(levels):
+    for level in range(7):
         deck = dict(m, mesh=dict(m["mesh"], splits=list(splits)), staticCheck=True)
         out = wall(deck)
         checks = []
@@ -89,6 +113,16 @@ def solve(model):
                     fraction,
                 )
             )
+        elif target is not None:
+            step = footing_split(
+                out["mesh"], m["wall"]["width"], m["wall"]["depth"], target
+            )
+            if not any(step.values()):
+                break
+            require(len(splits) < 6, "Footing target needs more than six refinements")
+            splits.append(step)
+        else:
+            break
     # Keep the replayable final deck and the original adaptive request.
     import hashlib
     import json

@@ -21,12 +21,12 @@ from .system import Reduced, sparse
 def section(model):
     keys(
         model,
-        "units analysis layers wall mesh stages reduction staticCheck hydraulicTransfer",
+        "units analysis layers wall mesh stages reduction staticCheck hydraulicTransfer failureSearch",
     )
     wall = model["wall"]
     keys(
         wall,
-        "width depth height E area inertia baseThickness unitWeight kn kt friction",
+        "width depth height E area inertia baseThickness unitWeight kn kt friction baseEI",
     )
     w = {
         k: number(wall[k], True)
@@ -189,7 +189,9 @@ class Footing:
         self.gravity = np.zeros(self.size)
         self.water = np.zeros(self.size)
         d = w["depth"]
-        EI = w["E"] * w["baseThickness"] ** 3 / 12
+        EI = number(
+            model["wall"].get("baseEI", w["E"] * w["baseThickness"] ** 3 / 12), True
+        )
         EA = w["E"] * w["baseThickness"]
         self.beam = (
             EI
@@ -414,7 +416,7 @@ class WallSystem:
         self.water = 0.0
         self.input = 0.0
 
-    def step(self, h, g, dt, factor=1.0, inside=0.0):
+    def step(self, h, g, dt, factor=1.0, inside=0.0, stability=False):
         m, s, soil, n, b = self.m, self.s, self.soil, self.n, self.base
         force = b.load(h, g, inside)
         bc = self.fixed.copy()
@@ -499,6 +501,11 @@ class WallSystem:
                 "error": change - inlet + out,
                 "cumulativeError": self.water - self.input,
             }
+        if stability:
+            from .wall_search import work_mode
+
+            mask = free[:n]
+            self.work = work_mode(A[:n, :n][mask][:, mask].toarray())
         soil.accept(stress, u[: m.width])
         b.slip = slip
         self.u, self.p = u, p
@@ -528,6 +535,15 @@ class WallSystem:
         )
 
 
+def weaken(trial, system, factor):
+    for law, ref in zip(trial.soil.laws, system.soil.laws, strict=True):
+        a = math.asin(ref.sf)
+        law.sf = math.sin(math.atan(math.tan(a) / factor))
+        if not getattr(law, "soft", False):
+            law.limit = ref.limit * math.cos(math.asin(law.sf)) / (factor * math.cos(a))
+            law.sp = 0.0
+
+
 def reduction(system, h, factors, inside=0.0):
     # Frozen-pressure strength continuation on a private history copy.
     import copy
@@ -535,14 +551,7 @@ def reduction(system, h, factors, inside=0.0):
     trial = copy.deepcopy(system)
     rows = []
     for factor in factors:
-        for law, ref in zip(trial.soil.laws, system.soil.laws, strict=True):
-            a = math.asin(ref.sf)
-            law.sf = math.sin(math.atan(math.tan(a) / factor))
-            if not getattr(law, "soft", False):
-                law.limit = (
-                    ref.limit * math.cos(math.asin(law.sf)) / (factor * math.cos(a))
-                )
-                law.sp = 0.0
+        weaken(trial, system, factor)
         try:
             r = trial.step(h, 1.0, 0.0, factor, inside)
         except (ValueError, RuntimeError, FloatingPointError) as exc:
@@ -574,6 +583,12 @@ def solve(model):
             number(factor) > prev, "Increasing reduction factors above one required"
         )
         prev = factor
+    search = model.get("failureSearch")
+    if "failureSearch" in model:
+        from .wall_search import validate
+
+        validate(search)
+        require(sys.n <= 1200, "Search limited to 1200 mechanical DOFs")
     check = model.get("staticCheck", False)
     require(type(check) is bool, "Invalid staticCheck")
     old = old_inside = 0.0
@@ -610,7 +625,15 @@ def solve(model):
             )
             time += dt
             try:
-                state = sys.step(head, 1.0 if i else j / steps, dt, inside=left)
+                state = sys.step(
+                    head,
+                    1.0 if i else j / steps,
+                    dt,
+                    inside=left,
+                    stability=search is not None
+                    and i == len(stages) - 1
+                    and j == steps,
+                )
             except (ValueError, RuntimeError, FloatingPointError) as exc:
                 raise ValueError(
                     f"Wall stage {i}, step {j}, t={time:g}: {exc}"
@@ -623,8 +646,14 @@ def solve(model):
 
             states[-1]["staticReduction"] = bracket(sys, h, inside)
         old, old_inside = h, inside
+    extra = {}
+    if search is not None:
+        from .wall_search import trace
+
+        extra["failureSearch"] = trace(sys, old, old_inside, states[-1], search)
     return dict(
         result(model, sys.m, states),
+        **extra,
         interface={
             "nodes": sys.base.nodes.tolist(),
             "weights": sys.base.wt.tolist(),
