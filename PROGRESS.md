@@ -210,3 +210,7 @@ Three cyclic tests passed, including an HS layer under the wall. HS initial K0 u
 ## Round 40 · Add staged basal groundwater and Darcy fields
 
 Optional absolute bottomHead in metres with signed basal water accounting. Linear gradient and transient reaction balance tests passed. Settlement and plastic engineering shear outputs are exposed for the viewer. Fully saturated approximation.
+
+## Round 41 · Add bilingual editable wall section and bounded local API
+
+New Wall Studio preview, draggable footing and interfaces, SI model editing and JSON replay. Chromium solved the Nava Nakorn template through the bounded same-origin bridge. Round 40 isolated npm test, verify:cross and pinned benchmark passed with unchanged scores.

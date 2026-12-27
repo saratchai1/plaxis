@@ -38,29 +38,33 @@ export async function localApi(req,res,root,pathname) {
     !/^(127\.0\.0\.1|localhost|\[::1\])(:\d{1,5})?$/.test(host) ||
     req.headers.origin!=='http://'+host || req.method!=='POST' ||
     req.headers['content-type']!=='application/json') return reply(403,{error:'Local browser only'});
-  if(!['/api/solve','/api/mcp','/api/plan','/api/site','/api/site-monitor','/api/contact'].includes(pathname))return reply(404,{error:'Unknown route'});
+  if(!['/api/wall','/api/solve','/api/mcp','/api/plan','/api/site','/api/site-monitor','/api/contact'].includes(pathname))return reply(404,{error:'Unknown route'});
   const parts=[];
   let size=0;
   try{
     for await (const part of req) {
       size+=part.length;
-      if(size>(pathname==='/api/site-monitor'?540*1024:8192)) return reply(413,{error:'Payload too large'});
+      if(size>(pathname==='/api/site-monitor'?540*1024:pathname==='/api/wall'?65536:8192)) return reply(413,{error:'Payload too large'});
       parts.push(part);
     }
     if(busy)return reply(429,{error:'Calculation in progress'});
     busy=true;
     try{
       const body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)));
-      const keys={'/api/contact':['side','depth','E','nu','mu','n'],'/api/solve':['id','values'],'/api/mcp':[],'/api/plan':['instruction'],'/api/site':['model'],
+      const keys={'/api/wall':['model'],'/api/contact':['side','depth','E','nu','mu','n'],'/api/solve':['id','values'],'/api/mcp':[],'/api/plan':['instruction'],'/api/site':['model'],
         '/api/site-monitor':['model','site','datum','epoch','pressureID','settlementID','observations']}[pathname];
       if(!body || typeof body!=='object' || Array.isArray(body) || Object.keys(body).length!==keys.length || keys.some(k=>!Object.hasOwn(body,k))){
         return reply(422,{error:'Unexpected request fields'});
       }
-      if(pathname==='/api/site'||pathname==='/api/site-monitor'||pathname==='/api/contact'){
+      if(pathname==='/api/wall'||pathname==='/api/site'||pathname==='/api/site-monitor'||pathname==='/api/contact'){
         const controller=new AbortController();
         const cancel=()=>controller.abort();
         res.once('close',cancel);
         try {
+          if(pathname==='/api/wall'){
+            const {runWall}=await import('./wall-api.mjs');
+            return reply(200,await runWall(body.model,controller.signal));
+          }
           if(pathname==='/api/contact'){
             if(!keys.every(key=>Number.isFinite(body[key]))) return reply(422,{error:'Numeric inputs required'});
             const {execute}=await import('../mcp/bridge.mjs');

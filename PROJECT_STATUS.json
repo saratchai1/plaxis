@@ -201,9 +201,14 @@
       "round": 40,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Optional absolute bottomHead in metres with signed basal water accounting. Linear gradient and transient reaction balance tests passed. Settlement and plastic engineering shear outputs are exposed for the viewer. Fully saturated approximation."
+    },
+    {
+      "round": 41,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "New Wall Studio preview, draggable footing and interfaces, SI model editing and JSON replay. Chromium solved the Nava Nakorn template through the bounded same-origin bridge. Round 40 isolated npm test, verify:cross and pinned benchmark passed with unchanged scores."
     }
   ],
-  "updated": "2026-12-27T04:36:19+00:00",
+  "updated": "2026-12-27T04:39:41+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",
