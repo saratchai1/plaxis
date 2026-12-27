@@ -58,3 +58,7 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 ## Round 52
 
 [Corner grading and flooded slit diagnostics](../docs/V8_ROUND52.md) covers the optional tip flag on graded wall splits and offline Python controls for a prescribed crack, guarded Newton directions and a rocking screen. Global FS remains unresolved.
+
+## Round 53
+
+[Corner stabilization and static reserve](V8_ROUND53.md) documents the optional offline gradient penalty, its length sensitivity and the independent check at 6.717. The default wall model is unchanged. Global FS remains unverified.

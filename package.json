@@ -56,6 +56,7 @@
     "verify:square:validation": "python -m crossv6.square_validation",
     "verify:square:faces": "python -m crossv6.square_faces",
     "verify:square:review": "python -m crossv6.square_review",
+    "verify:wall53": "python -m unittest crossv6.test_wall53 && python -m crossv6.wall53",
     "verify:wall52": "python -m unittest crossv6.test_wall52 && python -m crossv6.wall52",
     "verify:wall51": "python -m unittest crossv6.test_wall51 && python -m crossv6.crack51 && python -m crossv6.wall51",
     "verify:wall50": "python -m unittest crossv6.test_wall50 && python -m crossv6.wall50",

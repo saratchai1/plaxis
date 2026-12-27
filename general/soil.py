@@ -34,6 +34,7 @@ def advance(law, stress, de, old, count, tangent):
 
 class SoilFEM(Plastic):
     def __init__(self, m, model):
+        self.batch = False
         self.substeps = []
 
         def law(mat):
@@ -63,6 +64,65 @@ class SoilFEM(Plastic):
         self.hist = np.full(self.sigma.shape[:2], History(), dtype=object)
         self.errors = np.zeros(self.hist.shape)
 
+    def elastic_batch(self, k, de, stress, tangent):
+        """Skip scalar return mapping only in the strict elastic interior."""
+        active = np.ones(self.m.ne, bool)
+        for index, law in enumerate(self.laws):
+            if law.hs or self.substeps[index] != 1:
+                continue
+            ids = np.flatnonzero(self.m.m == index)
+            e = de[ids]
+            old = -self.sigma[k, ids]
+            mean = old[:, :3].mean(axis=1)
+            ev = e[:, :3].sum(axis=1)
+            if isinstance(law, SoftSoil):
+                p = mean + law.shift
+                if np.any(p <= 0) or np.any(abs(ev) > 40 * law.kap):
+                    continue
+                G = 1.5 * (1 - 2 * law.nu) / (1 + law.nu) * p / law.kap
+                pt = p * np.exp(ev / law.kap)
+                K = pt / law.kap
+                pressure = pt - law.shift
+            else:
+                G = np.full(len(ids), law.E / (2 * (1 + law.nu)))
+                K = np.full(len(ids), law.E / (3 * (1 - 2 * law.nu)))
+                pressure = mean + K * ev
+            trial = old + G[:, None] * e
+            trial[:, :3] = (
+                old[:, :3]
+                - mean[:, None]
+                + 2 * G[:, None] * (e[:, :3] - ev[:, None] / 3)
+                + pressure[:, None]
+            )
+            eig = np.linalg.eigvalsh(trial[:, [[0, 3, 5], [3, 1, 4], [5, 4, 2]]])
+            margin = 1e-9 * np.maximum(1, np.abs(eig).max(axis=1))
+            f = (1 - law.sf) * eig[:, 2] - (1 + law.sf) * eig[:, 0]
+            if isinstance(law, SoftSoil):
+                pc = (
+                    np.array([law.pc(h.cap_strain) for h in self.hist[k, ids]])
+                    + law.shift
+                )
+                q2 = 1.5 * ((eig - pressure[:, None]) ** 2).sum(axis=1)
+                inside = (
+                    (pt > 1e-8)
+                    & (f + margin < 2 * law.sf * law.shift)
+                    & (pt + q2 / (law.M**2 * pt) + margin < pc)
+                )
+            else:
+                inside = f + margin < law.limit
+                if law.tension is not None:
+                    inside &= eig[:, 0] > -law.tension + margin
+            use = ids[inside]
+            active[use] = False
+            stress[use] = -trial[inside]
+            if tangent is not None:
+                g = G[inside]
+                tangent[use] = g[:, None, None] * np.diag(
+                    [2.0, 2.0, 2.0, 1.0, 1.0, 1.0]
+                )
+                tangent[use, :3, :3] += (K[inside] - 2 * g / 3)[:, None, None]
+        return np.flatnonzero(active)
+
     def evaluate(self, u, need_tangent):
         m = self.m
         du = (u - self.u)[m.dofs][:, :, None]
@@ -76,7 +136,13 @@ class SoilFEM(Plastic):
         for k, (B, w) in enumerate(self.stations):
             de = -(B @ du)[:, :, 0]
             tangent = np.empty_like(self.s.C) if need_tangent else None
-            for i, material in enumerate(m.m):
+            indices = (
+                self.elastic_batch(k, de, stress[k], tangent)
+                if self.batch
+                else range(m.ne)
+            )
+            for i in indices:
+                material = m.m[i]
                 old = self.hist[k, i]
                 key = (material, old, self.sigma[k, i].tobytes(), de[i].tobytes())
                 if key not in cache:

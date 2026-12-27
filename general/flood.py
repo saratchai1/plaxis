@@ -562,6 +562,7 @@ class WallSystem:
         )
         self.water = 0.0
         self.input = 0.0
+        self.jump = None  # Optional offline displacement-gradient stabilization.
 
     def step(
         self,
@@ -574,6 +575,7 @@ class WallSystem:
         aquifer=None,
         *,
         robust=False,
+        subdivide=False,
     ):
         m, s, soil, n, b = self.m, self.s, self.soil, self.n, self.base
         force = b.load(h, g, inside)
@@ -625,10 +627,14 @@ class WallSystem:
                 if tangent:
                     k = k + C
             ru = np.r_[f, b.K @ elastic] + c - self.Q.T @ p - force
+            if self.jump is not None:
+                ru[: m.width] += self.jump @ u[: m.width]
             rp = self.Q @ (u - self.u) + s.S @ (p - self.p) + dt * (s.H @ p)
             A = None
             if tangent:
                 mat = sparse(K, m.dofs, m.dofs, m.width, m.width)
+                if self.jump is not None:
+                    mat = mat + self.jump
                 A = bmat(
                     [[block_diag((mat, b.K)) + k, -self.Q.T], [self.Q, D]], format="csr"
                 )
@@ -659,11 +665,15 @@ class WallSystem:
             path.append(error)
             if error <= 1e-8:
                 break
+            if subdivide and len(path) >= 5 and error >= 0.95 * path[-5]:
+                raise ValueError(f"Slow wall correction at {error:g}")
             if robust and len(path) >= 9 and error >= 0.99 * path[-9]:
                 raise ValueError(f"Wall stagnation over eight iterations at {error:g}")
             # A zero tensile tangent can lose pivots on trial iterates.
             # Shift the soil search direction only, never the balance equations.
             shifts = (0.0, 1e-7, 1e-5, 1e-3, 0.01, 0.1) if robust else (0.0,)
+            if subdivide:
+                shifts = (0.0, 0.001)
             for shift in shifts:
                 matrix = A
                 if shift:
@@ -681,7 +691,7 @@ class WallSystem:
                     continue
                 if relative:
                     delta[beam] = b.relative(delta[beam])
-                for j in range(15):
+                for j in range(6 if subdivide else 15):
                     trial = x + delta * (0.5**j)
                     try:
                         new = norm(residual(trial, False)[0])

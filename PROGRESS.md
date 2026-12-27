@@ -258,3 +258,7 @@ Relative beam formulation passed 128 spans without relaxing equilibrium. Eleven 
 ## Round 52 · No-tension equilibrium, flooded cracks and rocking
 
 Both 64-span no-tension grids passed the formerly singular hold and reached 2.50 with 0.059% crest sensitivity to time stepping. Coupled prescribed flooded slits, graded corner and outer strips, and unilateral rocking diagnostics. 16 of 18 histories reached target. tip5 and tip6 stopped before service. tip3 to tip4 crest change was 0.955% in service and 7.32% at 2.50 including a cutback. No global FS confirmed. test:full 373 Node + 445 Python, verify:wall, verify:cross and benchmark:v7 extraction 54/54 passed. See docs/V8_ROUND52.md.
+
+## Round 53 · Corner stabilization and static reserve
+
+22 histories. At factor 2.50 the primary stabilized crest differences are 0.251%, 0.111% and 0.045% for levels 3 to 6. Both formerly stalled meshes reach 2.50 with stabilization. Halving its length shifts the level 6 prediction by 20.53%. Unregularized controls still fail. All four discrete static checks exclude 6.717. Global FS remains unverified. 373 Node and 449 Python tests passed. See docs/V8_ROUND53.md.
