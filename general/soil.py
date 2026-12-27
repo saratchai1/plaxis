@@ -80,14 +80,32 @@ class SoilFEM(Plastic):
                 old = self.hist[k, i]
                 key = (material, old, self.sigma[k, i].tobytes(), de[i].tobytes())
                 if key not in cache:
-                    cache[key] = advance(
-                        self.laws[material],
-                        -self.sigma[k, i],
-                        de[i],
-                        old,
-                        self.substeps[material],
-                        need_tangent,
-                    )
+                    try:
+                        cache[key] = advance(
+                            self.laws[material],
+                            -self.sigma[k, i],
+                            de[i],
+                            old,
+                            self.substeps[material],
+                            need_tangent,
+                        )
+                    except ValueError as exc:
+                        law = self.laws[material]
+                        if (
+                            str(exc).startswith("Mohr-Coulomb return failed")
+                            and not law.hs
+                            and law.sp == 0
+                            and law.sf > 0
+                            and self.substeps[material] == 1
+                        ):
+                            trial_mean = -self.sigma[k, i, :3].mean() + law.E * de[
+                                i, :3
+                            ].sum() / (3 * (1 - 2 * law.nu))
+                            apex = -law.limit / (2 * law.sf)
+                            raise ValueError(
+                                f"{exc}, cell {i}, point {k}, mean {trial_mean:.6f} Pa, apex {apex:.6f} Pa"
+                            ) from exc
+                        raise
                 sigma, h, dp, C, err = cache[key]
                 stress[k, i] = -sigma
                 histories[k, i] = h

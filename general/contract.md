@@ -73,3 +73,7 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 ## Round 48
 
 [Wall mechanism study](../docs/V8_ROUND48.md) documents interface resultants, normalized modal work and persistence of plastic zones across accepted reduction increments. The independent ordinary-slices check has a restricted circle family. Global FS and design approval remain unavailable.
+
+## Round 49
+
+[Continuation and noncircular surface study](../docs/V8_ROUND49.md) describes the offline secant plane corrector, alternative contact iteration, Spencer and Morgenstern–Price checks. The study never authorizes a design or publishes a global factor.

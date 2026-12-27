@@ -242,3 +242,7 @@ Graded 1.30 m service study passed two consecutive stage-matched refinements. Fi
 ## Round 48 · Contact work, persistent shear and circular slices
 
 Eight wall histories with horizontal contact balance, persistent plastic zones and normalized work split. At mu 0.45 both graded meshes encountered interface-dominated negative work at 1.28125–1.296875. At mu 0.30 two step sizes showed continuous shear at 2.625 but line searches failed after 2.65625 and 2.66015625. Independent circular slices 9.911, FEM-pressure sensitivity 9.768 versus reported 6.717. These are distinct diagnostics, global FS unresolved. npm test passed 373 Node and 415 Python checks. test:full, verify:wall, verify:cross and benchmark:v7 (54/54 replay) passed. See docs/V8_ROUND48.md.
+
+## Round 49 · Arc continuation and noncircular slice equilibrium
+
+Secant pseudo-arclength and alternate contact iterations agreed near 1.50. Full tangent negative work remains visible. At mu 0.45 the longer history reached 2.94204, at mu 0.30 two paths reached 2.66215 and 2.66257. Rejected MC predictors beyond the tensile apex in cell 111 point 2. Spencer and half-sine Morgenstern–Price each screened 2214 polylines. No uncracked path passed, 43 shared admissible paths required an assumed flooded crack. Global FS unresolved. test:full (373 Node + 421 Python), verify:wall, verify:cross and benchmark:v7 extraction 54/54 passed. See docs/V8_ROUND49.md.

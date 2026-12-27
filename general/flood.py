@@ -397,7 +397,7 @@ class Footing:
             (h + self.surcharge / WATER) * self.surface + inside * self.inside, f
         ]
 
-    def contact(self, u, tangent, factor=1.0):
+    def contact(self, u, tangent, factor=1.0, *, lag_capacity=False):
         w = self.w
         kn, kt, mu = w["kn"], w["kt"], w["friction"] / factor
         raw = self.initial + kn * (self.N @ u)
@@ -413,7 +413,7 @@ class Footing:
             slide = np.abs(trial) > mu * normal
             D = diags(self.wt * kn * (raw > 0)) @ self.N
             K = self.N.T @ D + self.T.T @ (
-                diags(mu * np.sign(trial) * slide) @ D
+                diags((0.0 if lag_capacity else mu) * np.sign(trial) * slide) @ D
                 + diags(self.wt * kt * (~slide) * (raw > 0)) @ self.T
             )
         return force, K, rel - shear / kt, normal, shear
