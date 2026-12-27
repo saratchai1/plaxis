@@ -9,11 +9,21 @@ import clarabel as cb
 import numpy as np
 import scipy.sparse as sp
 
-from .mesh import quadrature, require
+from .mesh import number, quadrature, require
 from .system import sparse
 
 
 def bracket(sys, h, inside=0.0):
+    return _static(sys, h, inside, None)
+
+
+def check_factor(sys, h, factor, inside=0.0):
+    """One prescribed reduction, independent of the bracketing search."""
+    require(1 <= number(factor) <= 128, "Invalid check factor")
+    return _static(sys, h, inside, factor)
+
+
+def _static(sys, h, inside, factor):
     m, b, soil = sys.m, sys.base, sys.soil
     # Rigid virtual displacements of the plate (x, y, rotation about toe).
     R = np.tile(np.eye(3), (b.b + 1, 1))
@@ -186,6 +196,21 @@ def bracket(sys, h, inside=0.0):
             }
         )
         return x[-1]
+
+    if factor is not None:
+        margin(factor)
+        trial = path[-1]
+        # Require agreement of the primal and dual signs outside the
+        # certificate tolerance. Leave near-zero margins unresolved.
+        tol = scale * 1e-6
+        trial["feasible"] = (
+            True
+            if trial["slackPa"] < -tol
+            else False
+            if trial["dualPa"] > tol
+            else None
+        )
+        return trial
 
     lo, hi = 1.0, 2.0
     require(margin(lo) < 0, "No static reserve at factor 1")

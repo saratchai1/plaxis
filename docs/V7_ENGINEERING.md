@@ -95,3 +95,7 @@ The [nonlinear consolidation record](V7_COUPLED_SOIL.md) covers the hydrostatic 
 ## Rounds 37–46
 
 See [Wall Studio beta](../docs/V8_WALL_STUDIO.md) for SI inputs, reproduction, sensitivity results and open validation gates. Global FS remains unverified.
+
+## Round 47
+
+See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.grading option, prescribed static strength check and CU development results. Integer faces and below counts each range from 2 to 64. Grading excludes splits and extension. The graded limit is 9800 bounding cells and 150000 active cell-steps. The original browser budgets and global FS guard remain in force.

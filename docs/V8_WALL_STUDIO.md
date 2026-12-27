@@ -34,3 +34,7 @@ Stage-end sensitivity for crest, settlement and uplift respectively was 0.684%, 
 * Development replay passed 54/54 extraction cases. Track A/B scores 0.991933 and 0.986620 describe benchmark scoring. They do not measure accuracy against the original PLAXIS wall. Independent cross-check maximum difference was 1.35532e-5 m for its own fixture.
 
 ผลนี้ใช้เพื่อพัฒนาและตรวจสอบซอฟต์แวร์เท่านั้น ยังไม่ยืนยันผล PLAXIS นวนครหรือรับรองความปลอดภัยของโครงสร้าง
+
+## Round 47
+
+See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.grading option, prescribed static strength check and CU development results. Integer faces and below counts each range from 2 to 64. Grading excludes splits and extension. The graded limit is 9800 bounding cells and 150000 active cell-steps. The original browser budgets and global FS guard remain in force.

@@ -47,7 +47,7 @@ def section(model):
     width, d = w["width"], w["depth"]
     require(w["baseThickness"] <= d, "Footing thicker than embedment")
     spec = model["mesh"]
-    keys(spec, "reach side base vertical extension splits")
+    keys(spec, "reach side base vertical extension splits grading")
     reach = number(spec["reach"], True)
     ns, nb, nv = (spec[k] for k in ("side", "base", "vertical"))
     require(
@@ -83,8 +83,25 @@ def section(model):
                 "HS wall supports service and static checks only",
             )
         mats.append(mat)
-    require((2 * ns + nb) * nv * (len(layers) + 1) <= 1500, "Wall mesh limit")
+    if "grading" not in spec:
+        require((2 * ns + nb) * nv * (len(layers) + 1) <= 1500, "Wall mesh limit")
     off = reach * np.linspace(0, 1, ns + 1)[1:] ** 2
+    if "grading" in spec:
+        # Stretch spacing away from both footing corners and the underside.
+        grade = spec["grading"]
+        keys(grade, "faces below")
+        faces, below = grade["faces"], grade["below"]
+        require(
+            all(type(i) is int and 2 <= i <= 64 for i in (faces, below))
+            and "extension" not in spec
+            and "splits" not in spec,
+            "Invalid graded mesh",
+        )
+        require(
+            (2 * ns + nb) * (faces + below + nv * (len(layers) - 1)) <= 9800,
+            "Graded mesh limit",
+        )
+        off = reach * np.expm1(4 * np.arange(1, ns + 1) / ns) / np.expm1(4.0)
     if "extension" in spec:
         extension = number(spec["extension"], True)
         off = np.r_[off, reach + np.linspace(0, extension, 5)[1:]]
@@ -94,6 +111,19 @@ def section(model):
     for a, b in pairwise(depths):
         local = np.linspace(0, 1, nv + 1)[1:]
         z.extend(a + (b - a) * (local**2 if a == d else local))
+    if "grading" in spec:
+        z = [
+            *np.linspace(0, d, faces + 1),
+            *(
+                d
+                + (depths[2] - d)
+                * np.expm1(2.5 * np.arange(1, below + 1) / below)
+                / np.expm1(2.5)
+            ),
+            *z[2 * nv + 1 :],
+        ]
+        z[faces + below] = depths[2]
+        nv = faces
     splits = spec.get("splits", [])
     require(type(splits) is list and len(splits) <= 6, "Invalid refinement history")
     for step in splits:
@@ -648,6 +678,7 @@ def solve(model):
     previous_load = 0.0
     time = 0.0
     states = []
+    budget = 150000 if "grading" in model["mesh"] else 100000
     for i, stage in enumerate(stages):
         keys(
             stage,
@@ -677,7 +708,7 @@ def solve(model):
             type(ramp) is bool
             and type(steps) is int
             and steps > 0
-            and (len(states) + steps) * sys.m.ne <= 100000
+            and (len(states) + steps) * sys.m.ne <= budget
             and len(states) + steps <= 500,
             "Step limit",
         )

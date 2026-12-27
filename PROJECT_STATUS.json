@@ -231,9 +231,14 @@
       "round": 46,
       "status": "PARTIAL",
       "evidence": "npm run test:full passed 373 Node and 402 Python tests. verify:cross passed, benchmark:v7 extraction 54/54 and unchanged A/B scores. verify:wall passed including workbook readback, print, mobile layout and cancellation. Mesh sensitivity 14.233% at crest exceeds 1%. Wall Studio remains a beta with no verified global FS. See docs/V8_WALL_STUDIO.md."
+    },
+    {
+      "round": 47,
+      "status": "PARTIAL",
+      "evidence": "Graded 1.30 m service study passed two consecutive stage-matched refinements. Final 6468 to 9282 cell changes were 0.565% crest, 0.342% settlement and 0.031% uplift. Initial slot-area test caught a face-row indexing defect. Rejected pre-fix output and reran the graded cases. Direct static checks at 6.717 changed feasibility with refinement and nonlinear events disagreed. Global FS remains null. Exploratory CU MAE improved 3.296 to 3.157 kPa across 15 held-out peaks, missing 3 kPa. npm run test:full (373 Node + 408 Python), verify:wall, verify:cross and benchmark:v7 (54/54 replay) passed. See docs/V8_ROUND47.md."
     }
   ],
-  "updated": "2026-12-27T04:54:01+00:00",
+  "updated": "2026-12-27T08:27:14+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

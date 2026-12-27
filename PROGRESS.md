@@ -234,3 +234,7 @@ Real Chromium run for 1.30, 1.50 and 1.80 m found peak crest magnitudes 19.008, 
 ## Round 46 · Export wall evidence and verify bilingual workflows in Chromium
 
 npm run test:full passed 373 Node and 402 Python tests. verify:cross passed, benchmark:v7 extraction 54/54 and unchanged A/B scores. verify:wall passed including workbook readback, print, mobile layout and cancellation. Mesh sensitivity 14.233% at crest exceeds 1%. Wall Studio remains a beta with no verified global FS. See docs/V8_WALL_STUDIO.md.
+
+## Round 47 · Graded wall mesh, prescribed static check and CU calibration
+
+Graded 1.30 m service study passed two consecutive stage-matched refinements. Final 6468 to 9282 cell changes were 0.565% crest, 0.342% settlement and 0.031% uplift. Initial slot-area test caught a face-row indexing defect. Rejected pre-fix output and reran the graded cases. Direct static checks at 6.717 changed feasibility with refinement and nonlinear events disagreed. Global FS remains null. Exploratory CU MAE improved 3.296 to 3.157 kPa across 15 held-out peaks, missing 3 kPa. npm run test:full (373 Node + 408 Python), verify:wall, verify:cross and benchmark:v7 (54/54 replay) passed. See docs/V8_ROUND47.md.
