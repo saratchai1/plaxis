@@ -91,7 +91,17 @@ def _static(sys, h, inside, factor):
         ],
         format="csr",
     )
-    rhs /= scale
+    return solve_envelope(sys, eq, rhs, n, factor, scale)
+
+
+def solve_envelope(sys, eq, rhs, n, factor, scale=1e5):
+    """Certify a supplied weak equilibrium on four stations per element."""
+    m, b, soil = sys.m, sys.base, sys.soil
+    count = 4 * m.ne
+    require(
+        eq.shape == (len(rhs), 3 * count + 2 * n + 1), "Invalid equilibrium operator"
+    )
+    rhs = rhs / scale
     dim = eq.shape[1]
     eye = sp.eye(dim, format="csr")
     xx, yy, xy = [eye[i : 3 * count : 3] for i in range(3)]

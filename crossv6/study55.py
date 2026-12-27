@@ -150,13 +150,13 @@ def sensitivity(a, b):
     return 100 * abs(a["final"]["crestUx"] / b["final"]["crestUx"] - 1.0)
 
 
-def certify(n, level):
-    cert = reserve(n, level, 3, 1, root=ROOT)
+def certify(n, level, *, root=ROOT):
+    cert = reserve(n, level, 3, 1, root=root)
     b = cert["bracket"]
     trials = {v["factor"]: v for v in b["trials"]}
     if trials[b["lower"]]["slackPa"] >= -0.1 or trials[b["upper"]]["dualPa"] <= 0.1:
         _, s = setup(level, 3, 1, 0)
-        s.p[:] = json.loads((ROOT / f"{n}.json").read_text())["pressure"]
+        s.p[:] = json.loads((root / f"{n}.json").read_text())["pressure"]
         for tag, sign in (("lower", -1), ("upper", 1)):
             f = b[tag]
             row = trials[f]
@@ -169,7 +169,7 @@ def certify(n, level):
                     b["trials"].append(check)
                     b["lower" if side < 0 else "upper"] = check["factor"]
                 break
-        (ROOT / f"static-{n}-3-1.json").write_text(json.dumps(cert, allow_nan=False))
+        (root / f"static-{n}-3-1.json").write_text(json.dumps(cert, allow_nan=False))
     return cert
 
 

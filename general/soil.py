@@ -123,6 +123,57 @@ class SoilFEM(Plastic):
                 tangent[use, :3, :3] += (K[inside] - 2 * g / 3)[:, None, None]
         return np.flatnonzero(active)
 
+    def station_return(self, k, de, stress, tangent, histories, plastic, errors, cache):
+        m = self.m
+        need_tangent = tangent is not None
+        indices = (
+            self.elastic_batch(k, de, stress[k], tangent) if self.batch else range(m.ne)
+        )
+        if self.batch and getattr(self, "batch_return", False):
+            from .mc_batch import update
+
+            indices = update(
+                self, k, indices, de, stress[k], tangent, histories, plastic, errors
+            )
+        for i in indices:
+            material = m.m[i]
+            old = self.hist[k, i]
+            key = (material, old, self.sigma[k, i].tobytes(), de[i].tobytes())
+            if key not in cache:
+                try:
+                    cache[key] = advance(
+                        self.laws[material],
+                        -self.sigma[k, i],
+                        de[i],
+                        old,
+                        self.substeps[material],
+                        need_tangent,
+                    )
+                except ValueError as exc:
+                    law = self.laws[material]
+                    if (
+                        str(exc).startswith("Mohr-Coulomb return failed")
+                        and not law.hs
+                        and law.sp == 0
+                        and law.sf > 0
+                        and self.substeps[material] == 1
+                    ):
+                        trial_mean = -self.sigma[k, i, :3].mean() + law.E * de[
+                            i, :3
+                        ].sum() / (3 * (1 - 2 * law.nu))
+                        apex = -law.limit / (2 * law.sf)
+                        raise ValueError(
+                            f"{exc}, cell {i}, point {k}, mean {trial_mean:.6f} Pa, apex {apex:.6f} Pa"
+                        ) from exc
+                    raise
+            sigma, h, dp, C, err = cache[key]
+            stress[k, i] = -sigma
+            histories[k, i] = h
+            plastic[k, i] -= dp
+            errors[k, i] = err
+            if need_tangent:
+                tangent[i] = C
+
     def evaluate(self, u, need_tangent):
         m = self.m
         du = (u - self.u)[m.dofs][:, :, None]
@@ -136,55 +187,9 @@ class SoilFEM(Plastic):
         for k, (B, w) in enumerate(self.stations):
             de = -(B @ du)[:, :, 0]
             tangent = np.empty_like(self.s.C) if need_tangent else None
-            indices = (
-                self.elastic_batch(k, de, stress[k], tangent)
-                if self.batch
-                else range(m.ne)
+            self.station_return(
+                k, de, stress, tangent, histories, plastic, errors, cache
             )
-            if self.batch and getattr(self, "batch_return", False):
-                from .mc_batch import update
-
-                indices = update(
-                    self, k, indices, de, stress[k], tangent, histories, plastic, errors
-                )
-            for i in indices:
-                material = m.m[i]
-                old = self.hist[k, i]
-                key = (material, old, self.sigma[k, i].tobytes(), de[i].tobytes())
-                if key not in cache:
-                    try:
-                        cache[key] = advance(
-                            self.laws[material],
-                            -self.sigma[k, i],
-                            de[i],
-                            old,
-                            self.substeps[material],
-                            need_tangent,
-                        )
-                    except ValueError as exc:
-                        law = self.laws[material]
-                        if (
-                            str(exc).startswith("Mohr-Coulomb return failed")
-                            and not law.hs
-                            and law.sp == 0
-                            and law.sf > 0
-                            and self.substeps[material] == 1
-                        ):
-                            trial_mean = -self.sigma[k, i, :3].mean() + law.E * de[
-                                i, :3
-                            ].sum() / (3 * (1 - 2 * law.nu))
-                            apex = -law.limit / (2 * law.sf)
-                            raise ValueError(
-                                f"{exc}, cell {i}, point {k}, mean {trial_mean:.6f} Pa, apex {apex:.6f} Pa"
-                            ) from exc
-                        raise
-                sigma, h, dp, C, err = cache[key]
-                stress[k, i] = -sigma
-                histories[k, i] = h
-                plastic[k, i] -= dp
-                errors[k, i] = err
-                if need_tangent:
-                    tangent[i] = C
             Bt = B.transpose(0, 2, 1) * w[:, None, None]
             np.add.at(
                 internal,

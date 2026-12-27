@@ -101,3 +101,7 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 ## Round 55
 
 [Interface seepage and service recovery](../docs/V8_ROUND55.md) covers the optional line conductance, energy check, accepted time grids and drift-limited arc. Global FS remains unverified.
+
+## Round 56
+
+[Moving mesh and rotating contact](../docs/V8_ROUND56.md) documents the one-way pressure replay, rigid footing and fixed-geometry equilibrium controls. Research only. Global FS remains unverified.

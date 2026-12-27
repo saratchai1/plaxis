@@ -270,3 +270,7 @@ Integrated contact and relative-beam pseudo-arclength with iterative refinement.
 ## Round 55 · Interface seepage and service recovery
 
 All seven Round 54 service stops reached day 211 on at least one schedule. Added coupled line transmissivity, steady energy and balance checks. Level 6 arc crossed the diagnostic drift stop at 3.13027 with increasing load factor. Static envelope still excludes 6.717. Length and schedule sensitivity remain research questions. No verified global FS. Paired retries roll back both length histories together. 373 Node and 460 Python checks passed. See docs/V8_ROUND55.md.
+
+## Round 56 · Moving mesh and rotating contact
+
+Updated Q4 geometry and rotating rigid contact reached the research cap F=4 on 12 one-way paths. L5/L6 crest differences below 0.062% at day 211 and F=2.5. Two mechanical half-step controls changed crest by at most 0.605% there. The 6.717 static sign depends on the geometry and contact set. Slip exceeded a base span. No verified global FS. See docs/V8_ROUND56.md.
