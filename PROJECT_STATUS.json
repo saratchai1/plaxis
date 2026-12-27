@@ -211,9 +211,14 @@
       "round": 42,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Absolute surcharge is applied on exterior soil and footing cover, including frozen reduction. Analytical resultant and ramp unloading balance tests passed. The editor supports stage insertion and removal, ramps, basal head, animation and optional reduction."
+    },
+    {
+      "round": 43,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Chromium smoke checked the solver view. Q4 interpolation of nodal displacement and pressure, element stress and Darcy vectors, accepted reduction snapshots, plate end actions and sampled history playback. Reference wall position is fixed when exaggerating the soil deformation."
     }
   ],
-  "updated": "2026-12-27T04:40:49+00:00",
+  "updated": "2026-12-27T04:42:25+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

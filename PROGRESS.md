@@ -218,3 +218,7 @@ New Wall Studio preview, draggable footing and interfaces, SI model editing and 
 ## Round 42 · Edit staged wall loading and two-sided water histories
 
 Absolute surcharge is applied on exterior soil and footing cover, including frozen reduction. Analytical resultant and ramp unloading balance tests passed. The editor supports stage insertion and removal, ramps, basal head, animation and optional reduction.
+
+## Round 43 · Render solved Q4 fields, timeline, beam actions and shear zones
+
+Chromium smoke checked the solver view. Q4 interpolation of nodal displacement and pressure, element stress and Darcy vectors, accepted reduction snapshots, plate end actions and sampled history playback. Reference wall position is fixed when exaggerating the soil deformation.

@@ -69,7 +69,7 @@ function phases(){
  '<label><input type="checkbox" id="static" '+(model.staticCheck?'checked':'')+'> '+t('ตรวจสมดุลสถิตขั้นสุดท้าย','Final static check')+'</label>'+
  '<label><input type="checkbox" id="search" '+(model.failureSearch?'checked':'')+'> '+t('ลดกำลังและตรวจโซนเฉือน','Reduction & shear zones')+'</label>'+
  (model.failureSearch?'<div class="grid">'+Object.keys(model.failureSearch).map(k=>input('failureSearch.'+k,k)).join('')+'</div>':'');
- $('phase').onchange=e=>{stage=+e.target.value;phases();if(result)index=result.states.findLastIndex(v=>v.stage===stage);refresh()};
+ $('phase').onchange=e=>{if(field==="zones")field="shear";stage=+e.target.value;phases();if(result)index=result.states.findLastIndex(v=>v.stage===stage);refresh()};
  if(stage)$('ramp').onchange=e=>{s.ramp=e.target.checked;invalidate();refresh()};
  $('static').onchange=e=>{model.staticCheck=e.target.checked;invalidate();refresh()};
  $('search').onchange=e=>{
@@ -84,9 +84,9 @@ function timeline(){
  const states=result?.states;
  $('timeline').innerHTML='<div class="row">'+model.stages.map((v,i)=>'<button data-stage="'+i+'" class="'+(i===(states?.[index]?.stage??stage)?'active':'')+'">'+(i+1)+' · '+f(v.duration/day,1)+t(' วัน',' d')+'</button>').join('')+'</div>'+
  (states?'<input aria-label="Time" id="time" type="range" min="0" max="'+(states.length-1)+'" value="'+index+'"><div class="row">'+btn('play',timer?'Ⅱ':'▶')+'<b>'+t('วันที่ ','Day ')+f(states[index].time/day,2)+'</b>　 H '+f(states[index].head)+' / '+f(states[index].insideHead)+' m　 q '+f(states[index].surcharge/1000)+' kPa</div>':'<p class="note">'+t('เลือกขั้นเพื่อแก้ระดับน้ำและน้ำหนักบรรทุก','Select a stage to edit water and load')+'</p>');
- $('timeline').onclick=e=>{if(e.target.dataset.stage!=null){stop();stage=+e.target.dataset.stage;phases();if(states)index=states.findLastIndex(s=>s.stage===stage);refresh()}};
+ $('timeline').onclick=e=>{if(e.target.dataset.stage!=null){stop();if(field==="zones")field="shear";stage=+e.target.dataset.stage;phases();if(states)index=states.findLastIndex(s=>s.stage===stage);refresh()}};
  if(states){
- $('time').oninput=e=>{stop();index=+e.target.value;refresh(true)};
+ $('time').oninput=e=>{stop();index=+e.target.value;refresh(true);$('timeline').querySelector('b').parentNode.lastChild.textContent=' H '+f(states[index].head)+' / '+f(states[index].insideHead)+' m　 q '+f(states[index].surcharge/1000)+' kPa';$('timeline').querySelector('b').textContent=t('วันที่ ','Day ')+f(states[index].time/day)};
  $('time').onchange=()=>refresh();
  bind('play',()=>{if(timer){stop();refresh();return}timer=setInterval(()=>{index=(index+1)%states.length;refresh()},600);refresh()});
  }
@@ -112,7 +112,40 @@ function scene(){
  }
  svg+=rect(0,0,b,-d,'#f6fafb')+rect(-extent,inside,0,0,'#75c8ea')+rect(0,water,b+extent,0,'#75c8ea');
  if(water)svg+=text(792,y(water)-8,'H '+f(water)+' m','#096287','end');
- // FIELDS
+ if(state&&field!=='profile'){
+ const mesh=result.mesh,loc=selectedZone(),disp=loc?.displacement||state.displacement;
+ const range=values(result,state,field,loc),nodal=['pressure','vertical','displacement'].includes(field);
+ const extrema=nodal?mesh.nodes.map((p,i)=>field==='pressure'?state.excessPressure[i]/1000:field==='vertical'?1000*disp[i][1]:1000*Math.hypot(...disp[i])):range;
+ const lo=field==="displacement"?0:Math.min(...extrema),hi=Math.max(...extrema);
+ const pal=['#254d9c','#329eca','#79ceac','#f9d061','#cf4b35'];
+ const fmt=v=>v!==0&&(Math.abs(v)<.01||Math.abs(v)>9999)?v.toExponential(2):f(v,3);
+ const domain=loc?.zones[1].components.filter(c=>c.baseEdge&&c.surfaceEdge).flatMap(c=>c.cells)||[];
+ const peak=Math.max(...range);
+ mesh.elements.forEach((e,i)=>{
+ const val=range[i],j=Math.max(0,Math.min(4,Math.floor(5*(val-lo)/(hi-lo||1))));
+ const pts=e.map(n=>{const p=mesh.nodes[n];return [x(p[0]+scale*disp[n][0]),y(p[1]+scale*disp[n][1])]});
+ const highlight=domain.includes(i);
+ if(nodal){
+
+ if(Math.max(...pts.map(p=>p[0]))<60||Math.min(...pts.map(p=>p[0]))>808||Math.min(...pts.map(p=>p[1]))>380)return;
+ const n=zoom?7:3;
+ const sample=(u,v)=>{const weights=[(1-u)*(1-v),u*(1-v),u*v,(1-u)*v];const sum=fn=>weights.reduce((a,w,k)=>a+w*fn(k),0);
+ return [sum(k=>pts[k][0]),sum(k=>pts[k][1]),field==='displacement'?1000*Math.hypot(sum(k=>disp[e[k]][0]),sum(k=>disp[e[k]][1])):sum(k=>extrema[e[k]])]};
+ for(let a=0;a<n;a++)for(let b=0;b<n;b++){
+ const ps=[[a,b],[a+1,b],[a+1,b+1],[a,b+1]].map(([u,v])=>sample(u/n,v/n).slice(0,2).map(x=>x.toFixed(1)));
+ const value=sample((a+.5)/n,(b+.5)/n)[2],z=Math.min(4,Math.max(0,4*(value-lo)/(hi-lo||1))),i0=Math.min(3,Math.floor(z));
+ const col=[1,3,5].map(k=>Math.round([i0,i0+1].reduce((acc,j)=>acc+parseInt(pal[j].slice(k,k+2),16)*(1-Math.abs(z-j)),0)));
+ svg+='<polygon points="'+ps.join(' ')+'" fill="rgb('+col+')" stroke="rgb('+col+')" stroke-width=".55"><title>'+fmt(value)+' '+unit()+'</title></polygon>';
+ }
+ }
+ svg+='<polygon points="'+pts.join(' ')+'" fill="'+(nodal?'none':pal[j])+'" stroke="'+(highlight?'#fcfbff':'#173647')+'" stroke-opacity="'+(highlight?1:.38)+'" stroke-width="'+(highlight?2:.55)+'"><title>E'+(i+1)+' · '+fmt(val)+' '+unit()+'</title></polygon>';
+ if(field==='flux'&&val>0){
+ const [vx,vy]=state.flux[i],len=13*Math.sqrt(val/(peak||1)),a=pts.reduce((s,p)=>s+p[0]/4,0),c=pts.reduce((s,p)=>s+p[1]/4,0);
+ svg+='<path transform="translate('+a+' '+c+') rotate('+Math.atan2(-vy*sy,vx*sx)*180/Math.PI+')" d="M-2 0H'+len+'l-3 -2m3 2l-3 2" stroke="white" fill="none" stroke-width="1.3"/>';
+ }
+ });
+ $('legend').innerHTML='<span>'+fmt(lo)+'</span><i class="ramp"></i>'+fmt(hi)+' '+unit()+' · '+t('ขอบเขตทั้งโมเดล','Full domain')+' · ×'+scale+(loc?' · '+(loc.zones[1].connected?t('พบโซนต่อเนื่อง','Connected zone'):t('ยังไม่พบโซนต่อเนื่อง','No through zone')):'');
+ }
  svg+=rect(0,h,Math.min(model.wall.area,b),-d,'#30495b')+rect(0,-d+model.wall.baseThickness,b,-d,'#30495b');
  svg+='</g>';
  for(let k=0;k<=depth;k+=depth>12?5:1)svg+=text(51,y(-k)+5,-k+' m','#537184','end');
@@ -134,13 +167,62 @@ function scene(){
  a.onlostpointercapture=()=>{a.onpointermove=null};
  };
 }
+let stepZone=-1;
+function accepted(){return (result?.failureSearch?.trials||[]).filter(r=>r.accepted&&r.localization)}
+function selectedZone(){return field==='zones'?accepted().at(stepZone)?.localization:null}
+function unit(){return ({pressure:'kPa',stress:'kPa',flux:'m/s',shear:'%',zones:'%',displacement:'mm',vertical:'mm'})[field]||''}
+function values(r,s,key,loc){
+ return r.mesh.elements.map((e,i)=>{
+ const avg=fn=>e.reduce((sum,n)=>sum+fn(n)/4,0);
+ switch(key){
+ case 'pressure':return avg(n=>s.excessPressure[n])/1000;
+ case 'stress':return -s.effectiveStress[i][1]/1000;
+ case 'flux':return Math.hypot(...s.flux[i]);
+ case 'shear':return s.plasticShear[i]*100;
+ case 'zones':return loc.maxShear[i]*100;
+ case 'vertical':return avg(n=>s.displacement[n][1])*1000;
+ default:return avg(n=>Math.hypot(...s.displacement[n]))*1000;
+ }
+ })
+}
+function plot(label,points,u){
+ const lo=Math.min(0,...points.map(p=>p[1])),hi=Math.max(0,...points.map(p=>p[1])),last=points.at(-1)[0]||1;
+ const y=v=>83-70*(v-lo)/(hi-lo||1);
+ return '<div><small>'+label+' · '+u+'</small><svg class="plot" viewBox="0 0 335 104"><path stroke="#c5d4db" d="M65 '+y(0)+'H324"/><polyline points="'+points.map(([a,b])=>[65+258*a/last,y(b)]).join(' ')+'" fill="none" stroke="#06766d" stroke-width="2"/><g font-size="11" fill="#274855"><text x="2" y="16">'+f(hi)+'</text><text x="2" y="84">'+f(lo)+'</text><text x="64" y="101">0</text><text x="323" y="101" text-anchor="end">'+f(last)+'</text></g></svg></div>'
+}
+function results(scrub){
+ const r=result,s=r.states[index],search=r.failureSearch,rows=accepted();
+ if(field==='zones'&&!rows.length)field='shear';
+ const names={profile:t('ชั้นดิน','Profile'),displacement:t('การเคลื่อนตัว','Displacement'),vertical:t('แนวดิ่ง','Vertical'),stress:"σ′y (+ compression)",pressure:t('แรงดันน้ำส่วนเกิน','Excess pressure'),flux:t('การไหล','Darcy flux'),shear:t('เฉือนพลาสติก','Plastic shear')};
+ if(rows.length)names.zones=t('โซนเฉือนขั้นลดกำลัง','Reduction zones');
+ $('fields').innerHTML='<select id="field" aria-label="Field">'+Object.entries(names).map(([k,n])=>'<option value="'+k+'" '+(k===field?'selected':'')+'>'+n+'</option>').join('')+'</select>　× <select id="scale" aria-label="Scale">'+[0,1,5,10,25,50].map(n=>'<option '+(n===scale?'selected':'')+'>'+n+'</option>').join('')+'</select>'+
+ (field==='zones'?'<select aria-label="Reduction" id="factor">'+rows.map((a,i)=>'<option value="'+i+'" '+(i===(stepZone<0?rows.length-1:stepZone)?'selected':'')+'>F '+f(a.factor,4)+'</option>').join('')+'</select>':'');
+ $('field').onchange=e=>{field=e.target.value;if(field==='zones'){stop();index=result.states.length-1;stepZone=-1}refresh()};
+ $('scale').onchange=e=>{scale=+e.target.value;refresh()};
+ if($('factor'))$('factor').onchange=e=>{stepZone=+e.target.value;refresh()};
+ if(field==='zones'){$('play').disabled=true;$('time').disabled=true}
+ const fact=(n,v,u)=>'<small>'+n+'</small><output>'+f(v,3)+' '+u+'</output>';
+ const stat=s.staticReduction;
+ $('facts').innerHTML='<h2>'+t('ผลที่วัน ','Results · day ')+f(s.time/day,1)+'</h2>'+
+ fact(t('ยอดกำแพงแนวราบ','Crest x'),s.crestUx*1000,'mm')+fact(t('ฐานทรุดเฉลี่ย','Mean settlement'),s.settlement*1000,'mm')+
+ fact(t('แรงยกส่วนเพิ่ม','Excess uplift'),s.baseUplift/1000,'kN/m')+
+ fact(t('โมเมนต์ผนังจากน้ำ','Stem · water moment'),s.stemMoment/1000,'kN·m/m')+fact(t('แรงเฉือนผนังจากน้ำ','Stem · water shear'),s.stemShear/1000,'kN/m')+
+ (stat?'<p>Static MC　'+f(stat.lower,3)+' – '+f(stat.upper,3)+'</p>':'')+
+ (search?'<p>'+t('ขั้นสุดท้าย','Final stage')+' · '+esc(search.status)+' '+(search.interval?.map(v=>f(v,4)).join(' – ')||'')+'</p>':'')+
+ '<div class="warn">'+t('ยังไม่มีค่า Global FS ที่ยืนยันแล้ว','Global FS remains unverified')+'</div>';
+ const basePoints=k=>s.baseEndForces.flatMap((v,i)=>[[r.model.wall.width*i/s.baseEndForces.length,v[k]/1000],[r.model.wall.width*(i+1)/s.baseEndForces.length,-v[k+2]/1000]]);
+ $('outputs').innerHTML='<h2>'+t('แผนภาพแรงในฐาน · ระยะจากปลายซ้าย (ม.)','Base actions · x from toe (m)')+'</h2><div class="grid">'+plot('M',basePoints(1),'kN·m/m')+plot('V',basePoints(0),'kN/m')+plot(t('ยอดกำแพงตามวัน','Crest by day'),r.states.map(a=>[a.time/day,1000*a.crestUx]),'mm')+plot(t('ฐานทรุดตามวัน','Settlement by day'),r.states.map(a=>[a.time/day,1000*a.settlement]),'mm')+'</div><div id="comparison"></div>';
+ $('audit').innerHTML='<h2>'+t('หลักฐานการคำนวณ','Calculation record')+'</h2>'+r.mesh.elements.length+' Q4 · '+r.states.length+' steps · ΔV '+Math.max(...r.states.map(v=>Math.abs(v.water.cumulativeError))).toExponential(3)+' m³/m · residual '+Math.max(...r.states.map(v=>v.iterations.at(-1))).toExponential(3)+'<br><small>SHA-256 '+esc(r.sha256)+' · '+esc(r.calculatedAt)+'</small><div id="exports" class="row"></div>';
+ // COMPARE
+ // EXPORT
+}
 function refresh(scrub=false){
  if(!scrub)timeline();
  $('tools').innerHTML=btn('zoom',zoom?t('เต็มหน้าตัด','Full depth'):t('ขยายฐาน','Footing'))+'<span id="fields"></span>';
  bind('zoom',()=>{zoom=!zoom;refresh()});
- $('legend').textContent=t('ลากจุดสีเขียวเพื่อแก้รูปตัด · x ขวา y ขึ้น','Drag handles to edit · x right, y up');
+ $('legend').textContent=result?'Q4 · SI':t('ลากจุดสีเขียวเพื่อแก้รูปตัด · x ขวา y ขึ้น','Drag handles to edit · x right, y up');
  $('facts').innerHTML='<h2>'+t('ข้อมูลโครงการ','Project')+'</h2><small>'+t('ความกว้างฐาน','Base width')+'</small><output>'+f(model.wall.width)+' m</output><small>'+t('ชั้นดิน','Layers')+'</small><output>'+model.layers.length+'</output><p class="note">'+t('ต้นแบบนวนคร BH-3 · ค่าชั้นดินบางส่วนเป็นค่าประมาณ ตรวจสอบก่อนใช้','Nava Nakorn BH-3 template · includes assumed soil inputs. Check before use.')+'</p>';
- // RESULTS
+ if(result)results(scrub);
  scene();
 }
 async function calculate(m,signal){
@@ -153,7 +235,7 @@ async function solve(){
  const ctrl=new AbortController();run=ctrl;status('busy');
  try{
  const r=await calculate(model,ctrl.signal);if(run!==ctrl)return;
- result=r;index=r.states.length-1;status('done');refresh();
+ result=r;index=r.states.length-1;field="displacement";status('done');refresh();
  }catch(e){if(run===ctrl)status('error',e.message)}finally{if(run===ctrl)run=null}
 }
 function render(){
