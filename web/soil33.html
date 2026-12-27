@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoFlow 33 · นวนคร</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#17374a;font:16px/1.65 system-ui;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:3vw}header,article{border-radius:16px;margin:18px 0;padding:clamp(15px,3vw,32px);background:white}
+header{background:#123648;color:white}header b{color:#7de4c6}h1,h2{line-height:1.28;margin:10px 0 16px}h1{font-size:clamp(23px,4vw,35px)}h2{font-size:22px}
+b,a{color:#006b62}select{font:inherit;background:#e9f4f2;border:1px solid #bddbd5;padding:7px;color:#17374a;border-radius:7px;max-width:100%;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin:16px 0}
+.grid div{background:#eff6f5;padding:12px;border-radius:9px}strong{display:block;font-size:22px}
+svg{width:100%;display:block}small{color:#466377}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:right;padding:8px;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto}aside{background:#fff3dd;border-left:4px solid #c37b26;padding:12px;margin:16px 0}
+input{width:100%;accent-color:#00786a}footer{margin-bottom:25px}a{margin-right:12px}
+</style>
+<main>
+<header><b>GEOFLOW　 /　 ROUND 33　 •　 ปทุมธานี</b>
+<h1>นวนคร · ดินอ่อนและกำแพงป้องกันน้ำท่วม</h1>
+กรณีศึกษา Type 3 จากเอกสารเผยแพร่ แบบจำลองวิจัยนี้ใช้สมมติฐานเพิ่มเติม ยังไม่ผ่านการรับรองสำหรับงานออกแบบ</header>
+<article>
+<b>01　 /　 ผลแรงอัดสามแกนแบบไม่ระบายน้ำ</b>
+<h2>เปรียบเทียบกำลังจากตัวอย่างดิน 5 หลุม</h2>
+<label>หลุมเจาะ <select id="hole"></select></label>
+<label>แรงดันเริ่มต้น <select id="load"><option>50 kPa</option><option>100 kPa</option><option>200 kPa</option></select></label>
+<div class="grid" id="values"></div>
+<svg viewBox="0 0 660 284" id="plot" role="img" aria-label="ความเค้นเบี่ยงเบนและแรงดันน้ำเทียบกับความเครียด"></svg>
+<b>สีเขียว　q จาก Soft Soil</b>　<span style="color:#395bad">สีน้ำเงิน　แรงดันน้ำส่วนเกิน</span>　<span style="color:#a45715">เส้นประ　ยอด q ที่อ่านจากกราฟทดลอง</span>
+<p id="fit"></p>
+<aside>ค่าจากรูปเป็นค่าประมาณ เส้นประแสดงระดับกำลังสูงสุดเท่านั้น แบบจำลองไม่จำลองการลดกำลังหลังจุดสูงสุด การปรับ λ* และ κ* ใช้กราฟการอัดตัว ไม่ใช้ยอด q เป็นเป้าหมาย</aside>
+</article>
+<article>
+<b>02　 /　 การถ่ายแรงผ่านฐานและการไหล</b>
+<h2>กำแพง Type 3 บนดิน 8 ชั้น</h2>
+<label>ระดับน้ำสมมติ <select id="case"><option value="low">+4.20 ม.รทก.</option><option value="mid">+4.70 ม.รทก.</option><option value="high" selected>+5.20 ม.รทก.</option></select></label>
+<svg viewBox="0 0 640 196" role="img" aria-label="รูปตัดแนวคิดฐานและน้ำท่วม">
+<rect width="640" height="196" rx="9" fill="#f0f6f9"/>
+<path d="M0 125H640V196H0Z" fill="#d7c6ac"/>
+<rect id="water" x="264" y="60" width="376" height="65" fill="#81cadd"/>
+<path fill="#455968" d="M250 40h14v100h51v20h-65z"/>
+<g font-size="16" fill="#17374a"><text x="20" y="110">ด้านใน · เฮดอ้างอิง 0 ม.</text><text id="wet" x="316" y="32"></text><text x="20" y="183">ชั้นผิวดิน</text><text x="375" y="183">รูปแนวคิด ไม่ตามมาตราส่วน</text></g>
+</svg>
+<small>สมมติระดับพื้น +3.80 ม.รทก. น้ำสูงขึ้นใน 1 วัน แล้วคงระดับ 120 วัน ความกว้างผิวน้ำ 20 ม. เมชหลัก 312 เซลล์</small>
+<label for="month" id="when"></label><input id="month" type="range" min="1" max="4" value="4">
+<div id="wall" class="grid"></div>
+<p>การเคลื่อนตัวของยอดกำแพงวัดจากสภาพก่อนก่อสร้าง ค่าลบไปด้านใน แรงในเสาคำนวณที่จุดต่อกับฐานจากแรงน้ำภายนอก จึงคงที่เมื่อระดับน้ำคงที่</p>
+<aside>งานวิจัยที่ +5.20 ม.รทก. เดือน 4 รายงาน FS 6.717, M 6.185 kN·m/m และ V 6.697 kN/m ตำแหน่งอ้างอิงแรงและวิธีลดกำลังต่างจากการทดลองนี้ ช่วงลดกำลังสถิตเป็นผลของโจทย์ที่ตรึงแรงดันน้ำ ใช้ฐานแข็งและกรอบกำลัง MC ไม่ใช่ Global FS ของ PLAXIS</aside>
+</article>
+<article><b>03　 /　 ความไวของผลเดือน 4 ที่ความลึกน้ำ 1.40 ม.</b>
+<h2>ผลของเมช เวลา ขอบเขต และรอยต่อ</h2>
+<div class="scroll"><table><thead><tr><th>กรณี</th><th>เซลล์</th><th>ยอดกำแพง (มม.)</th><th>ช่วงลดกำลังสถิต</th></tr></thead><tbody id="study"></tbody></table></div>
+<p id="change"></p>
+<small>ช่วงแสดงความละเอียดของการค้นหาทางตัวเลข ไม่ใช่ช่วงความเชื่อมั่น ความแตกต่างข้ามเมชยังมีผลต่อข้อสรุป</small>
+</article>
+<footer><a href="https://sutir.sut.ac.th/jspui/handle/123456789/7734">โครงงาน มทส. หน้า 73–94</a><a href="https://www.ojs.kmutnb.ac.th/index.php/jote/article/view/5451">บทความภาษาไทย</a><a href="https://doi.org/10.1016/j.engfailanal.2022.106279">บทความปี 2022</a></footer>
+</main>
+<script>
+const d=__DATA__;
+const el=id=>document.getElementById(id),fmt=(v,n=2)=>v.toFixed(n);
+const card=(label,value)=>'<div>'+label+'<strong>'+value+'</strong></div>';
+for(let i=1;i<=5;i++)el('hole').add(new Option('BH-'+i,i));
+el('hole').value=3;el('load').selectedIndex=1;
+function cell(){
+ const j=el('hole').selectedIndex,i=j*3+el('load').selectedIndex,s=d.strength[i],path=d.cells[i].path,f=d.fit[j];
+ el('values').innerHTML=card('ยอดจากกราฟทดลอง','≈ '+s.estimated_peak_kPa+' kPa')+card('Soft Soil ก่อนปรับ',fmt(s.model_kPa)+' kPa')+card('หลังปรับจากการอัดตัว',fmt(s.fitted_kPa)+' kPa');
+ const top=Math.ceil(1.15*Math.max(s.model_kPa,s.estimated_peak_kPa)/20)*20;
+ const y=v=>236-210*v/top,x=v=>65+56*v;
+ let out='<g font-size="15" fill="#345">';
+ for(let t=0;t<=4;t++){const a=t*top/4;out+='<path stroke="#dae3e6" d="M65 '+y(a)+'H625"/><text x="55" text-anchor="end" y="'+(y(a)+4)+'">'+a+'</text>'}
+ for(let t=0;t<=10;t+=2)out+='<text text-anchor="middle" x="'+x(t)+'" y="254">'+t+'</text>';
+ out+='<text x="6" y="16">kPa</text><text x="340" y="279" text-anchor="middle">ความเครียดแนวแกน (%)</text></g>';
+ out+='<path stroke="#b26318" stroke-width="2" stroke-dasharray="6 4" d="M65 '+y(s.estimated_peak_kPa)+'H625"/>';
+ for(let k of [1,2])out+='<polyline fill="none" stroke="'+(k===1?'#00786a':'#395bad')+'" stroke-width="3" points="65,236 '+path.map(a=>x(a[0])+','+y(a[k])).join(' ')+'"/>';
+ el('plot').innerHTML=out;
+ el('fit').textContent='ค่าหลังปรับ λ* = '+fmt(f.fit.lambdaStar,4)+' และ κ* = '+fmt(f.fit.kappaStar,4)+' จุดตรวจที่ 160 kPa ให้อัตราส่วนช่องว่าง '+fmt(f.fitPath[0],3)+' เทียบกับกราฟประมาณ '+fmt(f.e160Plot);
+}
+const interval=s=>fmt(s.static_low,3)+' – '+fmt(s.static_high,3);
+function wall(){
+ const s=d.monthly.find(s=>s.case===el('case').value&&s.month===+el('month').value);
+ el('when').textContent='เดือนที่ '+s.month+'　หลังคงระดับน้ำ '+s.month*30+' วัน';
+ el('wet').textContent='ด้านนอก · น้ำลึก '+fmt(s.depth_m)+' ม.';
+ el('water').setAttribute('height',s.depth_m*50);el('water').setAttribute('y',125-s.depth_m*50);
+ el('wall').innerHTML=card('ยอดกำแพง',fmt(s.crest_mm)+' มม.')+card('ช่องเปิดสูงสุด',fmt(s.max_opening_mm)+' มม.')+card('ช่วงลดกำลังสถิต',interval(s))+card('โมเมนต์ที่โคน',fmt(s.stem_M_kNm_m,3)+' kN·m/m')+card('แรงเฉือนที่โคน',fmt(s.stem_V_kN_m,3)+' kN/m')+card('ระบายสุทธิด้านในสะสม',fmt(1000*s.drained_m3,1)+' ลิตร/ม.');
+}
+const names={coarse:'เมชหยาบ',high:'ฐานเปรียบเทียบ',fine:'ละเอียดยิ่งขึ้น',finer:'ละเอียดมาก',maxmesh:'ละเอียดที่สุด',time:'เพิ่มขั้นเวลา 2 เท่า',wide:'ขอบ 40 ม.',wider:'ขอบ 80 ม.',friction:'ลดแรงเสียดทาน',stiff:'เพิ่มความแข็งรอยต่อ'};
+const w=Object.fromEntries(d.walls.map(r=>[r.case,r]));
+el('study').innerHTML=Object.keys(names).map(k=>'<tr><td>'+names[k]+'</td><td>'+w[k].elements+'</td><td>'+fmt(w[k].crest_mm,3)+'</td><td>'+interval(w[k])+'</td></tr>').join('');
+el('change').textContent='จากเมช 1,040 เป็น 1,430 เซลล์ ขนาดการเคลื่อนตัวที่ยอดเปลี่ยน '+fmt(100*Math.abs(w.maxmesh.crest_mm/w.finer.crest_mm-1))+'%';
+el('hole').onchange=el('load').onchange=cell;el('case').onchange=el('month').oninput=wall;cell();wall();
+</script></html>

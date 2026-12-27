@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoFlow · H27 Contact</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f6;color:#123349;font:16px/1.55 system-ui,Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:24px 16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cfdbdf;padding-bottom:14px}header strong{font-size:21px}em{font-style:normal;color:#00766f}small,summary{color:#496477}h1{margin:22px 0 0;font-size:clamp(23px,3vw,31px)}h2{font-size:19px;margin:0 0 10px}
+article,section{border-radius:16px;background:white;box-shadow:0 4px 15px #12334908;margin:16px 0;padding:18px}
+button,select{color:inherit;background:white;cursor:pointer;font:inherit;border:1px solid #c7d7dc;padding:6px 12px;border-radius:8px}
+button[aria-pressed=true],#play{background:#086e68;color:white;border-color:#086e68}button:hover,select:hover{border-color:teal}nav{justify-content:flex-start;gap:5px}
+.grid{display:grid;grid-template-columns:1fr 255px;gap:16px;margin:14px 0}.plot{position:relative;overflow:hidden;border-radius:12px;background:#102939;color:white}canvas{display:block;width:100%;height:395px;cursor:grab;touch-action:none}
+.plot small{color:#c8dce4;display:block;padding:12px 14px}.legend{display:flex;align-items:center;gap:9px;font-size:14px;padding:0 16px}.ramp{height:7px;flex:1;border-radius:4px;background:linear-gradient(90deg,#2a5276,#13b9bc,#f4dd76,#f47840)}
+aside{background:#f2f7f8;padding:15px;border-radius:12px}aside b{display:block;font-size:21px;color:#086e68}aside div{border-bottom:1px solid #d8e4e7;margin-bottom:9px;padding-bottom:7px}
+input{width:100%;accent-color:#08766e}#pick{min-height:48px}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}td,th{padding:8px;border-bottom:1px solid #dae4e6}th{font-size:14px}section{overflow:auto}tr:last-child{color:#006d68;font-weight:bold}p{margin:8px 0;color:#435c6a;font-size:15px}summary{cursor:pointer}
+@media(max-width:720px){.grid{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}aside b{font-size:17px}canvas{height:310px}main{padding:12px 8px}article{padding:10px}button,select{padding:6px 8px;font-size:14px}}
+fieldset{border:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+fieldset input,fieldset select{display:block;margin-top:5px;width:100%;padding:8px;font:inherit;border:1px solid #abc6cf;border-radius:7px;background:white}
+fieldset label{font-size:14px;color:#38586a}a{color:#006d68}button:disabled{opacity:.5;cursor:default}
+#solve{background:#006d68;color:white}#message{font-weight:600;color:#006d68}#message.error{color:#a13316}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><strong>Geo<em>Flow</em>　 /　 H27</strong><small>ROUND 30　·　แบบจำลองวิจัย</small></header>
+<h1>แรงสัมผัสใต้ฐานรากสามมิติ</h1>
+<form id="model" hidden>
+<section><div class="row"><a href="./index.html">← Workbench</a><small>แบบจำลองยืดหยุ่น · โดเมน 4 × 4 ม. · สำหรับงานวิจัยเท่านั้น</small></div>
+<fieldset id="inputs">
+<label>ด้านฐานสี่เหลี่ยม (ม.)<input name="side" type="number" min="0.6" max="1.6" value="1" step="0.01" required></label>
+<label>ความลึกชั้นดิน (ม.)<input name="depth" type="number" min="1" max="4" value="2" step="0.01" required></label>
+<label>โมดูลัส E (MPa)<input name="E" type="number" min="5" max="80" value="20" step="0.1" required></label>
+<label>ปัวซอง ν<input name="nu" type="number" min="0.1" max="0.4" value="0.25" step="0.01" required></label>
+<label>แรงเสียดทาน μ<input name="mu" type="number" min="0" max="0.4" value="0.1" step="0.01" required></label>
+<label>ความละเอียด H27<select name="n"><option value="2">n = 2 · เร็ว</option><option value="3" selected>n = 3 · ละเอียด</option></select></label>
+</fieldset>
+<div class="row"><nav><button id="solve">คำนวณ H27</button><button type="reset">คืนค่าเริ่มต้น</button><button type="button" id="save" disabled>บันทึก JSON</button></nav><small>เอียง 6 mrad · เลื่อน ±2 มม.</small></div>
+<p role="status" id="message">กดคำนวณเพื่อสร้างผลใหม่ทั้งสองกรณี</p></section>
+</form>
+<p id="description"></p>
+<article id="result" hidden>
+<div class="row"><nav id="fields"></nav><select id="mode" aria-label="รูปแบบโหลด"><option value="rock">เอียงแล้วปรับระดับ</option><option value="travel">เลื่อน ย้อนกลับ และยก</option></select></div>
+<div class="grid"><div class="plot"><canvas id="view" aria-label="แผนภาพผิวสามมิติ ลากเพื่อหมุน"></canvas>
+<div class="legend"><span>0</span><div class="ramp"></div><span id="high"></span></div>
+<small id="pick">ลากเพื่อหมุนภาพ · เลื่อนเมาส์หรือแตะบนผิวเพื่ออ่านค่า</small></div><aside id="metrics"></aside></div>
+<div class="row"><strong id="label"></strong><nav><button id="play">เล่น</button><button id="reset">คืนมุมมอง</button></nav></div>
+<input aria-label="เลือกขั้นโหลด" type="range" id="step" min="0">
+<nav id="stops"></nav><p id="explain"></p>
+<details><summary>วิธีอ่านกราฟ</summary><p>ความสูงและสีแสดงค่าที่เลือก ใช้สเกลเดียวตลอดรอบโหลด ไม่ใช่รูปทรงการทรุดตัวจริง ผิวเชื่อมจุดควบคุม Bernstein แบบเส้นตรงเพื่อแสดงแนวโน้ม ข้อมูลจากครึ่งโดเมนสะท้อนข้ามแนว z = 0 แรงและโมเมนต์ด้านข้างเป็นค่ารวมทั้งฐานราก</p></details>
+<h2>แรงกดเฉลี่ยตามพื้นที่</h2>
+<p>แถบขอบกว้าง 10% ของด้านฐาน แยกมุมออกจากขอบ คำนวณจากผิวแรงกดประมาณแบบ Bernstein</p>
+<table><thead><tr><th>ตำแหน่ง</th><th>พื้นที่ (ม²)</th><th>แรง (kN)</th><th>เฉลี่ย (kPa)</th></tr></thead><tbody id="pressure"></tbody></table>
+<h2>การไถลที่ขอบฐานราก</h2>
+<div style="overflow:auto"><table><thead><tr><th>บริเวณ</th><th>ไถลสูงสุดขั้นนี้ (มม.)</th><th>เฉลี่ยถ่วงพื้นที่ (มม.)</th><th>งานสะสม (J)</th></tr></thead><tbody id="zones"></tbody></table></div>
+<p id="share"></p>
+<p>ขอบคือจุดควบคุมที่ห่างจากแนวขอบไม่เกิน 10% ของความยาวด้าน ค่าเฉลี่ยรวมจุดเปิดเป็นศูนย์ พื้นที่ใช้ค่าน้ำหนักของฟังก์ชันฐาน</p>
+</article>
+<div id="research" hidden>
+<section><h2>พลังงานเสียดทานขณะเอียง (J)</h2><p>32 ขั้นต่อช่วง · เปรียบเทียบผลเมื่อเพิ่มความละเอียด mesh</p>
+<table><thead><tr><th>n</th><th>กดลง</th><th>เอียง</th><th>คืนระดับ</th><th>รวม</th></tr></thead><tbody id="work"></tbody></table>
+<p>พลังงานรวมยังขึ้นลงตาม mesh แม้ตรวจช่องว่างตลอดทั้งผิวแล้ว</p></section>
+<section><h2>เริ่มแยกตัวเมื่อใด</h2><p>การตรวจอิสระเฉพาะกรณีไม่มีแรงเสียดทาน (μ = 0) และกดที่ศูนย์กลาง 1.5 มม. ช่วงความชันด้านล่างแสดงขอบเขตของการเริ่มแยกในแบบจำลองนี้</p>
+<table><thead><tr><th>แบ่งต่อด้าน</th><th>ขอบล่าง (mrad)</th><th>ขอบบน (mrad)</th><th>ช่วงพลังงานยืดหยุ่นที่ 6 mrad (J)</th></tr></thead><tbody id="limits"></tbody></table>
+<p>ผลตัวอย่างสังเคราะห์เพื่อทวนสอบวิธีคำนวณเท่านั้น ห้ามใช้รับรองงานออกแบบ</p></section>
+</div></main>
+<script>
+const embedded=/*offline*/null, $=id=>document.getElementById(id),cv=$('view'),ctx=cv.getContext('2d'),slider=$('step');
+let D,xs,grid,side;
+const labels=['แรงกดเฉลี่ย','การไถล','ช่องว่าง','พลังงาน','แรงเสียดทาน'],units=['kPa','มม.','มม.','mJ','kPa'];
+const tips=['แรงกดเฉลี่ยประมาณจากแรงที่จุดควบคุมหารด้วยพื้นที่ถ่วงน้ำหนัก สีและความสูงใช้สเกลรากที่สองเพื่อให้เห็นค่าต่ำ ยอดที่มุมขึ้นกับ mesh ไม่ใช่ความเค้นเฉพาะจุดสำหรับออกแบบ','ระยะไถลสัมพัทธ์ต่อขั้น ณ จุดควบคุมที่กำลังรับแรง','ค่าสัมประสิทธิ์ช่องว่าง Bernstein ไม่ใช่ระยะที่วัดตรงตำแหน่งโหนด','พลังงานเสียดทานต่อขั้นของคู่จุดสมมาตรรวมกัน แสดงค่าซ้ำทั้งสองด้าน ห้ามบวกซ้ำ','ขนาดแรงเฉือนต่อพื้นที่ถ่วงน้ำหนัก ณ ปลายขั้น ค่าบวกแสดงขนาดทั้งสองทิศ ดูเครื่องหมายแรงรวมที่แรงเฉือน x'];
+let field=0,rows,angle=-.72,pitch=.63,points=[],timer,peak;
+function display(data){
+ D=data;
+ const p=D.inputs||{side:1,depth:2,E:20,nu:.25,mu:.1,n:5};side=p.side;
+ xs=[...new Set(D.xz.map(p=>p[0]))].sort((a,b)=>a-b);
+ grid=xs.map(z=>xs.map(x=>D.xz.findIndex(p=>p[0]===x&&p[1]===Math.abs(z))));
+ if(grid.flat().includes(-1))throw Error('Incomplete grid');
+ $('description').textContent='ฐาน '+side+' × '+side+' ม. · ลึก '+p.depth+' ม. · E '+p.E+' MPa · ν '+p.nu+' · μ '+p.mu+' · n = '+p.n;
+ $('result').hidden=false;
+ mode();
+}
+const num=(v,d=3)=>Number(v.toFixed(d));
+function color(t){
+ const c=[[42,82,118],[19,185,188],[244,221,118],[244,120,64]],i=Math.min(2,Math.floor(t*3)),u=t*3-i;
+ return 'rgb('+c[i].map((v,k)=>Math.round(v+(c[i+1][k]-v)*u)).join(',')+')'
+}
+function draw(){
+ if(!D)return;
+ const r=rows[+slider.value],v=r.values[field],w=cv.clientWidth,h=cv.clientHeight,d=window.devicePixelRatio||1;
+ cv.width=w*d;cv.height=h*d;ctx.scale(d,d);
+ let scale=Math.min(w*.61,h*.74),ca=Math.cos(angle),sa=Math.sin(angle);
+ function point(x,z,val){let y=x*sa+z*ca;return [w/2+scale*(x*ca-z*sa),h*.58+scale*(y*Math.sin(pitch)-val*.38*Math.cos(pitch)),y,val]}
+ function poly(list,fill,stroke){ctx.beginPath();list.forEach(q=>ctx.lineTo(q[0],q[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.stroke()}
+ poly([point(-.5,-.5,0),point(.5,-.5,0),point(.5,.5,0),point(-.5,.5,0)],'#213d51','#709aaa');
+ points=grid.map((row,j)=>row.map((id,i)=>[...point(xs[i]/side,xs[j]/side,field===0?Math.sqrt(v[id]/peak):v[id]/peak),id,xs[i],xs[j]]));
+ let cells=[];for(let j=1;j<xs.length;j++)for(let i=1;i<xs.length;i++){
+ let q=[points[j-1][i-1],points[j-1][i],points[j][i],points[j][i-1]];
+ for(let tri of [[q[0],q[1],q[2]],[q[2],q[3],q[0]]])cells.push([tri,tri.reduce((s,p)=>s+p[2],0),tri.reduce((s,p)=>s+p[3],0)/3])}
+ ctx.lineWidth=.6;cells.sort((a,b)=>a[1]-b[1]).forEach(([q,,t])=>poly(q,color(t),'#09223777'));
+ ctx.font='13px system-ui';ctx.fillStyle='#d9ebf1';ctx.textAlign='center';
+ for(let [x,z,t] of [[.58,0,'+x'],[0,.58,'+z'],[-.58,0,'−x'],[0,-.58,'−z']]){let p=point(x,z,0);ctx.fillText(t,p[0],p[1])}
+ $('label').textContent='ขั้น '+(+slider.value+1)+' / '+rows.length+'　·　'+({seat:'กดลง',tip:'เอียง',level:'คืนระดับ',press:'กดลง',forward:'เลื่อนไป',reverse:'ย้อนกลับ',unload:'ลดแรง',touch:'แตะผิว',lift:'ยกพ้นผิว','open travel':'เลื่อนขณะยก',return:'กลับมาแตะ',repress:'กดซ้ำ'}[r.stage.split('-')[0]]);
+ $('metrics').innerHTML=[['แรงปกติ',num(r.normal_kN)+' kN'],['แรงเฉือน x',num(r.shear_kN)+' kN'],['โมเมนต์แรงปกติ',num(r.moment_kNm)+' kN·m'],['ความชัน',num(r.slope*1000)+' mrad'],['เลื่อนตาม x',num(r.x_mm)+' มม.'],['พลังงานสะสม',num(rows.slice(0,+slider.value+1).reduce((s,p)=>s+p.work_J,0))+' J']].map(([t,val])=>'<div><small>'+t+'</small><b>'+val+'</b></div>').join('');
+ $('pick').textContent='ลากเพื่อหมุนภาพ · ค่าสูงสุดขั้นนี้ '+num(Math.max(...v),field===0?1:5)+' '+units[field];
+ const names={minusEdge:'ขอบ −x',plusEdge:'ขอบ +x',minusCorners:'มุม −x',plusCorners:'มุม +x',sideEdges:'ขอบ ±z',core:'ด้านใน'};
+ document.getElementById("pressure").innerHTML=Object.entries(r.regions).map(([k,v])=>tr([names[k],num(v.area_m2,5),num(v.normal_kN),num(v.mean_kPa,2)])).join('');
+ const work=k=>rows.slice(0,+slider.value+1).reduce((s,p)=>s+p[k].work_J,0);
+ const total=work('edge')+work('core');
+ $('zones').innerHTML=['edge','core'].map(k=>tr([k==='edge'?'ขอบ':'ด้านใน',num(r[k].peak_mm,6),num(r[k].mean_mm,6),num(work(k),5)])).join('');
+ $('share').textContent=total>1e-8?'ขอบรับพลังงานเสียดทานสะสม '+num(100*work('edge')/total,1)+'% จากพื้นที่ถ่วงน้ำหนัก '+num(100*r.edge.area_m2/side**2,1)+'%':'ยังไม่มีงานเสียดทานสะสม';
+}
+function choose(i){field=i;peak=Math.max(1e-12,...rows.map(r=>Math.max(...r.values[i])));$('high').textContent=num(peak,field===0?1:5)+' '+units[i];$('explain').textContent=tips[i];[...$('fields').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw()}
+function button(id,t,fn){let b=document.createElement('button');b.textContent=t;b.onclick=fn;$(id).append(b)}
+labels.forEach((t,i)=>button('fields',t,()=>choose(i)));
+function stop(){clearInterval(timer);timer=null;$('play').textContent='เล่น'}
+function mode(){stop();let rock=$('mode').value==='rock';rows=D[$('mode').value];slider.max=rows.length-1;slider.value=rock?63:39;$('stops').innerHTML='';
+ for(let [s,t] of (rock?[['seat','กดลง'],['tip','เอียงสุด'],['level','คืนระดับ']]:[['press','กดลง'],['forward-32','เลื่อนไป'],['reverse-32','ย้อนกลับ'],['lift','ยกพ้นผิว'],['repress','กดซ้ำ']]))button('stops',t,()=>{stop();slider.value=rows.findIndex(r=>r.stage===s);draw()});choose(field)}
+$('mode').onchange=mode;slider.oninput=()=>{stop();draw()};$('reset').onclick=()=>{angle=-.72;pitch=.63;draw()};
+$('play').onclick=()=>{if(timer)return stop();if(+slider.value===rows.length-1)slider.value=0;$('play').textContent='หยุด';timer=setInterval(()=>{slider.value=+slider.value+1;draw();if(+slider.value===rows.length-1)stop()},150)};
+let down;
+function pick(e){const r=cv.getBoundingClientRect(),dist=p=>Math.hypot(p[0]-e.clientX+r.left,p[1]-e.clientY+r.top),p=points.flat().reduce((a,b)=>dist(a)<dist(b)?a:b);if(dist(p)<35)$('pick').textContent='x = '+num(p[5])+' ม.　z = '+num(p[6])+' ม.　·　'+num(rows[+slider.value].values[field][p[4]],6)+' '+units[field]}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,angle,pitch];pick(e)};
+cv.onpointermove=e=>{if(!down)return pick(e);angle=down[2]+(e.clientX-down[0])*.01;pitch=Math.min(1.2,Math.max(.25,down[3]+(e.clientY-down[1])*.008));draw()};
+cv.onpointerup=cv.onpointercancel=()=>down=null;window.onresize=draw;
+const tr=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+if(embedded){
+display(embedded);
+$('research').hidden=false;
+$('work').innerHTML=D.cases.map(c=>tr([c.n,...[...c.work_J,c.total_J].map(v=>v.toFixed(5))])).join('');
+$('limits').innerHTML=D.cases.at(-1).bounds.map(({divisions,sample:s,control:c})=>tr([divisions,(s.lastClosedSlope*1000).toFixed(6),(c.lastClosedSlope*1000).toFixed(6),s.dual_J.toFixed(6)+' – '+c.feasible_J.toFixed(6)])).join('');
+}else{
+ const form=$('model'),status=$('message');
+ form.hidden=false;
+ const invalidate=()=>{stop();D=null;$('description').textContent='';$('result').hidden=true;$('save').disabled=true;status.className='';status.textContent='ค่ามีการเปลี่ยนแปลง กรุณาคำนวณใหม่'};
+ form.oninput=form.onreset=invalidate;
+ form.onsubmit=async e=>{
+  e.preventDefault();invalidate();
+  const payload=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));
+  $('inputs').disabled=true;form.querySelectorAll('button').forEach(b=>b.disabled=true);
+  status.textContent='กำลังคำนวณและตรวจสอบผิวสัมผัสทั้งสองกรณี…';
+  try{
+   const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   if(!response.ok)throw Error();
+   const data=await response.json();
+   if(data.designApproval!==false||data.rock?.length!==96||data.travel?.length!==113||!Object.keys(payload).every(k=>data.inputs?.[k]===payload[k]))throw Error();
+   display(data);status.textContent='คำนวณแล้ว '+(data.audit.rock.states+data.audit.travel.states)+' ขั้นย่อย · แสดง 209 ขั้น · ผลวิจัย ไม่ใช่การรับรองงานออกแบบ';
+  }catch{
+   invalidate();status.className='error';status.textContent='คำนวณไม่สำเร็จ โปรดตรวจค่าและการเชื่อมต่อ Workbench ในเครื่อง ไม่มีการแสดงผลค้าง';
+  }finally{
+   $('inputs').disabled=false;form.querySelectorAll('button').forEach(b=>b.disabled=false);$('save').disabled=!D;
+  }
+ };
+ $('save').onclick=()=>{if(!D)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='GeoFlow-H27.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ if(location.protocol==='file:'){status.textContent='เปิดผ่าน Workbench ในเครื่องเพื่อคำนวณด้วย Python';$('solve').disabled=true}
+}
+</script></html>

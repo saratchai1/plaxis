@@ -372,7 +372,7 @@ def integrate(model):
         model=json.loads(raw),
         sha256=hashlib.sha256(raw).hexdigest(),
         calculatedAt=datetime.now(timezone.utc).isoformat(),
-        engine="GeoFlow SI 6.0.0-rc.1",
+        engine="GeoFlow SI 7.0.0-rc.1",
         mesh=dict(
             x=x.tolist(), depth=y.tolist(), elements=(nx - 1) * (ny - 1), dofs=3 * nn
         ),

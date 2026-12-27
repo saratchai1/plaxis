@@ -8,7 +8,9 @@ The integration maintains separate browser-native, benchmark-adapter and SI mode
 | tracks/ | Immutable model input manifests, isolated roles, MCP transcripts and field extraction replay | Agent evaluation and public model deck scoring are separate |
 | investigation/ | Coupled S6006 campaigns, recovery and solved-state viewer | Numerical trials only |
 | crossv6/ | Independent scikit-fem comparisons and commercial scripting contracts | Local synthetic tests and external execution are distinct |
-| scripts/v6-api.mjs | Bounded local calculation routes and temporary MCP handshake | Four Python templates plus browser-native bank worker |
+| scripts/v6-api.mjs and scripts/site-api.mjs | Bounded same-origin calculations and MCP handshake | Four Python templates, a browser-native bank worker and a dedicated layered study |
+| web/site*.mjs | Editable layered study, observed time matching, report exports | Server recomputes all solutions and observations. Every edit invalidates the previous packet |
+| general/site.py, study.py and contact.py | Profile expansion, sensitivity, unilateral elastic contact | Separate restricted analysis families. See V7_ENGINEERING.md |
 | web/soil3d | Inherited browser-native elasticity, seepage, coupled research branches, stability and postprocessing | Each worker or CLI identifies the model and fields it actually computes |
 | web/model.mjs, web/intent.mjs, web/column-solve.mjs | Explicit SI column profile, limited EN/TH extraction and three mixed FEM discretizations | Full schedules, mesh and analytical comparison in the result |
 | workflows/ | Provider-neutral worker, UUID storage, budgets and cancellation | Atomic state, history and SHA-256 linkage under runs/jobs |

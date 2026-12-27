@@ -1,0 +1,9 @@
+site,datum,instrument,x_m,y_m,z_m,quantity,timestamp,unit,value,uncertainty,split,classification
+DEMO-01,SYNTHETIC-LOCAL-01,SP-01,2,2,0,settlement,2030-01-02T00:00:00+07:00,mm,2.8,0.2,calibration,SYNTHETIC
+DEMO-01,SYNTHETIC-LOCAL-01,SP-01,2,2,0,settlement,2030-01-03T00:00:00+07:00,mm,3.3,0.2,validation,SYNTHETIC
+DEMO-01,SYNTHETIC-LOCAL-01,SP-01,2,2,0,settlement,2030-01-04T00:00:00+07:00,mm,3.5,0.2,validation,SYNTHETIC
+DEMO-01,SYNTHETIC-LOCAL-01,SP-01,2,2,0,settlement,2030-01-05T00:00:00+07:00,mm,3.6,0.2,validation,SYNTHETIC
+DEMO-01,SYNTHETIC-LOCAL-01,P-01,2,0,0,excess_pressure,2030-01-02T00:00:00+07:00,kPa,20,2,calibration,SYNTHETIC
+DEMO-01,SYNTHETIC-LOCAL-01,P-01,2,0,0,excess_pressure,2030-01-03T00:00:00+07:00,kPa,12,2,validation,SYNTHETIC
+DEMO-01,SYNTHETIC-LOCAL-01,P-01,2,0,0,excess_pressure,2030-01-04T00:00:00+07:00,kPa,5,2,validation,SYNTHETIC
+DEMO-01,SYNTHETIC-LOCAL-01,P-01,2,0,0,excess_pressure,2030-01-05T00:00:00+07:00,kPa,1,2,validation,SYNTHETIC

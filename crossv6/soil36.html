@@ -1,0 +1,54 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoFlow 36 • ฐานกำแพงนวนคร</title>
+<style>
+body{font:16px/1.6 system-ui;background:#ecf3f3;color:#183747;margin:auto;max-width:920px;padding:4vw}
+header{border-top:5px solid #00746c;padding-top:16px}
+section{border-radius:14px;background:white;padding:4%;margin:18px 0}
+strong{color:#00746c}h1,h2,p{margin:8px 0}h2{font-size:1.25rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 2px;border-bottom:1px solid #dce5e7}
+th:first-child,td:first-child{text-align:left}
+aside{padding:12px;background:#fff5df;color:#78440c;border-radius:10px;margin:12px 0}
+select{max-width:100%;font:inherit;border:1px solid #acbdc7;border-radius:6px;background:white;padding:6px}
+@media(max-width:540px){body{font-size:14px}table{font-size:12px}h1{font-size:1.5rem}}
+</style>
+<header><strong>GEOFLOW　/　36　 •　 นวนคร</strong><h1>การตอบสนองของฐานกำแพง</h1>
+กรณีสมมติน้ำด้านนอกลึก 1.40 ม. ด้านใน 0 ม. หลังท่วม 120 วัน ผลจำลองเพื่อการวิจัย ยังไม่มีค่า Global FS ที่ยืนยันแล้ว</header>
+<section><h2>01　ตาข่ายใต้ฐาน</h2>
+<p>สามระดับแรกเลือกเซลล์จากความไวต่อกำลังดิน จากนั้นแบ่งฐานและดินใกล้ฐานจนระยะห่างไม่เกิน 0.21 ม.</p>
+<table><thead><tr><th>เซลล์</th><th>ช่วงลดกำลังสถิต</th><th>ยอดกำแพง<br>มม.</th><th>แรงยก<br>kN/m</th></tr></thead><tbody id="mesh"></tbody></table>
+<aside>ช่วงที่แสดงเป็นผลค้นหาบนตาข่ายแต่ละระดับ การเปลี่ยนตาข่ายยังเปลี่ยนผลลัพธ์</aside></section>
+<section><h2>02　สัญญาณเตือนขณะลดกำลัง</h2>
+<label>เลือกเกณฑ์และขนาดขั้นเริ่มต้น<br><select id="case"><option value="0">เคลื่อนตัว 1% • ขั้น 0.50</option><option value="1">เคลื่อนตัว 8% • ขั้น 0.50</option><option value="2">เคลื่อนตัว 8% • ขั้น 0.25</option></select></label>
+<p><strong id="event"></strong></p>
+<p>แสดงขั้นที่ยอมรับและขั้นสุดท้าย ระยะเพิ่มคิดเทียบความกว้างฐาน คอลัมน์แรงเสียดทานแสดงสัดส่วนแรงเฉือนสุทธิต่อกำลังเสียดทานใต้ฐาน</p>
+<table><thead><tr><th>ตัวคูณ</th><th>ระยะเพิ่ม %</th><th>แรงเสียดทาน %</th><th>จุดคราก</th></tr></thead><tbody id="path"></tbody></table>
+<aside>การตรวจสัญญาณใช้ตาข่ายหยาบแยกจากตารางแรก เกณฑ์สมมติเหล่านี้ยังใช้สรุปการวิบัติทั้งระบบไม่ได้</aside></section>
+<section><h2>03　ความแข็งและแรงเสียดทาน</h2>
+<p>เปลี่ยนทีละค่าเทียบกับกรณีอ้างอิงบนตาข่าย 312 เซลล์ โมเมนต์คือค่าสูงสุดสัมบูรณ์ที่ปลายชิ้นส่วนฐาน</p>
+<table><thead><tr><th>ตัวแปร</th><th>เท่า</th><th>ยอด<br>มม.</th><th>โมเมนต์<br>kN·m/m</th><th>ช่องเปิด<br>มม.</th></tr></thead><tbody id="contact"></tbody></table>
+<p>EI คือความแข็งดัดของฐาน ส่วน kn และ kt คือความแข็งรอยต่อแนวตั้งฉากและแนวสัมผัส μ คือสัมประสิทธิ์แรงเสียดทาน</p></section>
+<section><h2>04　ทำนายแรงเฉือนสูงสุดจาก CU</h2>
+<p>ใช้แรงดันครากเริ่มต้น 50 kPa ปรับค่า M จากยอดแรงที่ 50 และ 200 kPa ของอีกสี่หลุม แล้วประมาณค่า M ที่ 100 kPa แบบเชิงเส้น</p>
+<label>แรงดัน <select id="p"><option>50</option><option selected>100</option><option>200</option></select> kPa</label>
+<p><strong id="error"></strong></p>
+<table><thead><tr><th>หลุม</th><th>กราฟ</th><th>รอบ 35</th><th>รอบ 36</th><th>ผลต่าง</th></tr></thead><tbody id="lab"></tbody></table>
+<p>หน่วย kPa ผลต่างเทียบค่าประมาณจากกราฟ มทส. รูป 4.7–4.16 ค่าที่ปรับใช้เฉพาะการศึกษานี้</p></section>
+<script>
+const d=__DATA__, el=id=>document.getElementById(id),row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+el('mesh').innerHTML=d.mesh.map(v=>row([v.cells,v.lower.toFixed(3)+' – '+v.upper.toFixed(3),(v.crestUx*1000).toFixed(2),(v.baseUplift/1000).toFixed(3)])).join('');
+const names={reference:'อ้างอิง',baseEI:'EI',friction:'μ',kn:'kn',kt:'kt'};
+el('contact').innerHTML=d.contact.map(v=>row([names[v.parameter],v.scale,v.crest_mm.toFixed(3),v.moment_kNm_per_m.toFixed(3),v.gap_mm.toFixed(3)])).join('');
+function path(){
+ const t=d.paths[+el('case').value],labels={drift_limit:'เคลื่อนตัวถึงเกณฑ์',base_friction_limit:'แรงเสียดทานใต้ฐานถึงขีดจำกัด',negative_work:'พบงานลำดับสองติดลบ',base_detachment:'ฐานเปิดทั้งหมด',no_event:'ยังไม่พบสัญญาณ',unresolved:'ไม่ลู่เข้า',trial_limit:'ครบจำนวนขั้น',initial_event:'พบสัญญาณตั้งแต่เริ่ม'};
+ el('event').textContent=labels[t.status]+(t.interval?' ที่ตัวคูณ '+t.interval.map(x=>x.toFixed(4)).join(' – '):'');
+ el('path').innerHTML=t.trials.filter((v,i)=>v.accepted||i===t.trials.length-1).map(v=>row([v.factor.toFixed(4),v.converged?(100*v.drift).toFixed(3):'—',v.frictionUse==null?'—':(100*v.frictionUse).toFixed(2),v.yieldingPoints??'—'])).join('');
+}
+function lab(){
+ const a=d.cu.filter(t=>t.p===+el('p').value);
+ const mae=k=>(a.reduce((s,t)=>s+Math.abs(t[k]-t.plot),0)/a.length).toFixed(2);
+ el('error').textContent='ความคลาดเคลื่อนสัมบูรณ์เฉลี่ย '+mae('old')+' → '+mae('new')+' kPa';
+ el('lab').innerHTML=a.map(v=>row(['BH-'+v.hole,v.plot,v.old.toFixed(2),v.new.toFixed(2),(v.new-v.plot).toFixed(2)])).join('');
+}
+el('p').onchange=lab;el('case').onchange=path;lab();path();
+</script></html>

@@ -1,0 +1,437 @@
+{
+  "classification": "SYNTHETIC",
+  "approvedForDesign": false,
+  "timestamp": "2026-12-20T18:03:16.083788+00:00",
+  "versions": {
+    "skfem": "11.0.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5"
+  },
+  "sourceSHA256": {
+    "general/__init__.py": "6e1c613525b78b5eefe6774e5e86b72568abc4ff3f949168acc9104b7ba8ec9a",
+    "general/site.py": "76f4596f5f9b702e6f72b09ad74eff5235acbe259c2c53045ab70f2e5f6f87a2",
+    "general/system.py": "7a68c3035883df8819ffdf810aee404b1d0e8a794a260f802c62bc35dc7b3d9f",
+    "general/mesh.py": "1ac924c0463513e6978fb177abb0d97e2958d1949fbfdbc5788d6ef6fe1d330c",
+    "crossv6/site_reference.py": "247705207279865d7676bffd8baa53a8ea563a74da165253e82edc1181cda37f",
+    "crossv6/site_compare.py": "b625365291fce39f320cb8d21f314176ce2d6b3b2fd3e7db01e02b4192d44fe6"
+  },
+  "reference": "Confined reduction, quadratic graded line FEM, banded Cholesky with backward Euler and a separate modal exponential propagator",
+  "observationLocations": {
+    "settlement": "surface centre",
+    "pressure": "base centre",
+    "cumulativeOutflow": "top drainage face"
+  },
+  "spatialTimeSteps": 38,
+  "temporalMode": "plane_strain",
+  "temporalCellsPerLayer": 16,
+  "temporalSampling": "38 nominal end-of-step timestamps. Errors vs P2 backward Euler and modalDifferences vs P2 modal propagation.",
+  "inputAtFinest": {
+    "plane_strain": {
+      "units": "SI",
+      "analysis": "site",
+      "mode": "plane_strain",
+      "width": 5.0,
+      "nx": 2,
+      "layers": [
+        {
+          "thickness": 2.4,
+          "cells": 16,
+          "E": 7300000.0,
+          "nu": 0.34,
+          "k": 1.6e-08,
+          "storage": 2e-08,
+          "alpha": 0.96
+        },
+        {
+          "thickness": 1.45,
+          "cells": 16,
+          "E": 11600000.0,
+          "nu": 0.28,
+          "k": 4.2e-08,
+          "storage": 1.5e-08,
+          "alpha": 0.88
+        }
+      ],
+      "stages": [
+        {
+          "surcharge": 47500,
+          "duration": 86400,
+          "steps": 6
+        },
+        {
+          "surcharge": 84000,
+          "duration": 864000,
+          "steps": 20
+        },
+        {
+          "surcharge": 14000,
+          "duration": 172800,
+          "steps": 12
+        }
+      ]
+    },
+    "3d": {
+      "units": "SI",
+      "analysis": "site",
+      "mode": "3d",
+      "width": 5.0,
+      "nx": 2,
+      "layers": [
+        {
+          "thickness": 2.4,
+          "cells": 16,
+          "E": 7300000.0,
+          "nu": 0.34,
+          "k": 1.6e-08,
+          "storage": 2e-08,
+          "alpha": 0.96
+        },
+        {
+          "thickness": 1.45,
+          "cells": 16,
+          "E": 11600000.0,
+          "nu": 0.28,
+          "k": 4.2e-08,
+          "storage": 1.5e-08,
+          "alpha": 0.88
+        }
+      ],
+      "stages": [
+        {
+          "surcharge": 47500,
+          "duration": 86400,
+          "steps": 6
+        },
+        {
+          "surcharge": 84000,
+          "duration": 864000,
+          "steps": 20
+        },
+        {
+          "surcharge": 14000,
+          "duration": 172800,
+          "steps": 12
+        }
+      ],
+      "depth": 2.65,
+      "nz": 2
+    }
+  },
+  "units": {
+    "settlement": "m positive down",
+    "pressure": "Pa excess",
+    "cumulativeOutflow": "m3 net discharged"
+  },
+  "metric": "max absolute time-history difference / peak absolute reference over matched states",
+  "thresholds": {
+    "finestSpatial": 0.005,
+    "finestTemporal": 0.005,
+    "residual": 1e-07,
+    "water_m3": 1e-09,
+    "force_N": 0.1
+  },
+  "spatial": {
+    "plane_strain": [
+      {
+        "cellsPerLayer": 4,
+        "inputSHA256": "9b4507383ed059cc9f61572d1b47de521b43421355e145c4fb9bd91a7e6e35b2",
+        "deckSHA256": "cf6a0fa4fbf8bc4c473abcb3e10d2e8fc7ad16114de322e098b9d3fcd94a502e",
+        "engine": "GeoFlow SI 7.0.0-rc.1",
+        "mesh": {
+          "nodes": 27,
+          "elements": 16,
+          "dof": 81,
+          "type": "Q4"
+        },
+        "p2Dof": 33,
+        "matchedStates": 38,
+        "peakNormalizedErrors": {
+          "settlement": 0.0023009452328181337,
+          "pressure": 0.0025845606550445282,
+          "cumulativeOutflow": 0.0029463325769319053
+        },
+        "maxGeoFlowResidual": 2.4101057589013826e-16,
+        "maxGeoFlowForceError_N": 1.865839851856096e-09,
+        "maxGeoFlowWaterDefect_m3": 6.505213034913027e-17,
+        "maxP2Residual": 1.5600513058609815e-16,
+        "maxP2WaterDefect_m3": 1.3079815008865125e-15,
+        "finalGeoFlow": {
+          "settlement": 0.010189716350610462,
+          "pressure": -35034.930662805295,
+          "cumulativeOutflow": 0.05504770969685254
+        },
+        "finalP2": {
+          "settlement": 0.010231510703077828,
+          "pressure": -34963.26274108824,
+          "cumulativeOutflow": 0.05529662337982347
+        }
+      },
+      {
+        "cellsPerLayer": 8,
+        "inputSHA256": "7ee26c5c69f4f69bef81375a3ff8bd9ca9d5ec68c617f987c1bd57c303c22126",
+        "deckSHA256": "3977a00b34185df8b96feea2815b3148b00e30dc270d3f15b9335202c7c406be",
+        "engine": "GeoFlow SI 7.0.0-rc.1",
+        "mesh": {
+          "nodes": 51,
+          "elements": 32,
+          "dof": 153,
+          "type": "Q4"
+        },
+        "p2Dof": 65,
+        "matchedStates": 38,
+        "peakNormalizedErrors": {
+          "settlement": 0.0005776469218156761,
+          "pressure": 0.0006474993919568783,
+          "cumulativeOutflow": 0.0007397726617978736
+        },
+        "maxGeoFlowResidual": 2.539800431849117e-16,
+        "maxGeoFlowForceError_N": 1.6705601157923625e-08,
+        "maxGeoFlowWaterDefect_m3": 4.640385298237959e-17,
+        "maxP2Residual": 1.496129547001044e-16,
+        "maxP2WaterDefect_m3": 1.4849232954361469e-15,
+        "finalGeoFlow": {
+          "settlement": 0.0102211270796747,
+          "pressure": -34981.3307126302,
+          "cumulativeOutflow": 0.05523478139526767
+        },
+        "finalP2": {
+          "settlement": 0.010231504048739876,
+          "pressure": -34963.166130758866,
+          "cumulativeOutflow": 0.055296583462785875
+        }
+      },
+      {
+        "cellsPerLayer": 16,
+        "inputSHA256": "fdcc444d2b1c6f985c7f5d6396dab273d38dd9aa1fbe47d3276a21dee72d5ff3",
+        "deckSHA256": "e190a182ac6e07d5a462a699effbe6b248c559ff7d8a5bc4a42d67b756bc7302",
+        "engine": "GeoFlow SI 7.0.0-rc.1",
+        "mesh": {
+          "nodes": 99,
+          "elements": 64,
+          "dof": 297,
+          "type": "Q4"
+        },
+        "p2Dof": 129,
+        "matchedStates": 38,
+        "peakNormalizedErrors": {
+          "settlement": 0.00014457264320154748,
+          "pressure": 0.00016216341018318115,
+          "cumulativeOutflow": 0.00018515613640441913
+        },
+        "maxGeoFlowResidual": 2.6789660117364526e-16,
+        "maxGeoFlowForceError_N": 4.4821450074370294e-09,
+        "maxGeoFlowWaterDefect_m3": 6.418476861114186e-16,
+        "maxP2Residual": 2.1439368429625403e-16,
+        "maxP2WaterDefect_m3": 7.494005416219807e-16,
+        "finalGeoFlow": {
+          "settlement": 0.01022891380929007,
+          "pressure": -34967.7162933485,
+          "cumulativeOutflow": 0.05528115675589729
+        },
+        "finalP2": {
+          "settlement": 0.010231503622851561,
+          "pressure": -34963.15990431536,
+          "cumulativeOutflow": 0.055296580907784075
+        }
+      }
+    ],
+    "3d": [
+      {
+        "cellsPerLayer": 4,
+        "inputSHA256": "8db0dcc464f73f56d6dcde6ba559d1d1fe31a228f9a48f9c92d738f6eb78109e",
+        "deckSHA256": "d17299809e8ebf3ebeffa21a1d85a1b0d8d535ff24213b795b26c6485ee3a339",
+        "engine": "GeoFlow SI 7.0.0-rc.1",
+        "mesh": {
+          "nodes": 81,
+          "elements": 32,
+          "dof": 324,
+          "type": "H8"
+        },
+        "p2Dof": 33,
+        "matchedStates": 38,
+        "peakNormalizedErrors": {
+          "settlement": 0.0023009452328183353,
+          "pressure": 0.0025845606550426595,
+          "cumulativeOutflow": 0.0029463325769317527
+        },
+        "maxGeoFlowResidual": 4.206316654686377e-16,
+        "maxGeoFlowForceError_N": 6.984919309616089e-09,
+        "maxGeoFlowWaterDefect_m3": 1.1102230246251565e-16,
+        "maxP2Residual": 1.5600513058609815e-16,
+        "maxP2WaterDefect_m3": 3.4763858458575214e-15,
+        "finalGeoFlow": {
+          "settlement": 0.010189716350610415,
+          "pressure": -35034.930662805324,
+          "cumulativeOutflow": 0.14587643069665918
+        },
+        "finalP2": {
+          "settlement": 0.010231510703077828,
+          "pressure": -34963.26274108824,
+          "cumulativeOutflow": 0.14653605195653235
+        }
+      },
+      {
+        "cellsPerLayer": 8,
+        "inputSHA256": "e41d89fc3680fd6cf688be79e0ae01305ab5b82bc74875eeb5b407241f09f1e8",
+        "deckSHA256": "793cb04080aaf439e43fd5236a83c9d79953e373147d17d8bad37327630b3818",
+        "engine": "GeoFlow SI 7.0.0-rc.1",
+        "mesh": {
+          "nodes": 153,
+          "elements": 64,
+          "dof": 612,
+          "type": "H8"
+        },
+        "p2Dof": 65,
+        "matchedStates": 38,
+        "peakNormalizedErrors": {
+          "settlement": 0.0005776469218116405,
+          "pressure": 0.0006474993919461646,
+          "cumulativeOutflow": 0.0007397726617916217
+        },
+        "maxGeoFlowResidual": 3.9750323947379626e-16,
+        "maxGeoFlowForceError_N": 1.0943040251731873e-08,
+        "maxGeoFlowWaterDefect_m3": 4.440892098500626e-16,
+        "maxP2Residual": 1.496129547001044e-16,
+        "maxP2WaterDefect_m3": 3.941291737419306e-15,
+        "finalGeoFlow": {
+          "settlement": 0.01022112707967424,
+          "pressure": -34981.330712629315,
+          "cumulativeOutflow": 0.14637217069745176
+        },
+        "finalP2": {
+          "settlement": 0.010231504048739876,
+          "pressure": -34963.166130758866,
+          "cumulativeOutflow": 0.1465359461763825
+        }
+      },
+      {
+        "cellsPerLayer": 16,
+        "inputSHA256": "22ddcbb2ad5d316bfd3d039d024bf245c9f39b7c584ad9e3f5187317a833df2f",
+        "deckSHA256": "b9a867cbc52c07003c81d77e85b7e8458b5b8b292df5f9c7c2036304ebfebfc4",
+        "engine": "GeoFlow SI 7.0.0-rc.1",
+        "mesh": {
+          "nodes": 297,
+          "elements": 128,
+          "dof": 1188,
+          "type": "H8"
+        },
+        "p2Dof": 129,
+        "matchedStates": 38,
+        "peakNormalizedErrors": {
+          "settlement": 0.0001445726431965702,
+          "pressure": 0.00016216341017010063,
+          "cumulativeOutflow": 0.00018515613640262578
+        },
+        "maxGeoFlowResidual": 3.9500220413555957e-16,
+        "maxGeoFlowForceError_N": 1.5320029158172865e-08,
+        "maxGeoFlowWaterDefect_m3": 3.95516952522712e-16,
+        "maxP2Residual": 2.1439368429625403e-16,
+        "maxP2WaterDefect_m3": 1.9914625504213745e-15,
+        "finalGeoFlow": {
+          "settlement": 0.010228913809289942,
+          "pressure": -34967.716293348116,
+          "cumulativeOutflow": 0.14649506540313614
+        },
+        "finalP2": {
+          "settlement": 0.010231503622851561,
+          "pressure": -34963.15990431536,
+          "cumulativeOutflow": 0.14653593940562787
+        }
+      }
+    ]
+  },
+  "timeRefinement": [
+    {
+      "steps": 38,
+      "inputSHA256": "fdcc444d2b1c6f985c7f5d6396dab273d38dd9aa1fbe47d3276a21dee72d5ff3",
+      "deckSHA256": "e190a182ac6e07d5a462a699effbe6b248c559ff7d8a5bc4a42d67b756bc7302",
+      "errors": {
+        "settlement": 0.021772599259285725,
+        "pressure": 0.04219872121147502,
+        "cumulativeOutflow": 0.027106826451401674
+      },
+      "modalDifferences": {
+        "settlement": 0.022525298315937737,
+        "pressure": 0.04363602682852647,
+        "cumulativeOutflow": 0.028047964758787097
+      }
+    },
+    {
+      "steps": 76,
+      "inputSHA256": "25ac765ab1405861adb5ade5068c0912214ff71a46aab8982d0995986a989461",
+      "deckSHA256": "9d41e57e24420665f72fa5f92ca571e787d22af46494d9e7739b76c97ca1d8a9",
+      "errors": {
+        "settlement": 0.010896076341777,
+        "pressure": 0.02125639071141815,
+        "cumulativeOutflow": 0.013586197095533254
+      },
+      "modalDifferences": {
+        "settlement": 0.01165007991148443,
+        "pressure": 0.022710654060540746,
+        "cumulativeOutflow": 0.014529404135637615
+      }
+    },
+    {
+      "steps": 152,
+      "inputSHA256": "e02fc8f1be7f349b40fd28c84d066f5a5136b54004f975de9bfc8cafa1a1b207",
+      "deckSHA256": "f9ee7ddebca6ca17afcb403d72260c09a7a2fea1174a1a25c372ea0cee183f5a",
+      "errors": {
+        "settlement": 0.005086007480433223,
+        "pressure": 0.010182905958024324,
+        "cumulativeOutflow": 0.006348423826456158
+      },
+      "modalDifferences": {
+        "settlement": 0.005840707900663564,
+        "pressure": 0.01166499958994366,
+        "cumulativeOutflow": 0.007292738286783344
+      }
+    },
+    {
+      "steps": 304,
+      "inputSHA256": "99263b2ea1225e6d2757f5ff7eebbaf2ca7a83a7cc01a4f2069037bc9c460b36",
+      "deckSHA256": "2408ba6163268c9812b9be478f38bfe3bf3aab490caf5f72d8caab495c542dbc",
+      "errors": {
+        "settlement": 0.0021043785911576025,
+        "pressure": 0.00442287746475724,
+        "cumulativeOutflow": 0.0026264782315171074
+      },
+      "modalDifferences": {
+        "settlement": 0.0028594366232683197,
+        "pressure": 0.005909635191721335,
+        "cumulativeOutflow": 0.003571362170559204
+      }
+    },
+    {
+      "steps": 608,
+      "inputSHA256": "eed1c3e558273e52f66902b1f9bcad57e8c92b5ebf75435f78ac3d195042763c",
+      "deckSHA256": "e9fb646cf0c87886ef762a018ae4a0236a9fc1a8bb0bbac57acf29fc2214a6f1",
+      "errors": {
+        "settlement": 0.0005993782810660237,
+        "pressure": 0.0014853207336412236,
+        "cumulativeOutflow": 0.0007452922300805004
+      },
+      "modalDifferences": {
+        "settlement": 0.0013546168205473238,
+        "pressure": 0.0029744571022751135,
+        "cumulativeOutflow": 0.0016904640012145179
+      }
+    }
+  ],
+  "p2TimeSelfDifference": {
+    "settlement": 0.0007541519303962686,
+    "pressure": 0.0014821984473170596,
+    "cumulativeOutflow": 0.0009433811823579689
+  },
+  "modal": {
+    "freeDOF": 128,
+    "eigenResidual": 2.6964776422924326e-15,
+    "orthogonalityError": 2.7755575615628914e-15,
+    "backwardEulerDifference": {
+      "settlement": 0.0007553104279698103,
+      "pressure": 0.001490339084398534,
+      "cumulativeOutflow": 0.0009452858050581017
+    }
+  },
+  "timeReferenceSteps": 1216,
+  "passed": true
+}

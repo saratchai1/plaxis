@@ -1,17 +1,19 @@
-# GeoFlow AI · 6.0.0-rc.1
+# GeoFlow AI · 7.0.0-rc.1
 
 ชุดทดสอบทางวิศวกรรมสำหรับสร้างและคำนวณแบบจำลองดิน มีเว็บแอปสองภาษา ตัวแก้ FEM แบบ SI และ MCP ผ่าน stdio ผลลัพธ์ยังต้องตรวจสอบโดยวิศวกรก่อนนำไปออกแบบ
 
+เปิด [ดินหลายชั้น](http://127.0.0.1:3000/site.html) หลังเริ่มเซิร์ฟเวอร์เพื่อแก้ชั้นดินและแรงกดเป็นขั้น คำนวณ Q4 หรือ H8 ตรวจความไวต่อขนาดตาข่ายและช่วงเวลา เปรียบเทียบข้อมูลเครื่องมือวัด และส่งออกรายงาน ใช้โฟลเดอร์ที่แตกไฟล์ v7 หรือสาขา feature/geoflow-ai-v7 ใน Linux หรือ WSL2 ที่มี Node 22.14+ และ Python 3.12
+
 ~~~sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-npm run setup
-npm run dev
+bash scripts/local-v7.sh setup
+bash scripts/local-v7.sh start
 ~~~
 
-Open [the editable calculator](http://127.0.0.1:3000/#calculate). Use a local Linux or WSL2 session with Node 22.14+ and Python 3.12. Run `npm test` for automated checks and `npm run mcp` for the stdio server. For a direct model run `python -m general < general/column.json`. The separate [installation guide](docs/V6_DEPLOYMENT.md) covers browser dependencies, full release checks, benchmark pinning and private workstations.
+[คู่มือ v7](docs/V7_USER_MANUAL_TH.md) · [Release evidence](docs/V7_ENGINEERING.md) · [Benchmark report](docs/V7_BENCHMARK_REPORT.md) · [Frictionless contact](docs/V7_CONTACT.md) · [Instrument data](docs/V7_MONITORING.md) · [MCP tools](docs/V7_MCP.md)
 
-[คู่มือภาษาไทย](docs/V6_USER_MANUAL_TH.md) · [General models](docs/GENERAL_FEM.md) · [MCP setup](docs/MCP_SETUP.md) · [Engineering evidence](docs/V6_FINAL_ENGINEERING_REPORT.md) · [Benchmark tracks](docs/V6_BENCHMARK_REPORT.md) · [S6006](docs/V6_S6006_REPORT.md) · [Screenshots](docs/V6_BROWSER.md) · [Limitations](docs/V6_KNOWN_LIMITATIONS.md)
+Open [the editable calculator](http://127.0.0.1:3000/#calculate). Use a local Linux or WSL2 session with Node 22.14+ and Python 3.12. Run `bash scripts/local-v7.sh check` for automated checks and `bash scripts/local-v7.sh mcp` for the stdio server. Activate the installed environment with `. .venv/bin/activate` before using Python or npm directly. For a direct model run `python -m general < general/column.json`. The separate [installation guide](docs/INSTALLATION.md) covers browser dependencies, full release checks, benchmark pinning and private workstations.
+
+Earlier release • [คู่มือ v6](docs/V6_USER_MANUAL_TH.md) · [General models](docs/GENERAL_FEM.md) · [MCP setup](docs/MCP_SETUP.md) · [Engineering evidence](docs/V6_FINAL_ENGINEERING_REPORT.md) · [Benchmark tracks](docs/V6_BENCHMARK_REPORT.md) · [S6006](docs/V6_S6006_REPORT.md) · [Screenshots](docs/V6_BROWSER.md) · [Limitations](docs/V6_KNOWN_LIMITATIONS.md)
 
 The v5 task adapters remain available through `npm run benchmark:all`. Use `npm run benchmark:general` for the separate v6 public models. Both require the pinned GeoFEM-Bench repository. Development grades, [isolated protocol trials](docs/V6_BLIND_AGENT_REPORT.md), [independent numerical comparisons](docs/V6_CROSS_SOLVER_REPORT.md) and field measurements have distinct evidence requirements. No design approval or safe drawdown rate is issued. The following inherited studio guide retains its historical versions.
 

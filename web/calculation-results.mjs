@@ -80,7 +80,7 @@ export function report(record,lang,figure,word=false) {
   const {id,title,values,balance,solver,hash,calculatedAt,elapsedMs,headers,rows,elements,residual}=record;
   const demo=demos[id], t=(en,th)=>[en,th][lang];
   const paragraphs=[
-    title, 'GeoFlow AI · 6.0.0-rc.1 · '+demo.title[lang],
+    title, 'GeoFlow AI · 7.0.0-rc.1 · '+demo.title[lang],
     t('Research calculation • engineering review required','การคำนวณเพื่อการศึกษา • ต้องให้วิศวกรตรวจสอบ'),
     demo.scope[lang], demo.method+' · '+solver+' · '+calculatedAt+' · '+number(elapsedMs)+' ms',
     'SHA-256 '+hash,

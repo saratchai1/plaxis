@@ -1,0 +1,20 @@
+{
+  "units": "SI",
+  "analysis": "contact",
+  "mode": "plane_strain",
+  "geometry": {"size": [4, 2], "cells": [8, 4]},
+  "materials": [{"E": 20000000, "nu": 0.25}],
+  "constraints": [
+    {"face": "bottom", "axis": "y"},
+    {"face": "left", "axis": "x"},
+    {"face": "right", "axis": "x"}
+  ],
+  "contact": {"face": "top", "gap": 0.001},
+  "stages": [
+    {"advance": 0},
+    {"advance": 0.004},
+    {"advance": 0.002},
+    {"advance": 0}
+  ],
+  "observations": [[2, 2], [2, 1]]
+}

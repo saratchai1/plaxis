@@ -22,7 +22,13 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "a67ea121d383f185dde19c24694849da604b08f8"
 VERSION = "0.2.1"
-REPO = ROOT.parent / "GeoFEM-Bench"
+# Coordinators and CLI must use the same checkout even in split CI workspaces.
+def repository():
+    value = os.environ.get("GEOFEM_BENCH")
+    return Path(value).resolve() if value else ROOT.parent / "GeoFEM-Bench"
+
+
+REPO = repository()
 BASE = ROOT / "reports" / "benchmark-summary.json"
 THREADS = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
 
@@ -248,7 +254,7 @@ def render(report, file):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("command", choices=["list", "baseline", "all", "tier-a", "tier-b", "tier-c", "report"])
-    ap.add_argument("--repo", type=Path, default=Path(os.environ.get("GEOFEM_BENCH", REPO)))
+    ap.add_argument("--repo", type=Path, default=REPO)
     ap.add_argument("--solver", type=Path, default=ROOT / "numerical/solve.py")
     ap.add_argument("--blind-image", help="Immutable Docker image ID containing agent or solver entrypoint")
     ap.add_argument("--timeout", type=int, default=14400)

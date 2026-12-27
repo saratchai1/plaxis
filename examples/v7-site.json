@@ -1,0 +1,15 @@
+{
+  "analysis": "site",
+  "units": "SI",
+  "mode": "plane_strain",
+  "width": 9,
+  "nx": 2,
+  "layers": [
+    {"thickness": 4, "cells": 6, "E": 15000000, "nu": 0.28, "k": 2e-8, "alpha": 0.9, "storage": 2e-8},
+    {"thickness": 2, "cells": 4, "E": 8000000, "nu": 0.33, "k": 6e-9, "alpha": 0.95, "storage": 3e-8}
+  ],
+  "stages": [
+    {"duration": 864000, "steps": 8, "surcharge": 35000},
+    {"duration": 2592000, "steps": 12, "surcharge": 70000}
+  ]
+}

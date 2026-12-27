@@ -8,7 +8,7 @@ import { z } from 'zod';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const venv=root+(process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python');
 const python=process.env.GEOFLOW_PYTHON||(existsSync(venv)?venv:'python');
-const solverVersion='GeoFlow 6.0.0-rc.1';
+const solverVersion='GeoFlow 7.0.0-rc.1';
 export const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export function reject(code,message) { throw Object.assign(new Error(message),{code}); }
 export async function execute(argv,input,signal) {

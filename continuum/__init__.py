@@ -96,7 +96,7 @@ def solve(model):
         model=json.loads(canonical),
         sha256=hashlib.sha256(canonical).hexdigest(),
         calculatedAt=datetime.now(timezone.utc).isoformat(),
-        engine="GeoFlow SI 6.0.0-rc.1",
+        engine="GeoFlow SI 7.0.0-rc.1",
         mesh=dict(nodes=x.tolist(), elements=[[i, i + 1] for i in range(len(h))]),
         converged=True,
         states=states,

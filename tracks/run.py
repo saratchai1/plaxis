@@ -100,7 +100,7 @@ def main():
         if row["status"] == "GRADED":
             replay(directory / row["id"] / "output", row, decks[row["id"]])
     bench.save(directory / "track-b.json", report)
-    bench.save(root / "reports/v6-track-b.json", report)
+    bench.save(root / "runs/v7-track-b.json", report)
     print(
         "Extraction replay",
         sum(bool(x.get("extractionVerified")) for x in report["tasks"]),

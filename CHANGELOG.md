@@ -1,5 +1,12 @@
 # GeoFlow changes
 
+## 7.0.0-rc.1 · layered engineering studies
+
+- Added staged saturated Q4 and H8 profiles, independent fluid and force checks, mesh and time studies, and prescribed rigid frictionless contact.
+- Added UTC monitoring imports with separate validation rows, datum rejection, two stdio tools and a Thai and English browser calculator with numerical replay tests.
+- Compared confined consolidation with an independent quadratic scikit-fem model and modal time reference. Preserved the coarse-step discrepancy and the refined solution.
+- Reproduced both public tracks, checked 80 synthetic cases and added a combined development evidence gate. See [the scope](docs/V7_ENGINEERING.md).
+
 ## 6.0.0-rc.1 · local engineering preview
 
 - Reproduced v5 from the archived branch, corrected survey-coordinate Tet10 validation and added dual-run benchmark integrity checks.

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoFlow 35 • นวนคร</title>
+<style>
+body{font:16px/1.6 system-ui;color:#19384a;max-width:920px;margin:auto;background:#eff4f5;padding:4vw}
+header{border-top:5px solid #067269;padding-top:14px}
+section{background:white;border-radius:14px;padding:4%;margin:18px 0}
+h1,h2,p{margin:8px 0}h2{font-size:1.25rem}strong{color:#076859}
+select{font:inherit;background:white;border:1px solid #acbfc7;padding:6px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px 2px;text-align:right;border-bottom:1px solid #dbe4e7}
+td:first-child,th:first-child{text-align:left}
+aside{padding:12px;background:#fff6e4;color:#794019;border-radius:8px;margin-top:16px}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.92rem}
+.bar span{min-width:66px}.bar b{height:12px;background:#08746c;border-radius:2px}
+@media(max-width:540px){body{font-size:14px}table{font-size:12px}h1{font-size:1.6rem}}
+</style>
+<header><strong>GEOFLOW　/　35　 •　 นวนคร</strong><h1>กำแพงกันน้ำในช่วงน้ำท่วม 4 เดือน</h1>
+ประมาณความลึกน้ำด้านนอก 1.40 ม. ด้านใน 0 ม. ระดับพื้นและสภาวะระบายน้ำยังเป็นสมมติฐาน
+</header>
+<section><h2>01　ความไวต่อขนาดตาข่าย</h2>
+<label>เดือนที่ <select id="month"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<p id="ref"></p>
+<table><thead><tr><th>เซลล์</th><th>ช่วงตัวคูณลดกำลัง</th><th>ยอดกำแพง<br>มม.</th><th>แรงยก<br>kN/m</th></tr></thead><tbody id="wall"></tbody></table>
+<aside id="extra"></aside>
+<p>ตัวคูณลดกำลังคำนวณจากสมดุลสถิตที่ตรึงแรงดันน้ำและใช้ฐานแข็งเกร็ง ช่วงแคบแสดงความละเอียดในการค้นหาบนตาข่ายนั้นเท่านั้น ยังสรุปค่า Global FS หรือรับรองความปลอดภัยไม่ได้</p>
+</section>
+<section><h2>02　แรงเฉือนสูงสุดจากการทดสอบ CU</h2>
+<p>ปรับค่า M ด้วยยอดแรงจาก 4 หลุม แล้วทดสอบหลุมที่เหลือ หมุนจนครบ 5 หลุม ค่าจากกราฟเป็นค่าประมาณ</p>
+<label>แรงดัน <select id="pressure"><option>50</option><option>100</option><option selected>200</option></select> kPa</label>
+<p>ความคลาดเคลื่อนสัมบูรณ์เฉลี่ย (kPa) สเกล 0–30</p>
+<div id="bars"></div>
+<table><thead><tr><th>หลุม</th><th>กราฟ</th><th>M เดิม</th><th>ปรับ M แล้ว</th><th>ผลต่าง*</th></tr></thead><tbody id="lab"></tbody></table>
+<p>* ค่า q หลังปรับลบค่าจากกราฟ ทุกคอลัมน์เป็น kPa</p>
+<aside>ที่ 100 kPa ความคลาดเคลื่อนเฉลี่ยเพิ่มขึ้น ค่าปรับเทียบใช้เฉพาะการศึกษาดินชุดนี้ คงค่าเดิมไว้ในแบบจำลองกำแพง</aside>
+</section>
+<footer>ข้อมูลอ้างอิงจากงาน มทส. รูป 4.6–4.16 และ 4.28–4.31 ใช้ค่าเดือน 4 จากรูป 4.31 ซึ่งต่างจากข้อความสรุปหน้า 94</footer>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id);
+const row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const range=v=>v.lower.toFixed(3)+' – '+v.upper.toFixed(3);
+function wall(){
+ const a=data.wall.filter(v=>v.month===+el('month').value),c=data.check;
+ el('ref').textContent='ค่า FS จากรูปในงานวิจัย '+a[0].reportedFS.toFixed(3);
+ el('wall').innerHTML=a.map(v=>row([v.cells,range(v),v.crest_mm.toFixed(2),v.uplift_kN_per_m.toFixed(3)])).join('');
+ el('extra').textContent='ตรวจเดือน 4 เพิ่มเติมโดยแบ่งฐานและดินใต้ฐานเป็น '+c.cells+' เซลล์ ได้ช่วง '+range(c)+' และยอดกำแพงเคลื่อนตัว '+c.crest_mm.toFixed(2)+' มม.';
+}
+function lab(){
+ const a=data.lab.filter(v=>v.pressure_kPa===+el('pressure').value);
+ el('bars').innerHTML=['control_kPa','heldOut_kPa'].map((k,i)=>{
+ const v=a.reduce((s,x)=>s+Math.abs(x[k]-x.plot_kPa),0)/a.length;
+ return '<div class="bar"><span>'+(i?'ปรับ M':'เดิม')+'</span><div style="flex:1"><b style="display:block;width:'+100*v/30+'%"></b></div>'+v.toFixed(2)+'</div>';
+ }).join('');
+ el('lab').innerHTML=a.map(v=>row(['BH-'+v.hole,v.plot_kPa,v.control_kPa.toFixed(2),v.heldOut_kPa.toFixed(2),(v.heldOut_kPa-v.plot_kPa).toFixed(2)])).join('');
+}
+el('month').onchange=wall;el('pressure').onchange=lab;wall();lab();
+</script></html>

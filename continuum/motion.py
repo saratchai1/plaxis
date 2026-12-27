@@ -160,7 +160,7 @@ def solve(model):
     return dict(
         model=json.loads(raw),
         sha256=hashlib.sha256(raw).hexdigest(),
-        engine="GeoFlow SI 6.0.0-rc.1",
+        engine="GeoFlow SI 7.0.0-rc.1",
         calculatedAt=datetime.now(timezone.utc).isoformat(),
         mesh=dict(nodes=edges, elements=[[i, i + 1] for i in range(len(edges) - 1)]),
         converged=True,

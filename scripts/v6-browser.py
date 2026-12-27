@@ -23,6 +23,16 @@ server = subprocess.Popen(['node','scripts/dev.mjs','--port',str(port)], cwd=roo
 
 def exercise(browser,key,edited,value):
     page = browser.new_page(viewport={'width':1440,'height':1030})
+    # The PDF preview calls print() on load. Headless Chromium 158 keeps that print job
+    # open, so Page.printToPDF fails with "already being printed". Record the call instead.
+    page.add_init_script("""(() => {
+      const open = window.open;
+      window.open = function (...args) {
+        const preview = open.apply(this, args);
+        if (preview) preview.print = () => { preview.__geoflowPrints = (preview.__geoflowPrints || 0) + 1; };
+        return preview;
+      };
+    })()""")
     errors = []
     page.on('pageerror', lambda e:errors.append(str(e)))
     page.goto(origin+'/#calculate')
@@ -89,6 +99,7 @@ def exercise(browser,key,edited,value):
         page.locator('#calc-export button',has_text='PDF').click()
     preview=opened.value
     expect(preview.locator('body')).to_contain_text(record['hash'])
+    preview.wait_for_function('window.__geoflowPrints === 1')
     assert preview.pdf()[:4]==b'%PDF'
     preview.close()
     if key=='clay':

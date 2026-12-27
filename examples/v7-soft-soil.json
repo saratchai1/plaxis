@@ -1,0 +1,63 @@
+{
+  "units": "SI",
+  "analysis": "soil_consolidation",
+  "mode": "axisymmetric",
+  "geometry": {
+    "size": [
+      1,
+      1
+    ],
+    "cells": [
+      1,
+      1
+    ]
+  },
+  "materials": [
+    {
+      "c": 12000.0,
+      "phi": 20.7,
+      "nu": 0.2,
+      "initialPressure": 100000.0,
+      "pc": 125000.0,
+      "M": 1.4,
+      "lambdaStar": 0.21830253908188263,
+      "kappaStar": 0.025310439313841485,
+      "alpha": 1.0,
+      "storage": 0.0,
+      "k": [
+        5.4e-10,
+        2.7e-10
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "face": "left",
+      "axis": "x"
+    },
+    {
+      "face": "bottom",
+      "axis": "y"
+    },
+    {
+      "face": "top",
+      "axis": "y",
+      "value": -0.1
+    }
+  ],
+  "observations": [
+    [
+      0.5,
+      0.5
+    ]
+  ],
+  "stages": [
+    {
+      "duration": 3600,
+      "steps": 40,
+      "ramp": true
+    }
+  ],
+  "law": "soft_soil",
+  "waterLevel": 1.0
+}
