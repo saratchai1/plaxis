@@ -1,5 +1,6 @@
 import {plan,readSoil,soilCSV,suggest} from './wall-assistant.mjs';
-let widths=[],pending=null;
+import {summarize,sensitivity,refine} from './wall-compare.mjs';
+let widths=[],pending=null,cases=[],checks=[],second=1;
 const $=id=>document.getElementById(id), day=86400;
 const base=await (await fetch('./wall-default.json')).json();
 const clone=structuredClone;
@@ -23,7 +24,7 @@ function stop(){clearInterval(timer);timer=null}
 function invalidate(){
  stop();run?.abort();run=null;result=null;field='profile';scale=0;index=0;
  $('outputs').innerHTML='';$('audit').innerHTML='';$('notice').textContent='';
- pending=null; widths=[]; if($('draft'))$('draft').replaceChildren();
+ pending=null; widths=[];cases=[];checks=[]; if($('draft'))$('draft').replaceChildren();
  status('ready');
 }
 function status(kind,message=''){
@@ -215,8 +216,44 @@ function results(scrub){
  const basePoints=k=>s.baseEndForces.flatMap((v,i)=>[[r.model.wall.width*i/s.baseEndForces.length,v[k]/1000],[r.model.wall.width*(i+1)/s.baseEndForces.length,-v[k+2]/1000]]);
  $('outputs').innerHTML='<h2>'+t('แผนภาพแรงในฐาน · ระยะจากปลายซ้าย (ม.)','Base actions · x from toe (m)')+'</h2><div class="grid">'+plot('M',basePoints(1),'kN·m/m')+plot('V',basePoints(0),'kN/m')+plot(t('ยอดกำแพงตามวัน','Crest by day'),r.states.map(a=>[a.time/day,1000*a.crestUx]),'mm')+plot(t('ฐานทรุดตามวัน','Settlement by day'),r.states.map(a=>[a.time/day,1000*a.settlement]),'mm')+'</div><div id="comparison"></div>';
  $('audit').innerHTML='<h2>'+t('หลักฐานการคำนวณ','Calculation record')+'</h2>'+r.mesh.elements.length+' Q4 · '+r.states.length+' steps · ΔV '+Math.max(...r.states.map(v=>Math.abs(v.water.cumulativeError))).toExponential(3)+' m³/m · residual '+Math.max(...r.states.map(v=>v.iterations.at(-1))).toExponential(3)+'<br><small>SHA-256 '+esc(r.sha256)+' · '+esc(r.calculatedAt)+'</small><div id="exports" class="row"></div>';
- // COMPARE
+ compareView();
  // EXPORT
+}
+function compareView(){
+ const summaries=cases.map(summarize);
+ const card=(r,label)=>{
+   const s=r.states[index],w=r.model.wall;
+   const nodes=r.mesh.nodes,mag=s.displacement.map(([u,v])=>Math.hypot(u,v)*1000);
+   const limit=Math.max(1e-12,...cases.map(c=>Math.max(...c.states[index].displacement.map(d=>Math.hypot(...d)*1000))));
+   const x=u=>155+(u-w.width/2)*19,y=v=>80-v*18;
+   const svg=r.mesh.elements.map(e=>{
+    const value=e.reduce((sum,i)=>sum+mag[i],0)/4;
+    return '<polygon fill="hsl('+(205-190*value/limit)+' 60% 55%)" stroke="#ffffff66" stroke-width=".4" points="'+e.map(i=>[x(nodes[i][0]),y(nodes[i][1])]).join(' ')+'"/>'
+   }).join('');
+   return '<div><b>'+label+' · '+f(s.crestUx*1000)+' mm</b><svg class="plot" viewBox="0 0 310 180">'+svg+'<path d="M'+x(0)+' '+y(w.height)+'V'+y(-w.depth)+'H'+x(w.width)+'" fill="none" stroke="#213b4a" stroke-width="5"/></svg><small>0 – '+f(limit)+' mm</small></div>'
+ };
+ const sum=(r)=>[f(r.width),f(r.crest,3),f(r.settlement,3),f(r.uplift,3),f(r.moment,3),f(r.shear,3)];
+ const min=summaries.reduce((a,b)=>a.crest<=b.crest?a:b);
+ $('comparison').innerHTML='<h3>'+t('ค่าสูงสุดสัมบูรณ์ตลอดการจำลอง','Absolute peaks over history')+'</h3>'+table(['B m','|Ux| mm','|Sy| mm','U kN/m','M kN·m/m','V kN/m'],summaries.map(sum))+
+ (cases.length>1?'<p>'+t('ยอดเคลื่อนตัวต่ำสุดในชุดนี้','Lowest peak crest displacement in this set')+' · B '+f(min.width)+' m · '+f(min.crest,3)+' mm</p><select id="second" aria-label="Compare">'+cases.slice(1).map((r,i)=>'<option value="'+(i+1)+'" '+(second===i+1?'selected':'')+'>B '+r.model.wall.width+' m</option>').join('')+'</select><div class="grid">'+card(result,'B '+f(summaries[0].width)) +card(cases[second],'B '+f(summaries[second].width))+'</div>':'')+
+ '<h3>'+t('ตรวจแบบหลัก · ผลต่างปลายขั้นเทียบค่าสูงสุด','Baseline · peak-normalized stage-end differences')+'</h3>'+
+ btn('verify',t('ตรวจ Mesh และเวลา','Check mesh and time'))+
+ (checks.length?table(['Δ %','Ux','Sy','U'],checks.map(a=>[a.key,...a.deltas.map(v=>f(v*100,3))]))+'<p class="warn">'+t('การเทียบคู่เดียวไม่ยืนยันการลู่เข้า','A single pair cannot establish convergence')+'</p>':'');
+ if($('second'))$('second').onchange=e=>{second=+e.target.value;compareView()};
+ bind('verify',verify);
+}
+async function verify(){
+ if(run||!result)return;
+ stop();const ctrl=new AbortController();run=ctrl;checks=[];compareView();
+ try{
+ for(const key of ['time','mesh']){
+   status('busy',t('กำลังตรวจ ','Checking ')+key);
+   const r=await calculate(refine(result.model,key),ctrl.signal);if(run!==ctrl)return;
+   summarize(r);checks.push({key,deltas:sensitivity(result,r),result:r});
+ }
+ status('done');refresh()
+ }catch(e){if(run===ctrl){checks=[];status('error',e.message);refresh()}}
+ finally{if(run===ctrl)run=null}
 }
 function refresh(scrub=false){
  if(!scrub)timeline();
@@ -233,11 +270,23 @@ async function calculate(m,signal){
  return r;
 }
 async function solve(){
+ const requested=$('widths').value.trim();
  invalidate();
  const ctrl=new AbortController();run=ctrl;status('busy');
  try{
- const r=await calculate(model,ctrl.signal);if(run!==ctrl)return;
- result=r;index=r.states.length-1;field="displacement";status('done');refresh();
+ const list=requested?requested.split(',').map(v=>Number(v.trim())):[model.wall.width];
+ if(!list.includes(model.wall.width))list.unshift(model.wall.width);
+ widths=[model.wall.width,...new Set(list.filter(v=>v!==model.wall.width))];
+ if(widths.length>4||widths.some(v=>!Number.isFinite(v)||v<.2||v>20))throw Error('B · 0.2–20 m · max 4');
+ const records=[];
+ for(const width of widths){
+ status('busy',t('กำลังคำนวณ','Solving')+' '+(records.length+1)+' / '+widths.length+' · B '+width+' m');
+ const m=clone(model);m.wall.width=width;
+ const row=await calculate(m,ctrl.signal);if(run!==ctrl)return;
+ summarize(row);records.push(row)
+ }
+ cases=records;second=1;
+ const r=records[0];result=r;index=r.states.length-1;field="displacement";status('done');refresh();
  }catch(e){if(run===ctrl)status('error',e.message)}finally{if(run===ctrl)run=null}
 }
 function render(){
@@ -280,7 +329,8 @@ function assistant(){
  const layers=readSoil(await file.text(),model.wall.depth);
  preview({model:{...clone(model),layers},changes:['CSV · '+file.name],widths:[]})
  }catch(err){pending=null;$('draft').textContent=err.message}finally{e.target.value=''}};
- // OPTIONS
+ $('options').innerHTML='<label>'+t('เทียบฐานกว้าง (ม.) คั่นด้วยจุลภาค','Compare widths (m), comma-separated')+'<input id="widths" placeholder="1.30, 1.50, 1.80" value="'+widths.join(', ')+'"></label><p class="note">'+t('รวมแบบหลักสูงสุด 4 แบบ','Up to 4 including the current design')+'</p>';
+ $('widths').oninput=()=>{invalidate();refresh()};
 }
 function validateProject(m){
  if(m?.analysis!=='flood_wall'||m.units!=='SI'||!m.wall||!m.mesh||!Array.isArray(m.stages)||!m.stages.length||m.stages.length>16||!Array.isArray(m.layers)||!m.layers.length||m.layers.length>12||m.layers.some(l=>!['mohr_coulomb','hardening_soil','soft_soil'].includes(l?.material?.law)||!Array.isArray(l.material.k)))throw Error(t('ไฟล์โครงการไม่ถูกต้อง','Invalid project'));

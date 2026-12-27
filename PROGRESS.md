@@ -226,3 +226,7 @@ Chromium smoke checked the solver view. Q4 interpolation of nodal displacement a
 ## Round 44 · Draft SI wall alternatives from Thai or English and import layered CSV
 
 Local character similarity suggests syntax. Controlled parsing and explicit review prevent unsupported qualifiers from editing a model. Three Node tests passed including roundtrip and negative checks. Corrected millimetre conversion to avoid representation drift at 1900 mm.
+
+## Round 45 · Compare real wall alternatives and check stage sensitivity
+
+Real Chromium run for 1.30, 1.50 and 1.80 m found peak crest magnitudes 19.008, 17.017 and 15.333 mm on the coarse section. Peak settlement increased. No design ranking beyond reported metrics. Stage-matched independent mesh and time refinements remain available per baseline.
