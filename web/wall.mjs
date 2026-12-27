@@ -1,3 +1,5 @@
+import {plan,readSoil,soilCSV,suggest} from './wall-assistant.mjs';
+let widths=[],pending=null;
 const $=id=>document.getElementById(id), day=86400;
 const base=await (await fetch('./wall-default.json')).json();
 const clone=structuredClone;
@@ -21,7 +23,7 @@ function stop(){clearInterval(timer);timer=null}
 function invalidate(){
  stop();run?.abort();run=null;result=null;field='profile';scale=0;index=0;
  $('outputs').innerHTML='';$('audit').innerHTML='';$('notice').textContent='';
- // RESET_ALTERNATIVES
+ pending=null; widths=[]; if($('draft'))$('draft').replaceChildren();
  status('ready');
 }
 function status(kind,message=''){
@@ -253,7 +255,32 @@ function render(){
  catch(err){status('error',err.message)}finally{e.target.value=''}
  };
  editor();refresh();status(run?'busy':result?'done':'ready');
- // ASSISTANT
+ assistant();
+}
+function assistant(){
+ $('agent').innerHTML='<h2>'+t('ผู้ช่วยออกแบบ','Design assistant')+'</h2><p class="note">'+t('ตัวช่วยภาษาเฉพาะงานในเครื่อง · ตรวจร่างก่อนใช้','Local controlled language · review before applying')+'</p><textarea id="prompt" maxlength="500" aria-label="Prompt"></textarea><div class="row">'+btn('draftBtn',t('สร้างร่าง','Draft'))+btn('csv',t('ชั้นดิน CSV','Soil CSV'))+'</div><p>'+btn('importSoil',t('นำเข้าชั้นดิน','Import layers'))+'</p><input type="file" hidden accept=".csv" id="soilFile"><div id="draft"></div><div id="notice"></div><div id="options"></div>';
+ $('prompt').value=t('สร้างกำแพงกันน้ำสูง 1.70 เมตร ใช้ข้อมูลดิน BH-3 นวนคร วิเคราะห์น้ำท่วม 4 เดือน แล้วเปรียบเทียบฐานกว้าง 1.30, 1.50 และ 1.80 เมตร','Wall height 1.70 m BH-3 flood 4 months compare widths 1.30, 1.50 and 1.80 m');
+ $('prompt').oninput=()=>{pending=null;$('draft').textContent=''};
+ function preview(d){
+ pending=d;
+ if(d.site)d.model.layers=clone(base.layers);
+ const m=d.model;
+ $('draft').innerHTML='<div class="warn">'+esc(d.changes.join(' · '))+'<br>'+t('ตรวจค่าที่ใช้','Review')+' · '+m.layers.length+' '+t('ชั้น','layers')+' · '+m.stages.length+' '+t('ขั้น','stages')+' · '+t('หนึ่งเดือน = 30 วัน น้ำเริ่มจากแบบเดิมหากไม่ระบุ ตรวจระดับพื้นและข้อมูลดินก่อนใช้','30 d/month. Unspecified exterior depth from current project. Check datum and soil.')+(d.site?'<br>'+t('แทนชั้นดินด้วยต้นแบบ BH-3','Replace layers with BH-3 template'):'')+'</div><details><summary>SI JSON</summary><pre style="overflow:auto;max-height:220px">'+esc(JSON.stringify(m,null,2))+'</pre></details>'+btn('apply',t('ใช้ร่างนี้','Apply draft'),'primary');
+ bind('apply',()=>{const d=pending;invalidate();model=d.model;widths=d.widths;stage=Math.min(1,model.stages.length-1);render()});
+ }
+ bind('draftBtn',()=>{
+ try{preview(plan($('prompt').value,model))}
+ catch(e){pending=null;const hints={water:'water 1.4 m flood 120 days drawdown 1 day',width:'compare widths 1.3, 1.5 m',wall:'height 1.7 m embedment 0.70 m',layer:'CSV'};
+ $('draft').textContent=e.message+' · '+(hints[suggest($('prompt').value)]||t('ตรวจหน่วย','Check units'))}
+ });
+ bind('csv',()=>download('soil.csv',soilCSV(model.layers),'text/csv;charset=utf-8'));
+ bind('importSoil',()=>$('soilFile').click());
+ $('soilFile').onchange=async e=>{try{
+ const file=e.target.files[0];if(file.size>65536)throw Error('CSV > 64 KiB');
+ const layers=readSoil(await file.text(),model.wall.depth);
+ preview({model:{...clone(model),layers},changes:['CSV · '+file.name],widths:[]})
+ }catch(err){pending=null;$('draft').textContent=err.message}finally{e.target.value=''}};
+ // OPTIONS
 }
 function validateProject(m){
  if(m?.analysis!=='flood_wall'||m.units!=='SI'||!m.wall||!m.mesh||!Array.isArray(m.stages)||!m.stages.length||m.stages.length>16||!Array.isArray(m.layers)||!m.layers.length||m.layers.length>12||m.layers.some(l=>!['mohr_coulomb','hardening_soil','soft_soil'].includes(l?.material?.law)||!Array.isArray(l.material.k)))throw Error(t('ไฟล์โครงการไม่ถูกต้อง','Invalid project'));

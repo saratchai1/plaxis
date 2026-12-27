@@ -216,9 +216,14 @@
       "round": 43,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Chromium smoke checked the solver view. Q4 interpolation of nodal displacement and pressure, element stress and Darcy vectors, accepted reduction snapshots, plate end actions and sampled history playback. Reference wall position is fixed when exaggerating the soil deformation."
+    },
+    {
+      "round": 44,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Local character similarity suggests syntax. Controlled parsing and explicit review prevent unsupported qualifiers from editing a model. Three Node tests passed including roundtrip and negative checks. Corrected millimetre conversion to avoid representation drift at 1900 mm."
     }
   ],
-  "updated": "2026-12-27T04:42:25+00:00",
+  "updated": "2026-12-27T04:44:21+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

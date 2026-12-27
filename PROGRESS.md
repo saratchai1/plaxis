@@ -222,3 +222,7 @@ Absolute surcharge is applied on exterior soil and footing cover, including froz
 ## Round 43 · Render solved Q4 fields, timeline, beam actions and shear zones
 
 Chromium smoke checked the solver view. Q4 interpolation of nodal displacement and pressure, element stress and Darcy vectors, accepted reduction snapshots, plate end actions and sampled history playback. Reference wall position is fixed when exaggerating the soil deformation.
+
+## Round 44 · Draft SI wall alternatives from Thai or English and import layered CSV
+
+Local character similarity suggests syntax. Controlled parsing and explicit review prevent unsupported qualifiers from editing a model. Three Node tests passed including roundtrip and negative checks. Corrected millimetre conversion to avoid representation drift at 1900 mm.
