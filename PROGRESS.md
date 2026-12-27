@@ -262,3 +262,7 @@ Both 64-span no-tension grids passed the formerly singular hold and reached 2.50
 ## Round 53 · Corner stabilization and static reserve
 
 22 histories. At factor 2.50 the primary stabilized crest differences are 0.251%, 0.111% and 0.045% for levels 3 to 6. Both formerly stalled meshes reach 2.50 with stabilization. Halving its length shifts the level 6 prediction by 20.53%. Unregularized controls still fail. All four discrete static checks exclude 6.717. Global FS remains unverified. 373 Node and 449 Python tests passed. See docs/V8_ROUND53.md.
+
+## Round 54 · Contact integration and arc continuation
+
+Integrated contact and relative-beam pseudo-arclength with iterative refinement. Both refined paths reached about 2.976 at eight steps without a plateau. Level 6 three-to-four point crest change 0.000059% for zero tension at 1/16 span. Length sensitivity still material and some service histories rejected. All prescribed static checks exclude 6.717. No verified global FS. 373 Node and 454 Python checks passed. See docs/V8_ROUND54.md.

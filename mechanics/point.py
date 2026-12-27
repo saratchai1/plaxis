@@ -1,9 +1,12 @@
 """Compression-positive stress paths. Voigt order xx, yy, zz, xy, yz, xz."""
 
+from functools import lru_cache
 from itertools import combinations, permutations
+
 import numpy as np
 from scipy.optimize import least_squares
-from .checks import fields, number, integer
+
+from .checks import fields, integer, number
 
 IDENTITY = np.eye(3)
 
@@ -49,7 +52,41 @@ def tension_limit(material, limit, sf):
     return number(material, "tensileStrength", lo=0, hi=apex * (1 + 1e-14))
 
 
-def coulomb(trial, K, G, N, P, limit, H, *, tension=None):
+@lru_cache(maxsize=32)
+def _screening_matrices(n, p, d):
+    """Precompute trial multiplier maps for repeated perfect-plastic returns."""
+    N, P, D = (np.frombuffer(x).reshape(-1, 3) for x in (n, p, d))
+    sets = []
+    maps = []
+    for count in range(1, 4):
+        for active in combinations(range(len(N)), count):
+            A = N[list(active)]
+            B = P[list(active)]
+            M = A @ D @ B.T
+            condition = np.linalg.cond(M)
+            if condition > 1e12:
+                continue
+            op = np.zeros((3, len(N)))
+            if condition < 1.0e6:
+                op[:count, list(active)] = np.linalg.inv(M)
+            sets.append(active)
+            maps.append(op)
+    return sets, np.array(maps)
+
+
+def _candidates(N, P, D, f, screen):
+    if screen and N.dtype == P.dtype == D.dtype == np.float64:
+        sets, op = _screening_matrices(N.tobytes(), P.tobytes(), D.tobytes())
+        # Keep uncertain signs and verify each surviving set by direct solve.
+        tol = 1.0e-13 + 1.0e-8 * (np.abs(op) @ np.abs(f))
+        for i in np.flatnonzero(np.all(op @ f >= -tol, axis=1)):
+            yield sets[i]
+    else:
+        for count in range(1, 4):
+            yield from combinations(range(len(N)), count)
+
+
+def coulomb(trial, K, G, N, P, limit, H, *, tension=None, screen=False):
     # Active set includes edges and apex. H is the rise in plane intercept per
     # unit cumulative multiplier, shared by every facet of the surface.
     s, V = np.linalg.eigh(trial)
@@ -66,37 +103,36 @@ def coulomb(trial, K, G, N, P, limit, H, *, tension=None):
     D = np.full((3, 3), K - 2 * G / 3) + 2 * G * IDENTITY
     if f.max() <= 1.0e-11 * scale:
         return trial, 0.0, lambda e: elastic(K, G, e), 0.0
-    for count in range(1, 4):
-        for active in combinations(range(len(N)), count):
-            A = N[list(active)]
-            B = P[list(active)]
-            M = A @ D @ B.T + H
-            if np.linalg.cond(M) > 1e12:
-                continue
-            gamma = np.linalg.solve(M, f[list(active)])
-            if min(gamma) < -1e-13:
-                continue
-            sn = s - D @ B.T @ gamma
-            remaining = N @ sn - limit - H * gamma.sum()
-            err = max(0, remaining.max(), np.max(abs(remaining[list(active)]))) / scale
-            if err > 1e-9:
-                continue
-            # Spectral derivative of the return, valid away from active-set changes.
-            J = IDENTITY - D @ B.T @ np.linalg.solve(M, A)
+    for active in _candidates(N, P, D, f, screen and H == 0):
+        A = N[list(active)]
+        B = P[list(active)]
+        M = A @ D @ B.T + H
+        if np.linalg.cond(M) > 1e12:
+            continue
+        gamma = np.linalg.solve(M, f[list(active)])
+        if min(gamma) < -1e-13:
+            continue
+        sn = s - D @ B.T @ gamma
+        remaining = N @ sn - limit - H * gamma.sum()
+        err = max(0, remaining.max(), np.max(abs(remaining[list(active)]))) / scale
+        if err > 1e-9:
+            continue
+        # Spectral derivative of the return, valid away from active-set changes.
+        J = IDENTITY - D @ B.T @ np.linalg.solve(M, A)
 
-            def tangent(e):
-                t = V.T @ elastic(K, G, e) @ V
-                v = np.diag(J @ np.diag(t))
-                for i, j in combinations(range(3), 2):
-                    slope = (
-                        (sn[j] - sn[i]) / (s[j] - s[i])
-                        if s[j] - s[i] > 1e-11 * scale
-                        else J[j, j] - J[j, i]
-                    )
-                    v[i, j] = v[j, i] = t[i, j] * slope
-                return V @ v @ V.T
+        def tangent(e):
+            t = V.T @ elastic(K, G, e) @ V
+            v = np.diag(J @ np.diag(t))
+            for i, j in combinations(range(3), 2):
+                slope = (
+                    (sn[j] - sn[i]) / (s[j] - s[i])
+                    if s[j] - s[i] > 1e-11 * scale
+                    else J[j, j] - J[j, i]
+                )
+                v[i, j] = v[j, i] = t[i, j] * slope
+            return V @ v @ V.T
 
-            return V @ np.diag(sn) @ V.T, gamma.sum(), tangent, err
+        return V @ np.diag(sn) @ V.T, gamma.sum(), tangent, err
     raise ValueError("Mohr-Coulomb return failed (check tensile apex and dilatancy)")
 
 

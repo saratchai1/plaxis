@@ -158,6 +158,7 @@ class Soil:
                 self.limit,
                 0.0,
                 tension=self.tension,
+                screen=getattr(self, "screen", False),
             )
             h = History(hist.gamma + float(dl), 0.0)
         ds = new - old

@@ -62,3 +62,7 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 ## Round 53
 
 [Corner stabilization and static reserve](V8_ROUND53.md) documents the optional offline gradient penalty, its length sensitivity and the independent check at 6.717. The default wall model is unchanged. Global FS remains unverified.
+
+## Round 54
+
+[Contact integration and arc continuation](V8_ROUND54.md) covers offline quadrature, cutoff and length sensitivity, static pressure controls and the unconfirmed failure mechanism. No design approval.

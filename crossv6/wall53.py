@@ -25,10 +25,12 @@ def model(level):
     return m
 
 
-def penalty(sys, length):
+def penalty(sys, length, *, radius=None):
     """Integrate jumps of both normal derivatives along shared top-layer edges."""
     if not np.isfinite(length) or length <= 0:
         raise ValueError("Positive stabilization length required")
+    if radius is not None and (not np.isfinite(radius) or radius <= 0):
+        raise ValueError("Positive patch radius required")
     m = sys.m
     rows, cols, values, weights = [], [], [], []
     edges = {}
@@ -42,6 +44,14 @@ def penalty(sys, length):
             if (b, a) not in edges:
                 continue
             e, f = edges[b, a]
+            if radius is not None:
+                x, y = (m.x[a] + m.x[b]) / 2
+                wall = sys.base.w
+                distance = np.hypot(
+                    min(abs(x), abs(x - wall["width"])), y + wall["depth"]
+                )
+                if distance >= radius:
+                    continue
             L = np.linalg.norm(m.x[b] - m.x[a])
             h = np.linalg.norm(m.x[a] - m.x[d])
             g = np.linalg.norm(m.x[a] - m.x[e])

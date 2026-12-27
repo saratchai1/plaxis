@@ -792,7 +792,9 @@ class WallSystem:
             equilibriumResidual=float(peak(r[:n][free[:n]])),
             hydraulicResidual=float(peak(r[n:][free[n:]])),
             contactOpening=np.maximum(0, -(b.N @ u) - b.initial / b.w["kn"]).tolist(),
-            contactPressure=p[b.nodes].tolist(),
+            contactPressure=(
+                b.trace @ p[b.nodes] if hasattr(b, "trace") else p[b.nodes]
+            ).tolist(),
             contactShear=shear.tolist(),
             contactSlip=slip.tolist(),
             excessPressure=p.tolist(),
