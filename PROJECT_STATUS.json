@@ -206,9 +206,14 @@
       "round": 41,
       "status": "COMPLETE_VERIFIED",
       "evidence": "New Wall Studio preview, draggable footing and interfaces, SI model editing and JSON replay. Chromium solved the Nava Nakorn template through the bounded same-origin bridge. Round 40 isolated npm test, verify:cross and pinned benchmark passed with unchanged scores."
+    },
+    {
+      "round": 42,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Absolute surcharge is applied on exterior soil and footing cover, including frozen reduction. Analytical resultant and ramp unloading balance tests passed. The editor supports stage insertion and removal, ramps, basal head, animation and optional reduction."
     }
   ],
-  "updated": "2026-12-27T04:39:41+00:00",
+  "updated": "2026-12-27T04:40:49+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

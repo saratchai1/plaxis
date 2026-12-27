@@ -208,6 +208,7 @@ class Footing:
         self.size = 3 * (nb + 1)
         self.K = np.zeros((self.size, self.size))
         self.gravity = np.zeros(self.size)
+        self.surcharge = 0.0
         self.water = np.zeros(self.size)
         d = w["depth"]
         EI = number(
@@ -359,10 +360,12 @@ class Footing:
     def load(self, h, g, inside=0.0):
         V, M, _ = self.stem(h) - self.stem(inside)
         # The heel and its cover are on the exterior (right) side.
-        f = g * self.gravity + h * self.water
+        f = g * self.gravity + (h + self.surcharge / WATER) * self.water
         f[0] -= V
         f[2] += M
-        return np.r_[h * self.surface + inside * self.inside, f]
+        return np.r_[
+            (h + self.surcharge / WATER) * self.surface + inside * self.inside, f
+        ]
 
     def contact(self, u, tangent, factor=1.0):
         w = self.w
@@ -394,7 +397,10 @@ class Footing:
         end = []
         for i in range(self.b):
             b = np.array([1, 2, 4, 5]) + 3 * i
-            forces = self.beam @ a[b] + (g * self.net + h * WATER) * self.uniform
+            forces = (
+                self.beam @ a[b]
+                + (g * self.net + h * WATER + self.surcharge) * self.uniform
+            )
             if pressure is not None and self.transfer == "consistent":
                 # Consistent upward load from the linear underside pressure.
                 L = self.length
@@ -552,6 +558,7 @@ class WallSystem:
             **b.outputs(u, h, g, inside, p),
             insideHead=inside,
             bottomHead=aquifer,
+            surcharge=b.surcharge,
             settlement=float(-u[m.width + 1 :: 3].mean()),
             flux=darcy(m, s.k, p).tolist(),
             plasticShear=np.hypot(soil.ep[:, :, 0] - soil.ep[:, :, 1], soil.ep[:, :, 3])
@@ -638,10 +645,19 @@ def solve(model):
     require(type(check) is bool, "Invalid staticCheck")
     old = old_inside = 0.0
     previous_bottom = None
+    previous_load = 0.0
     time = 0.0
     states = []
     for i, stage in enumerate(stages):
-        keys(stage, "duration steps head insideHead ramp staticCheck bottomHead")
+        keys(
+            stage,
+            "duration steps head insideHead ramp staticCheck bottomHead surcharge",
+        )
+        load = number(stage.get("surcharge", 0.0))
+        require(
+            0 <= load <= 1e6 and (i or load == 0),
+            "Apply positive surcharge after construction",
+        )
         aq = stage.get("bottomHead")
         if aq is not None:
             aq = number(aq)
@@ -678,6 +694,9 @@ def solve(model):
             )
             time += dt
             try:
+                sys.base.surcharge = (
+                    previous_load + (load - previous_load) * j / steps if ramp else load
+                )
                 state = sys.step(
                     head,
                     1.0 if i else j / steps,
@@ -704,6 +723,7 @@ def solve(model):
 
             states[-1]["staticReduction"] = bracket(sys, h, inside)
         old, old_inside = h, inside
+        previous_load = load
         previous_bottom = aq
     extra = {}
     if search is not None:

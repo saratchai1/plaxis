@@ -31,7 +31,7 @@ function status(kind,message=''){
 }
 function update(el){
  const parts=el.dataset.path.split('.'),k=parts.pop(),o=at(model,parts.join('.'));
- if(el.value==='')o[k]=null;else o[k]=el.valueAsNumber*Number(el.dataset.factor);
+ if(el.value===''&&['insideHead','surcharge','bottomHead'].includes(k))delete o[k];else if(el.value==='')o[k]=null;else o[k]=el.valueAsNumber*Number(el.dataset.factor);
  invalidate();refresh();
 }
 function editor(){
@@ -56,7 +56,40 @@ function editor(){
  }else if(d.remove!=null&&model.layers.length>1)model.layers.splice(+d.remove,1);else return;
  invalidate();editor();refresh();
  };
- // STAGES
+ phases();
+}
+function phases(){
+ const s=model.stages[stage],prefix='stages.'+stage+'.';
+ const field=(k,n,u,factor=1)=>input(prefix+k,n,u,factor);
+ $('phases').innerHTML='<h3>'+t('02　ขั้นก่อสร้างและน้ำ','02　Stages & water')+'</h3><label>'+t('แก้ขั้นที่','Edit stage')+'<select id="phase">'+model.stages.map((v,i)=>'<option value="'+i+'" '+(i===stage?'selected':'')+'>'+(i+1)+' · '+(i?t('ขั้นโหลด','Load'):t('ก่อสร้าง','Construction'))+'</option>').join('')+'</select></label><div class="grid">'+
+ field('duration',t('ระยะ','Time'),t('วัน','days'),day)+field('steps',t('ขั้นย่อย','Steps'),'')+
+ (stage?field('head',t('นอก','Outside'),'m')+field('insideHead',t('ใน','Inside'),'m')+field('surcharge',t('น้ำหนักเพิ่ม','Surcharge'),'kPa',1000):'')+
+ field('bottomHead',t('น้ำขอบล่าง','Basal head'),'m')+'</div><p class="note">'+t('ว่าง = ฐานทึบน้ำ · โหลดเสริมและน้ำด้านในเริ่มที่ศูนย์ในแต่ละขั้นถ้าเว้นว่าง','Blank basal head seals base. Missing interior depth and surcharge default to zero per stage.')+'</p>'+
+ (stage?'<label><input type="checkbox" id="ramp" '+(s.ramp?'checked':'')+'> '+t('เพิ่มหรือลดเชิงเส้น','Linear ramp')+'</label>':'')+'<div class="row">'+btn('add',t('＋ เพิ่มขั้น','＋ Insert'))+(stage?btn('drop',t('ลบขั้น','Delete')):'')+'</div>'+
+ '<label><input type="checkbox" id="static" '+(model.staticCheck?'checked':'')+'> '+t('ตรวจสมดุลสถิตขั้นสุดท้าย','Final static check')+'</label>'+
+ '<label><input type="checkbox" id="search" '+(model.failureSearch?'checked':'')+'> '+t('ลดกำลังและตรวจโซนเฉือน','Reduction & shear zones')+'</label>'+
+ (model.failureSearch?'<div class="grid">'+Object.keys(model.failureSearch).map(k=>input('failureSearch.'+k,k)).join('')+'</div>':'');
+ $('phase').onchange=e=>{stage=+e.target.value;phases();if(result)index=result.states.findLastIndex(v=>v.stage===stage);refresh()};
+ if(stage)$('ramp').onchange=e=>{s.ramp=e.target.checked;invalidate();refresh()};
+ $('static').onchange=e=>{model.staticCheck=e.target.checked;invalidate();refresh()};
+ $('search').onchange=e=>{
+ if(e.target.checked)model.failureSearch={maximum:3,step:.5,tolerance:.025,drift:.01,localization:.0001};else delete model.failureSearch;
+ invalidate();phases();refresh();
+ };
+ $('add').disabled=model.stages.length>=16;
+ bind('add',()=>{model.stages.splice(stage+1,0,clone(s));stage++;invalidate();phases();refresh()});
+ bind('drop',()=>{model.stages.splice(stage,1);stage--;invalidate();phases();refresh()});
+}
+function timeline(){
+ const states=result?.states;
+ $('timeline').innerHTML='<div class="row">'+model.stages.map((v,i)=>'<button data-stage="'+i+'" class="'+(i===(states?.[index]?.stage??stage)?'active':'')+'">'+(i+1)+' · '+f(v.duration/day,1)+t(' วัน',' d')+'</button>').join('')+'</div>'+
+ (states?'<input aria-label="Time" id="time" type="range" min="0" max="'+(states.length-1)+'" value="'+index+'"><div class="row">'+btn('play',timer?'Ⅱ':'▶')+'<b>'+t('วันที่ ','Day ')+f(states[index].time/day,2)+'</b>　 H '+f(states[index].head)+' / '+f(states[index].insideHead)+' m　 q '+f(states[index].surcharge/1000)+' kPa</div>':'<p class="note">'+t('เลือกขั้นเพื่อแก้ระดับน้ำและน้ำหนักบรรทุก','Select a stage to edit water and load')+'</p>');
+ $('timeline').onclick=e=>{if(e.target.dataset.stage!=null){stop();stage=+e.target.dataset.stage;phases();if(states)index=states.findLastIndex(s=>s.stage===stage);refresh()}};
+ if(states){
+ $('time').oninput=e=>{stop();index=+e.target.value;refresh(true)};
+ $('time').onchange=()=>refresh();
+ bind('play',()=>{if(timer){stop();refresh();return}timer=setInterval(()=>{index=(index+1)%states.length;refresh()},600);refresh()});
+ }
 }
 function geometry(){
  const w=model.wall,b=w.width,h=w.height,d=w.depth;
@@ -101,7 +134,8 @@ function scene(){
  a.onlostpointercapture=()=>{a.onpointermove=null};
  };
 }
-function refresh(){
+function refresh(scrub=false){
+ if(!scrub)timeline();
  $('tools').innerHTML=btn('zoom',zoom?t('เต็มหน้าตัด','Full depth'):t('ขยายฐาน','Footing'))+'<span id="fields"></span>';
  bind('zoom',()=>{zoom=!zoom;refresh()});
  $('legend').textContent=t('ลากจุดสีเขียวเพื่อแก้รูปตัด · x ขวา y ขึ้น','Drag handles to edit · x right, y up');

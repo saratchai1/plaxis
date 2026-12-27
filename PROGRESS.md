@@ -214,3 +214,7 @@ Optional absolute bottomHead in metres with signed basal water accounting. Linea
 ## Round 41 · Add bilingual editable wall section and bounded local API
 
 New Wall Studio preview, draggable footing and interfaces, SI model editing and JSON replay. Chromium solved the Nava Nakorn template through the bounded same-origin bridge. Round 40 isolated npm test, verify:cross and pinned benchmark passed with unchanged scores.
+
+## Round 42 · Edit staged wall loading and two-sided water histories
+
+Absolute surcharge is applied on exterior soil and footing cover, including frozen reduction. Analytical resultant and ramp unloading balance tests passed. The editor supports stage insertion and removal, ramps, basal head, animation and optional reduction.
