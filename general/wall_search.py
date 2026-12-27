@@ -21,7 +21,9 @@ def work_mode(K):
 
 
 def validate(cfg):
-    keys(cfg, "maximum step tolerance drift")
+    keys(cfg, "maximum step tolerance drift localization")
+    if "localization" in cfg:
+        number(cfg["localization"], True)
     cap, step, tol, drift = [
         number(cfg[k], True) for k in ("maximum", "step", "tolerance", "drift")
     ]
@@ -105,6 +107,10 @@ def trace(system, h, inside, service, cfg):
                 break
             step = (f - lo) / 2
             continue
+        if "localization" in cfg:
+            from .localization import snapshot
+
+            row["localization"] = snapshot(current, trial, s, cfg["localization"])
         row["accepted"] = True
         current = trial
         lo = f
