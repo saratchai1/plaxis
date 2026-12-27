@@ -72,11 +72,16 @@ def section(model):
         require(gamma[-1] > 0, "Submerged weight must be positive")
         mat = layer["material"]
         require(
-            mat["law"] in ("soft_soil", "mohr_coulomb")
+            mat["law"] in ("soft_soil", "mohr_coulomb", "hardening_soil")
             and mat["alpha"] == 1
             and mat.get("psi", 0) == 0,
-            "Use MC or Soft Soil with alpha=1 and zero dilation",
+            "Use MC, HS or Soft Soil with alpha=1 and zero dilation",
         )
+        if mat["law"] == "hardening_soil":
+            require(
+                not model.get("reduction") and "failureSearch" not in model,
+                "HS wall supports service and static checks only",
+            )
         mats.append(mat)
     require((2 * ns + nb) * nv * (len(layers) + 1) <= 1500, "Wall mesh limit")
     off = reach * np.linspace(0, 1, ns + 1)[1:] ** 2
@@ -162,7 +167,23 @@ def section(model):
         depth = -(m.X[:, :, 1] @ m.station(pt)[0])
         for i, sv in enumerate(overburden(depth)):
             law = soil.laws[m.m[i]]
-            sh = (1 - law.sf) * sv
+            sh = (law.k0 if law.hs else 1 - law.sf) * sv
+            if law.hs:
+                q = sv - sh
+                require(
+                    0 <= q < law.failure(sh)
+                    and law.radius(np.array([sv, sh, sh])) <= law.pc0,
+                    "HS cap or shear surface below K0 state",
+                )
+                # Inverse hyperbolic shear surface at the prescribed K0 state.
+                r = q / law.failure(sh)
+                g = (
+                    2
+                    * q
+                    / law.weight(sh)
+                    * (1 / (law.ei * (1 - law.rf * r)) - 1 / law.E)
+                )
+                soil.hist[k, i] = History(g, 0.0)
             soil.sigma[k, i, :3] = [-sh, -sv, -sh]
             if getattr(law, "soft", False):
                 p = (sv + 2 * sh) / 3 + law.shift
@@ -256,7 +277,13 @@ class Footing:
                     d - z[j],
                     (n, 0),
                     d / nv * (0.5 if j in (0, nv) else 1),
-                    (1 - engine.soil.laws[0].sf) * gamma * z[j],
+                    (
+                        engine.soil.laws[0].k0
+                        if engine.soil.laws[0].hs
+                        else 1 - engine.soil.laws[0].sf
+                    )
+                    * gamma
+                    * z[j],
                 )
         self.N, self.T = csr_matrix(normals), csr_matrix(tangents)
         self.wt = np.array(weights)

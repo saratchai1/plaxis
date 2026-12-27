@@ -202,3 +202,7 @@ Three unit checks and five paired static and nonlinear histories passed. Record 
 ## Round 38 · Check large wall tangents with sparse eigenmodes
 
 Sparse lowest algebraic mode above 600 free DOFs with deterministic start and residual check. Analytical and dense comparisons passed. 1120-cell section solved through factor 1.5 without an event. Two-pair 1% convergence check remains false for the static interval. Isolated baseline replay passed 54/54.
+
+## Round 39 · Integrate layered HS service histories and cyclic material substeps
+
+Three cyclic tests passed, including an HS layer under the wall. HS initial K0 uses the inverse hyperbolic surface and rejects invalid confinement. The first test assumed constant G across HS unloading. Replaced it with an independent minor stress recurrence. Nonlinear HS reduction is explicitly unavailable.

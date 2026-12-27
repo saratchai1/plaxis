@@ -9,9 +9,38 @@ from .mesh import require
 from .nonlinear import Plastic
 
 
+def advance(law, stress, de, old, count, tangent):
+    if count == 1:
+        return law.update(stress, de, old, tangent)
+
+    def path(delta):
+        x, h, ep, err = stress, old, np.zeros(6), 0.0
+        for _ in range(count):
+            x, h, dep, _, res = law.update(x, delta / count, h, False)
+            ep += dep
+            err = max(err, res)
+        return x, h, ep, err
+
+    x, h, ep, err = path(de)
+    C = None
+    if tangent:
+        # Chain through every return, always from the same committed history.
+        C = np.column_stack(
+            [(path(de + d)[0] - path(de - d)[0]) / 2e-8 for d in np.eye(6) * 1e-8]
+        )
+        require(np.isfinite(C).all(), "Nonfinite substep tangent")
+    return x, h, ep, C, err
+
+
 class SoilFEM(Plastic):
     def __init__(self, m, model):
+        self.substeps = []
+
         def law(mat):
+            mat = dict(mat)
+            count = mat.pop("substeps", 1)
+            require(type(count) is int and 1 <= count <= 8, "Material substeps 1 to 8")
+            self.substeps.append(count)
             kind = model["analysis"]
             if kind == "layered":
                 mat = dict(mat)
@@ -51,8 +80,13 @@ class SoilFEM(Plastic):
                 old = self.hist[k, i]
                 key = (material, old, self.sigma[k, i].tobytes(), de[i].tobytes())
                 if key not in cache:
-                    cache[key] = self.laws[material].update(
-                        -self.sigma[k, i], de[i], old, need_tangent
+                    cache[key] = advance(
+                        self.laws[material],
+                        -self.sigma[k, i],
+                        de[i],
+                        old,
+                        self.substeps[material],
+                        need_tangent,
                     )
                 sigma, h, dp, C, err = cache[key]
                 stress[k, i] = -sigma

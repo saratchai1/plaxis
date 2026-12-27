@@ -191,9 +191,14 @@
       "round": 38,
       "status": "PARTIAL",
       "evidence": "Sparse lowest algebraic mode above 600 free DOFs with deterministic start and residual check. Analytical and dense comparisons passed. 1120-cell section solved through factor 1.5 without an event. Two-pair 1% convergence check remains false for the static interval. Isolated baseline replay passed 54/54."
+    },
+    {
+      "round": 39,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Three cyclic tests passed, including an HS layer under the wall. HS initial K0 uses the inverse hyperbolic surface and rejects invalid confinement. The first test assumed constant G across HS unloading. Replaced it with an independent minor stress recurrence. Nonlinear HS reduction is explicitly unavailable."
     }
   ],
-  "updated": "2026-12-27T04:33:57+00:00",
+  "updated": "2026-12-27T04:35:46+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",
