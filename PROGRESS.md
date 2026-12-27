@@ -230,3 +230,7 @@ Local character similarity suggests syntax. Controlled parsing and explicit revi
 ## Round 45 · Compare real wall alternatives and check stage sensitivity
 
 Real Chromium run for 1.30, 1.50 and 1.80 m found peak crest magnitudes 19.008, 17.017 and 15.333 mm on the coarse section. Peak settlement increased. No design ranking beyond reported metrics. Stage-matched independent mesh and time refinements remain available per baseline.
+
+## Round 46 · Export wall evidence and verify bilingual workflows in Chromium
+
+npm run test:full passed 373 Node and 402 Python tests. verify:cross passed, benchmark:v7 extraction 54/54 and unchanged A/B scores. verify:wall passed including workbook readback, print, mobile layout and cancellation. Mesh sensitivity 14.233% at crest exceeds 1%. Wall Studio remains a beta with no verified global FS. See docs/V8_WALL_STUDIO.md.

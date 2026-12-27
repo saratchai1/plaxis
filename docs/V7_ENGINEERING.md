@@ -91,3 +91,7 @@ The [nonlinear consolidation record](V7_COUPLED_SOIL.md) covers the hydrostatic 
 ## Round 36
 
 [Footing resolution and nonlinear events](V7_FOOTING_EVENTS.md) covers footingTarget on wall_adaptive and optional wall.baseEI and failureSearch on flood_wall. Continue with independent pore-pressure records and mesh sensitivity of the nonlinear events. Neither the event intervals nor the static search certify global collapse.
+
+## Rounds 37–46
+
+See [Wall Studio beta](../docs/V8_WALL_STUDIO.md) for SI inputs, reproduction, sensitivity results and open validation gates. Global FS remains unverified.
