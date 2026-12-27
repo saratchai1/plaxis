@@ -206,3 +206,7 @@ Sparse lowest algebraic mode above 600 free DOFs with deterministic start and re
 ## Round 39 · Integrate layered HS service histories and cyclic material substeps
 
 Three cyclic tests passed, including an HS layer under the wall. HS initial K0 uses the inverse hyperbolic surface and rejects invalid confinement. The first test assumed constant G across HS unloading. Replaced it with an independent minor stress recurrence. Nonlinear HS reduction is explicitly unavailable.
+
+## Round 40 · Add staged basal groundwater and Darcy fields
+
+Optional absolute bottomHead in metres with signed basal water accounting. Linear gradient and transient reaction balance tests passed. Settlement and plastic engineering shear outputs are exposed for the viewer. Fully saturated approximation.

@@ -421,6 +421,11 @@ class Footing:
         }
 
 
+def darcy(m, k, p):
+    grad = m.station(np.zeros(2))[1]
+    return -k * np.einsum("eni,en->ei", grad, p[m.e])
+
+
 class WallSystem:
     def __init__(self, model):
         engine, *args = section(model)
@@ -443,10 +448,13 @@ class WallSystem:
         self.water = 0.0
         self.input = 0.0
 
-    def step(self, h, g, dt, factor=1.0, inside=0.0, stability=False):
+    def step(self, h, g, dt, factor=1.0, inside=0.0, stability=False, aquifer=None):
         m, s, soil, n, b = self.m, self.s, self.soil, self.n, self.base
         force = b.load(h, g, inside)
         bc = self.fixed.copy()
+        bottom = np.flatnonzero(m.x[:, 1] == m.x[:, 1].min())
+        if dt and aquifer is not None:
+            bc.update({n + i: aquifer * WATER for i in bottom})
         if dt:
             bc.update({n + i: inside * WATER for i in b.left})
             bc.update({n + i: h * WATER for i in b.top})
@@ -518,14 +526,18 @@ class WallSystem:
             )
             out = -float(r[n:][b.left].sum())
             inlet = float(r[n:][b.top].sum())
-            require(abs(change - inlet + out) <= 1e-8 * m.n * W, "Wall water balance")
+            deep = float(r[n:][bottom].sum()) if aquifer is not None else 0.0
+            require(
+                abs(change - inlet + out - deep) <= 1e-8 * m.n * W, "Wall water balance"
+            )
             self.water += change
-            self.input += inlet - out
+            self.input += inlet - out + deep
             ledger = {
                 "change": change,
                 "rightIn": inlet,
                 "leftOut": out,
-                "error": change - inlet + out,
+                "error": change - inlet + out - deep,
+                "bottomIn": deep,
                 "cumulativeError": self.water - self.input,
             }
         if stability:
@@ -539,6 +551,12 @@ class WallSystem:
         return dict(
             **b.outputs(u, h, g, inside, p),
             insideHead=inside,
+            bottomHead=aquifer,
+            settlement=float(-u[m.width + 1 :: 3].mean()),
+            flux=darcy(m, s.k, p).tolist(),
+            plasticShear=np.hypot(soil.ep[:, :, 0] - soil.ep[:, :, 1], soil.ep[:, :, 3])
+            .max(axis=0)
+            .tolist(),
             baseUplift=float(-np.sum((b.U.T @ p)[m.width + 1 :: 3])),
             head=h,
             gravityFactor=g,
@@ -619,10 +637,18 @@ def solve(model):
     check = model.get("staticCheck", False)
     require(type(check) is bool, "Invalid staticCheck")
     old = old_inside = 0.0
+    previous_bottom = None
     time = 0.0
     states = []
     for i, stage in enumerate(stages):
-        keys(stage, "duration steps head insideHead ramp staticCheck")
+        keys(stage, "duration steps head insideHead ramp staticCheck bottomHead")
+        aq = stage.get("bottomHead")
+        if aq is not None:
+            aq = number(aq)
+            require(
+                -aq < model["layers"][-1]["bottom"] and aq <= sys.base.w["height"],
+                "Invalid basal head",
+            )
         steps = stage["steps"]
         h = number(stage["head"])
         inside = number(stage.get("insideHead", 0.0))
@@ -657,6 +683,11 @@ def solve(model):
                     1.0 if i else j / steps,
                     dt,
                     inside=left,
+                    aquifer=(
+                        previous_bottom + (aq - previous_bottom) * j / steps
+                        if ramp and previous_bottom is not None and aq is not None
+                        else aq
+                    ),
                     stability=search is not None
                     and i == len(stages) - 1
                     and j == steps,
@@ -673,6 +704,7 @@ def solve(model):
 
             states[-1]["staticReduction"] = bracket(sys, h, inside)
         old, old_inside = h, inside
+        previous_bottom = aq
     extra = {}
     if search is not None:
         from .wall_search import trace

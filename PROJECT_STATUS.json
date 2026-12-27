@@ -196,9 +196,14 @@
       "round": 39,
       "status": "COMPLETE_VERIFIED",
       "evidence": "Three cyclic tests passed, including an HS layer under the wall. HS initial K0 uses the inverse hyperbolic surface and rejects invalid confinement. The first test assumed constant G across HS unloading. Replaced it with an independent minor stress recurrence. Nonlinear HS reduction is explicitly unavailable."
+    },
+    {
+      "round": 40,
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "Optional absolute bottomHead in metres with signed basal water accounting. Linear gradient and transient reaction balance tests passed. Settlement and plastic engineering shear outputs are exposed for the viewer. Fully saturated approximation."
     }
   ],
-  "updated": "2026-12-27T04:35:46+00:00",
+  "updated": "2026-12-27T04:36:19+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",
