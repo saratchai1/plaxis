@@ -250,3 +250,7 @@ Secant pseudo-arclength and alternate contact iterations agreed near 1.50. Full 
 ## Round 50 · Tensile cutoff, adaptive mesh and mechanism gates
 
 Opt-in MC tension planes and apex return. Seven histories with 176 accepted arc steps and four rejected trials. Step halving changed the coarse apex endpoint by 0.026%. Refining 1238 to 1632 cells changed day 211 settlement by 0.26% and crest movement by 2.82%, rising to 17.46% for crest at reduction 2.50. Rigid sliding matched 1.950 and 2.925. No joint collapse event. Global FS unresolved. test:full (373 Node + 428 Python), verify:wall, verify:cross and benchmark:v7 extraction 54/54 passed. See docs/V8_ROUND50.md.
+
+## Round 51 · Under-base resolution, motion and crack pressure
+
+Relative beam formulation passed 128 spans without relaxing equilibrium. Eleven of twelve histories reached target. No-tension 64 spans stopped on an ill-conditioned tangent. Crest difference 96 to 128 spans was 0.582% in service and 1.694% at reduction 2.50. Corner levels 2 to 3 at 64 spans differed by 12.098% at 2.50. Opening with rotation, no full sliding event. Prescribed crack loading with Spencer and MP tested 11070 path/scenario pairs plus 729 local trials. Global FS unresolved. npm test 373 Node + 435 Python, test:full, verify:wall, verify:cross and benchmark:v7 extraction 54/54 passed. See docs/V8_ROUND51.md.

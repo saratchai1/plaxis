@@ -18,7 +18,7 @@ from .poro import WATER, Coupled, peak
 from .system import Reduced, sparse
 
 
-def section(model):
+def section(model, *, dense_base=False):
     keys(
         model,
         "units analysis layers wall mesh stages reduction staticCheck hydraulicTransfer failureSearch",
@@ -50,8 +50,11 @@ def section(model):
     keys(spec, "reach side base vertical extension splits grading")
     reach = number(spec["reach"], True)
     ns, nb, nv = (spec[k] for k in ("side", "base", "vertical"))
+    base_limit = 128 if dense_base and "grading" in spec else 64
     require(
-        all(type(n) is int and 1 <= n <= 64 for n in (ns, nb, nv))
+        all(type(n) is int and 1 <= n <= 64 for n in (ns, nv))
+        and type(nb) is int
+        and nb <= base_limit
         and nb >= 2
         and ns >= 2,
         "Invalid mesh",
@@ -153,7 +156,8 @@ def section(model):
         nv *= 2 if step["faces"] else 1
         z = list(np.linspace(0, d, nv + 1)[:-1]) + bisect(z[z.index(d) :], step["rows"])
         require(
-            max(ns, nb, nv) <= 64
+            max(ns, nv) <= 64
+            and nb <= base_limit
             and (2 * ns + nb) * (len(z) - 1) <= (9800 if "grading" in spec else 1500),
             "Refined mesh limit",
         )
@@ -385,6 +389,19 @@ class Footing:
             (vals, (rows, cols)), shape=(self.m.n, self.m.width + self.size)
         )
 
+    def relative(self, a):
+        """Keep rigid coordinates at node zero and store deformation elsewhere."""
+        q = a.reshape(-1, 3).copy()
+        q[1:] -= q[0]
+        q[1:, 1] -= self.length * np.arange(1, self.b + 1) * a[2]
+        return q.ravel()
+
+    def physical(self, q):
+        a = q.reshape(-1, 3).copy()
+        a[1:] += a[0]
+        a[1:, 1] += self.length * np.arange(1, self.b + 1) * q[2]
+        return a.ravel()
+
     def stem(self, h):
         d = self.w["depth"]
         H = d + self.w["height"]
@@ -470,12 +487,13 @@ def darcy(m, k, p):
 
 
 class WallSystem:
-    def __init__(self, model):
-        engine, *args = section(model)
+    def __init__(self, model, *, relative_beam=False):
+        engine, *args = section(model, dense_base=relative_beam)
         self.base = Footing(model, engine, *args)
         self.m, self.soil, self.s = engine.m, engine.soil, engine.flow
         self.n = self.m.width + self.base.size
         self.u = np.zeros(self.n)
+        self.beam_state = np.zeros(self.base.size) if relative_beam else None
         self.p = np.zeros(self.m.n)
         self.Q = (
             hstack([self.s.Q, csr_matrix((self.m.n, self.base.size))]) - self.base.U
@@ -509,11 +527,24 @@ class WallSystem:
             x[i], free[i] = v, False
         D = s.S + dt * s.H
 
+        beam = slice(m.width, n)
+        relative = self.beam_state is not None
+        if relative:
+            x[beam] = self.beam_state
+
         def residual(y, tangent):
             u, p = y[:n], y[n:]
+            elastic = u[beam]
+            if relative:
+                # Keep the linear solve in physical DOFs. Accumulate increments
+                # separately to avoid subtracting large rigid translations.
+                u = u.copy()
+                u[beam] = b.physical(elastic)
+                elastic = elastic.copy()
+                elastic[:3] = 0.0
             f, stress, yielded, K = soil.evaluate(u[: m.width], tangent)
             c, k, slip, normal, shear = b.contact(u, tangent, factor)
-            ru = np.r_[f, b.K @ u[m.width :]] + c - self.Q.T @ p - force
+            ru = np.r_[f, b.K @ elastic] + c - self.Q.T @ p - force
             rp = self.Q @ (u - self.u) + s.S @ (p - self.p) + dt * (s.H @ p)
             A = None
             if tangent:
@@ -548,6 +579,8 @@ class WallSystem:
             if error <= 1e-8:
                 break
             delta, _ = Reduced(A, dict.fromkeys(bc, 0.0)).solve(-r)
+            if relative:
+                delta[beam] = b.relative(delta[beam])
             for j in range(15):
                 trial = x + delta * (0.5**j)
                 try:
@@ -562,6 +595,9 @@ class WallSystem:
         else:
             raise ValueError(f"Wall iteration limit at {error:g}")
         u, p = x[:n], x[n:]
+        if relative:
+            q = u[beam].copy()
+            u[beam] = b.physical(q)
         ledger = None
         if dt:
             change = float(
@@ -597,6 +633,8 @@ class WallSystem:
         soil.accept(stress, u[: m.width])
         b.slip = slip
         self.u, self.p = u, p
+        if relative:
+            self.beam_state = q
         return dict(
             **b.outputs(u, h, g, inside, p),
             insideHead=inside,
