@@ -1,5 +1,7 @@
 """Replay the full wall history on nested meshes driven by MC cone duals."""
 
+import itertools
+
 import numpy as np
 
 from .flood import solve as wall
@@ -55,6 +57,42 @@ def footing_split(mesh, width, depth, target):
         "faces": False,
         "side": choose(off),
         "rows": choose(z - depth),
+    }
+
+
+def changes(history):
+    pairs = []
+    for a, b in itertools.pairwise(history):
+        diffs = []
+        for u, v in zip(a["checks"], b["checks"], strict=True):
+            require(
+                (u["time"], u["stage"]) == (v["time"], v["stage"]),
+                "Unmatched checkpoints",
+            )
+
+            def relative(old, new):
+                return abs(old - new) / max(abs(new), 1e-12)
+
+            diffs.append(
+                {
+                    "stage": v["stage"],
+                    "crest": relative(u["crestUx"], v["crestUx"]),
+                    "uplift": relative(u["baseUplift"], v["baseUplift"]),
+                    "static": relative(
+                        u["lower"] + u["upper"], v["lower"] + v["upper"]
+                    ),
+                }
+            )
+        pairs.append(diffs)
+    return {
+        "pairs": pairs,
+        "withinOnePercent": len(pairs) >= 2
+        and all(
+            row[k] <= 0.01
+            for pair in pairs[-2:]
+            for row in pair
+            for k in ("crest", "uplift", "static")
+        ),
     }
 
 
@@ -132,4 +170,5 @@ def solve(model):
     raw = json.dumps(model, sort_keys=True, separators=(",", ":"), allow_nan=False)
     out["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     out["refinement"] = history
+    out["sensitivity"] = changes(history)
     return out

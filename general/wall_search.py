@@ -4,6 +4,8 @@ from copy import deepcopy
 
 import numpy as np
 from scipy.linalg import eigh
+from scipy.sparse import diags, issparse
+from scipy.sparse.linalg import ArpackNoConvergence, eigsh
 
 from .flood import weaken
 from .mesh import keys, number, require
@@ -11,13 +13,36 @@ from .mesh import keys, number, require
 
 def work_mode(K):
     # Diagonal congruence preserves inertia and handles mixed beam DOFs.
-    scale = np.sqrt(np.maximum(abs(np.diag(K)), 1e-12))
-    S = (K + K.T) / 2 / scale[:, None] / scale[None, :]
-    values, vectors = eigh(S, subset_by_index=[0, 0])
+    scale = np.sqrt(np.maximum(abs(K.diagonal()), 1e-12))
+    sparse = issparse(K) and K.shape[0] > 600
+    if sparse:
+        D = diags(1 / scale)
+        S = (D @ ((K + K.T) * 0.5) @ D).tocsr()
+        try:
+            values, vectors = eigsh(
+                S,
+                k=1,
+                which="SA",
+                ncv=80,
+                v0=np.random.default_rng(37).normal(size=len(scale)),
+                tol=1e-9,
+                maxiter=2000,
+            )
+        except ArpackNoConvergence as exc:
+            raise ValueError("Sparse work mode unresolved") from exc
+    else:
+        if issparse(K):
+            K = K.toarray()
+        S = (K + K.T) / 2 / scale[:, None] / scale[None, :]
+        values, vectors = eigh(S, subset_by_index=[0, 0])
     lam = float(values[0])
     residual = float(np.linalg.norm(S @ vectors[:, 0] - lam * vectors[:, 0]))
     require(residual < 1e-7 and np.isfinite(lam), "Tangent eigenpair residual")
-    return {"minWork": lam, "modeResidual": residual}
+    return {
+        "modeSolver": "sparse" if sparse else "dense",
+        "minWork": lam,
+        "modeResidual": residual,
+    }
 
 
 def validate(cfg):

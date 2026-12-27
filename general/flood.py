@@ -505,7 +505,7 @@ class WallSystem:
             from .wall_search import work_mode
 
             mask = free[:n]
-            self.work = work_mode(A[:n, :n][mask][:, mask].toarray())
+            self.work = work_mode(A[:n, :n][mask][:, mask])
         soil.accept(stress, u[: m.width])
         b.slip = slip
         self.u, self.p = u, p
@@ -588,7 +588,7 @@ def solve(model):
         from .wall_search import validate
 
         validate(search)
-        require(sys.n <= 1200, "Search limited to 1200 mechanical DOFs")
+        require(sys.n <= 4800, "Search limited to 4800 mechanical DOFs")
     check = model.get("staticCheck", False)
     require(type(check) is bool, "Invalid staticCheck")
     old = old_inside = 0.0

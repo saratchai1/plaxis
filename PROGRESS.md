@@ -198,3 +198,7 @@ Local test:full passed with the production changes. Final npm test passed 370 No
 ## Round 37 · Map incremental Q4 plastic zones during strength reduction
 
 Three unit checks and five paired static and nonlinear histories passed. Record engineering plastic increments and edge-connected components at half, nominal and twice threshold only on accepted steps. At 104 cells the fixed-wetted-width extension shifted the static lower endpoint from 9.582 to 9.609. The 312-cell endpoint was 5.605. No continuous base-to-surface zone identified in these trials. No global FS. The first development replay overlapped edits and was rejected by its source guard. Retained log and isolated subsequent baseline.
+
+## Round 38 · Check large wall tangents with sparse eigenmodes
+
+Sparse lowest algebraic mode above 600 free DOFs with deterministic start and residual check. Analytical and dense comparisons passed. 1120-cell section solved through factor 1.5 without an event. Two-pair 1% convergence check remains false for the static interval. Isolated baseline replay passed 54/54.
