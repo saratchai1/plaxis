@@ -83,13 +83,19 @@ def section(model):
                 "HS wall supports service and static checks only",
             )
         mats.append(mat)
+    if any("tensileStrength" in mat for mat in mats):
+        require(
+            not model.get("staticCheck")
+            and not any(stage.get("staticCheck") for stage in model["stages"]),
+            "Static envelope does not implement the tensile cutoff",
+        )
     if "grading" not in spec:
         require((2 * ns + nb) * nv * (len(layers) + 1) <= 1500, "Wall mesh limit")
     off = reach * np.linspace(0, 1, ns + 1)[1:] ** 2
     if "grading" in spec:
         # Stretch spacing away from both footing corners and the underside.
         grade = spec["grading"]
-        keys(grade, "faces below")
+        keys(grade, "faces below refine")
         faces, below = grade["faces"], grade["below"]
         require(
             all(type(i) is int and 2 <= i <= 64 for i in (faces, below))
@@ -124,7 +130,7 @@ def section(model):
         ]
         z[faces + below] = depths[2]
         nv = faces
-    splits = spec.get("splits", [])
+    splits = spec.get("grading", {}).get("refine", spec.get("splits", []))
     require(type(splits) is list and len(splits) <= 6, "Invalid refinement history")
     for step in splits:
         keys(step, "side rows base faces")
@@ -147,7 +153,8 @@ def section(model):
         nv *= 2 if step["faces"] else 1
         z = list(np.linspace(0, d, nv + 1)[:-1]) + bisect(z[z.index(d) :], step["rows"])
         require(
-            max(ns, nb, nv) <= 64 and (2 * ns + nb) * (len(z) - 1) <= 1500,
+            max(ns, nb, nv) <= 64
+            and (2 * ns + nb) * (len(z) - 1) <= (9800 if "grading" in spec else 1500),
             "Refined mesh limit",
         )
     x = np.r_[-off[::-1], np.linspace(0, width, nb + 1), width + off]

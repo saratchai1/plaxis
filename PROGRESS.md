@@ -246,3 +246,7 @@ Eight wall histories with horizontal contact balance, persistent plastic zones a
 ## Round 49 · Arc continuation and noncircular slice equilibrium
 
 Secant pseudo-arclength and alternate contact iterations agreed near 1.50. Full tangent negative work remains visible. At mu 0.45 the longer history reached 2.94204, at mu 0.30 two paths reached 2.66215 and 2.66257. Rejected MC predictors beyond the tensile apex in cell 111 point 2. Spencer and half-sine Morgenstern–Price each screened 2214 polylines. No uncracked path passed, 43 shared admissible paths required an assumed flooded crack. Global FS unresolved. test:full (373 Node + 421 Python), verify:wall, verify:cross and benchmark:v7 extraction 54/54 passed. See docs/V8_ROUND49.md.
+
+## Round 50 · Tensile cutoff, adaptive mesh and mechanism gates
+
+Opt-in MC tension planes and apex return. Seven histories with 176 accepted arc steps and four rejected trials. Step halving changed the coarse apex endpoint by 0.026%. Refining 1238 to 1632 cells changed day 211 settlement by 0.26% and crest movement by 2.82%, rising to 17.46% for crest at reduction 2.50. Rigid sliding matched 1.950 and 2.925. No joint collapse event. Global FS unresolved. test:full (373 Node + 428 Python), verify:wall, verify:cross and benchmark:v7 extraction 54/54 passed. See docs/V8_ROUND50.md.

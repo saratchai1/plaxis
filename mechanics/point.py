@@ -42,17 +42,32 @@ def planes(angle):
     )
 
 
-def coulomb(trial, K, G, N, P, limit, H):
+def tension_limit(material, limit, sf):
+    if "tensileStrength" not in material:
+        return None
+    apex = limit / (2 * sf) if sf else np.inf
+    return number(material, "tensileStrength", lo=0, hi=apex * (1 + 1e-14))
+
+
+def coulomb(trial, K, G, N, P, limit, H, *, tension=None):
     # Active set includes edges and apex. H is the rise in plane intercept per
     # unit cumulative multiplier, shared by every facet of the surface.
     s, V = np.linalg.eigh(trial)
-    f = N @ s - limit
     scale = max(1.0, abs(s).max(), limit)
+    # Rankine planes use associated flow, compression positive. At an MC
+    # corner their volumetric direction remains available even for psi=0.
+    if tension is not None and (s[0] < -tension or np.max(N @ s - limit) > 0):
+        if H != 0:
+            raise ValueError("Tension cutoff requires perfect plasticity")
+        N = np.vstack((N, -IDENTITY))
+        P = np.vstack((P, -IDENTITY))
+        limit = np.r_[np.full(6, limit), np.full(3, tension)]
+    f = N @ s - limit
     D = np.full((3, 3), K - 2 * G / 3) + 2 * G * IDENTITY
     if f.max() <= 1.0e-11 * scale:
         return trial, 0.0, lambda e: elastic(K, G, e), 0.0
     for count in range(1, 4):
-        for active in combinations(range(6), count):
+        for active in combinations(range(len(N)), count):
             A = N[list(active)]
             B = P[list(active)]
             M = A @ D @ B.T + H
@@ -159,7 +174,7 @@ def point(m):
         m,
         "units analysis kind nu vertical ocr K0 phi stages fluidModulus pressure "
         + (
-            "E psi cohesion hardening exponent reference smallStrain strainScale"
+            "E psi cohesion hardening exponent reference smallStrain strainScale tensileStrength"
             if mc
             else "psi cohesion E50Ref EurRef EoedRef pRef m Rf K0nc pc"
             if hs
@@ -232,6 +247,11 @@ def point(m):
         cohesion = number(m, "cohesion", lo=0)
         limit = 2 * cohesion * np.cos(np.deg2rad(phi))
         H = number(m, "hardening", 0, 0)
+        tension = tension_limit(m, limit, sf)
+        if tension is not None and (H or exp):
+            raise ValueError(
+                "Cutoff requires perfect plasticity and pressure-independent stiffness"
+            )
         if (N @ np.diag(s)).max() > limit + 1e-10 * sv:
             raise ValueError("K0 stress outside Mohr-Coulomb surface")
     else:
@@ -256,7 +276,7 @@ def point(m):
         path.extend([(idx, stage)] * repeat)
     for idx, stage in path:
         p = np.trace(s) / 3
-        if p <= 0:
+        if p <= 0 and not (mc and tension is not None):
             raise ValueError("Mean effective compression must be positive")
         if hs:
             Et = law.E * law.weight(np.linalg.eigvalsh(s)[0])
@@ -281,7 +301,14 @@ def point(m):
                 )
             if mc:
                 return coulomb(
-                    s + elastic(K, G, de), K, G, N, P, limit + H * accumulated, H
+                    s + elastic(K, G, de),
+                    K,
+                    G,
+                    N,
+                    P,
+                    limit + H * accumulated,
+                    H,
+                    tension=tension,
                 )
             trial = (
                 IDENTITY * (p * np.exp(np.trace(de) / kap)) + dev(s) + 2 * G * dev(de)

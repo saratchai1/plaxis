@@ -46,3 +46,7 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 ## Round 49
 
 [Continuation and noncircular surface study](../docs/V8_ROUND49.md) describes the offline secant plane corrector, alternative contact iteration, Spencer and Morgenstern–Price checks. The study never authorizes a design or publishes a global factor.
+
+## Round 50
+
+[Cutoff and corner study](../docs/V8_ROUND50.md) documents optional MC tensileStrength in Pa, mesh.grading.refine and the offline continuation screen. The wall static envelope excludes the cutoff. Global FS remains unresolved.

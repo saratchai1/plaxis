@@ -7,7 +7,16 @@ import numpy as np
 from scipy.optimize import root
 
 from .checks import fields, number
-from .point import IDENTITY, coulomb, elastic, pack, planes, strain_tensor, tensor
+from .point import (
+    IDENTITY,
+    coulomb,
+    elastic,
+    pack,
+    planes,
+    strain_tensor,
+    tension_limit,
+    tensor,
+)
 
 
 @dataclass(frozen=True)
@@ -24,7 +33,11 @@ class Soil:
         fields(
             m,
             "nu phi psi c rho initialPressure "
-            + ("E50Ref EoedRef EurRef pRef m Rf K0nc pc" if self.hs else "E"),
+            + (
+                "E50Ref EoedRef EurRef pRef m Rf K0nc pc"
+                if self.hs
+                else "E tensileStrength"
+            ),
         )
         self.nu = number(m, "nu", lo=0, hi=0.49)
         phi = number(m, "phi", lo=1 if self.hs else 0, hi=80)
@@ -37,6 +50,7 @@ class Soil:
         self.p0 = number(m, "initialPressure", 0, lo=0)
         if not self.hs:
             self.E = number(m, "E", lo=1)
+            self.tension = tension_limit(m, self.limit, self.sf)
             return
         self.E = number(m, "EurRef", lo=1)
         self.oed = number(m, "EoedRef", lo=1)
@@ -136,7 +150,14 @@ class Soil:
             new, h, D, err = self.correct(trial, K, G, hist)
         else:
             new, dl, D, err = coulomb(
-                trial, K, G, planes(self.sf), planes(self.sp), self.limit, 0.0
+                trial,
+                K,
+                G,
+                planes(self.sf),
+                planes(self.sp),
+                self.limit,
+                0.0,
+                tension=self.tension,
             )
             h = History(hist.gamma + float(dl), 0.0)
         ds = new - old
