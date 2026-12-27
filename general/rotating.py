@@ -55,6 +55,9 @@ class Contact:
         G = T - csr_matrix(a[:, None]) @ self.e
         return B, G, gap, rel, N, T, a, t
 
+    def coverage(self, t):
+        return np.ones_like(t), np.zeros_like(t)
+
     def evaluate(self, u, p, factor, tangent):
         b = self.b
         B, G, gap, rel, N, T, a, t = self.frame(u)
@@ -64,8 +67,9 @@ class Contact:
         test = kt * (rel - self.slip)
         shear = np.clip(test, -mu * normal, mu * normal)
         pressure = b.trace @ p[b.nodes]
-        w = b.wt * (normal + pressure)
-        v = b.wt * shear
+        weight, slope = self.coverage(t)
+        w = b.wt * (weight * normal + pressure)
+        v = b.wt * weight * shear
         force = B.T @ w + G.T @ v
         K = None
         if tangent:
@@ -75,9 +79,20 @@ class Contact:
                 diags(mu * np.sign(test) * slide) @ dN
                 + diags(b.wt * kt * (~slide) * (raw > 0)) @ G
             )
+            dN = diags(weight) @ dN + diags(b.wt * normal * slope) @ G
+            dT = diags(weight) @ dT + diags(b.wt * shear * slope) @ G
             H = self.e.T @ csr_matrix((T.T @ w - N.T @ v)[None, :])
             K = B.T @ dN + G.T @ dT + H + H.T - (w @ a + v @ t) * (self.e.T @ self.e)
-        return force, K, (rel - shear / kt, normal, shear, np.maximum(-raw / kn, 0.0))
+        return (
+            force,
+            K,
+            (
+                rel - (weight > 0) * shear / kt,
+                weight * normal,
+                weight * shear,
+                np.maximum(-raw / kn, 0.0),
+            ),
+        )
 
     def describe(self, state, factor):
         slip, N, T, gap = state
@@ -97,4 +112,46 @@ class Contact:
             "center": b.abscissa @ (b.wt[:k] * N[:k]) / total,
             "maxSlip": max(abs(slip[:k])),
             "shear": T[:k] @ b.wt[:k],
+        }
+
+
+class Sliding(Contact):
+    """Project soil stations onto a finite, straight rigid master in its local frame."""
+
+    def coverage(self, t):
+        b = self.b
+        x = -t[: b.count]
+        w = np.ones_like(t)
+        dw = np.zeros_like(t)
+        # Regularize edge release only within the first tenth of a master span.
+        width = 0.1 * b.length
+        z = np.clip(np.minimum(x, b.w["width"] - x) / width, 0.0, 1.0)
+        w[: b.count] = z * z * (3 - 2 * z)
+        dw[: b.count] = (
+            np.where(x < b.w["width"] / 2, -1.0, 1.0) * 6 * z * (1 - z) / width
+        )
+        return w, dw
+
+    def projection(self, u):
+        b = self.b
+        t = self.frame(u)[-1]
+        x = -t[: b.count]
+        valid = (x >= 0) & (x <= b.w["width"])
+        ids = np.minimum(np.floor(x / b.length).astype(int), b.b - 1)
+        return x, np.where(valid, ids, -1)
+
+    def metrics(self, u, state):
+        b = self.b
+        x, ids = self.projection(u)
+        load = b.wt[: b.count] * state[1][: b.count]
+        require(not np.any(load[ids < 0]), "Force outside finite master")
+        return {
+            "center": x @ load / load.sum(),
+            "outside": int((ids < 0).sum()),
+            "remapped": int(
+                ((ids >= 0) & (ids != np.floor(b.abscissa / b.length))).sum()
+            ),
+            "loadedRemapped": int(
+                ((load > 0) & (ids != np.floor(b.abscissa / b.length))).sum()
+            ),
         }

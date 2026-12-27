@@ -74,3 +74,9 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 ## Round 56
 
 [Moving mesh and rotating contact](V8_ROUND56.md) documents the one-way pressure replay, rigid footing and fixed-geometry equilibrium controls. Research only. Global FS remains unverified.
+
+## Round 57
+
+[Finite footing projection and two-way service flow](V8_ROUND57.md)
+covers moving contact, step refinement and configuration-specific static checks.
+Use for numerical investigation only. Global FS remains unresolved.

@@ -281,9 +281,14 @@
       "round": 56,
       "status": "PARTIAL",
       "evidence": "Updated Q4 geometry and rotating rigid contact reached the research cap F=4 on 12 one-way paths. L5/L6 crest differences below 0.062% at day 211 and F=2.5. Two mechanical half-step controls changed crest by at most 0.605% there. The 6.717 static sign depends on the geometry and contact set. Slip exceeded a base span. No verified global FS. See docs/V8_ROUND56.md."
+    },
+    {
+      "round": 57,
+      "status": "PARTIAL",
+      "evidence": "Six projected-contact, two-way service paths with 296 accepted states. Peak matched crest sensitivity above F=2.5 was 0.467% to mesh and 0.876% to strength step. Drift limits reached at 4.625 and 4.5625. Static feasibility at 6.717 changed with geometry. Global FS unverified. 373 Node and 475 Python checks passed. See docs/V8_ROUND57.md."
     }
   ],
-  "updated": "2026-12-27T20:35:39+00:00",
+  "updated": "2026-12-27T21:03:01+00:00",
   "nextRound": null,
   "version": "7.0.0-rc.1",
   "release": "PARTIAL",

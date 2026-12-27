@@ -35,9 +35,9 @@ def assemble(w, u, p):
         )
         ops.append(op)
         rhs += op @ np.outer(p[m.e] @ N, [1.0, 1.0, 0.0]).ravel()
-    B, G, gap, *_ = w.contact.frame(u)
+    B, G, gap, *_, t = w.contact.frame(u)
     rhs -= B.T @ (b.wt * (b.trace @ p[b.nodes]))
-    active = b.initial + b.w["kn"] * gap > 0
+    active = (b.initial + b.w["kn"] * gap > 0) & (w.contact.coverage(t)[0] > 0)
     n = int(active.sum())
     require(n > 0, "Detached")
     eq = sp.hstack(
