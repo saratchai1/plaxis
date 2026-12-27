@@ -43,6 +43,7 @@ def bordered(K, column, row, scalar, residual, gap):
 
 
 def advance(reference, committed, previous, factor, h, ds, *, lag_first=False):
+    require(committed.crack is None, "Crack supports load control only")
     require(committed.beam_state is None, "Relative beam supports load control only")
     trial = deepcopy(committed)
     m, b, soil = trial.m, trial.base, trial.soil

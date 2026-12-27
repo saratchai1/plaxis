@@ -254,3 +254,7 @@ Opt-in MC tension planes and apex return. Seven histories with 176 accepted arc 
 ## Round 51 · Under-base resolution, motion and crack pressure
 
 Relative beam formulation passed 128 spans without relaxing equilibrium. Eleven of twelve histories reached target. No-tension 64 spans stopped on an ill-conditioned tangent. Crest difference 96 to 128 spans was 0.582% in service and 1.694% at reduction 2.50. Corner levels 2 to 3 at 64 spans differed by 12.098% at 2.50. Opening with rotation, no full sliding event. Prescribed crack loading with Spencer and MP tested 11070 path/scenario pairs plus 729 local trials. Global FS unresolved. npm test 373 Node + 435 Python, test:full, verify:wall, verify:cross and benchmark:v7 extraction 54/54 passed. See docs/V8_ROUND51.md.
+
+## Round 52 · No-tension equilibrium, flooded cracks and rocking
+
+Both 64-span no-tension grids passed the formerly singular hold and reached 2.50 with 0.059% crest sensitivity to time stepping. Coupled prescribed flooded slits, graded corner and outer strips, and unilateral rocking diagnostics. 16 of 18 histories reached target. tip5 and tip6 stopped before service. tip3 to tip4 crest change was 0.955% in service and 7.32% at 2.50 including a cutback. No global FS confirmed. test:full 373 Node + 445 Python, verify:wall, verify:cross and benchmark:v7 extraction 54/54 passed. See docs/V8_ROUND52.md.

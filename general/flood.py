@@ -18,7 +18,7 @@ from .poro import WATER, Coupled, peak
 from .system import Reduced, sparse
 
 
-def section(model, *, dense_base=False):
+def section(model, *, dense_base=False, slit=None, nested=False):
     keys(
         model,
         "units analysis layers wall mesh stages reduction staticCheck hydraulicTransfer failureSearch",
@@ -136,7 +136,10 @@ def section(model, *, dense_base=False):
     splits = spec.get("grading", {}).get("refine", spec.get("splits", []))
     require(type(splits) is list and len(splits) <= 6, "Invalid refinement history")
     for step in splits:
-        keys(step, "side rows base faces")
+        keys(
+            step,
+            "side rows base faces tip" if "grading" in spec else "side rows base faces",
+        )
 
         def bisect(axis, selected):
             require(
@@ -153,8 +156,18 @@ def section(model, *, dense_base=False):
         off = np.array(bisect([0.0, *off], step["side"])[1:])
         ns = len(off)
         nb *= 2 if step["base"] else 1
-        nv *= 2 if step["faces"] else 1
-        z = list(np.linspace(0, d, nv + 1)[:-1]) + bisect(z[z.index(d) :], step["rows"])
+        tip = step.get("tip", False)
+        require(type(tip) is bool and not (tip and step["faces"]), "Invalid face split")
+        # Preserve the old uniform-grid rounding for existing decks. Local
+        # refinement must retain the original coordinates of all parent nodes.
+        nested = nested or tip
+        face = z[: nv + 1]
+        if not nested:
+            face = list(np.linspace(0, d, nv * (2 if step["faces"] else 1) + 1))
+        elif tip or step["faces"]:
+            face = bisect(face, [nv - 1] if tip else list(range(nv)))
+        z = face[:-1] + bisect(z[nv:], step["rows"])
+        nv = len(face) - 1
         require(
             max(ns, nv) <= 64
             and nb <= base_limit
@@ -177,9 +190,23 @@ def section(model, *, dense_base=False):
                 [node(i, j + 1), node(i + 1, j + 1), node(i + 1, j), node(i, j)]
             )
             mids.append(int(np.searchsorted(depths[2:], (z[j] + z[j + 1]) / 2)))
+    nodes = [[x[i], -z[j]] for i, j in ids]
+    if slit is not None:
+        from .wall_crack import split
+
+        require(
+            type(slit) is tuple
+            and len(slit) == 2
+            and all(type(v) is int for v in slit)
+            and 0 < slit[0] < ns
+            and 0 < slit[1] <= nv
+            and mats[0]["law"] == "mohr_coulomb",
+            "Expected exterior crack column and depth row in MC soil",
+        )
+        pairs = split(nodes, cells, ids, ns + nb + slit[0], slit[1])
     m = Mesh(
         {
-            "nodes": [[x[i], -z[j]] for i, j in ids],
+            "nodes": nodes,
             "elements": cells,
             "materialIds": mids,
         },
@@ -202,6 +229,7 @@ def section(model, *, dense_base=False):
             "materials": mats,
         },
     )
+    engine.slit = pairs if slit is not None else None
     soil = engine.soil
     # Balanced K0 reference. The supplied isotropic pc / p0 is used as OCR.
     for k, pt in enumerate(quadrature(2)):
@@ -311,6 +339,17 @@ class Footing:
                 L * (0.5 if i in (0, nb) else 1),
                 gamma * d,
             )
+        self.face_lengths = np.diff(z[: nv + 1])
+        face_weights = (
+            np.r_[0.0, self.face_lengths] + np.r_[self.face_lengths, 0.0]
+        ) / 2
+        if not any(
+            step.get("tip")
+            for step in model["mesh"].get("grading", {}).get("refine", [])
+        ):
+            self.face_lengths[:] = d / nv
+            face_weights[:] = d / nv
+            face_weights[[0, -1]] *= 0.5
         for i, n in [(0, 1), (nb, -1)]:
             for j in range(nv + 1):
                 pair(
@@ -318,7 +357,7 @@ class Footing:
                     i,
                     d - z[j],
                     (n, 0),
-                    d / nv * (0.5 if j in (0, nv) else 1),
+                    face_weights[j],
                     (
                         engine.soil.laws[0].k0
                         if engine.soil.laws[0].hs
@@ -366,6 +405,8 @@ class Footing:
             (self.b + nv + 2, nv, self.w["depth"] / nv),
         ]:
             for j in range(count):
+                if start:
+                    L = self.face_lengths[j]
                 i = start + j
                 trace = self.N[i : i + 2].toarray()
                 for t, wt in zip((points + 1) / 2, weights * L / 2, strict=True):
@@ -487,11 +528,24 @@ def darcy(m, k, p):
 
 
 class WallSystem:
-    def __init__(self, model, *, relative_beam=False):
-        engine, *args = section(model, dense_base=relative_beam)
+    def __init__(self, model, *, relative_beam=False, slit=None, nested=False):
+        engine, *args = section(
+            model, dense_base=relative_beam, slit=slit, nested=nested
+        )
         self.base = Footing(model, engine, *args)
         self.m, self.soil, self.s = engine.m, engine.soil, engine.flow
         self.n = self.m.width + self.base.size
+        self.crack = None
+        if slit is not None:
+            from .wall_crack import FloodCrack
+
+            self.crack = FloodCrack(self, engine.slit, args[-1])
+            # The tributary half-span to the right loads the duplicate node.
+            a, b = engine.slit[0]
+            next_node = self.base.top[self.base.top.index(a) + 1]
+            half = WATER * (self.m.x[next_node, 0] - self.m.x[a, 0]) / 2
+            self.base.surface[2 * a + 1] += half
+            self.base.surface[2 * b + 1] -= half
         self.u = np.zeros(self.n)
         self.beam_state = np.zeros(self.base.size) if relative_beam else None
         self.p = np.zeros(self.m.n)
@@ -509,7 +563,18 @@ class WallSystem:
         self.water = 0.0
         self.input = 0.0
 
-    def step(self, h, g, dt, factor=1.0, inside=0.0, stability=False, aquifer=None):
+    def step(
+        self,
+        h,
+        g,
+        dt,
+        factor=1.0,
+        inside=0.0,
+        stability=False,
+        aquifer=None,
+        *,
+        robust=False,
+    ):
         m, s, soil, n, b = self.m, self.s, self.soil, self.n, self.base
         force = b.load(h, g, inside)
         bc = self.fixed.copy()
@@ -521,6 +586,16 @@ class WallSystem:
             bc.update({n + i: h * WATER for i in b.top})
         else:
             bc.update({n + i: v for i, v in enumerate(self.p)})
+        crack = self.crack
+        if crack:
+            require(np.isfinite(h) and 0 <= h <= b.w["height"], "Invalid crack head")
+            if dt:
+                bc.update({n + i: h * WATER for i in crack.nodes})
+            else:
+                require(
+                    np.allclose(self.p[crack.nodes], h * WATER, rtol=0, atol=1e-8),
+                    "Frozen crack head mismatch",
+                )
         x = np.r_[self.u, self.p]
         free = np.ones(len(x), bool)
         for i, v in bc.items():
@@ -544,6 +619,11 @@ class WallSystem:
                 elastic[:3] = 0.0
             f, stress, yielded, K = soil.evaluate(u[: m.width], tangent)
             c, k, slip, normal, shear = b.contact(u, tangent, factor)
+            if crack:
+                extra, C = crack.contact(u, h, tangent)
+                c += extra
+                if tangent:
+                    k = k + C
             ru = np.r_[f, b.K @ elastic] + c - self.Q.T @ p - force
             rp = self.Q @ (u - self.u) + s.S @ (p - self.p) + dt * (s.H @ p)
             A = None
@@ -559,7 +639,8 @@ class WallSystem:
             return np.r_[ru, rp], A, stress, yielded, slip, normal, shear
 
         path = []
-        for it in range(40):
+        attempts = []
+        for it in range(60 if robust else 40):
             r, A, stress, yielded, slip, normal, shear = residual(x, True)
             if it == 0:
                 F = max(1.0, peak(force), peak(r[:n]))
@@ -578,18 +659,51 @@ class WallSystem:
             path.append(error)
             if error <= 1e-8:
                 break
-            delta, _ = Reduced(A, dict.fromkeys(bc, 0.0)).solve(-r)
-            if relative:
-                delta[beam] = b.relative(delta[beam])
-            for j in range(15):
-                trial = x + delta * (0.5**j)
+            if robust and len(path) >= 9 and error >= 0.99 * path[-9]:
+                raise ValueError(f"Wall stagnation over eight iterations at {error:g}")
+            # A zero tensile tangent can lose pivots on trial iterates.
+            # Shift the soil search direction only, never the balance equations.
+            shifts = (0.0, 1e-7, 1e-5, 1e-3, 0.01, 0.1) if robust else (0.0,)
+            for shift in shifts:
+                matrix = A
+                if shift:
+                    diag = np.zeros(len(x))
+                    diag[: m.width] = shift * soil.laws[0].E
+                    matrix = A + diags(diag)
                 try:
-                    new = norm(residual(trial, False)[0])
-                except (ValueError, FloatingPointError):
+                    delta, _ = Reduced(matrix, dict.fromkeys(bc, 0.0)).solve(-r)
+                except (ValueError, RuntimeError) as exc:
+                    if not robust:
+                        raise
+                    attempts.append(
+                        {"iteration": it, "shift": shift, "reason": str(exc)}
+                    )
                     continue
-                if new < error:
-                    x = trial
-                    break
+                if relative:
+                    delta[beam] = b.relative(delta[beam])
+                for j in range(15):
+                    trial = x + delta * (0.5**j)
+                    try:
+                        new = norm(residual(trial, False)[0])
+                    except (ValueError, FloatingPointError):
+                        continue
+                    if new < error:
+                        if shift:
+                            attempts.append(
+                                {
+                                    "iteration": it,
+                                    "shift": shift,
+                                    "improved": float(new),
+                                }
+                            )
+                        x = trial
+                        break
+                else:
+                    attempts.append(
+                        {"iteration": it, "shift": shift, "reason": "line search"}
+                    )
+                    continue
+                break
             else:
                 raise ValueError(f"Wall line search failed at {error:g}")
         else:
@@ -598,6 +712,7 @@ class WallSystem:
         if relative:
             q = u[beam].copy()
             u[beam] = b.physical(q)
+        details = crack.describe(u, self.u, h) if crack else None
         ledger = None
         if dt:
             change = float(
@@ -605,6 +720,10 @@ class WallSystem:
             )
             out = -float(r[n:][b.left].sum())
             inlet = float(r[n:][b.top].sum())
+            if crack:
+                # Count the duplicate top node with the slit, original with the surface.
+                extra = float(r[n:][np.setdiff1d(crack.nodes, b.top)].sum())
+                inlet += extra
             deep = float(r[n:][bottom].sum()) if aquifer is not None else 0.0
             require(
                 abs(change - inlet + out - deep) <= 1e-8 * m.n * W, "Wall water balance"
@@ -619,6 +738,10 @@ class WallSystem:
                 "bottomIn": deep,
                 "cumulativeError": self.water - self.input,
             }
+            if crack:
+                ledger["rightIn"] -= extra
+                ledger["slitIn"] = extra
+                ledger["reservoirNet"] = inlet + deep - out + details["storageChange"]
         if stability:
             from .wall_search import work_mode
 
@@ -649,7 +772,9 @@ class WallSystem:
             head=h,
             gravityFactor=g,
             iterations=path,
+            **({"searchRetries": attempts} if robust else {}),
             water=ledger,
+            **({"crack": details} if crack else {}),
             contactNormal=normal.tolist(),
             reaction=np.where(free[: m.width], 0.0, r[: m.width])
             .reshape(-1, 2)

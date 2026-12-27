@@ -54,3 +54,7 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 ## Round 51
 
 [Under-base resolution and crack pressure](../docs/V8_ROUND51.md) covers offline relative beam coordinates, motion checks and prescribed hydrostatic crack loads. The public mesh limit remains unchanged.
+
+## Round 52
+
+[Corner grading and flooded slit diagnostics](../docs/V8_ROUND52.md) covers the optional tip flag on graded wall splits and offline Python controls for a prescribed crack, guarded Newton directions and a rocking screen. Global FS remains unresolved.
