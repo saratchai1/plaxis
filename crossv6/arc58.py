@@ -19,13 +19,20 @@ def point(w, u, f):
     )
 
 
-def advance(w, prev, ds, *, committed_start=False):
+def advance(
+    w, prev, ds, *, committed_start=False, nonmonotone=False, displacement=False
+):
     old, fo = prev
     b = w.s.base
     last = point(w, old, fo)
     here = point(w, w.u, w.factor)
     v, target = plane(last, here, ds)
     u = w.u + ds / np.linalg.norm(here - last) * (w.u - old)
+    if displacement:
+        require(here[0] > last[0], "Non-increasing crest excursion")
+        v = np.array([1.0, 0.0])
+        target = here + ds * (here - last) / (here[0] - last[0])
+        u = w.u + ds / (here[0] - last[0]) * (w.u - old)
     f = float(target[1])
     if committed_start:
         u = w.u.copy()
@@ -41,9 +48,11 @@ def advance(w, prev, ds, *, committed_start=False):
         r = (r - rhs)[w.free] / scale
         return r, gap, max(max(abs(r)), abs(gap)), K, state, contact, q
 
+    errors = []
     try:
         for i in range(24):
             r, gap, err, K, state, contact, q = evaluate(u, f, True)
+            errors.append(err)
             if err <= 1.0e-8:
                 break
             h = 1.0e-6 * f
@@ -70,7 +79,7 @@ def advance(w, prev, ds, *, committed_start=False):
                     trial = evaluate(y, a, False)[2]
                 except (ValueError, FloatingPointError):
                     continue
-                if trial < err:
+                if trial < err or (nonmonotone and trial < max(0.05, 5 * err)):
                     u, f = y, a
                     break
             else:
@@ -78,7 +87,12 @@ def advance(w, prev, ds, *, committed_start=False):
         else:
             raise ValueError(f"Arc iteration limit {err:g}")
         dx = point(w, u, f) - here
-        require(v @ dx > 0 and np.linalg.norm(dx) < 2 * ds, "Off arc branch")
+        require(
+            v @ dx > 0
+            and np.linalg.norm(dx)
+            < 2 * (np.linalg.norm(target - here) if displacement else ds),
+            "Off arc branch",
+        )
         out = w.contact.describe(contact, f)
         if isinstance(w.contact, Corner):
             out.update(w.contact.diagnostics(u))
@@ -101,6 +115,8 @@ def advance(w, prev, ds, *, committed_start=False):
     except Exception:
         weaken(w.s, w.ref, w.factor)
         raise
+    if nonmonotone:
+        out["errors"] = errors
     w.body.accept(u[:-3], state)
     w.contact.slip = contact[0]
     w.u = u

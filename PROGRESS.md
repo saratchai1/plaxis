@@ -282,3 +282,7 @@ Six projected-contact, two-way service paths with 296 accepted states. Peak matc
 ## Round 58 · Corner projection and plastic mechanism
 
 Round 58 added corner transfer, replay-based regridding, plastic shear and updated-geometry pseudo-arclength. Eight of ten rejected planes recovered by changing the predictor. Both half-step controls remain unresolved near 4.22. Four resumed corner branches reached the drift stop near 5.63 without a plateau. No global FS. See docs/V8_ROUND58.md.
+
+## Round 59 · Corrector recovery and rotating flood loads
+
+Both rejected L6 half-step planes recovered with the original tolerance. Six moving-load grids reached F=4. Eight displacement paths reached 390 mm. Across five matched stations, maximum F differences were 0.00786% for L5/L6 and 0.139% for L6 step halving. At 6.717 the independent static sign changed with stabilization and mesh. Global FS and relative error remain null. No design approval. See [Round 59](docs/V8_ROUND59.md).

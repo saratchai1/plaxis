@@ -58,11 +58,11 @@ def restore(w, file):
         return z["previous"]
 
 
-def run(k, t, corner=False):
-    ROOT.mkdir(parents=True, exist_ok=True)
+def run(k, t, corner=False, *, wall=None, root=ROOT):
+    root.mkdir(parents=True, exist_ok=True)
     name = f"L{k}T{t:g}" + ("C" if corner else "")
-    w = Coupled(k, t)
-    if corner:
+    w = Coupled(k, t) if wall is None else wall
+    if corner and wall is None:
         from general.corner58 import Corner
 
         w.contact = Corner(w.s.base)
@@ -79,7 +79,7 @@ def run(k, t, corner=False):
 
     def save(stop=None):
         d["stop"] = stop
-        (ROOT / f"{name}.json").write_text(json.dumps(d, allow_nan=False))
+        (root / f"{name}.json").write_text(json.dumps(d, allow_nan=False))
 
     day = 0.0
     for i, a in enumerate(model(k)["stages"]):
@@ -129,8 +129,8 @@ def run(k, t, corner=False):
             row.update(w.contact.diagnostics(w.u))
         d["history"].append(row)
         if target in (3.5, 3.875, 4.0):
-            save_state(w, ROOT / f"{name}-{target}.npz", old)
-            np.save(ROOT / f"{name}-{target}-rate.npy", rate)
+            save_state(w, root / f"{name}-{target}.npz", old)
+            np.save(root / f"{name}-{target}-rate.npy", rate)
         save()
     save("ready")
 

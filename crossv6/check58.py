@@ -11,13 +11,15 @@ from general.mesh import require
 from general.wall_limit import solve_envelope
 
 
-def equations(w):
+def equations(w, extra=None):
     u = w.u
     c = w.contact
     b = w.s.base
     state = c.evaluate(u, w.p, w.factor, False)[2]
     N, T = state[1:3]
     A, rhs, g, n = assemble(w, u, w.p)
+    if extra is not None:
+        rhs[-3:] += extra
     active = N > 0
     if isinstance(c, Corner):
         # Rotate the reference face basis onto the current local normal.

@@ -86,3 +86,7 @@ Use for numerical investigation only. Global FS remains unresolved.
 [Corner transfer, nested regridding and plastic shear](V8_ROUND58.md)
 describes the updated-geometry arc, state replay and static controls.
 The research results do not establish global FS.
+
+## Round 59
+
+[Corrector recovery and rotating flood loads](V8_ROUND59.md)
