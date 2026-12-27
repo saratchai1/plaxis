@@ -266,3 +266,7 @@ Both 64-span no-tension grids passed the formerly singular hold and reached 2.50
 ## Round 54 · Contact integration and arc continuation
 
 Integrated contact and relative-beam pseudo-arclength with iterative refinement. Both refined paths reached about 2.976 at eight steps without a plateau. Level 6 three-to-four point crest change 0.000059% for zero tension at 1/16 span. Length sensitivity still material and some service histories rejected. All prescribed static checks exclude 6.717. No verified global FS. 373 Node and 454 Python checks passed. See docs/V8_ROUND54.md.
+
+## Round 55 · Interface seepage and service recovery
+
+All seven Round 54 service stops reached day 211 on at least one schedule. Added coupled line transmissivity, steady energy and balance checks. Level 6 arc crossed the diagnostic drift stop at 3.13027 with increasing load factor. Static envelope still excludes 6.717. Length and schedule sensitivity remain research questions. No verified global FS. 373 Node and 459 Python checks passed. See docs/V8_ROUND55.md.

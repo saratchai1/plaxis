@@ -97,3 +97,7 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 ## Round 54
 
 [Contact integration and arc continuation](../docs/V8_ROUND54.md) covers offline quadrature, cutoff and length sensitivity, static pressure controls and the unconfirmed failure mechanism. No design approval.
+
+## Round 55
+
+[Interface seepage and service recovery](../docs/V8_ROUND55.md) covers the optional line conductance, energy check, accepted time grids and drift-limited arc. Global FS remains unverified.

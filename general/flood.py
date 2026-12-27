@@ -576,6 +576,8 @@ class WallSystem:
         *,
         robust=False,
         subdivide=False,
+        window=1,
+        max_iterations=None,
     ):
         m, s, soil, n, b = self.m, self.s, self.soil, self.n, self.base
         force = b.load(h, g, inside)
@@ -644,9 +646,12 @@ class WallSystem:
             )
             return np.r_[ru, rp], A, stress, yielded, slip, normal, shear
 
+        require(type(window) is int and 1 <= window <= 8, "Invalid residual window")
         path = []
         attempts = []
-        for it in range(60 if robust else 40):
+        cap = max_iterations if max_iterations is not None else (60 if robust else 40)
+        require(type(cap) is int and 1 <= cap <= 120, "Invalid Newton iteration limit")
+        for it in range(cap):
             r, A, stress, yielded, slip, normal, shear = residual(x, True)
             if it == 0:
                 F = max(1.0, peak(force), peak(r[:n]))
@@ -667,12 +672,18 @@ class WallSystem:
                 break
             if subdivide and len(path) >= 5 and error >= 0.95 * path[-5]:
                 raise ValueError(f"Slow wall correction at {error:g}")
-            if robust and len(path) >= 9 and error >= 0.99 * path[-9]:
+            if (
+                window > 1
+                and len(path) >= 2 * window
+                and min(path[-window:]) >= 0.995 * min(path[-2 * window : -window])
+            ):
+                raise ValueError(f"Window stagnation at {error:g}")
+            if window == 1 and robust and len(path) >= 9 and error >= 0.99 * path[-9]:
                 raise ValueError(f"Wall stagnation over eight iterations at {error:g}")
             # A zero tensile tangent can lose pivots on trial iterates.
             # Shift the soil search direction only, never the balance equations.
             shifts = (0.0, 1e-7, 1e-5, 1e-3, 0.01, 0.1) if robust else (0.0,)
-            if subdivide:
+            if window > 1 or subdivide:
                 shifts = (0.0, 0.001)
             for shift in shifts:
                 matrix = A
@@ -691,13 +702,13 @@ class WallSystem:
                     continue
                 if relative:
                     delta[beam] = b.relative(delta[beam])
-                for j in range(6 if subdivide else 15):
+                for j in range(6 if subdivide or window > 1 else 15):
                     trial = x + delta * (0.5**j)
                     try:
                         new = norm(residual(trial, False)[0])
                     except (ValueError, FloatingPointError):
                         continue
-                    if new < error:
+                    if new < max(path[-window:]):
                         if shift:
                             attempts.append(
                                 {

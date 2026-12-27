@@ -141,6 +141,12 @@ class SoilFEM(Plastic):
                 if self.batch
                 else range(m.ne)
             )
+            if self.batch and getattr(self, "batch_return", False):
+                from .mc_batch import update
+
+                indices = update(
+                    self, k, indices, de, stress[k], tangent, histories, plastic, errors
+                )
             for i in indices:
                 material = m.m[i]
                 old = self.hist[k, i]

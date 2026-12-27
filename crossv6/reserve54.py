@@ -7,8 +7,8 @@ from crossv6.wall54 import ROOT, setup
 from general.wall_limit import bracket, check_factor
 
 
-def reserve(name, level, order, scale):
-    pressure = json.loads((ROOT / (name + ".json")).read_text())["pressure"]
+def reserve(name, level, order, scale, *, root=ROOT):
+    pressure = json.loads((root / (name + ".json")).read_text())["pressure"]
     _, s = setup(level, order, 1.0, 0.0)
     s.p[:] = pressure
     s.p *= scale
@@ -49,7 +49,7 @@ def reserve(name, level, order, scale):
             b["peak"] = max(a)
             b["peakCenter"] = s.m.X[a.index(max(a))].mean(axis=0).tolist()
         r["bracket"] = b
-    (ROOT / f"static-{name}-{order}-{scale}.json").write_text(
+    (root / f"static-{name}-{order}-{scale}.json").write_text(
         json.dumps(r, allow_nan=False)
     )
     return r
