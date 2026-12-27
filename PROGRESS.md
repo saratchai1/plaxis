@@ -238,3 +238,7 @@ npm run test:full passed 373 Node and 402 Python tests. verify:cross passed, ben
 ## Round 47 · Graded wall mesh, prescribed static check and CU calibration
 
 Graded 1.30 m service study passed two consecutive stage-matched refinements. Final 6468 to 9282 cell changes were 0.565% crest, 0.342% settlement and 0.031% uplift. Initial slot-area test caught a face-row indexing defect. Rejected pre-fix output and reran the graded cases. Direct static checks at 6.717 changed feasibility with refinement and nonlinear events disagreed. Global FS remains null. Exploratory CU MAE improved 3.296 to 3.157 kPa across 15 held-out peaks, missing 3 kPa. npm run test:full (373 Node + 408 Python), verify:wall, verify:cross and benchmark:v7 (54/54 replay) passed. See docs/V8_ROUND47.md.
+
+## Round 48 · Contact work, persistent shear and circular slices
+
+Eight wall histories with horizontal contact balance, persistent plastic zones and normalized work split. At mu 0.45 both graded meshes encountered interface-dominated negative work at 1.28125–1.296875. At mu 0.30 two step sizes showed continuous shear at 2.625 but line searches failed after 2.65625 and 2.66015625. Independent circular slices 9.911, FEM-pressure sensitivity 9.768 versus reported 6.717. These are distinct diagnostics, global FS unresolved. npm test passed 373 Node and 415 Python checks. test:full, verify:wall, verify:cross and benchmark:v7 (54/54 replay) passed. See docs/V8_ROUND48.md.

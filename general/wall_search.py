@@ -9,9 +9,10 @@ from scipy.sparse.linalg import ArpackNoConvergence, eigsh
 
 from .flood import weaken
 from .mesh import keys, number, require
+from .wall_mechanism import interface, persistence
 
 
-def work_mode(K):
+def work_mode(K, *, parts=None):
     # Diagonal congruence preserves inertia and handles mixed beam DOFs.
     scale = np.sqrt(np.maximum(abs(K.diagonal()), 1e-12))
     sparse = issparse(K) and K.shape[0] > 600
@@ -38,7 +39,17 @@ def work_mode(K):
     lam = float(values[0])
     residual = float(np.linalg.norm(S @ vectors[:, 0] - lam * vectors[:, 0]))
     require(residual < 1e-7 and np.isfinite(lam), "Tangent eigenpair residual")
+    breakdown = {}
+    if parts is not None:
+        v = vectors[:, 0] / scale
+        contact, plate = (float(v @ (matrix @ v)) for matrix in parts)
+        breakdown["modalWork"] = {
+            "interface": contact,
+            "plate": plate,
+            "soil": lam - contact - plate,
+        }
     return {
+        **breakdown,
         "modeSolver": "sparse" if sparse else "dense",
         "minWork": lam,
         "modeResidual": residual,
@@ -73,6 +84,7 @@ def metrics(s, b, factor, origin):
         "crestUx": s["crestUx"],
         "drift": abs(s["crestUx"] - origin) / b.w["width"],
         "yieldingPoints": s["yieldingPoints"],
+        "interface": interface(s, b, factor),
         "baseNormal": float(load),
         "frictionUse": usage,
         "maxGap": max(s["contactOpening"][bottom]),
@@ -101,6 +113,7 @@ def trace(system, h, inside, service, cfg):
     initial = {**metrics(service, system.base, 1.0, origin), **system.work}
     initial["event"] = event_at(initial, cfg)
     rows = []
+    previous = None
     status = "trial_limit"
     interval = None
     if initial["event"]:
@@ -136,6 +149,20 @@ def trace(system, h, inside, service, cfg):
             from .localization import snapshot
 
             row["localization"] = snapshot(current, trial, s, cfg["localization"])
+            gamma = np.asarray(row["localization"]["gaussShear"]).T
+            row["persistentBand"] = (
+                None
+                if previous is None
+                else persistence(
+                    trial.m,
+                    previous,
+                    gamma,
+                    trial.base.w["width"],
+                    trial.base.w["depth"],
+                    cfg["localization"],
+                )
+            )
+            previous = gamma
         row["accepted"] = True
         current = trial
         lo = f

@@ -580,7 +580,13 @@ class WallSystem:
             from .wall_search import work_mode
 
             mask = free[:n]
-            self.work = work_mode(A[:n, :n][mask][:, mask])
+            # Project onto the same normalized mode before committing slip.
+            contact = b.contact(u, True, factor)[1]
+            plate = block_diag((csr_matrix((m.width, m.width)), b.K), format="csr")
+            self.work = work_mode(
+                A[:n, :n][mask][:, mask],
+                parts=(contact[mask][:, mask], plate[mask][:, mask]),
+            )
         soil.accept(stress, u[: m.width])
         b.slip = slip
         self.u, self.p = u, p
