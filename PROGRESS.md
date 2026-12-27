@@ -269,4 +269,4 @@ Integrated contact and relative-beam pseudo-arclength with iterative refinement.
 
 ## Round 55 · Interface seepage and service recovery
 
-All seven Round 54 service stops reached day 211 on at least one schedule. Added coupled line transmissivity, steady energy and balance checks. Level 6 arc crossed the diagnostic drift stop at 3.13027 with increasing load factor. Static envelope still excludes 6.717. Length and schedule sensitivity remain research questions. No verified global FS. 373 Node and 459 Python checks passed. See docs/V8_ROUND55.md.
+All seven Round 54 service stops reached day 211 on at least one schedule. Added coupled line transmissivity, steady energy and balance checks. Level 6 arc crossed the diagnostic drift stop at 3.13027 with increasing load factor. Static envelope still excludes 6.717. Length and schedule sensitivity remain research questions. No verified global FS. Paired retries roll back both length histories together. 373 Node and 460 Python checks passed. See docs/V8_ROUND55.md.

@@ -7,6 +7,7 @@ from inspect import signature
 
 import numpy as np
 
+from crossv6.paired55 import audit_pair, paired
 from crossv6.reserve54 import reserve
 from crossv6.steady55 import steady
 from crossv6.wall53 import REFERENCE
@@ -226,6 +227,10 @@ def summarize():
     }
     result = {
         "cases": cases,
+        "paired": {
+            str(k): audit_pair(json.loads((ROOT / f"paired{k}.json").read_text()), k)
+            for k in (5, 6)
+        },
         "recovery": recovery,
         "flow": flow,
         "sensitivity": delta,
@@ -258,6 +263,8 @@ if __name__ == "__main__":
             jobs = [pool.submit(certify, n, k) for n, (k, t) in FLOW.items()]
             for j in jobs:
                 j.result()
+        for k in (5, 6):
+            paired(k)
     summary = summarize()
     print(summary["sensitivity"])
     if not all(summary["recovery"].values()):

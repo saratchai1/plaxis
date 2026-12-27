@@ -125,6 +125,20 @@ def export(data, root):
             [k, len(ok), n, len(cases[n]["schedule"]), fmt(min(u)), fmt(max(u))]
         )
     delta = []
+    for k, info in data["paired"].items():
+        final = info["last"] if info["complete"] else None
+        delta.append(
+            [
+                f"paired{k}",
+                *[
+                    fmt(v["crestUx"], 1000) if final else "—"
+                    for v in (final["values"] if final else [None, None])
+                ],
+                fmt(final["change"] if final else None),
+                fmt(info["service"]["change"] if info["service"] else None),
+                *["ครบ" if final else "หยุด"] * 2,
+            ]
+        )
     for label, val in data["sensitivity"].items():
         a, b = (cases[label[:-1] + str(k) + "_" + label[-1]] for k in (128, 256))
         delta.append(
@@ -158,7 +172,7 @@ body{{font:16px/1.5 "Noto Sans Thai",Tahoma,sans-serif;color:#163853;max-width:9
 <h2>ความไวต่อความยาวควบคุมที่ 2.50</h2>
 {table(["ชุด", "ยอด 128*", "ยอด 256*", "ต่าง 2.50 %", "ต่างวัน 211 %", "หยุด 128", "หยุด 256"], delta)}
 <p>* คอลัมน์แสดงระยะเคลื่อนตัวที่ยอดกำแพง (มม.) ที่ความยาวควบคุม 1/128 และ 1/256 ของช่วงฐาน 20.3125 มม. ตามลำดับ ดินชั้นบนไม่รับแรงดึง คิดผลต่างเฉพาะคู่ที่ก้าวเวลาและก้าวลดกำลังตรงกัน หารด้วยขนาดค่าที่ 1/128</p>
-<p>budget ถึงเป้าหมาย service หยุดช่วงน้ำท่วม reduction หยุดช่วงลดกำลัง ขีดแสดงว่าไม่มีค่าหรือก้าวไม่ตรงกัน</p>
+<p>paired ลดก้าวทั้งคู่เมื่อฝ่ายใดฝ่ายหนึ่งไม่ผ่าน ส่วนชุดอื่นลดก้าวแยกกัน budget ถึงเป้าหมาย service หยุดช่วงน้ำท่วม reduction หยุดช่วงลดกำลัง ขีดแสดงว่าไม่มีค่าหรือก้าวไม่ตรงกัน</p>
 <h2>ติดตามกลไกการวิบัติด้วย Arc-Length</h2>
 {table(["ชุด", "ก้าว", "ตัวคูณ", "ยอด มม.", "ช่องเปิด มม.", "เสียดทาน %", "แถบเฉือน", "หยุด"], arcs)}
 <p>แถบเฉือนนับก้าวที่ผ่านทั้งสามเกณฑ์ หยุดเมื่อครบจำนวนก้าว ลดก้าวจนถึงขีดจำกัด หรือยอดกำแพงเคลื่อนเกิน 10% ของความกว้างฐาน</p>

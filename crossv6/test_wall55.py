@@ -80,3 +80,51 @@ class Study55(unittest.TestCase):
         self.assertIsNone(sensitivity(a, dict(a, final=None)))
         self.assertEqual(common(a, dict(a, schedule=[106, 211])), {})
         self.assertEqual(sensitivity(a, a), 0.0)
+
+    def test_joint_rollback(self):
+        import tempfile
+        from concurrent.futures import ThreadPoolExecutor
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        from crossv6 import paired55 as study
+        from crossv6.wall53 import model
+
+        seen = []
+
+        def init(k, order, ratio, length):
+            return model(k), SimpleNamespace(
+                length=length, soil=SimpleNamespace(), factor=1.0
+            )
+
+        def trial(s, ref, h, g, dt, f):
+            from copy import deepcopy
+
+            v = deepcopy(s)
+            if f == 1.125 and s.factor == 1.0 and s.length < 0.0001:
+                return None, "test rejection"
+            if f == 1.0625:
+                seen.append(s.factor)
+            v.factor = f
+            return v, {
+                "factor": f,
+                "crestUx": -f,
+                "normal": 1.0,
+                "frictionUse": 0.0,
+                "residual": 0.0,
+            }
+
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(study, "ROOT", Path(tmp)),
+            patch.object(study, "ProcessPoolExecutor", ThreadPoolExecutor),
+            patch.object(study, "setup", init),
+            patch.object(study, "solve", trial),
+        ):
+            d = study.paired(6)
+            self.assertEqual(seen, [1.0, 1.0])
+            self.assertEqual(study.audit_pair(d, 6)["rejected"], 1)
+            d["accepted"][-1]["change"] = 2.0
+            with self.assertRaises(ValueError):
+                study.audit_pair(d, 6)

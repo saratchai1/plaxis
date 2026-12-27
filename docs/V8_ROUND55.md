@@ -131,3 +131,22 @@ hold count. All target 2.50 with 0.125 increments. Report relative crest
 differences using the 1/128 value as denominator only for identical
 accepted time and reduction histories. The matchedPrefix field stops at
 the first differing step. A missing comparison cannot pass the 1% test.
+
+## Synchronous comparison
+
+The two additional paired runs each maintain two independent constitutive
+histories. They use identical time and factor stations for both lengths
+within a mesh level. Level 5 starts with four steps per 30-day hold,
+level 6 with two. The two levels therefore do not provide a direct mesh
+convergence comparison. Both use four ramp steps and nominal 0.125
+factor steps. If either solve fails, discard both trials, including
+any solution on the other side, and bisect the common step. Keep each
+failed pair and reason. Commit only after both pass. Return to the
+nominal grid after subdivision. The same 1/32 time and 1/128 factor
+floors apply. Unit tests exercise a one-sided rejection and both histories.
+
+The paired files are paired5.json and paired6.json. The driver includes
+them after the individual studies. Run either independently with
+`python -m crossv6.paired55 5` or `python -m crossv6.paired55 6`.
+Each uses two worker processes. Audit service and 2.50 separately.
+Only a completed joint path can report a final matched percentage.
