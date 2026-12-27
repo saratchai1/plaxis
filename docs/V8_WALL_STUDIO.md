@@ -80,3 +80,9 @@ See [graded wall study](../docs/V8_ROUND47.md) for the offline flood_wall mesh.g
 [Finite footing projection and two-way service flow](V8_ROUND57.md)
 covers moving contact, step refinement and configuration-specific static checks.
 Use for numerical investigation only. Global FS remains unresolved.
+
+## Round 58
+
+[Corner transfer, nested regridding and plastic shear](V8_ROUND58.md)
+describes the updated-geometry arc, state replay and static controls.
+The research results do not establish global FS.

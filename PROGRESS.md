@@ -278,3 +278,7 @@ Updated Q4 geometry and rotating rigid contact reached the research cap F=4 on 1
 ## Round 57 · Finite footing projection and coupled flow
 
 Six projected-contact, two-way service paths with 296 accepted states. Peak matched crest sensitivity above F=2.5 was 0.467% to mesh and 0.876% to strength step. Drift limits reached at 4.625 and 4.5625. Static feasibility at 6.717 changed with geometry. Global FS unverified. 373 Node and 475 Python checks passed. See docs/V8_ROUND57.md.
+
+## Round 58 · Corner projection and plastic mechanism
+
+Round 58 added corner transfer, replay-based regridding, plastic shear and updated-geometry pseudo-arclength. Eight of ten rejected planes recovered by changing the predictor. Both half-step controls remain unresolved near 4.22. Four resumed corner branches reached the drift stop near 5.63 without a plateau. No global FS. See docs/V8_ROUND58.md.
